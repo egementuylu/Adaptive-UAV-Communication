@@ -1,0 +1,41 @@
+﻿# Raw flight logs / measurement binaries
+data/raw/**/*.BIN
+data/raw/**/*.bin
+
+# Raw / legacy video datasets
+data/raw/video/**
+legacy/**/*.mp4
+legacy/**/*.avi
+legacy/**/*.mov
+
+# MATLAB generated / temporary files
+*.asv
+*.m~
+*.autosave
+slprj/
+**/slprj/
+*.slxc
+*.mex*
+codegen/
+*.mat
+*.fig
+
+# Generated results
+results/raw/*
+results/processed/*
+figures/generated/*
+
+# Preserve folder placeholders
+!results/raw/.gitkeep
+!results/processed/.gitkeep
+
+# Python helper environments
+.venv/
+__pycache__/
+*.pyc
+
+# IDE / OS
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db

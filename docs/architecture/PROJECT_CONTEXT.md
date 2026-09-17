@@ -1,0 +1,94 @@
+# Project Context
+
+## Project identity
+
+**Adaptive UAV Communication and Antenna Tracking System** is an Electrical/Electronics Engineering graduation project derived from real TEKNOFEST Savaşan İHA communication problems.
+
+The current academic scope is deliberately **simulation-first and non-physical**: mathematical modelling, measured-baseline analysis, simulation, calibration, uncertainty analysis and a digital twin.
+
+## Motivation from competition
+
+The team experienced unreliable telemetry in a dense RF environment. Historical telemetry used **RFD868x**. The project must not rewrite those measured results as RFD900x results.
+
+Two canonical DataFlash logs define the measured baseline:
+
+- `00000030.BIN` — relatively clean / controlled RF flight, RFD868x, team-recorded TX power setting 10.
+- `00000143.BIN` — competition flight, RFD868x, dense RF, team-recorded TX power setting 30.
+
+The project evaluates whether a redesigned telemetry architecture, directional ground antenna tracking, link-quality estimation and adaptive video can improve communication robustness.
+
+## Proposed telemetry system
+
+Proposed, not yet physically validated:
+
+`Autopilot -> MAVLink/UART -> RFD900x -> 900 MHz RF -> ground RFD900x`
+
+Ground tracker carries a directional 900 MHz Yagi. UAV-side RFD900x uses two diversity antennas.
+
+All RFD900x performance outputs remain `SIMULATED / DATASHEET-BASED` until future physical measurements exist.
+
+## 5 GHz video system
+
+Competition-used video system is based on a Bullet AC-class airborne radio and a ground LiteBeam 5AC link.
+
+Known competition-used RF settings include a 5735 MHz center frequency and 10 MHz channel width in the provided LiteBeam configuration screenshot. Exact device parameters must be entered only after source verification.
+
+The video transport baseline used GStreamer, H.264, MPEG-TS and UDP multicast. The team learned operationally that the competition-server stream must be playable with VLC or FFplay.
+
+## Common antenna tracker
+
+The ground pan/tilt tracker carries BOTH:
+
+1. 900 MHz directional Yagi for telemetry.
+2. 5 GHz LiteBeam for video/data.
+
+Therefore one mechanical pointing solution affects two links with different antenna patterns and beamwidths.
+
+Research progression:
+
+`GPS coarse pointing -> filtered/predictive pointing -> RF/link-metric fine tracking`
+
+## Adaptive communication chain
+
+The intended digital-twin chain is:
+
+`UAV motion -> GPS/estimation -> azimuth/elevation -> tracker dynamics -> pointing error -> antenna gain -> RF/channel model -> link metrics -> Link Quality Estimator -> QoS/policy -> adaptive video`
+
+## Link-quality philosophy
+
+Do not optimize RSSI alone. Candidate metrics include, when actually available:
+
+- RSSI / remote RSSI
+- radio noise metrics
+- RxErrors
+- TxBuf
+- packet loss / packet error rate
+- throughput / goodput
+- RTT
+- jitter
+- telemetry update continuity
+- pointing error
+
+Unavailable metrics must not be invented.
+
+## Video adaptation
+
+The previous TÜBİTAK work provides a MATLAB/Simulink starting point around video reading, bitrate/compression simulation and quality metrics.
+
+The graduation project extends it toward a link-aware model. Candidate control variables include:
+
+- bitrate
+- QP
+- GOP / I-frame period
+- FPS
+- resolution
+
+Compatibility with the competition delivery format is a hard constraint, not merely a quality metric.
+
+## Scientific method
+
+Every subsystem should progress through:
+
+`Theory -> hand calculation -> MATLAB implementation -> unit test -> simulation -> calibration where data exists -> validation -> interpretation`
+
+Do not choose a more complex model unless it produces a justified benefit.

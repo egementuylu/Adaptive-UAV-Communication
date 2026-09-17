@@ -1,0 +1,8 @@
+source_id,title_or_filename,type,role,provenance,status,notes
+SRC-001,00000030.BIN,ArduPilot DataFlash log,Clean RF telemetry baseline,MEASURED,LOCAL_REQUIRED,RFD868x; team-recorded TX power setting 10
+SRC-002,00000143.BIN,ArduPilot DataFlash log,Competition telemetry baseline,MEASURED,LOCAL_REQUIRED,RFD868x; dense RF; team-recorded TX power setting 30
+SRC-003,2026 Savaşan İHA Yarışma Şartnamesi,Official competition document,Competition constraints,LITERATURE,ADD_TO_CLAUDE_CONTEXT,Official written rules take precedence
+SRC-004,2026 Savaşan İHA Haberleşme Dokümanı,Official competition document,Telemetry/API requirements,LITERATURE,ADD_TO_CLAUDE_CONTEXT,Use latest version
+SRC-005,Gökçen KTR.pdf,Team report,Historical system and vehicle baseline,USER_RECORDED,ADD_TO_CLAUDE_CONTEXT,Team engineering report
+SRC-006,x-Series-Datasheet-V2.0.pdf,Manufacturer datasheet,RFD868x/RFD900x technical reference,DATASHEET,ADD_TO_CLAUDE_CONTEXT,RFDesign official datasheet
+SRC-007,Legacy TÜBİTAK MATLAB/Simulink project,Legacy code/model,Adaptive-video starting point,USER_RECORDED,EXTRACT_TO_LEGACY,Do not treat simulator outputs as measurements
