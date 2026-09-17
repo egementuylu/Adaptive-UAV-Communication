@@ -1,11 +1,15 @@
 parameter_id,subsystem,name,value,unit,provenance,source_id,status,notes
-P-001,video,resolution,1280x720,px,USER_RECORDED,,VERIFIED_BY_USER,Competition-used pipeline
-P-002,video,frame_rate,30,fps,USER_RECORDED,,VERIFIED_BY_USER,Competition-used pipeline
-P-003,video,target_bitrate,3000000,bit/s,USER_RECORDED,,VERIFIED_BY_USER,Competition-used pipeline
-P-004,video,i_frame_period,15,frames,USER_RECORDED,,VERIFIED_BY_USER,Competition-used pipeline
-P-005,video,udp_multicast,235.10.10.10,,USER_RECORDED,,VERIFIED_BY_USER,Competition-used pipeline
-P-006,video,udp_port,10029,,USER_RECORDED,,VERIFIED_BY_USER,Competition-used pipeline
-P-007,telemetry_clean,tx_power_setting,10,device-setting,USER_RECORDED,SRC-001,VERIFIED_BY_USER,Do not assume dBm until modem mapping is verified
-P-008,telemetry_competition,tx_power_setting,30,device-setting,USER_RECORDED,SRC-002,VERIFIED_BY_USER,Do not assume dBm until modem mapping is verified
-P-009,proposed_telemetry,radio,RFD900x,,DATASHEET,SRC-006,DESIGN_CHOICE,Not physically tested yet
-P-010,tracker,ground_yagi_gain_target,~6,dBi,ASSUMED,,TO_BE_VERIFIED,Replace with selected antenna datasheet value
+P-001,video,resolution,1280x720,px,USER_RECORDED,SRC-011,VERIFIED_BY_USER,Competition-used GStreamer pipeline
+P-002,video,frame_rate,30,fps,USER_RECORDED,SRC-011,VERIFIED_BY_USER,Competition-used GStreamer pipeline
+P-003,video,target_bitrate,3000000,bit/s,USER_RECORDED,SRC-011,VERIFIED_BY_USER,H.264 encoder target bitrate; not equal to total network bitrate
+P-004,video,i_frame_period,15,frames,USER_RECORDED,SRC-011,VERIFIED_BY_USER,Approximately 0.5 s at 30 fps
+P-005,video,udp_multicast_address,235.10.10.10,,USER_RECORDED,SRC-011,VERIFIED_BY_USER,Multicast destination; not a normal unicast server IP
+P-006,video,udp_port,10029,,USER_RECORDED,SRC-011,VERIFIED_BY_USER,Competition-used pipeline
+P-007,telemetry_clean,tx_power_setting,10,device-setting,USER_RECORDED,SRC-001,VERIFIED_BY_USER,Do not interpret as dBm until exact RFD868x firmware mapping is verified
+P-008,telemetry_competition,tx_power_setting,30,device-setting,USER_RECORDED,SRC-002,VERIFIED_BY_USER,Do not interpret as dBm until exact RFD868x firmware mapping is verified
+P-009,proposed_telemetry,radio_model,RFD900x,,USER_RECORDED,SRC-018,DESIGN_CHOICE,Proposed architecture; not physically tested
+P-010,tracker,ground_yagi_gain_target,~6,dBi,ASSUMED,,TO_BE_VERIFIED,Candidate antenna datasheet SRC-015 exists but exact value must be verified before calculations
+P-011,video_rf,center_frequency,5735,MHz,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Competition-used LiteBeam configuration
+P-012,video_rf,channel_width,10,MHz,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Competition-used LiteBeam configuration
+P-013,video_rf,litebeam_tx_power_setting,15,dBm,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Value shown in competition-used LiteBeam interface
+P-014,video_rf,litebeam_antenna_setting,23,dBi,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Value shown in LiteBeam configuration; do not treat as independently measured gain

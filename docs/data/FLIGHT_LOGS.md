@@ -1,21 +1,103 @@
 # Canonical Flight Logs
 
-## 00000030.BIN
-- System: RFD868x
-- Role: controlled / relatively clean RF baseline
-- Source class: MEASURED
-- Team-recorded TX power setting: 10
-- Expected local path: `data/raw/flight_logs/clean_rf/00000030.BIN`
-- Git status: ignored; do not commit raw binary unless policy changes.
+This document defines the canonical measured telemetry datasets used by the project.
 
-## 00000143.BIN
-- System: RFD868x
-- Role: competition RF baseline
-- Environment: dense RF competition environment
-- Source class: MEASURED
-- Team-recorded TX power setting: 30
-- Expected local path: `data/raw/flight_logs/competition/00000143.BIN`
-- Git status: ignored; do not commit raw binary unless policy changes.
+The raw `.BIN` files are intentionally excluded from Git. Their identity is verified using filename, byte size and SHA-256 hash.
 
-## Important
-These logs are NOT RFD900x data.
+---
+
+## B0 - 00000030.BIN
+
+### Identification
+
+- File: `00000030.BIN`
+- Local path: `data/raw/flight_logs/clean_rf/00000030.BIN`
+- System: **RFD868x**
+- Dataset role: controlled / relatively clean RF baseline
+- Provenance: **MEASURED**
+- Git status: local only / ignored
+- File size: **22,515,712 bytes**
+- SHA-256:
+
+`8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB`
+
+### Recorded configuration
+
+- Team-recorded TX power setting: **10**
+- Provenance of TX power setting: **USER_RECORDED**
+
+Important:
+
+The value `10` is a modem/device setting. It must NOT be reported as `10 dBm` unless the exact RFD868x firmware/manual mapping is independently verified.
+
+### Intended use
+
+This dataset is the canonical relatively clean RF reference used for:
+
+- telemetry baseline characterization,
+- RFD868x link-metric analysis,
+- comparison with the competition RF environment,
+- later channel-model calibration where technically justified.
+
+---
+
+## B1 - 00000143.BIN
+
+### Identification
+
+- File: `00000143.BIN`
+- Local path: `data/raw/flight_logs/competition/00000143.BIN`
+- System: **RFD868x**
+- Dataset role: competition RF baseline
+- Environment: dense competition RF environment
+- Provenance: **MEASURED**
+- Git status: local only / ignored
+- File size: **43,298,816 bytes**
+- SHA-256:
+
+`367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE`
+
+### Recorded configuration
+
+- Team-recorded TX power setting: **30**
+- Provenance of TX power setting: **USER_RECORDED**
+
+Important:
+
+The value `30` is a modem/device setting. It must NOT be reported as `30 dBm` unless the exact RFD868x firmware/manual mapping is independently verified.
+
+### Intended use
+
+This dataset is the canonical competition reference used for:
+
+- RF/link-metric characterization under competition conditions,
+- comparison with B0,
+- interference/noise/error-event investigation,
+- telemetry continuity investigation,
+- later model calibration and validation.
+
+---
+
+## Data-integrity rule
+
+Before any major analysis, verify the local files using:
+
+```powershell
+Get-FileHash .\data\raw\flight_logs\clean_rf\00000030.BIN -Algorithm SHA256
+Get-FileHash .\data\raw\flight_logs\competition\00000143.BIN -Algorithm SHA256
+```
+
+If either SHA-256 value differs from the values stored in this document, stop the analysis and investigate the dataset before continuing.
+
+---
+
+## Interpretation rules
+
+1. These files contain **RFD868x** measurements.
+2. They are **not** RFD900x measurements.
+3. RFD900x results remain simulated / datasheet-based until real RFD900x tests exist.
+4. A higher raw RSSI value alone does not prove that one flight had a better communication link.
+5. TX power setting, geometry, distance, interference, traffic load and environment must be considered together.
+6. `RAD.Noise` must not be labelled as a calibrated dBm noise floor until the encoding for the exact modem/firmware is verified.
+7. `RAD` logging frequency must not be used as proof of the competition-server telemetry update frequency.
+8. Raw `.BIN` files are immutable. Analysis outputs belong under `data/processed/`, `results/` or `figures/`.
