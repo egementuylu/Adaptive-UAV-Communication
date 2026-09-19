@@ -1,47 +1,30 @@
-# Student A AI Workflow
+# OPTIONAL PERSONAL WORKFLOW — Student A
 
-## Scope and shared governance
+This is an optional personal workflow example for Student A. It is not a shared project workflow requirement and does not bind Student B. Neither student is required to use ChatGPT/GPT, Gemini, Claude or any other AI tool. The filename is retained for existing links.
 
-This is Student A's personal workflow. It does not prescribe Student B's AI tools or working method.
+## Shared authority
 
-Read shared documents first, in this order:
-1. [PROJECT_RULES.md](../../PROJECT_RULES.md)
-2. [PROJECT_DECISIONS.md](../../PROJECT_DECISIONS.md)
-3. [PROJECT_CONTEXT.md](../architecture/PROJECT_CONTEXT.md)
-4. [WEEK01_PLAN.md](../weekly/WEEK01_PLAN.md)
+Read [PROJECT_RULES.md](../../PROJECT_RULES.md), [PROJECT_DECISIONS.md](../../PROJECT_DECISIONS.md), [PROJECT_CONTEXT.md](../architecture/PROJECT_CONTEXT.md) and [WEEK01_PLAN.md](../weekly/WEEK01_PLAN.md). Shared governance and week gates take precedence over this example or any assistant guidance.
 
-Then read this workflow and [CLAUDE.md](../../CLAUDE.md). Assistant guidance cannot override shared rules, frozen decisions or week gates.
+The documented responsibilities in [CONTRIBUTING.md](../../CONTRIBUTING.md) remain Student A ~50% (architecture, mathematics, RF/tracker/LQE core, integration) and Student B ~50% (data preparation, validation, video submodule, tests and documentation). Tool choice does not reassign work.
 
-## Roles
+## Optional working sequence
 
-| Participant | Role in Student A's workflow |
-|---|---|
-| ChatGPT | Technical manager/integrator: organize weekly work, review consistency, track unresolved questions and integrate research and implementation outputs within the agreed architecture. |
-| Gemini | Scientific research and mathematics support: help locate sources, examine theory and derive equations with variables, units, assumptions and limitations. |
-| Claude | MATLAB/Simulink coding and learning support: explain implementation concepts, assist with debugging and tests, and review code against the checked mathematical specification. Claude is not the scientific authority or architect. |
-| Student A | Final engineering owner: verify sources, understand and explain the mathematics, make decisions within shared governance, write the code, run tests and own the resulting claims and artifacts. |
+1. Use the weekly PLAN to select approved tasks and acceptance criteria.
+2. Work through RESEARCH using original sources and any chosen learning aids. Write personal explanations, equations, units, assumptions and hand calculations.
+3. Record the source-checked evidence and human research review in MASTER and the linked technical note. Explain the concept in your own words before model freeze; resolve unsupported claims before formula implementation.
+4. Use IMPLEMENTATION to learn and write small, understandable MATLAB changes. Optional learning or debugging assistance must stay within the accepted model. [CLAUDE.md](../../CLAUDE.md) is supplementary only if Student A elects to use that tool.
+5. Run tests, record actual results and explain the code before merge. Log limitations and unresolved questions in MASTER.
+6. Student B independently reviews Week 1 using their chosen tools and records the gate decision in `WEEK01_REVIEW.md`. Assistant output cannot substitute for that review.
 
-AI responses are working material, not scientific evidence or approval. Scientific claims must trace to verified sources or documented derivations; no assistant output alone closes a week gate.
+All committed technical work must be understood, reviewable, reproducible, source-traceable and defensible by its author. Students retain engineering decisions and perform their own review, commit and push.
 
-## Working sequence
+## Records and disclosure
 
-1. Student A and ChatGPT identify the current week's task, acceptance criteria and interfaces without expanding the approved scope.
-2. Student A uses Gemini for research and mathematics, checks the original sources, and records equations, units, assumptions, limitations and parameter provenance in repository artifacts.
-3. Student A brings the checked notes and unresolved questions to ChatGPT for consistency and integration review. Resolve unsupported claims before implementation; use the existing change-proposal process for major changes.
-4. Student A uses Claude to learn the relevant MATLAB/Simulink techniques, writes the implementation, and can explain every important code path. Claude may provide focused examples, debugging help and code-review feedback.
-5. Student A runs the required tests and validation, records actual results, and returns the evidence and open questions to ChatGPT for integration and weekly tracking.
-6. Student B performs the required independent review using their chosen tools. AI feedback does not substitute for this review or for the documented week gate.
+Use neutral weekly names: `WEEKnn_PLAN.md`, `WEEKnn_RESEARCH.md`, `WEEKnn_IMPLEMENTATION.md`, `WEEKnn_MASTER.md` and a review template/completed `WEEKnn_REVIEW.md`. Record engineering activities and evidence accurately. AI responses are working material, not original scientific sources or approval. Do not claim AI-free work; comply with applicable university and journal AI-use disclosure rules.
 
-## Responsibilities and Week 1 boundary
+## Week 1 boundary
 
-The [CONTRIBUTING.md](../../CONTRIBUTING.md) documented responsibility split is: Student A approximately 50% (architecture, mathematics, RF/tracker/LQE core, integration); Student B approximately 50% (data preparation, validation, video submodule, tests and documentation). Tool choice does not reassign these responsibilities.
+Week 1 remains open. Complete the student-authored Technical Note 001, `startupProject.m`, passing `tests/unit/test_units.m` sanity checks and Student B's independent review. Track evidence in [WEEK01_MASTER.md](../weekly/WEEK01_MASTER.md).
 
-Both students follow common provenance, raw-data, reproducibility and review rules. This workflow does not change the technical architecture.
-
-Week 1 remains open. The following work is still required:
-- Technical Note 001, written and understood by the students.
-- `startupProject.m`.
-- `tests/unit/test_units.m`, with passing unit sanity tests.
-- `docs/weekly/WEEK01_REVIEW.md`, completed through Student B's independent review.
-
-The environment audit PASS is not a Week 1 PASS. No future-week RF, tracker, LQE or adaptive-video models are authorized by this workflow.
+The environment audit PASS is not a Week 1 PASS. This example authorizes no future-week RF, tracker, LQE or video models and changes no technical architecture.
