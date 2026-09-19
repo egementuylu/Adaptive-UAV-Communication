@@ -45,4 +45,3 @@ Week 1 remains open. The following work is still required:
 - `docs/weekly/WEEK01_REVIEW.md`, completed through Student B's independent review.
 
 The environment audit PASS is not a Week 1 PASS. No future-week RF, tracker, LQE or adaptive-video models are authorized by this workflow.
-````

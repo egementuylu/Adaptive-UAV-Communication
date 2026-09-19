@@ -23,3 +23,6 @@
 *.mp4  binary
 *.avi  binary
 *.mov  binary
+
+# Preserve the historical uploaded configuration byte-for-byte (including line endings).
+data/raw/config_snapshots/competition/OrangeCubePlus.param -text whitespace=cr-at-eol
