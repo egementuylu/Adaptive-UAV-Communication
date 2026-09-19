@@ -1,6 +1,6 @@
 # 14-Week Simulation and Modelling Roadmap
 
-Responsibility target: Student A ~70%, Student B ~30%.
+Responsibility target: Student A ~50%, Student B ~50%.
 
 | Week | Primary objective | Core deliverable |
 |---|---|---|
@@ -19,4 +19,5 @@ Responsibility target: Student A ~70%, Student B ~30%.
 | 13 | Monte Carlo, sensitivity and joint optimization | Robustness + telemetry/video trade-off |
 | 14 | Integrated digital twin and validation package | Reproducible final simulation system |
 
-No future-week implementation should be merged before the current week gate passes unless the technical lead explicitly approves it.
+Week gates are mandatory under `PROJECT_RULES.md`: do not implement future-week modules before the current week gate passes. In Week 1, only the foundation work in `WEEK01_PLAN.md` is approved.
+````

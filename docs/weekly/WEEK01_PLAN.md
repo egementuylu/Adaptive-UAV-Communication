@@ -6,7 +6,7 @@ Create a trustworthy engineering workspace before mathematical implementation st
 
 No RF-channel model, tracker, Kalman filter, LQE or adaptive-video implementation is approved in Week 1.
 
-## Student A — Technical Lead (~70%)
+## Student A — Technical Lead (~50%)
 
 - Validate the project architecture against source documents.
 - Install / audit MATLAB and required toolboxes.
@@ -19,7 +19,7 @@ No RF-channel model, tracker, Kalman filter, LQE or adaptive-video implementatio
 - Review all frozen project decisions.
 - Approve the repository structure and naming conventions.
 
-## Student B — Validation & Data (~30%)
+## Student B — Validation & Data (~50%)
 
 - Build the source inventory.
 - Register all measured datasets.
@@ -27,6 +27,10 @@ No RF-channel model, tracker, Kalman filter, LQE or adaptive-video implementatio
 - Place canonical raw logs in the documented local locations.
 - Extract the legacy TÜBİTAK ZIP into `legacy/tubitak_video_optimization/`.
 - Verify that raw data is not modified.
+
+## Personal tool choices
+
+The task areas above remain unchanged; the documented responsibility split is 50% / 50%. [Student A's AI workflow](../workflows/STUDENT_A_AI_WORKFLOW.md) applies only to Student A; Student B chooses their own tools. Both follow shared project rules and week gates. Assistant review does not replace Student B's independent review.
 
 ## Week 1 deliverables
 
@@ -39,7 +43,7 @@ No RF-channel model, tracker, Kalman filter, LQE or adaptive-video implementatio
 7. Raw-data placement verified.
 8. Legacy TÜBİTAK project placed in the correct directory.
 9. Minimal setup code only: `startupProject.m`, config templates and `tests/unit/test_units.m` unit sanity tests.
-10. `docs/weekly/WEEK01_REVIEW.md` completed by Person B (independent review).
+10. `docs/weekly/WEEK01_REVIEW.md` completed by Student B (independent review).
 11. No future-week model implementation.
 
 ## Exit gate
@@ -56,7 +60,7 @@ Acceptance gate from the Week 1 handoff PDF (SRC-020, section 11). Week 1 passes
 8. LTE is absent from the final architecture.
 9. dB/dBm/dBi technical note is understandable without AI.
 10. Basic unit sanity tests pass.
-11. Person B has independently reviewed the source/parameter registries.
+11. Student B has independently reviewed the source/parameter registries.
 12. `WEEK01_REVIEW.md` contains unresolved questions, if any, instead of guessing answers.
 
 ## Repository deviations from the Week 1 handoff PDF

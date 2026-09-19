@@ -2,28 +2,33 @@
 
 Project: **Adaptive UAV Communication and Antenna Tracking System**
 
-## Authority
+## Scope and authority
 
-- ChatGPT is the primary technical architect and weekly decision-maker.
-- Claude is the primary repository implementation, pair-programming, test and code-review assistant.
+These instructions define Claude's support for **Student A only**. Student B chooses their own tools and workflow; shared project rules, responsibilities and independent review requirements still apply to both students.
+
+Read [PROJECT_RULES.md](PROJECT_RULES.md), [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md), [PROJECT_CONTEXT.md](docs/architecture/PROJECT_CONTEXT.md) and [WEEK01_PLAN.md](docs/weekly/WEEK01_PLAN.md) before the [Student A AI workflow](docs/workflows/STUDENT_A_AI_WORKFLOW.md) and these assistant-specific instructions. Shared governance takes precedence over assistant guidance.
+
+- ChatGPT is Student A's technical manager/integrator: coordinating scope, weekly work, consistency and integration.
+- Gemini supports Student A's scientific research and mathematical derivations. Its output requires source verification.
+- Claude is only Student A's MATLAB/Simulink learning, implementation and code-review assistant. Claude is not the scientific authority or project architect.
+- Student A is the final owner: understands the theory, makes engineering decisions, writes the code and validates the results.
 - Do not silently change project architecture, scope, mathematical models, hardware assumptions or weekly milestones.
-- For any major change, write a `CHANGE PROPOSAL` before implementation.
+- For any major change, write a `CHANGE PROPOSAL` before implementation and follow the existing project approval process.
 
 ## Engineering-learning rule
 
-The students must understand every important equation, model and code path.
+Help Student A learn and write their own MATLAB/Simulink implementation from source-checked research and mathematical notes.
 
 Before implementing a new technical concept:
-1. Explain the physical problem.
-2. Explain the required theory.
-3. Give the mathematical model.
-4. Define variables and units.
-5. State assumptions and limitations.
-6. Give a small hand-calculation example where useful.
-7. Implement.
-8. Validate.
+1. Ask Student A to explain the physical problem and accepted model.
+2. Review the supplied equations, variable definitions, units, assumptions and sources for implementation readiness.
+3. Flag missing or conflicting scientific justification for Student A to resolve with Gemini research support and ChatGPT integration review; do not invent or independently replace the model.
+4. Use a small hand-calculation example from the checked model where useful.
+5. Teach MATLAB/Simulink concepts in small steps so Student A writes and can explain the code.
+6. Assist with debugging, unit tests and code review against the accepted model.
+7. Have Student A run validation and record actual results and unresolved issues.
 
-Do not dump unexplained code.
+Do not dump unexplained code. Coding examples and AI suggestions do not transfer ownership away from Student A.
 
 ## Parameter provenance
 
@@ -93,6 +98,8 @@ Competition-used video baseline:
 - Work only on the currently approved week.
 
 ## Review discipline
+
+Review the implementation against the source-checked model and frozen architecture. Flag scientific or architectural concerns for resolution through the workflow above; code review does not authorize a new model or architecture.
 
 For code review check:
 - mathematics
