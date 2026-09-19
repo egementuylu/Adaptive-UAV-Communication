@@ -40,9 +40,13 @@ RFD900x and the selected new antennas have not yet been physically tested. Their
 ## Start here
 
 Read, in order:
-1. `CLAUDE.md`
-2. `PROJECT_RULES.md`
-3. `PROJECT_DECISIONS.md`
-4. `docs/weekly/WEEK01_PLAN.md`
+1. [PROJECT_RULES.md](PROJECT_RULES.md)
+2. [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md)
+3. [docs/architecture/PROJECT_CONTEXT.md](docs/architecture/PROJECT_CONTEXT.md)
+4. [docs/weekly/WEEK01_PLAN.md](docs/weekly/WEEK01_PLAN.md)
+5. Student A's assistant-specific guidance: [AI workflow](docs/workflows/STUDENT_A_AI_WORKFLOW.md), then [CLAUDE.md](CLAUDE.md).
+
+The AI workflow applies only to Student A. Student B chooses their own tools while following shared governance and the responsibility split in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Week 1 is repository foundation, source discipline, environment audit and dataset registration. Do not jump to the full digital twin.
+````

@@ -14,16 +14,16 @@
 - [ ] startupProject.m
 - [ ] Repository skeleton
 
-## Independent checks by Person B
+## Independent checks by Student B
 1. Canonical BIN files verified (SHA-256 vs `docs/data/FLIGHT_LOGS.md`):
 2. Source registry gaps:
 3. Parameter provenance gaps:
 4. Architecture mismatches:
 5. Unsupported assumptions found:
 
-## Person A resolution notes
+## Student A resolution notes
 
 ## Open questions carried into Week 2
 
 ## Decision
-Week 2 may begin only if open issues do not compromise geometry/trajectory modeling.
+Week 2 may begin only after all Week 1 exit criteria in `WEEK01_PLAN.md` pass and Student B's independent review is recorded in `docs/weekly/WEEK01_REVIEW.md`. Record unresolved questions explicitly; any issues carried forward must not compromise geometry/trajectory modeling. An environment audit PASS or assistant review alone does not pass Week 1.

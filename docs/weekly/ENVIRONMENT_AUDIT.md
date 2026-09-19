@@ -79,10 +79,10 @@ Current action:
 
 - Repository: `egementuylu/Adaptive-UAV-Communication`
 - Default stable branch: `main`
-- Current Week 1 working branch: `feature/week01-foundation`
-- Person A Git identity: egementuylu <ege_tuylu@hotmail.com>
-- Person B Git identity: TO_BE_RECORDED
-- Clone verification on Person B machine: TO_BE_VERIFIED
+- Foundation audit branch: `feature/week01-foundation` (merged into `main` via PR #1; retained here as audit history)
+- Student A Git identity: egementuylu <ege_tuylu@hotmail.com>
+- Student B Git identity: TO_BE_RECORDED
+- Clone verification on Student B machine: TO_BE_VERIFIED
 
 ## Autodesk / Fusion
 
@@ -96,8 +96,11 @@ The software environment is sufficient to proceed.
 
 **Environment Gate: PASS**
 
+This records environment readiness only. Week 1 remains open until all exit criteria in `WEEK01_PLAN.md`, including Student B's independent review, are satisfied.
+
 Remaining Week 1 technical tasks:
 
 1. Complete Technical Note 001 — dB / dBm / dBi.
-2. Implement basic MATLAB unit sanity tests.
-3. Complete Week 1 review.
+2. Implement `startupProject.m`.
+3. Implement and pass `tests/unit/test_units.m` basic MATLAB unit sanity tests.
+4. Complete `docs/weekly/WEEK01_REVIEW.md` through Student B's independent review.

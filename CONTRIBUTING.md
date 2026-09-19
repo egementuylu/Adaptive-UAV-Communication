@@ -19,5 +19,7 @@ Examples:
 6. No RFD868x measurement mislabeled as RFD900x.
 
 ## Responsibility split
-- Student A (~70%): architecture, mathematics, RF/tracker/LQE core, integration.
-- Student B (~30%): data preparation, validation, video submodule, tests and documentation.
+- Student A (~50%): architecture, mathematics, RF/tracker/LQE core, integration.
+- Student B (~50%): data preparation, validation, video submodule, tests and documentation.
+
+These percentages describe engineering responsibility, not AI-tool usage. The [Student A AI workflow](docs/workflows/STUDENT_A_AI_WORKFLOW.md) applies only to Student A. Student B chooses their own tools and working method. Both students remain responsible for shared project rules, provenance, reproducibility and week gates. Student B's independent Week 1 review remains required; assistant code review does not replace it.
