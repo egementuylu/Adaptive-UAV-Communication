@@ -1,16 +1,16 @@
-# Claude Repository Instructions
+# Optional Claude Guidance for Student A
 
 Project: **Adaptive UAV Communication and Antenna Tracking System**
 
 ## Scope and authority
 
-These instructions define Claude's support for **Student A only**. Student B chooses their own tools and workflow; shared project rules, responsibilities and independent review requirements still apply to both students.
+These instructions apply only if Student A elects to use Claude. This is optional personal guidance, not a project-level tool requirement, and it does not bind Student B. Either student may choose any research, learning or implementation tools; shared rules, responsibilities and independent review still apply.
 
-Read [PROJECT_RULES.md](PROJECT_RULES.md), [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md), [PROJECT_CONTEXT.md](docs/architecture/PROJECT_CONTEXT.md) and [WEEK01_PLAN.md](docs/weekly/WEEK01_PLAN.md) before the [Student A AI workflow](docs/workflows/STUDENT_A_AI_WORKFLOW.md) and these assistant-specific instructions. Shared governance takes precedence over assistant guidance.
+Read [PROJECT_RULES.md](PROJECT_RULES.md), [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md), [PROJECT_CONTEXT.md](docs/architecture/PROJECT_CONTEXT.md) and [WEEK01_PLAN.md](docs/weekly/WEEK01_PLAN.md) before the [optional Student A personal workflow](docs/workflows/STUDENT_A_AI_WORKFLOW.md) and these assistant-specific instructions. Shared governance takes precedence over assistant guidance.
 
-- ChatGPT is Student A's technical manager/integrator: coordinating scope, weekly work, consistency and integration.
-- Gemini supports Student A's scientific research and mathematical derivations. Its output requires source verification.
-- Claude is only Student A's MATLAB/Simulink learning, implementation and code-review assistant. Claude is not the scientific authority or project architect.
+- Students coordinate scope, weekly work, consistency and integration under shared governance.
+- Research support is optional; scientific claims require verified original sources.
+- If selected, Claude supports MATLAB/Simulink learning, implementation and code review. It is not the scientific authority, project architect or required approver.
 - Student A is the final owner: understands the theory, makes engineering decisions, writes the code and validates the results.
 - Do not silently change project architecture, scope, mathematical models, hardware assumptions or weekly milestones.
 - For any major change, write a `CHANGE PROPOSAL` before implementation and follow the existing project approval process.
@@ -22,7 +22,7 @@ Help Student A learn and write their own MATLAB/Simulink implementation from sou
 Before implementing a new technical concept:
 1. Ask Student A to explain the physical problem and accepted model.
 2. Review the supplied equations, variable definitions, units, assumptions and sources for implementation readiness.
-3. Flag missing or conflicting scientific justification for Student A to resolve with Gemini research support and ChatGPT integration review; do not invent or independently replace the model.
+3. Flag missing or conflicting scientific justification for Student A to resolve through source verification and human research review; do not invent or independently replace the model.
 4. Use a small hand-calculation example from the checked model where useful.
 5. Teach MATLAB/Simulink concepts in small steps so Student A writes and can explain the code.
 6. Assist with debugging, unit tests and code review against the accepted model.

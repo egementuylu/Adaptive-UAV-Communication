@@ -30,7 +30,16 @@ No RF-channel model, tracker, Kalman filter, LQE or adaptive-video implementatio
 
 ## Personal tool choices
 
-The task areas above remain unchanged; the documented responsibility split is 50% / 50%. [Student A's AI workflow](../workflows/STUDENT_A_AI_WORKFLOW.md) applies only to Student A; Student B chooses their own tools. Both follow shared project rules and week gates. Assistant review does not replace Student B's independent review.
+The task areas above remain unchanged; the documented responsibility split is 50% / 50%. Each student chooses their research, learning and implementation tools; no specific AI tool is required. All committed technical work must be understood, reviewable, reproducible, source-traceable and defensible by its author. [Student A's optional personal workflow](../workflows/STUDENT_A_AI_WORKFLOW.md) does not bind Student B. Both follow shared rules and week gates; assistant review does not replace Student B's independent review. Applicable university/journal AI disclosure rules must be followed.
+
+## Weekly working records
+
+- [WEEK01_RESEARCH.md](WEEK01_RESEARCH.md): learning questions, sources, hand calculations and own-words explanation before model freeze.
+- [WEEK01_IMPLEMENTATION.md](WEEK01_IMPLEMENTATION.md): startup and unit-sanity coding tasks after research approval, with code explanation before merge.
+- [WEEK01_MASTER.md](WEEK01_MASTER.md): engineering log and evidence index; keep pending work explicitly pending.
+- [WEEK01_REVIEW_TEMPLATE.md](WEEK01_REVIEW_TEMPLATE.md): retain as a template; Student B creates `WEEK01_REVIEW.md` during the independent review.
+
+These records organize the existing deliverables and do not expand Week 1 scope or change its exit criteria.
 
 ## Week 1 deliverables
 
@@ -58,7 +67,7 @@ Acceptance gate from the Week 1 handoff PDF (SRC-020, section 11). Week 1 passes
 6. RFD868x settings 10/30 are not described as dBm without verification.
 7. Competition video baseline and VLC/FFplay compatibility requirement are documented.
 8. LTE is absent from the final architecture.
-9. dB/dBm/dBi technical note is understandable without AI.
+9. dB/dBm/dBi technical note is self-contained and explainable by its student authors.
 10. Basic unit sanity tests pass.
 11. Student B has independently reviewed the source/parameter registries.
 12. `WEEK01_REVIEW.md` contains unresolved questions, if any, instead of guessing answers.
@@ -73,8 +82,8 @@ The handoff PDF is kept unmodified as a source (SRC-020). Where the repository d
 | `data/measured/competition/` | `data/raw/flight_logs/competition/` | Same |
 | (not specified) | `data/raw/flight_logs/secondary/` | Holds `00000141.BIN` (SRC-019, P2) |
 | `tests/test_units.m` | `tests/unit/test_units.m` | Unit / integration test separation |
-| `CLAUDE_PROJECT_INSTRUCTIONS.md` | `CLAUDE.md` + `PROJECT_RULES.md` | Claude Code reads `CLAUDE.md` automatically |
+| `CLAUDE_PROJECT_INSTRUCTIONS.md` | `PROJECT_RULES.md`; optional `CLAUDE.md` | Shared governance is tool-neutral; assistant guidance is optional |
 | `CLAUDE_PROJECT_CONTEXT.md` | `docs/architecture/PROJECT_CONTEXT.md` | Same content role |
 | `CLAUDE_FIRST_PROMPT.md` | not stored | One-time prompt; first interaction already completed |
 
-Provenance classes: the PDF lists seven classes; `CLAUDE.md` adds `UNKNOWN` and `TO_BE_VERIFIED`. In the registries, the `provenance` column holds the class and the `status` column holds the verification state.
+Provenance classes: the PDF lists seven classes; the shared `PROJECT_RULES.md` also records `UNKNOWN` and `TO_BE_VERIFIED`. In the registries, the `provenance` column holds the class and the `status` column holds the verification state.

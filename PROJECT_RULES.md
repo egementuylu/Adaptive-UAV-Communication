@@ -11,4 +11,12 @@
 9. airMAX is not to be claimed as a standard 802.11 MAC simulation.
 10. LTE is excluded from the final architecture.
 11. Week gates are mandatory: do not implement future-week modules early.
-12. AI-generated code must be understood, reviewed, tested and reproducible.
+12. Each student may choose their own research, learning and implementation tools. No specific AI tool is required. All committed technical work must be understood, reviewable, reproducible, source-traceable and defensible by its author; code must be reviewed and tested.
+13. Shared engineering records describe the work performed, equations, sources, assumptions, decisions and actual validation evidence. Do not claim AI-free work. Follow applicable university and journal AI-use disclosure rules.
+14. Before a researched model is frozen, its student author must explain it in their own words and record a human review. Before code is merged, its author must explain the code and validation. Tool output alone is neither evidence nor approval; Student B's independent Week 1 review remains required.
+
+## Weekly engineering records
+
+Use `docs/weekly/WEEKnn_PLAN.md` for scope, `WEEKnn_RESEARCH.md` for learning tasks, `WEEKnn_IMPLEMENTATION.md` for coding-learning tasks and `WEEKnn_MASTER.md` for the engineering log. Complete `WEEKnn_REVIEW.md` from the review template when evidence is available. The plan's exit criteria control the gate; creating these records does not pass it.
+
+Record parameter provenance using the existing classes: `MEASURED`, `USER_RECORDED`, `DATASHEET`, `LITERATURE`, `FITTED`, `DERIVED`, `ASSUMED`, `UNKNOWN`, `TO_BE_VERIFIED`. Keep the provenance class and verification status distinct in the registries.

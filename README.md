@@ -44,8 +44,22 @@ Read, in order:
 2. [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md)
 3. [docs/architecture/PROJECT_CONTEXT.md](docs/architecture/PROJECT_CONTEXT.md)
 4. [docs/weekly/WEEK01_PLAN.md](docs/weekly/WEEK01_PLAN.md)
-5. Student A's assistant-specific guidance: [AI workflow](docs/workflows/STUDENT_A_AI_WORKFLOW.md), then [CLAUDE.md](CLAUDE.md).
+5. [Contribution and review workflow](CONTRIBUTING.md).
 
-The AI workflow applies only to Student A. Student B chooses their own tools while following shared governance and the responsibility split in [CONTRIBUTING.md](CONTRIBUTING.md).
+Each student chooses their research, learning and implementation tools. No specific AI tool is required. All committed technical work must be understood, reviewable, reproducible, source-traceable and defensible by its author. Shared responsibilities remain Student A ~50% / Student B ~50%.
+
+## Weekly records
+
+| File | Purpose |
+|---|---|
+| [WEEK01_PLAN.md](docs/weekly/WEEK01_PLAN.md) | Approved scope, responsibilities and exit criteria |
+| [WEEK01_RESEARCH.md](docs/weekly/WEEK01_RESEARCH.md) | Questions, source checks, hand calculations and understanding checkpoint |
+| [WEEK01_IMPLEMENTATION.md](docs/weekly/WEEK01_IMPLEMENTATION.md) | Coding-learning tasks, I/O, approved formulas and tests |
+| [WEEK01_MASTER.md](docs/weekly/WEEK01_MASTER.md) | Weekly engineering log linking learning, calculations, sources, code and evidence |
+| [WEEK01_REVIEW_TEMPLATE.md](docs/weekly/WEEK01_REVIEW_TEMPLATE.md) | Template for Student B's future independent `WEEK01_REVIEW.md` |
+
+Use the same neutral naming for later weeks. Research and implementation sheets contain tasks; students record their own work and actual results in the master log and linked artifacts. Explain theory in your own words before model freeze and explain code before merge. An assistant cannot approve either checkpoint or the week gate.
+
+Shared records focus on engineering activities and evidence. This is not a claim of AI-free work; applicable university/journal AI disclosure rules must be followed. [Student A's optional personal workflow](docs/workflows/STUDENT_A_AI_WORKFLOW.md) and [optional Claude guidance](CLAUDE.md) are supplementary and do not bind Student B.
 
 Week 1 is repository foundation, source discipline, environment audit and dataset registration. Do not jump to the full digital twin.
