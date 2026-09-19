@@ -49,4 +49,3 @@ Read, in order:
 The AI workflow applies only to Student A. Student B chooses their own tools while following shared governance and the responsibility split in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Week 1 is repository foundation, source discipline, environment audit and dataset registration. Do not jump to the full digital twin.
-````

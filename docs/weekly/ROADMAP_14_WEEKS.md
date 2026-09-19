@@ -20,4 +20,3 @@ Responsibility target: Student A ~50%, Student B ~50%.
 | 14 | Integrated digital twin and validation package | Reproducible final simulation system |
 
 Week gates are mandatory under `PROJECT_RULES.md`: do not implement future-week modules before the current week gate passes. In Week 1, only the foundation work in `WEEK01_PLAN.md` is approved.
-````
