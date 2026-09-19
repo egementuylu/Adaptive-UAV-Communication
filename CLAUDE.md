@@ -57,6 +57,8 @@ RFD900x is not yet physically tested. Label its outputs `SIMULATED / DATASHEET-B
 Telemetry:
 Cube Orange+ / autopilot -> MAVLink/UART -> RFD900x -> 900 MHz RF -> ground RFD900x.
 
+Ground RFD900x second antenna path: ~3 dBi omni/dipole fallback/diversity path — DESIGN CONCEPT, exact antenna not selected (`P-019`).
+
 Ground common pan/tilt tracker:
 - 900 MHz directional Yagi (~6 dBi target class)
 - 5 GHz LiteBeam 5AC

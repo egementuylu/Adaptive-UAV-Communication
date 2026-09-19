@@ -1,4 +1,4 @@
-﻿# Text files - repository standard
+# Text files - repository standard
 *.md   text eol=lf
 *.csv  text eol=lf
 *.m    text eol=lf

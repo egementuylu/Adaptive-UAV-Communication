@@ -23,7 +23,7 @@ Proposed, not yet physically validated:
 
 `Autopilot -> MAVLink/UART -> RFD900x -> 900 MHz RF -> ground RFD900x`
 
-Ground tracker carries a directional 900 MHz Yagi. UAV-side RFD900x uses two diversity antennas.
+Ground tracker carries a directional 900 MHz Yagi. The ground RFD900x second antenna path is an approximately 3 dBi omni/dipole fallback/diversity path (DESIGN CONCEPT; exact antenna not selected). UAV-side RFD900x uses two diversity antennas.
 
 All RFD900x performance outputs remain `SIMULATED / DATASHEET-BASED` until future physical measurements exist.
 
