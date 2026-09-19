@@ -78,6 +78,32 @@ This dataset is the canonical competition reference used for:
 
 ---
 
+## S1 - 00000141.BIN (secondary, not canonical)
+
+### Identification
+
+- File: `00000141.BIN`
+- Local path: `data/raw/flight_logs/secondary/00000141.BIN`
+- Source registry: `SRC-019`
+- System: **TO_BE_VERIFIED** (assumed RFD868x-era competition log; not yet confirmed)
+- Dataset role: secondary competition sample (Week 1 handoff priority P2)
+- Provenance: **MEASURED**
+- Git status: local only / ignored
+- File size: **27,664,384 bytes**
+- SHA-256:
+
+`BD9D43A1EBC6EDA96D38F71D7D21C36DE01FE5E2269C3666B7070359D4594B5A`
+
+### Recorded configuration
+
+- TX power setting: **UNKNOWN** — not yet recorded by the team.
+
+### Intended use
+
+Additional validation / context only, after the canonical B0/B1 pair analysis is working. It must not replace B0 or B1 in any baseline comparison.
+
+---
+
 ## Data-integrity rule
 
 Before any major analysis, verify the local files using:
@@ -85,6 +111,7 @@ Before any major analysis, verify the local files using:
 ```powershell
 Get-FileHash .\data\raw\flight_logs\clean_rf\00000030.BIN -Algorithm SHA256
 Get-FileHash .\data\raw\flight_logs\competition\00000143.BIN -Algorithm SHA256
+Get-FileHash .\data\raw\flight_logs\secondary\00000141.BIN -Algorithm SHA256
 ```
 
 If either SHA-256 value differs from the values stored in this document, stop the analysis and investigate the dataset before continuing.

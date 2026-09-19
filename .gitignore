@@ -1,4 +1,4 @@
-﻿# Raw flight logs / measurement binaries
+# Raw flight logs / measurement binaries
 data/raw/**/*.BIN
 data/raw/**/*.bin
 
@@ -28,6 +28,7 @@ figures/generated/*
 # Preserve folder placeholders
 !results/raw/.gitkeep
 !results/processed/.gitkeep
+!data/raw/video/.gitkeep
 
 # Python helper environments
 .venv/

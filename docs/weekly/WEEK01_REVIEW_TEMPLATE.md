@@ -10,11 +10,12 @@
 - [ ] SOURCE_REGISTRY.csv
 - [ ] PARAMETER_REGISTRY.csv
 - [ ] NOTE_001_dB_dBm_dBi.md
-- [ ] tests/test_units.m
+- [ ] tests/unit/test_units.m (passing)
+- [ ] startupProject.m
 - [ ] Repository skeleton
 
 ## Independent checks by Person B
-1. Canonical BIN files verified:
+1. Canonical BIN files verified (SHA-256 vs `docs/data/FLIGHT_LOGS.md`):
 2. Source registry gaps:
 3. Parameter provenance gaps:
 4. Architecture mismatches:

@@ -8,8 +8,13 @@ P-006,video,udp_port,10029,,USER_RECORDED,SRC-011,VERIFIED_BY_USER,Competition-u
 P-007,telemetry_clean,tx_power_setting,10,device-setting,USER_RECORDED,SRC-001,VERIFIED_BY_USER,Do not interpret as dBm until exact RFD868x firmware mapping is verified
 P-008,telemetry_competition,tx_power_setting,30,device-setting,USER_RECORDED,SRC-002,VERIFIED_BY_USER,Do not interpret as dBm until exact RFD868x firmware mapping is verified
 P-009,proposed_telemetry,radio_model,RFD900x,,USER_RECORDED,SRC-018,DESIGN_CHOICE,Proposed architecture; not physically tested
-P-010,tracker,ground_yagi_gain_target,~6,dBi,ASSUMED,,TO_BE_VERIFIED,Candidate antenna datasheet SRC-015 exists but exact value must be verified before calculations
+P-010,tracker,ground_yagi_gain_target,~6,dBi,ASSUMED,,TO_BE_VERIFIED,Target class stated in CLAUDE.md; candidate antenna datasheet value recorded separately as P-015
 P-011,video_rf,center_frequency,5735,MHz,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Competition-used LiteBeam configuration
 P-012,video_rf,channel_width,10,MHz,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Competition-used LiteBeam configuration
 P-013,video_rf,litebeam_tx_power_setting,15,dBm,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Value shown in competition-used LiteBeam interface
-P-014,video_rf,litebeam_antenna_setting,23,dBi,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Value shown in LiteBeam configuration; do not treat as independently measured gain
+P-014,video_rf,litebeam_antenna_setting,23,dBi,USER_RECORDED,SRC-010,VERIFIED_BY_USER,Value shown in LiteBeam configuration; consistent with LBE-5AC-Gen2 datasheet gain (SRC-013); do not treat as independently measured gain
+P-015,tracker,candidate_yagi_gain,6,dBi,DATASHEET,SRC-015,TO_BE_VERIFIED,ANT-900-YAGI-3EL-6dBi; manufacturer value; no measured pattern available
+P-016,tracker,candidate_yagi_hpbw_horizontal,60,deg,DATASHEET,SRC-015,TO_BE_VERIFIED,Half-power beamwidth; horizontal plane (plane-to-polarization mapping not stated in datasheet)
+P-017,tracker,candidate_yagi_hpbw_vertical,50,deg,DATASHEET,SRC-015,TO_BE_VERIFIED,Half-power beamwidth; vertical plane
+P-018,tracker,candidate_yagi_frequency_range,902-928,MHz,DATASHEET,SRC-015,TO_BE_VERIFIED,Rated band; regulatory fit of proposed 900 MHz operation at competition site not yet verified
+P-019,proposed_telemetry,ground_second_antenna_gain,~3,dBi,ASSUMED,SRC-020,TO_BE_VERIFIED,Omni/dipole fallback/diversity path on ground RFD900x (DESIGN CONCEPT); exact antenna not selected

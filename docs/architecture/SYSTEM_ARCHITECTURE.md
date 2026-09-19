@@ -18,9 +18,14 @@ RFD868x only.
        900 MHz RF
           |
    Ground RFD900x
+      /        \
+ Yagi (tracker)  ~3 dBi omni/dipole
+                 (DESIGN CONCEPT)
           |
   Link metrics / MAVLink
 ```
+
+Ground RFD900x second antenna path: approximately 3 dBi omni/dipole fallback / diversity path. Status: **DESIGN CONCEPT** (Week 1 handoff, SRC-020). The exact antenna is not selected — see `P-019`.
 
 ## Ground tracker
 
