@@ -1,6 +1,6 @@
 # Week 01 — Coding and Learning Task Sheet
 
-Status: IMPLEMENTATION PENDING. This is a task specification, not completed code. Students choose their learning and implementation aids and must understand their own work. Follow [WEEK01_PLAN.md](WEEK01_PLAN.md) and retain the Student A ~50% / Student B ~50% responsibilities.
+Status: IMPLEMENTED; EIGHT UNIT TESTS PASS; HUMAN REVIEW PENDING. This remains a task specification; actual execution evidence is recorded in [WEEK01_MASTER.md](WEEK01_MASTER.md). Students choose their learning and implementation aids and must understand their own work. Follow [WEEK01_PLAN.md](WEEK01_PLAN.md) and retain the Student A ~50% / Student B ~50% responsibilities.
 
 ## Prerequisites
 
@@ -17,7 +17,7 @@ No Simulink blocks are required in Week 1. Existing configuration templates rema
 
 ## Formulas eligible only after research approval
 
-- W-to-mW and mW-to-W conversions with explicit factor 1000.
+- W-to-mW and mW-to-W conversions with explicit factor 1000 remain theory/hand-calculation only; implementation is N/A for Week 1 per D-011.
 - Positive linear power in mW to dBm using the 1 mW reference, and the inverse conversion.
 - Positive power ratio to dB and the inverse ratio conversion.
 
@@ -26,9 +26,10 @@ Document input/output units, domain, source/derivation and the linked hand calcu
 ## Basic sanity checks to implement
 
 1. Verify startup from the repository and from another working directory, and repeat startup. Confirm required paths resolve without pulling legacy code into scope or modifying data.
-2. Check known power reference points from the independently completed 1 mW / 100 mW / 1 W hand calculations. Do not compute the expected value using the same expression under test.
-3. Check W/mW conversion in both directions and mW/dBm round trips over several positive values; explain the chosen floating-point tolerance.
-4. Check that unity power ratio gives zero dB and that a ratio and its reciprocal have opposite dB signs. Compare +6 dB / -3 dB cases with hand calculations and appropriate tolerances.
+2. Check known power reference points from the independently completed 1 mW / 100 mW / 1 W hand calculations. Also check the inverse directly: [0,20,30] dBm -> [1,100,1000] mW. Do not compute the expected value using the same expression under test.
+3. Check mW/dBm round trips over several positive values; explain the chosen floating-point tolerance.
+   W/mW conversion in both directions — N/A for Week 1 implementation per D-011; retained as theory/hand-calculation only.
+4. Check that unity power ratio gives zero dB and that a ratio and its reciprocal have opposite dB signs. Independently check power ratios [1,10,100] -> [0,10,20] dB; the reciprocal property alone does not verify the logarithm coefficient. Compare +6 dB / -3 dB cases with hand calculations and appropriate tolerances.
 5. Include a positive power below 1 mW to distinguish valid negative dBm from invalid negative linear power. Explain that zero power has no finite dBm value. If local conversion helpers are used, define and test their rejection of nonpositive power/ratio inputs rather than accepting complex or nonfinite results silently.
 
 Use clearly labelled synthetic test values. RFD868x settings 10/30 must not be treated as dBm test inputs or hardware powers until the mapping is verified.
@@ -45,4 +46,4 @@ After the files exist, run `startupProject` and `results = runtests('tests/unit/
 - [ ] Actual sanity-test results are recorded; unresolved failures remain visible.
 - [ ] Student B performs the independent Week 1 review using `WEEK01_REVIEW_TEMPLATE.md`; assistant review is supplementary only.
 
-Code-understanding review: **NOT APPROVED**. Tests: **NOT RUN**. The students retain final review, commit and push; this task sheet does not pass the Week 1 gate.
+Code-understanding review: **NOT APPROVED**. Tests: **fresh eight-test PASS recorded on 2026-09-30**, see MASTER; historical six-test evidence is retained separately. The students retain final review, commit and push; this task sheet does not pass the Week 1 gate.

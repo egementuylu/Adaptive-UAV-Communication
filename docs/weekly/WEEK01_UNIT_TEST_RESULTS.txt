@@ -1,0 +1,22 @@
+MATLAB version: 26.1.0.3346908 (R2026a) Update 5
+Run time: 30-Sep-2026 12:45:13
+Project root: E:\Adaptive-UAV-Communication
+Added 9 of 9 project folders to the path.
+Running test_units
+........
+Done test_units
+__________
+
+                         Name                          Passed    Failed    Incomplete    Duration       Details   
+    _______________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_units/test_mW2dBm_referencePoints'     }    true      false       false          0.5413    {1×1 struct}
+    {'test_units/test_dBm2mW_referencePoints'     }    true      false       false        0.037807    {1×1 struct}
+    {'test_units/test_ratio2dB_referencePoints'   }    true      false       false        0.010651    {1×1 struct}
+    {'test_units/test_dB2ratio_referencePoints'   }    true      false       false         0.01455    {1×1 struct}
+    {'test_units/test_ratio2dB_unityAndReciprocal'}    true      false       false        0.038643    {1×1 struct}
+    {'test_units/test_mW_dBm_roundTrip'           }    true      false       false       0.0064635    {1×1 struct}
+    {'test_units/test_belowOnemW_givesNegativedBm'}    true      false       false       0.0044772    {1×1 struct}
+    {'test_units/test_rejectsNonPositiveInput'    }    true      false       false         0.24465    {1×1 struct}
+
+WEEK01_RESULT: 8 Passed, 0 Failed, 0 Incomplete
