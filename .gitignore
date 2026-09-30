@@ -38,5 +38,6 @@ __pycache__/
 # IDE / OS
 .vscode/settings.json
 .idea/
+.obsidian/
 .DS_Store
 Thumbs.db
