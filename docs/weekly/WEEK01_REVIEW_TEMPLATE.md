@@ -1,6 +1,6 @@
 # Week 01 Review
 
-Template only: Student B completes `WEEK01_REVIEW.md` using actual evidence. Blank checks do not mean PASS. No particular research or AI tool is required.
+Template only: Student B completes `WEEK01_REVIEW.md` using actual evidence. Student A Week 1 is complete; the overall gate remains OPEN until Student B finishes the independent review. Blank checks do not mean PASS. No particular research or AI tool is required.
 
 ## Gate result
 - [ ] PASS
@@ -11,8 +11,8 @@ Template only: Student B completes `WEEK01_REVIEW.md` using actual evidence. Bla
 - [ ] ENVIRONMENT_AUDIT.md
 - [ ] SOURCE_REGISTRY.csv
 - [ ] PARAMETER_REGISTRY.csv
-- [ ] NOTE_001_dB_dBm_dBi.md
-- [ ] tests/unit/test_units.m (passing)
+- [ ] Technical Note 001 — `weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf` (submitted; separate Markdown transcription not required)
+- [ ] tests/unit/test_units.m (recorded 8/8 PASS; independently verify linked evidence in MASTER)
 - [ ] startupProject.m
 - [ ] Repository skeleton
 

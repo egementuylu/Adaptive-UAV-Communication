@@ -1,12 +1,23 @@
 # Week 01 — Project Foundation, Source Discipline and Environment Audit
 
+## Completion status — 2026-09-30
+
+**Student A Week 1: COMPLETE. Overall Week 1 project gate: OPEN.** Student A completion is recorded per the student's confirmation and the existing evidence; it does not constitute Student B approval.
+
+- Technical Note 001: completed as the [student-authored handwritten PDF](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf). No separate Markdown transcription is required.
+- Setup and unit implementation: [startupProject.m](../../startupProject.m) and [tests/unit/test_units.m](../../tests/unit/test_units.m) are complete. The [recorded MATLAB run](WEEK01_UNIT_TEST_RESULTS.txt), 2026-09-30 12:45:13 Europe/Istanbul, reports **8 Passed, 0 Failed, 0 Incomplete** in R2026a Update 5. This documentation edit did not rerun MATLAB.
+- [D-011](../../PROJECT_DECISIONS.md): scope decision recorded; EIRP/dBi remain conceptual and hand-calculation only. W/mW conversion remains theory/hand-calculation only; no additional Week 1 code is required.
+- [Environment audit](ENVIRONMENT_AUDIT.md) and [raw audit](MATLAB_ENVIRONMENT_AUDIT_RAW.txt): existing environment PASS. The historical audit is R2024b; the later unit-test run is R2026a. The audit's remaining Student A task list is historical and superseded by this completion record.
+
+Student B responsibilities remain pending: independent review, source/parameter-registry validation, raw-log placement/hash checks, identity/clone checks and the evidence-based `WEEK01_REVIEW.md`. Review findings and unknown setting-to-power mappings must remain explicit. All existing plan exit criteria still apply.
+
 ## Goal
 
 Create a trustworthy engineering workspace before mathematical implementation starts.
 
 No RF-channel model, tracker, Kalman filter, LQE or adaptive-video implementation is approved in Week 1.
 
-## Student A — Technical Lead (~50%)
+## Student A — Technical Lead (~50%) — completed scope specification
 
 - Validate the project architecture against source documents.
 - Install / audit MATLAB and required toolboxes.
@@ -42,6 +53,8 @@ The task areas above remain unchanged; the documented responsibility split is 50
 These records organize the existing deliverables and do not expand Week 1 scope or change its exit criteria.
 
 ## Week 1 deliverables
+
+The list below preserves the original project deliverable specification; it is not a claim that Student B validation or the overall gate is complete. See the completion status above.
 
 1. Repository initialized.
 2. MATLAB environment audit documented.

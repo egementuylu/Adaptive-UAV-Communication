@@ -1,8 +1,19 @@
 # Week 01 — Coding and Learning Task Sheet
 
-Status: IMPLEMENTED; EIGHT UNIT TESTS PASS; HUMAN REVIEW PENDING. This remains a task specification; actual execution evidence is recorded in [WEEK01_MASTER.md](WEEK01_MASTER.md). Students choose their learning and implementation aids and must understand their own work. Follow [WEEK01_PLAN.md](WEEK01_PLAN.md) and retain the Student A ~50% / Student B ~50% responsibilities.
+Status: STUDENT A COMPLETE; EIGHT UNIT TESTS PASS; STUDENT B INDEPENDENT REVIEW PENDING; OVERALL GATE OPEN. This remains a task specification; actual execution evidence is recorded in [WEEK01_MASTER.md](WEEK01_MASTER.md). Students choose their learning and implementation aids and must understand their own work. Follow [WEEK01_PLAN.md](WEEK01_PLAN.md) and retain the Student A ~50% / Student B ~50% responsibilities.
 
-## Prerequisites
+## Completion status — 2026-09-30
+
+**Student A Week 1: COMPLETE. Overall Week 1 project gate: OPEN.** Student A completion is recorded per the student's confirmation and the existing evidence; it does not constitute Student B approval.
+
+- Technical Note 001: completed as the [student-authored handwritten PDF](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf). No separate Markdown transcription is required.
+- Setup and unit implementation: [startupProject.m](../../startupProject.m) and [tests/unit/test_units.m](../../tests/unit/test_units.m) are complete. The [recorded MATLAB run](WEEK01_UNIT_TEST_RESULTS.txt), 2026-09-30 12:45:13 Europe/Istanbul, reports **8 Passed, 0 Failed, 0 Incomplete** in R2026a Update 5. This documentation edit did not rerun MATLAB.
+- [D-011](../../PROJECT_DECISIONS.md): scope decision recorded; EIRP/dBi remain conceptual and hand-calculation only. W/mW conversion remains theory/hand-calculation only; no additional Week 1 code is required.
+- [Environment audit](ENVIRONMENT_AUDIT.md) and [raw audit](MATLAB_ENVIRONMENT_AUDIT_RAW.txt): existing environment PASS. The historical audit is R2024b; the later unit-test run is R2026a. The audit's remaining Student A task list is historical and superseded by this completion record.
+
+Student B responsibilities remain pending: independent review, source/parameter-registry validation, raw-log placement/hash checks, identity/clone checks and the evidence-based `WEEK01_REVIEW.md`. Review findings and unknown setting-to-power mappings must remain explicit. All existing plan exit criteria still apply.
+
+## Original prerequisites (retained for traceability)
 
 Use [WEEK01_RESEARCH.md](WEEK01_RESEARCH.md) to complete source-checked theory, hand calculations and the own-words checkpoint. Record human research approval in [WEEK01_MASTER.md](WEEK01_MASTER.md) before implementing the affected conversion formulas. Project setup may be prepared independently; no formula is approved by this sheet alone.
 
@@ -23,7 +34,7 @@ No Simulink blocks are required in Week 1. Existing configuration templates rema
 
 Document input/output units, domain, source/derivation and the linked hand calculation for each expression. EIRP and dBi remain conceptual/hand-calculation work in Week 1; do not implement antenna gain models or a link-budget engine.
 
-## Basic sanity checks to implement
+## Original sanity-check specification (implementation complete)
 
 1. Verify startup from the repository and from another working directory, and repeat startup. Confirm required paths resolve without pulling legacy code into scope or modifying data.
 2. Check known power reference points from the independently completed 1 mW / 100 mW / 1 W hand calculations. Also check the inverse directly: [0,20,30] dBm -> [1,100,1000] mW. Do not compute the expected value using the same expression under test.
@@ -36,14 +47,14 @@ Use clearly labelled synthetic test values. RFD868x settings 10/30 must not be t
 
 ## Execution and evidence
 
-After the files exist, run `startupProject` and `results = runtests('tests/unit/test_units.m'); assertSuccess(results)` from the repository root. Record MATLAB version, command, actual output, failures/fixes and links to hand calculations in MASTER. Do not mark a test PASS because it was specified here.
+The completed run used `startupProject` and `results = runtests('tests/unit/test_units.m'); assertSuccess(results)` from the repository root. MATLAB version, command, actual output and execution history are recorded in MASTER and the linked raw output. PASS is based on that execution evidence.
 
 ## Student checkpoint before merge
 
-- [ ] Author explains each important code path, I/O, units, domains, assumptions and source-to-formula mapping in their own words.
-- [ ] Author explains the difference between an independent expected result and a circular test, plus tolerances and failures.
+- [x] Student A implementation contribution is complete; the recorded author explanation is in MASTER. Student B independent assessment remains pending.
+- [x] Explanation and independent-reference test evidence are recorded in MASTER, including the reciprocal-test limitation; Student B review remains pending.
 - [ ] Human reviewer records name, date, explanation evidence, review findings and decision in MASTER before merge.
-- [ ] Actual sanity-test results are recorded; unresolved failures remain visible.
+- [x] Actual sanity-test results are recorded: 8/8 PASS, with historical runs and the initial launch failure preserved in MASTER.
 - [ ] Student B performs the independent Week 1 review using `WEEK01_REVIEW_TEMPLATE.md`; assistant review is supplementary only.
 
-Code-understanding review: **NOT APPROVED**. Tests: **fresh eight-test PASS recorded on 2026-09-30**, see MASTER; historical six-test evidence is retained separately. The students retain final review, commit and push; this task sheet does not pass the Week 1 gate.
+Student A implementation: **COMPLETE**. Independent code-understanding review: **PENDING (Student B)**. Tests: **fresh eight-test PASS recorded on 2026-09-30**, see MASTER; historical six-test evidence is retained separately. The students retain final review, commit and push; this task sheet does not pass the Week 1 gate.
