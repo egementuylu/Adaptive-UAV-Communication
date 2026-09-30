@@ -1,6 +1,17 @@
 # Week 01 — Learning and Research Task Sheet
 
-Status: NOT COMPLETED / NOT APPROVED. This sheet assigns investigation and learning tasks; it is not a set of completed answers. Use any chosen research/learning tools. Preserve the responsibilities in [WEEK01_PLAN.md](WEEK01_PLAN.md).
+Status: STUDENT A COMPLETE; STUDENT B INDEPENDENT REVIEW PENDING; OVERALL GATE OPEN. The questions and exercises below are retained as the original learning specification, not outstanding Student A tasks. Use any chosen research/learning tools. Preserve the responsibilities in [WEEK01_PLAN.md](WEEK01_PLAN.md).
+
+## Completion status — 2026-09-30
+
+**Student A Week 1: COMPLETE. Overall Week 1 project gate: OPEN.** Student A completion is recorded per the student's confirmation and the existing evidence; it does not constitute Student B approval.
+
+- Technical Note 001: completed as the [student-authored handwritten PDF](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf). No separate Markdown transcription is required.
+- Setup and unit implementation: [startupProject.m](../../startupProject.m) and [tests/unit/test_units.m](../../tests/unit/test_units.m) are complete. The [recorded MATLAB run](WEEK01_UNIT_TEST_RESULTS.txt), 2026-09-30 12:45:13 Europe/Istanbul, reports **8 Passed, 0 Failed, 0 Incomplete** in R2026a Update 5. This documentation edit did not rerun MATLAB.
+- [D-011](../../PROJECT_DECISIONS.md): scope decision recorded; EIRP/dBi remain conceptual and hand-calculation only. W/mW conversion remains theory/hand-calculation only; no additional Week 1 code is required.
+- [Environment audit](ENVIRONMENT_AUDIT.md) and [raw audit](MATLAB_ENVIRONMENT_AUDIT_RAW.txt): existing environment PASS. The historical audit is R2024b; the later unit-test run is R2026a. The audit's remaining Student A task list is historical and superseded by this completion record.
+
+Student B responsibilities remain pending: independent review, source/parameter-registry validation, raw-log placement/hash checks, identity/clone checks and the evidence-based `WEEK01_REVIEW.md`. Review findings and unknown setting-to-power mappings must remain explicit. All existing plan exit criteria still apply.
 
 ## Questions to investigate
 
@@ -46,9 +57,9 @@ Show intermediate steps, units, sign conventions, assumptions and an independent
 
 ## Student checkpoint before model freeze
 
-- [ ] Complete student-authored `weekly_notes/NOTE_001_dB_dBm_dBi.md` using the existing template; link it from [WEEK01_MASTER.md](WEEK01_MASTER.md).
-- [ ] Each author explains their theory, units, assumptions and hand calculations in their own words, without relying on a prepared assistant answer.
+- [x] Student A completed Technical Note 001 as the [handwritten PDF](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf), linked in [WEEK01_MASTER.md](WEEK01_MASTER.md); no Markdown transcription is required.
+- [x] Student A learning contribution is complete; the dated note and explanation evidence are indexed in MASTER. Student B must independently assess the explanations and source checks; no review approval is inferred.
 - [ ] A human reviewer records name, date, source checks, explanation evidence, corrections and decision in MASTER. Student B's required independent review remains separate and mandatory.
 - [ ] Resolve blocking research errors before approving the affected formulas for implementation or freezing the model. No approval is implied by this sheet.
 
-Research status: **NOT APPROVED**. Reviewer/date/evidence: pending. Passing this checkpoint does not authorize future-week models or pass the Week 1 gate.
+Student A research status: **COMPLETE**. Independent human review approval: **PENDING (Student B)**; reviewer/date/findings remain unrecorded. Passing this checkpoint does not authorize future-week models or pass the Week 1 gate.
