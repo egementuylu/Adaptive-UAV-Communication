@@ -32,6 +32,24 @@ function test_mW2dBm_referencePoints(testCase)
     verifyEqual(testCase, actual_dBm, expected_dBm, 'AbsTol', 1e-12);
 end
 
+function test_dBm2mW_referencePoints(testCase)
+% Independent hand references: 0/20/30 dBm = 1/100/1000 mW.
+% Exact references; relative tolerance only absorbs floating-point error.
+    P_dBm       = [0 20 30];                    % [dBm] synthetic inputs
+    expected_mW = [1 100 1000];                 % [mW] hand references
+    actual_mW   = local_dBm2mW(P_dBm);
+    verifyEqual(testCase, actual_mW, expected_mW, 'RelTol', 1e-12);
+end
+
+function test_ratio2dB_referencePoints(testCase)
+% Independent power-ratio references also verify the factor 10 in log10.
+% Exact references; absolute tolerance covers the zero-dB reference.
+    ratio       = [1 10 100];                   % [-] synthetic inputs
+    expected_dB = [0 10 20];                    % [dB] hand references
+    actual_dB   = local_ratio2dB(ratio);
+    verifyEqual(testCase, actual_dB, expected_dB, 'AbsTol', 1e-12);
+end
+
 function test_dB2ratio_referencePoints(testCase)
 % +3 dB ~ 1.995, +6 dB ~ 3.981, -3 dB ~ 0.501 (hand values, 3 decimals).
 % Tolerance 1e-3 matches the precision of the rounded references
@@ -55,7 +73,7 @@ function test_ratio2dB_unityAndReciprocal(testCase)
 end
 
 function test_mW_dBm_roundTrip(testCase)
-% mW -> dBm -> mW must return the original value (check #3).
+% mW -> dBm -> mW must return the original value.
 % This is a round-trip consistency check for the approved Week 1 conversion.
 % Includes 0.5 mW (< 1 mW) to show sub-milliwatt powers are handled.
 % RelTol is used because inputs span 0.5 ... 1000 mW (3+ decades).
