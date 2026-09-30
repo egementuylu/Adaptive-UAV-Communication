@@ -40,5 +40,8 @@ LTE is excluded from the final project architecture.
 ## D-010 — Primary tools
 MATLAB + Simulink are primary. Fusion 360 is secondary.
 
+## D-011 — EIRP remains hand-calculation only in Week 1
+2026-09-28 — EIRP (`Ptx_dBm − Lfeed_dB + Gant_dBi`) remains hand-calculation only in Week 1 (20 dBm − 2 dB + 6 dBi = 24 dBm, synthetic). No EIRP, antenna-gain, or link-budget code will be implemented until the RF link-budget module is formally opened. `test_units.m` is limited to ratio↔dB, mW↔dBm, and input-domain checks. Decision owner: Technical Architect.
+
 ## Change control
 Major architecture changes require a written change proposal and approval before merge.
