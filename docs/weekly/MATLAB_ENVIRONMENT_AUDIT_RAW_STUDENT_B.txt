@@ -1,0 +1,126 @@
+
+fprintf('========================================\n');
+========================================
+fprintf('MATLAB ENVIRONMENT AUDIT\n');
+MATLAB ENVIRONMENT AUDIT
+fprintf('========================================\n\n');
+========================================
+
+
+fprintf('MATLAB Version:\n');
+MATLAB Version:
+disp(version);
+24.2.0.3361896 (R2024b) Update 10
+
+fprintf('\nMATLAB Release:\n');
+
+MATLAB Release:
+disp(version('-release'));
+2024b
+
+fprintf('\nComputer / Architecture:\n');
+
+Computer / Architecture:
+disp(computer);
+PCWIN64
+
+fprintf('\nMATLAB Root:\n');
+
+MATLAB Root:
+disp(matlabroot);
+C:\Program Files\MATLAB\R2024b
+
+fprintf('\nInstalled MathWorks Products:\n');
+
+Installed MathWorks Products:
+ver
+-----------------------------------------------------------------------------------------------------
+MATLAB Version: 24.2.0.3361896 (R2024b) Update 10
+MATLAB License Number: 41122715
+Operating System: Microsoft Windows 11 Pro Version 10.0 (Build 26200)
+Java Version: Java 1.8.0_202-b08 with Oracle Corporation Java HotSpot(TM) 64-Bit Server VM mixed mode
+-----------------------------------------------------------------------------------------------------
+MATLAB                                                Version 24.2        (R2024b)
+Simulink                                              Version 24.2        (R2024b)
+Aerospace Blockset                                    Version 24.2        (R2024b)
+Aerospace Toolbox                                     Version 24.2        (R2024b)
+Antenna Toolbox                                       Version 24.2        (R2024b)
+Communications Toolbox                                Version 24.2        (R2024b)
+Control System Toolbox                                Version 24.2        (R2024b)
+DSP System Toolbox                                    Version 24.2        (R2024b)
+MATLAB Test                                           Version 24.2        (R2024b)
+Model Predictive Control Toolbox                      Version 24.2        (R2024b)
+Navigation Toolbox                                    Version 24.2        (R2024b)
+Optimization Toolbox                                  Version 24.2        (R2024b)
+Parallel Computing Toolbox                            Version 24.2        (R2024b)
+Phased Array System Toolbox                           Version 24.2        (R2024b)
+RF Blockset                                           Version 24.2        (R2024b)
+RF Toolbox                                            Version 24.2        (R2024b)
+Sensor Fusion and Tracking Toolbox                    Version 24.2        (R2024b)
+Signal Processing Toolbox                             Version 24.2        (R2024b)
+SimEvents                                             Version 24.2        (R2024b)
+Simscape                                              Version 24.2        (R2024b)
+Simscape Electrical                                   Version 24.2        (R2024b)
+Stateflow                                             Version 24.2        (R2024b)
+Statistics and Machine Learning Toolbox               Version 24.2        (R2024b)
+System Identification Toolbox                         Version 24.2        (R2024b)
+UAV Toolbox                                           Version 24.2        (R2024b)
+WLAN Toolbox                                          Version 24.2        (R2024b)
+
+fprintf('\nRequired Toolbox Check:\n');
+
+Required Toolbox Check:
+
+requiredProducts = [
+    "Simulink"
+    "Communications Toolbox"
+    "Antenna Toolbox"
+    "Statistics and Machine Learning Toolbox"
+    "Optimization Toolbox"
+    "Control System Toolbox"
+    "Stateflow"
+    "SimEvents"
+    "Wireless Network Toolbox"
+    "WLAN Toolbox"
+];
+
+installed = ver;
+installedNames = string({installed.Name});
+
+for k = 1:numel(requiredProducts)
+    product = requiredProducts(k);
+    idx = find(strcmpi(installedNames, product), 1);
+    if ~isempty(idx)
+        fprintf('[FOUND]   %-45s Version: %s\n', product, installed(idx).Version);
+    else
+        fprintf('[MISSING] %-45s\n', product);
+    end
+end
+[FOUND]   Simulink                                      Version: 24.2
+[FOUND]   Communications Toolbox                        Version: 24.2
+[FOUND]   Antenna Toolbox                               Version: 24.2
+[FOUND]   Statistics and Machine Learning Toolbox       Version: 24.2
+[FOUND]   Optimization Toolbox                          Version: 24.2
+[FOUND]   Control System Toolbox                        Version: 24.2
+[FOUND]   Stateflow                                     Version: 24.2
+[FOUND]   SimEvents                                     Version: 24.2
+[MISSING] Wireless Network Toolbox                     
+[FOUND]   WLAN Toolbox                                  Version: 24.2
+
+fprintf('\nCurrently In-Use Licensed Products:\n');
+
+Currently In-Use Licensed Products:
+disp(license('inuse'));
+    feature: 'matlab'
+       user: ''
+
+
+fprintf('\n========================================\n');
+
+========================================
+fprintf('END OF AUDIT\n');
+END OF AUDIT
+fprintf('========================================\n');
+========================================
+
+diary off;

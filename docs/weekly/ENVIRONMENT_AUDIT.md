@@ -17,7 +17,31 @@ The primary MATLAB/Simulink environment required for the project is available.
 - MATLAB root: `E:\matlab`
 - Raw audit output: `docs/weekly/MATLAB_ENVIRONMENT_AUDIT_RAW.txt`
 
+## MATLAB (Student B)
+
+- MATLAB release: **R2024b**
+- MATLAB version: **24.2.0.3361896** (Update 10)
+- Operating system: **Microsoft Windows 11 Pro, Build 26200**
+- MATLAB root: `C:\Program Files\MATLAB\R2024b`
+- License type: University license
+- Raw audit output: `docs/weekly/MATLAB_ENVIRONMENT_AUDIT_RAW_STUDENT_B.txt`
+
 ## Core toolbox availability
+
+| Toolbox | Available | Version | Project role | Week 1 status |
+|---|---:|---:|---|---|
+| Simulink | Yes | 24.2 | System-level modelling and integration | Required / PASS |
+| Communications Toolbox | Yes | 24.2 | RF/channel and communication modelling | Required / PASS |
+| Antenna Toolbox | Yes | 24.2 | Antenna patterns and gain modelling | Required / PASS |
+| Statistics and Machine Learning Toolbox | Yes | 24.2 | Statistics, fitting, uncertainty and LQE analysis | Required / PASS |
+| Optimization Toolbox | Yes | 24.2 | Parameter fitting and later optimization | Required / PASS |
+| Control System Toolbox | Yes | 24.2 | Tracker dynamics and control | Required / PASS |
+| Stateflow | Yes | 24.2 | Later supervisory / state logic if justified | Available |
+| SimEvents | Yes | 24.2 | Later packet/event-level simulation if justified | Available |
+| Wireless Network Toolbox | No | — | Optional network-level modelling | Not blocking |
+| WLAN Toolbox | Yes | 24.2 | Generic WLAN reference / benchmark only | Available |
+
+## Core toolbox availability (Student B)
 
 | Toolbox | Available | Version | Project role | Week 1 status |
 |---|---:|---:|---|---|
@@ -53,6 +77,23 @@ The following installed products may support later project phases:
 
 These are supporting tools, not automatic requirements.
 
+## Additional useful installed products (Student B)
+
+- UAV Toolbox
+- Aerospace Toolbox
+- Aerospace Blockset
+- Navigation Toolbox
+- Sensor Fusion and Tracking Toolbox
+- Signal Processing Toolbox
+- DSP System Toolbox
+- RF Toolbox
+- RF Blockset
+- Phased Array System Toolbox
+- Parallel Computing Toolbox
+- MATLAB Test
+- System Identification Toolbox
+- Model Predictive Control Toolbox
+
 ## Important modelling rule
 
 Ubiquiti airMAX is proprietary and must not be represented as if a generic WLAN simulation were an exact airMAX implementation.
@@ -81,8 +122,8 @@ Current action:
 - Default stable branch: `main`
 - Foundation audit branch: `feature/week01-foundation` (merged into `main` via PR #1; retained here as audit history)
 - Student A Git identity: egementuylu <ege_tuylu@hotmail.com>
-- Student B Git identity: TO_BE_RECORDED
-- Clone verification on Student B machine: TO_BE_VERIFIED
+- Student B Git identity: hyceanfb <kocabasfehmiberke@gmail.com>
+- Clone verification on Student B machine: 22.09.2026
 
 ## Autodesk / Fusion
 
