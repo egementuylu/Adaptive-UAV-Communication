@@ -1,0 +1,45 @@
+MATLAB version: 24.2.0.3361896 (R2024b) Update 10
+Run time: 02-Oct-2026 20:24:04
+startupProject
+Project root: C:\Projects\adaptive_uav_communication
+Added 9 of 9 project folders to the path.
+results = runtests('tests/unit/test_units.m')
+Running test_units
+........
+Done test_units
+__________
+
+
+results = 
+
+  1×8 <a href="matlab:helpPopup('matlab.unittest.TestResult')" style="font-weight:bold">TestResult</a> array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   8 Passed, 0 Failed, 0 Incomplete.
+   1.6212 seconds testing time.
+
+assertSuccess(results)
+
+ans = 
+
+  1×8 <a href="matlab:helpPopup('matlab.unittest.TestResult')" style="font-weight:bold">TestResult</a> array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   8 Passed, 0 Failed, 0 Incomplete.
+   1.6212 seconds testing time.
+
+diary off
