@@ -1,6 +1,6 @@
 # Week 01 — Coding and Learning Task Sheet
 
-Status: STUDENT A COMPLETE; EIGHT UNIT TESTS PASS; STUDENT B INDEPENDENT REVIEW PENDING; OVERALL GATE OPEN. This remains a task specification; actual execution evidence is recorded in [WEEK01_MASTER.md](WEEK01_MASTER.md). Students choose their learning and implementation aids and must understand their own work. Follow [WEEK01_PLAN.md](WEEK01_PLAN.md) and retain the Student A ~50% / Student B ~50% responsibilities.
+Status: STUDENT A COMPLETE; EIGHT UNIT TESTS PASS; STUDENT B INDEPENDENT REVIEW COMPLETE (SEE WEEK01_REVIEW.MD); OVERALL GATE OPEN. This remains a task specification; actual execution evidence is recorded in [WEEK01_MASTER.md](WEEK01_MASTER.md). Students choose their learning and implementation aids and must understand their own work. Follow [WEEK01_PLAN.md](WEEK01_PLAN.md) and retain the Student A ~50% / Student B ~50% responsibilities.
 
 ## Completion status — 2026-09-30
 
@@ -11,7 +11,13 @@ Status: STUDENT A COMPLETE; EIGHT UNIT TESTS PASS; STUDENT B INDEPENDENT REVIEW 
 - [D-011](../../PROJECT_DECISIONS.md): scope decision recorded; EIRP/dBi remain conceptual and hand-calculation only. W/mW conversion remains theory/hand-calculation only; no additional Week 1 code is required.
 - [Environment audit](ENVIRONMENT_AUDIT.md) and [raw audit](MATLAB_ENVIRONMENT_AUDIT_RAW.txt): existing environment PASS. The historical audit is R2024b; the later unit-test run is R2026a. The audit's remaining Student A task list is historical and superseded by this completion record.
 
-Student B responsibilities remain pending: independent review, source/parameter-registry validation, raw-log placement/hash checks, identity/clone checks and the evidence-based `WEEK01_REVIEW.md`. Review findings and unknown setting-to-power mappings must remain explicit. All existing plan exit criteria still apply.
+Student B Week 1 completion — independent review recorded in [WEEK01_REVIEW.md](WEEK01_REVIEW.md):
+
+- Test execution: independently re-ran `startupProject` and `tests/unit/test_units.m` (8/8 PASS) on a separate machine; see [WEEK01_UNIT_TEST_RESULTS_STUDENT_B.txt](WEEK01_UNIT_TEST_RESULTS_STUDENT_B.txt).
+- Registries: independently cross-checked `SOURCE_REGISTRY.csv` and `PARAMETER_REGISTRY.csv`; resolved the RFD868x TX-power-setting-to-dBm mapping (P-007/P-008) using firsthand configuration evidence and the datasheet; one open gap remains (SRC-019).
+- Research: completed own RF fundamentals research (dB, dBm, dBi, EIRP), recorded as [handwritten notes](weekly_notes/WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf); reviewed and approved Student A's Technical Note 001 and MATLAB code/test explanation (2026-10-03), recorded in MASTER's Student Understanding Check table.
+- Environment/clone: repository clone and environment independently verified.
+- Review: completed [WEEK01_REVIEW.md](WEEK01_REVIEW.md) against all twelve plan exit criteria; unresolved items (SRC-019, Student A's pending review of Student B's own note) are recorded there rather than guessed.
 
 ## Original prerequisites (retained for traceability)
 
@@ -43,7 +49,7 @@ Document input/output units, domain, source/derivation and the linked hand calcu
 4. Check that unity power ratio gives zero dB and that a ratio and its reciprocal have opposite dB signs. Independently check power ratios [1,10,100] -> [0,10,20] dB; the reciprocal property alone does not verify the logarithm coefficient. Compare +6 dB / -3 dB cases with hand calculations and appropriate tolerances.
 5. Include a positive power below 1 mW to distinguish valid negative dBm from invalid negative linear power. Explain that zero power has no finite dBm value. If local conversion helpers are used, define and test their rejection of nonpositive power/ratio inputs rather than accepting complex or nonfinite results silently.
 
-Use clearly labelled synthetic test values. RFD868x settings 10/30 must not be treated as dBm test inputs or hardware powers until the mapping is verified.
+Use clearly labelled synthetic test values. RFD868x settings 10/30 are confirmed equal to dBm values (10/30 dBm); still not used as `test_units.m` inputs.
 
 ## Execution and evidence
 
@@ -51,10 +57,10 @@ The completed run used `startupProject` and `results = runtests('tests/unit/test
 
 ## Student checkpoint before merge
 
-- [x] Student A implementation contribution is complete; the recorded author explanation is in MASTER. Student B independent assessment remains pending.
-- [x] Explanation and independent-reference test evidence are recorded in MASTER, including the reciprocal-test limitation; Student B review remains pending.
-- [ ] Human reviewer records name, date, explanation evidence, review findings and decision in MASTER before merge.
+- [x] Student A implementation contribution is complete; the recorded author explanation is in MASTER. Student B independently reviewed it and approved it on 2026-10-03.
+- [x] Explanation and independent-reference test evidence are recorded in MASTER, including the reciprocal-test limitation; Student B reviewed and approved this evidence on 2026-10-03.
+- [x] Human reviewer records name, date, explanation evidence, review findings and decision in MASTER before merge.
 - [x] Actual sanity-test results are recorded: 8/8 PASS, with historical runs and the initial launch failure preserved in MASTER.
-- [ ] Student B performs the independent Week 1 review using `WEEK01_REVIEW_TEMPLATE.md`; assistant review is supplementary only.
+- [x] Student B performs the independent Week 1 review using `WEEK01_REVIEW_TEMPLATE.md`; assistant review is supplementary only.
 
-Student A implementation: **COMPLETE**. Independent code-understanding review: **PENDING (Student B)**. Tests: **fresh eight-test PASS recorded on 2026-09-30**, see MASTER; historical six-test evidence is retained separately. The students retain final review, commit and push; this task sheet does not pass the Week 1 gate.
+Student A implementation: **COMPLETE**. Independent code-understanding review: **APPROVED (Student_B, 2026-10-03)**, recorded in MASTER. Tests: **fresh eight-test PASS recorded on 2026-09-30**, see MASTER; historical six-test evidence is retained separately. The students retain final review, commit and push; this task sheet does not pass the Week 1 gate.

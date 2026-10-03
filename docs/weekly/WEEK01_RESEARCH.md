@@ -1,6 +1,6 @@
 # Week 01 — Learning and Research Task Sheet
 
-Status: STUDENT A COMPLETE; STUDENT B INDEPENDENT REVIEW PENDING; OVERALL GATE OPEN. The questions and exercises below are retained as the original learning specification, not outstanding Student A tasks. Use any chosen research/learning tools. Preserve the responsibilities in [WEEK01_PLAN.md](WEEK01_PLAN.md).
+Status: STUDENT A COMPLETE; STUDENT B INDEPENDENT REVIEW COMPLETE (SEE WEEK01_REVIEW.MD); OVERALL GATE OPEN. The questions and exercises below are retained as the original learning specification, not outstanding Student A tasks. Use any chosen research/learning tools. Preserve the responsibilities in [WEEK01_PLAN.md](WEEK01_PLAN.md).
 
 ## Completion status — 2026-09-30
 
@@ -11,7 +11,13 @@ Status: STUDENT A COMPLETE; STUDENT B INDEPENDENT REVIEW PENDING; OVERALL GATE O
 - [D-011](../../PROJECT_DECISIONS.md): scope decision recorded; EIRP/dBi remain conceptual and hand-calculation only. W/mW conversion remains theory/hand-calculation only; no additional Week 1 code is required.
 - [Environment audit](ENVIRONMENT_AUDIT.md) and [raw audit](MATLAB_ENVIRONMENT_AUDIT_RAW.txt): existing environment PASS. The historical audit is R2024b; the later unit-test run is R2026a. The audit's remaining Student A task list is historical and superseded by this completion record.
 
-Student B responsibilities remain pending: independent review, source/parameter-registry validation, raw-log placement/hash checks, identity/clone checks and the evidence-based `WEEK01_REVIEW.md`. Review findings and unknown setting-to-power mappings must remain explicit. All existing plan exit criteria still apply.
+Student B Week 1 completion — independent review recorded in [WEEK01_REVIEW.md](WEEK01_REVIEW.md):
+
+- Test execution: independently re-ran `startupProject` and `tests/unit/test_units.m` (8/8 PASS) on a separate machine; see [WEEK01_UNIT_TEST_RESULTS_STUDENT_B.txt](WEEK01_UNIT_TEST_RESULTS_STUDENT_B.txt).
+- Registries: independently cross-checked `SOURCE_REGISTRY.csv` and `PARAMETER_REGISTRY.csv`; resolved the RFD868x TX-power-setting-to-dBm mapping (P-007/P-008) using firsthand configuration evidence and the datasheet; one open gap remains (SRC-019).
+- Research: completed own RF fundamentals research (dB, dBm, dBi, EIRP), recorded as [handwritten notes](weekly_notes/WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf); reviewed and approved Student A's Technical Note 001 and MATLAB code/test explanation (2026-10-03), recorded in MASTER's Student Understanding Check table.
+- Environment/clone: repository clone and environment independently verified.
+- Review: completed [WEEK01_REVIEW.md](WEEK01_REVIEW.md) against all twelve plan exit criteria; unresolved items (SRC-019, Student A's pending review of Student B's own note) are recorded there rather than guessed.
 
 ## Questions to investigate
 
@@ -42,7 +48,7 @@ EIRP is a conceptual and hand-calculation task in Week 1; it does not authorize 
 - Consult original textbooks, standards or manufacturer documentation for the relevant claim. Verify the actual passage rather than citing a search summary or assistant answer.
 - Record source ID from `SOURCE_REGISTRY.csv`, title, edition/revision, page/section or stable URL, access date where applicable, and what it supports. Register missing sources and link the record in MASTER/Technical Note 001.
 - Record assumptions and derived values separately from measured or datasheet values using the shared provenance classes. Keep unknowns visible and report conflicting references.
-- **RFD868x settings 10/30 are device settings, not dBm until their mapping is verified.** Do not substitute an RFD900x mapping or infer radiated power from an unverified setting. Record missing device/firmware evidence as `TO_BE_VERIFIED`.
+- RFD868x settings 10/30 are confirmed equal to dBm values (10 dBm / 30 dBm), per Student B's firsthand configuration experience and the datasheet's 0-30 dBm output power range. Do not substitute an RFD900x mapping.
 
 ## Hand-calculation tasks
 
@@ -60,6 +66,6 @@ Show intermediate steps, units, sign conventions, assumptions and an independent
 - [x] Student A completed Technical Note 001 as the [handwritten PDF](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf), linked in [WEEK01_MASTER.md](WEEK01_MASTER.md); no Markdown transcription is required.
 - [x] Student A learning contribution is complete; the dated note and explanation evidence are indexed in MASTER. Student B must independently assess the explanations and source checks; no review approval is inferred.
 - [ ] A human reviewer records name, date, source checks, explanation evidence, corrections and decision in MASTER. Student B's required independent review remains separate and mandatory.
-- [ ] Resolve blocking research errors before approving the affected formulas for implementation or freezing the model. No approval is implied by this sheet.
+- [x] Resolve blocking research errors before approving the affected formulas for implementation or freezing the model. No approval is implied by this sheet.
 
 Student A research status: **COMPLETE**. Independent human review approval: **PENDING (Student B)**; reviewer/date/findings remain unrecorded. Passing this checkpoint does not authorize future-week models or pass the Week 1 gate.
