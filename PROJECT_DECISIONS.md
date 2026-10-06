@@ -93,14 +93,21 @@ Evaluation will consider accuracy, reactivity, stability and efficiency.
 
 Raw radio fields and decoded physical values must remain distinguishable. Cumulative counters such as `rxerrors` and `fixed` must not be treated directly as instantaneous rates.
 
-## D-017 — Adaptive-video baseline
+## D-017 - Adaptive-video baseline
+
 The first adaptive-video controller changes bitrate only.
 
-The conceptual chain is:
+The 900 MHz telemetry link and the 5 GHz video link are physically separate RF links and must not be treated as one shared capacity pool.
 
-`LQE -> capacity estimate -> video budget -> encoder bitrate action`
+The intended 5 GHz video-control chain is:
 
-Telemetry/control continuity has higher priority than video quality. Video receives capacity only after required telemetry/control capacity, overhead and safety margin are accounted for.
+`5 GHz link metrics -> LQE_V -> C_5G estimate -> video budget -> encoder bitrate action`
+
+The 900 MHz telemetry chain provides a separate system-safety input:
+
+`900 MHz telemetry metrics -> LQE_T -> telemetry-continuity / policy constraint`
+
+Telemetry/control continuity has higher priority at the system-policy level, but 900 MHz telemetry bitrate is not subtracted from 5 GHz video-link capacity unless a future architecture explicitly multiplexes both traffic classes onto the same transport.
 
 The first policy should support fast bitrate decrease under degradation and slower recovery after link improvement.
 

@@ -3,7 +3,7 @@
 Independent Week 1 review by Student B. Student A Week 1 is complete per student confirmation; this review determines whether the overall Week 1 gate passes.
 
 ## Gate result
-- [ ] PASS
+- [x] PASS
 - [ ] FAIL - Week 2 blocked
 
 ## Completed deliverables
@@ -41,7 +41,7 @@ Independent Week 1 review by Student B. Student A Week 1 is complete per student
 | 6 | RFD868x settings 10/30 not described as dBm without verification | PASS | P-007/P-008 confirmed via Student B's firsthand configuration experience + datasheet 0-30 dBm range |
 | 7 | Competition video baseline and VLC/FFplay compatibility documented | PASS | `COMPETITION_VIDEO_BASELINE.md` |
 | 8 | LTE absent from final architecture | PASS | `SYSTEM_ARCHITECTURE.md`, "Explicit exclusions" |
-| 9 | dB/dBm/dBi technical note self-contained and explainable by its student authors | PARTIAL | Student A's note: reviewed and approved by Student B. Student B's note: written, Student A's review still pending |
+| 9 | dB/dBm/dBi technical note self-contained and explainable by its student authors | PASS | Student A's note reviewed and approved by Student B (2026-10-03); Student B's note reviewed and approved by Student A (2026-10-07) |
 | 10 | Basic unit sanity tests pass | PASS | 8/8 PASS, independently re-run by Student B |
 | 11 | Student B has independently reviewed the source/parameter registries | PASS | `SOURCE_REGISTRY.csv`/`PARAMETER_REGISTRY.csv` record Student B's independent cross-checks (2026-09-30); one open gap (SRC-019) recorded, not hidden |
 | 12 | `WEEK01_REVIEW.md` contains unresolved questions instead of guessing | PASS | See Open questions below |
@@ -50,12 +50,15 @@ Independent Week 1 review by Student B. Student A Week 1 is complete per student
 
 ## Student A resolution notes
 
-None beyond the items listed under Open questions below.
+Student A independently reviewed `weekly_notes/WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf` on 2026-10-07 and confirmed that the explanations and calculations were sufficient. This closes exit criterion 9.
 
 ## Open questions carried into Week 2
 
-- SRC-019 (`00000141.BIN`): secondary log not present on Student B's machine as of 2026-09-30; hash not independently re-verified. Resolve before using this file in any analysis.
-- Student A has not yet reviewed Student B's own RF-fundamentals handwritten note; exit criterion 9 is only fully satisfied once this review is recorded in `WEEK01_MASTER.md`.
+- SRC-019 (`00000141.BIN`) remains secondary/non-canonical and was not independently re-verified on Student B's machine. Do not use it in analysis until this gap is resolved.
+- Applicable university/journal AI-use disclosure requirements remain to be confirmed before publication/submission.
 
 ## Decision
-Week 2 may begin only after all Week 1 exit criteria in `WEEK01_PLAN.md` pass and Student B's independent review is recorded in `docs/weekly/WEEK01_REVIEW.md`. Record unresolved questions explicitly; any issues carried forward must not compromise geometry/trajectory modeling. An environment audit PASS or assistant review alone does not pass Week 1.
+
+**PASS - Week 1 closed on 2026-10-07. Week 2 may begin.**
+
+All twelve exit criteria in `WEEK01_PLAN.md` pass. Student A independently reviewed Student B's RF-fundamentals explanations and calculations on 2026-10-07. SRC-019 remains an explicitly recorded secondary/non-canonical data gap and must not be used until resolved; it does not block the canonical Week 1 baseline or Week 2 geometry work.
