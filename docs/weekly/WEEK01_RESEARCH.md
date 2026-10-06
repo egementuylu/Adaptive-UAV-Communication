@@ -1,10 +1,10 @@
 # Week 01 ÔÇö Learning and Research Task Sheet
 
-Status: STUDENT A COMPLETE; STUDENT B INDEPENDENT REVIEW COMPLETE (SEE WEEK01_REVIEW.MD); OVERALL GATE OPEN. The questions and exercises below are retained as the original learning specification, not outstanding Student A tasks. Use any chosen research/learning tools. Preserve the responsibilities in [WEEK01_PLAN.md](WEEK01_PLAN.md).
+Status: WEEK 1 RESEARCH COMPLETE; OVERALL WEEK 1 GATE PASS (2026-10-07).
 
 ## Completion status ÔÇö 2026-09-30
 
-**Student A Week 1: COMPLETE. Overall Week 1 project gate: OPEN.** Student A completion is recorded per the student's confirmation and the existing evidence; it does not constitute Student B approval.
+**Student A Week 1: COMPLETE. Overall Week 1 project gate: PASS (2026-10-07).**
 
 - Technical Note 001: completed as the [student-authored handwritten PDF](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf). No separate Markdown transcription is required.
 - Setup and unit implementation: [startupProject.m](../../startupProject.m) and [tests/unit/test_units.m](../../tests/unit/test_units.m) are complete. The [recorded MATLAB run](WEEK01_UNIT_TEST_RESULTS.txt), 2026-09-30 12:45:13 Europe/Istanbul, reports **8 Passed, 0 Failed, 0 Incomplete** in R2026a Update 5. This documentation edit did not rerun MATLAB.
@@ -68,4 +68,4 @@ Show intermediate steps, units, sign conventions, assumptions and an independent
 - [x] Student B independently reviewed Student A's RF-fundamentals work on 2026-10-03; reviewer/date/decision are recorded in `WEEK01_MASTER.md` and the independent review is recorded in `WEEK01_REVIEW.md`.
 - [x] Resolve blocking research errors before approving the affected formulas for implementation or freezing the model. No approval is implied for future-week models.
 
-Student A research status: **COMPLETE**. Independent human review approval for Student A's research: **APPROVED by Student B on 2026-10-03**. The overall Week 1 gate remains open until Student A independently reviews Student B's RF-fundamentals note. Passing this checkpoint does not authorize future-week models.
+Student A research status: **COMPLETE**. Independent human review approval for Student A's research: **APPROVED by Student B on 2026-10-03**. Student B's RF-fundamentals explanations and calculations were independently reviewed and approved by Student A on 2026-10-07. The overall Week 1 gate is **PASS**. This approval authorizes Week 2 only; future-week models remain gated.

@@ -91,9 +91,11 @@ The graduation project extends it toward a link-aware model. Candidate control v
 
 The intended control hierarchy is:
 
-`LQE -> capacity estimate -> telemetry/control reservation + safety margin -> video budget -> encoder action`
+`5 GHz link metrics -> LQE_V -> C_5G estimate -> video budget -> encoder action`
 
-Telemetry/control continuity is treated as a harder requirement than maximizing video bitrate.
+`900 MHz telemetry metrics -> LQE_T -> telemetry-continuity / system-policy constraint`
+
+The two RF links are physically separate. Telemetry/control continuity is treated as a harder system-level requirement than maximizing video bitrate, but 900 MHz telemetry bandwidth is not subtracted from 5 GHz video capacity unless a future architecture explicitly shares the same transport.
 
 Compatibility with the competition delivery format is a hard constraint, not merely a quality metric.
 

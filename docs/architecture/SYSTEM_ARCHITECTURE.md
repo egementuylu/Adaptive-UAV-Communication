@@ -30,60 +30,57 @@ Ground RFD900x second antenna path: approximately 3 dBi omni/dipole fallback / d
 ## Ground tracker
 
 ```text
-             GNSS / Cube-derived state
-          position + velocity + timestamp
-                        |
-                  MAVLink telemetry
-                        |
-               Ground reception
-                        |
-             GCS / Tracker Gateway
-                        |
-              Position freshness
-           T_age = t_now - t_position
-                        |
-         Prediction layer (bypassed until W9)
-        No prediction / CV / Kalman
-                        |
-             Pure geometry module
-                Azimuth / Elevation
-                        |
-               Tracker dynamics
-                        |
-             Common pan / tilt pose
-                 /              \
-                /                \
-       900 MHz branch          5 GHz branch
-       boresight offset        boresight offset
-       Yagi 3D pattern         LiteBeam pattern
-       pointing error          pointing error
-       antenna gain            antenna gain
-                \                /
-                 \              /
-                   Link metrics
-                        |
-             validation / decoding
-                        |
-                      LQE
-                        |
-                Capacity estimate
-                        |
-       telemetry/control safety budget
-                        |
-                 video capacity
-                        |
-            adaptive video policy
+          GNSS / Cube-derived state
+       position + velocity + timestamp
+                     |
+               MAVLink telemetry
+                     |
+            Ground reception
+                     |
+          GCS / Tracker Gateway
+                     |
+           Position freshness
+        T_age = t_now - t_position
+                     |
+      Prediction layer (bypassed until W9)
+     No prediction / CV / Kalman
+                     |
+          Pure geometry module
+             Azimuth / Elevation
+                     |
+            Tracker dynamics
+                     |
+          Common pan / tilt pose
+             /               \
+            /                 \
+   900 MHz branch          5 GHz branch
+   boresight offset        boresight offset
+   Yagi 3D pattern         LiteBeam pattern
+   pointing error          pointing error
+   antenna gain            antenna gain
+        |                       |
+ telemetry metrics          video metrics
+        |                       |
+      LQE_T                   LQE_V
+        |                       |
+telemetry-continuity        C_5G estimate
+ / safety constraint           |
+        \                      /
+         \                    /
+          system video policy
+                   |
+         encoder bitrate action
 ```
 
 The agreed boundary delivers Cube-derived position information through the **GCS Interface / Tracker Gateway** to the common tracker. The GCS UI/interface is being redesigned from scratch: its internal implementation, transport, packet format, threading and tracker-command protocol are **TO_BE_DEFINED**. The exact MAVLink position message is **TO_BE_VERIFIED**; no message identity or separate ground estimator is frozen here. The telemetry leg is historical **RFD868x** for competition evidence and proposed **RFD900x** for future design studies.
 
-Tracker input is the position received through this chain, not ideal instantaneous UAV ground truth. End-to-end delay, message loss and age of the last received position are future modelling considerations; their values and stale-data behavior remain **TO_BE_VERIFIED** / **TO_BE_DEFINED**. GNSS configuration rate, configured MAVLink stream rate and actual tracker delivery rate are distinct. This boundary clarification adds no RF, tracker, LQE or video implementation and does not change the Week 1 gate or responsibility split.
+Tracker input is the position received through this chain, not ideal instantaneous UAV ground truth. End-to-end delay, message loss and age of the last received position are future modelling considerations; their values and stale-data behavior remain **TO_BE_VERIFIED** / **TO_BE_DEFINED**. GNSS configuration rate, configured MAVLink stream rate and actual tracker delivery rate are distinct.
 
 ### Historical competition configuration evidence
 
 `SRC-021` preserves the uploaded `parametre.param` byte-for-byte at `data/raw/config_snapshots/competition/OrangeCubePlus.param`. It is a **USER_RECORDED** competition Orange Cube+ configuration snapshot, not an RF performance measurement or a proposed RFD900x configuration. Capture date, firmware version, runtime behavior and correspondence to a particular flight log remain **TO_BE_VERIFIED**.
 
-`P-020` through `P-034` register only communication/tracker-relevant settings. `SNAPSHOT_VALUE_VERIFIED` means the raw value was checked against the file, not that its firmware interpretation or operational effect was verified. Enum meanings are left **TO_BE_VERIFIED** except for explicitly labelled **LITERATURE** serial mappings; those mappings use [ArduPilot serial-manager documentation in source](https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_SerialManager/AP_SerialManager.cpp) and still require matching to the historical firmware. In particular, `SERIAL1_BAUD=57` is a device code documented as 57600 baud, not 57 baud and not the RF air rate. `GPS1_RATE_MS=200` and `MAV1_POSITION=10` do not establish fresh position delivery at 10 Hz to the tracker.
+`P-020` through `P-034` register only communication/tracker-relevant settings. `SNAPSHOT_VALUE_VERIFIED` means the raw value was checked against the file, not that its firmware interpretation or operational effect was verified. Enum meanings are left **TO_BE_VERIFIED** except for explicitly labelled **LITERATURE** serial mappings. In particular, `SERIAL1_BAUD=57` is a device code documented as 57600 baud, not 57 baud and not the RF air rate. `GPS1_RATE_MS=200` and `MAV1_POSITION=10` do not establish fresh position delivery at 10 Hz to the tracker.
 
 ## Video baseline
 
@@ -158,9 +155,17 @@ The baseline LQE remains transparent and interpretable:
 
 The adaptive-video path does not map RSSI directly to encoder bitrate.
 
-The intended abstraction is:
+The telemetry and video radios are separate RF links, so they do not share one physical capacity pool.
 
-`LQE -> available-capacity estimate -> protected telemetry/control budget -> video budget -> encoder action`
+The intended video-link abstraction is:
+
+`5 GHz metrics -> LQE_V -> available 5 GHz capacity estimate -> video budget -> encoder action`
+
+Telemetry quality is a separate cross-layer safety/policy input:
+
+`900 MHz telemetry metrics -> LQE_T -> telemetry-continuity constraint`
+
+Do not subtract 900 MHz telemetry bitrate from 5 GHz capacity unless a future architecture explicitly multiplexes both traffic classes onto the same transport.
 
 The initial controller changes bitrate only.
 

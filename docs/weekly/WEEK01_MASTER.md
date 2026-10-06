@@ -1,10 +1,10 @@
 # Week 01 ÔÇö Engineering Log
 
-Status: STUDENT A WEEK 1 COMPLETE; OVERALL WEEK 1 PROJECT GATE OPEN. This finalized Student A record preserves existing evidence and historical execution reports. Student B independently reviewed and approved Student A's research and implementation on 2026-10-03; independent review is recorded in [WEEK01_REVIEW.md](WEEK01_REVIEW.md). No reviewer, approval date or source verification is invented.
+Status: WEEK 1 COMPLETE; OVERALL WEEK 1 PROJECT GATE PASS (2026-10-07).
 
 ## Completion status ÔÇö 2026-09-30
 
-**Student A Week 1: COMPLETE. Overall Week 1 project gate: OPEN.** Student A completion is recorded per the student's confirmation and the existing evidence; it does not constitute Student B approval.
+**Student A Week 1: COMPLETE. Overall Week 1 project gate: PASS (2026-10-07).** Student B completed the independent Week 1 review, and Student A completed the reciprocal review of Student B's RF-fundamentals note.
 
 - Technical Note 001: completed as the [student-authored handwritten PDF](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf). No separate Markdown transcription is required.
 - Setup and unit implementation: [startupProject.m](../../startupProject.m) and [tests/unit/test_units.m](../../tests/unit/test_units.m) are complete. The [recorded MATLAB run](WEEK01_UNIT_TEST_RESULTS.txt), 2026-09-30 12:45:13 Europe/Istanbul, reports **8 Passed, 0 Failed, 0 Incomplete** in R2026a Update 5. This documentation edit did not rerun MATLAB.
@@ -30,7 +30,7 @@ Student A submitted [handwritten Technical Note 001](weekly_notes/WEEK01_Student
 | Date / author | Concept explained in own words | Evidence / reviewer feedback | Status |
 |---|---|---|---|
 | 2026-09-29 / Student A | RF fundamentals and synthetic EIRP hand calculation; see Student Understanding Check below | [Handwritten notes](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf); reviewed and approved by Student B (2026-10-03) | REVIEWED |
-| 2026-10-03 / Student B | RF fundamentals (dB, dBm, dBm arithmetic, antenna gain/directivity/efficiency, EIRP) and synthetic EIRP hand calculation; see Student Understanding Check below | [Handwritten notes](weekly_notes/WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf); Student A review pending | NOT REVIEWED |
+| 2026-10-03 / Student B | RF fundamentals (dB, dBm, dBm arithmetic, antenna gain/directivity/efficiency, EIRP) and synthetic EIRP hand calculation; see Student Understanding Check below | [Handwritten notes](weekly_notes/WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf); reviewed and approved by Student A (2026-10-07) | REVIEWED |
 
 ## Theory and Equations
 
@@ -91,12 +91,11 @@ Execution note: the first restricted-environment MATLAB launch failed before tes
 
 ## Results
 
-Student A evidence is consolidated in this canonical log. The reported 2026-09-29 six-test PASS is historical; the updated eight-test suite passed a fresh local MATLAB run on 2026-09-30. The handwritten PDF is present at its canonical path. Student A Week 1 is complete per student confirmation and the linked evidence. Student B independently reviewed and approved Student A's RF theory, hand-calculation notes and MATLAB code/test explanation on 2026-10-03, and Student B's source/registry validation is recorded in `WEEK01_REVIEW.md`. The overall Week 1 project gate remains OPEN because Student A's independent review of Student B's RF-fundamentals note is still pending.
+Student A and Student B Week 1 evidence is consolidated in this canonical log. Student B independently reviewed and approved Student A's RF theory, hand-calculation notes and MATLAB code/test explanation on 2026-10-03. Student A independently reviewed Student B's RF-fundamentals explanations and calculations and approved them on 2026-10-07. All twelve Week 1 exit criteria now pass. SRC-019 remains an explicitly documented secondary/non-canonical data gap and must not be used until independently re-verified; it does not block Week 2 geometry work.
 
 ## Open Questions
 
 - SRC-019 (`00000141.BIN`) remains secondary/non-canonical and was not independently re-verified on Student B's machine. Do not use it in analysis until this gap is resolved.
-- Student A must independently review Student B's RF-fundamentals handwritten note and record reviewer/date/decision in the Student Understanding Check table. This is the remaining blocker for Week 1 exit criterion 9.
 - Applicable university/journal AI-use disclosure requirements remain to be confirmed before publication/submission.
 
 ## Student Understanding Check
@@ -107,12 +106,12 @@ Each author must explain their own technical contribution, including units, sour
 |---|---|---|---|
 | Research: own words before model freeze and formula implementation | [Student_A], [29.09.2026]. Topics researched: decibel (dB), decibel-milliwatt (dBm), antenna gain (dBi), transmitter power, directivity, efficiency, gain (G = ╬À┬ÀD), EIRP. Evidence: handwritten notes [WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf); hand calculation 20 dBm ÔêÆ 2 dB + 6 dBi = 24 dBm EIRP (synthetic, see D-011). | [Student_B], [03.10.2026] | Approved. Conceptual correctness confirmed (dB/dBm/dBi arithmetic, EIRP calculation 20 dBm - 2 dB + 6 dBi = 24 dBm). |
 | Implementation: explain code and tests before merge | [Student_A], 2026-09-30. Student-confirmed summaries (wording adapted from AI-assisted explanation; student reviewed and accepted): (1) **Path setup:** `genpath` would add the two same-named `init_parameters.m` files in `legacy/`, making it undefined which one runs; the explicit, non-recursive folder list prevents this. (2) **Tolerances:** tolerance is chosen from the precision of the reference, not machine precision; exact references get a very small tolerance (`1e-12`), rounded references get a tolerance matching the rounding (`1e-3`). (3) **Reciprocal test:** a circular test can never catch a wrong formula; the reciprocal test can, because it checks a property every correct dB formula must satisfy (`log10(1/r) = ÔêÆlog10(r)`). (4) **Input domain:** negative power is non-physical and MATLAB's `log10` silently returns a complex number instead of an error, so the helpers reject non-positive input explicitly; negative dBm is valid and means power below 1 mW. | [Student_B], [03.10.2026] | Approved. Code and test explanation reviewed (path setup, tolerance choice, reciprocal test, input domain rejection) ÔÇö no corrections needed. |
-| Research: own words before model freeze and formula implementation (Student B) | [Student_B], [03.10.2026]. Topics researched: decibel (dB), decibel-milliwatt (dBm), dBm arithmetic rules, antenna gain (dBi), directivity, efficiency, gain (G = ╬À┬ÀD), EIRP. Evidence: handwritten notes [WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf](weekly_notes/WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf); hand calculations: +6 dB / -3 dB ratio conversion, 3 dB loss on 100 mW (linear and logarithmic), directivity/efficiency-to-gain conversion (G_dBi Ôëê 9.03 dBi), and EIRP 20 dBm - 2 dB + 6 dBi = 24 dBm (synthetic, see D-011). | Pending (Student A) | Pending |
+| Research: own words before model freeze and formula implementation (Student B) | [Student_B], [03.10.2026]. Topics researched: decibel (dB), decibel-milliwatt (dBm), dBm arithmetic rules, antenna gain (dBi), directivity, efficiency, gain (G = ╬À┬ÀD), EIRP. Evidence: handwritten notes [WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf](weekly_notes/WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf); hand calculations: +6 dB / -3 dB ratio conversion, 3 dB loss on 100 mW (linear and logarithmic), directivity/efficiency-to-gain conversion (G_dBi Ôëê 9.03 dBi), and EIRP 20 dBm - 2 dB + 6 dBi = 24 dBm (synthetic, see D-011). | [Student_A], [07.10.2026] | Approved. Student A reviewed the note and found the explanations and calculations sufficient. |
 
 Review clarification (2026-09-30 / Codex): the reciprocal property alone cannot detect a wrong logarithm coefficient, such as `20*log10(r)` for a power ratio. The new independent ratio references check this scale explicitly. This clarification does not constitute Student B approval.
 
 ## Week Gate Status
 
-**OPEN â€” Week 2 blocked pending the existing Week 1 exit gate.**
+**PASS - Week 1 exit gate closed on 2026-10-07. Week 2 may begin.**
 
-Student B's independent `WEEK01_REVIEW.md` is complete. Week 1 remains blocked by exit criterion 9 until Student A independently reviews Student B's RF-fundamentals note and records the reviewer/date/decision. SRC-019 remains an explicitly recorded secondary-data gap but is not required for the canonical Week 1 pair. Environment PASS, document creation and assistant review alone do not pass Week 1.
+All twelve Week 1 exit criteria pass. Student B's independent review is recorded, and Student A independently reviewed Student B's RF-fundamentals explanations and calculations on 2026-10-07. SRC-019 remains an explicitly recorded secondary/non-canonical data gap and must not be used until resolved; it does not compromise Week 2 geometry modelling.
