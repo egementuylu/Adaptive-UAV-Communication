@@ -43,6 +43,7 @@ The ground pan/tilt tracker carries BOTH:
 2. 5 GHz LiteBeam for video/data.
 
 Therefore one mechanical pointing solution affects two links with different antenna patterns and beamwidths.
+The same mechanical tracker pose does not imply identical effective pointing for both RF links. Separate telemetry/video boresight calibration offsets and link-specific antenna patterns may therefore be required. These offsets remain unknown until measured or calibrated.
 
 Research progression:
 
@@ -52,7 +53,7 @@ Research progression:
 
 The intended digital-twin chain is:
 
-`UAV motion -> GPS/estimation -> azimuth/elevation -> tracker dynamics -> pointing error -> antenna gain -> RF/channel model -> link metrics -> Link Quality Estimator -> QoS/policy -> adaptive video`
+`UAV motion -> measured/estimated position state -> position age -> optional prediction -> azimuth/elevation -> tracker dynamics -> link-specific pointing error -> antenna gain -> RF/channel model -> raw/decoded link metrics -> LQE -> capacity estimate -> QoS/QoM policy -> adaptive video`
 
 ## Link-quality philosophy
 
@@ -69,11 +70,16 @@ Do not optimize RSSI alone. Candidate metrics include, when actually available:
 - telemetry update continuity
 - pointing error
 
+Raw device fields and decoded physical values must remain distinguishable. Cumulative counters are not instantaneous quality indicators; interval differences or rates are used when appropriate.
+
+The baseline LQE is evaluated not only for accuracy, but also for reactivity, stability and computational/measurement efficiency.
 Unavailable metrics must not be invented.
 
 ## Video adaptation
 
 The previous TÜBİTAK work provides a MATLAB/Simulink starting point around video reading, bitrate/compression simulation and quality metrics.
+
+The first adaptive baseline controls bitrate only. Additional encoder parameters are introduced one at a time only if their independent contribution can be evaluated.
 
 The graduation project extends it toward a link-aware model. Candidate control variables include:
 
@@ -82,6 +88,12 @@ The graduation project extends it toward a link-aware model. Candidate control v
 - GOP / I-frame period
 - FPS
 - resolution
+
+The intended control hierarchy is:
+
+`LQE -> capacity estimate -> telemetry/control reservation + safety margin -> video budget -> encoder action`
+
+Telemetry/control continuity is treated as a harder requirement than maximizing video bitrate.
 
 Compatibility with the competition delivery format is a hard constraint, not merely a quality metric.
 

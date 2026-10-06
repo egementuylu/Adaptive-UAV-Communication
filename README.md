@@ -43,8 +43,11 @@ Read, in order:
 1. [PROJECT_RULES.md](PROJECT_RULES.md)
 2. [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md)
 3. [docs/architecture/PROJECT_CONTEXT.md](docs/architecture/PROJECT_CONTEXT.md)
-4. [docs/weekly/WEEK01_PLAN.md](docs/weekly/WEEK01_PLAN.md)
-5. [Contribution and review workflow](CONTRIBUTING.md).
+4. [docs/architecture/SYSTEM_ARCHITECTURE.md](docs/architecture/SYSTEM_ARCHITECTURE.md)
+5. [docs/weekly/ROADMAP_14_WEEKS.md](docs/weekly/ROADMAP_14_WEEKS.md)
+6. [docs/weekly/WEEK01_PLAN.md](docs/weekly/WEEK01_PLAN.md)
+7. [Contribution and review workflow](CONTRIBUTING.md).
+8. [Research reference database](research/README.md).
 
 Each student chooses their research, learning and implementation tools. No specific AI tool is required. All committed technical work must be understood, reviewable, reproducible, source-traceable and defensible by its author. Shared responsibilities remain Student A ~50% / Student B ~50%.
 
@@ -56,7 +59,8 @@ Each student chooses their research, learning and implementation tools. No speci
 | [WEEK01_RESEARCH.md](docs/weekly/WEEK01_RESEARCH.md) | Questions, source checks, hand calculations and understanding checkpoint |
 | [WEEK01_IMPLEMENTATION.md](docs/weekly/WEEK01_IMPLEMENTATION.md) | Coding-learning tasks, I/O, approved formulas and tests |
 | [WEEK01_MASTER.md](docs/weekly/WEEK01_MASTER.md) | Weekly engineering log linking learning, calculations, sources, code and evidence |
-| [WEEK01_REVIEW_TEMPLATE.md](docs/weekly/WEEK01_REVIEW_TEMPLATE.md) | Template for Student B's future independent `WEEK01_REVIEW.md` |
+| [WEEK01_REVIEW.md](docs/weekly/WEEK01_REVIEW.md) | Recorded independent Week 1 review and remaining gate issues |
+| [WEEK01_REVIEW_TEMPLATE.md](docs/weekly/WEEK01_REVIEW_TEMPLATE.md) | Reusable review template retained for traceability |
 
 Use the same neutral naming for later weeks. Research and implementation sheets contain tasks; students record their own work and actual results in the master log and linked artifacts. Explain theory in your own words before model freeze and explain code before merge. An assistant cannot approve either checkpoint or the week gate.
 
