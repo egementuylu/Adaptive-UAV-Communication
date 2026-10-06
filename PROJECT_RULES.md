@@ -13,7 +13,11 @@
 11. Week gates are mandatory: do not implement future-week modules early.
 12. Each student may choose their own research, learning and implementation tools. No specific AI tool is required. All committed technical work must be understood, reviewable, reproducible, source-traceable and defensible by its author; code must be reviewed and tested.
 13. Shared engineering records describe the work performed, equations, sources, assumptions, decisions and actual validation evidence. Do not claim AI-free work. Follow applicable university and journal AI-use disclosure rules.
-14. Before a researched model is frozen, its student author must explain it in their own words and record a human review. Before code is merged, its author must explain the code and validation. Tool output alone is neither evidence nor approval; Student B's independent Week 1 review remains required.
+14. Before a researched model is frozen, its student author must explain it in their own words and record a human review. Before code is merged, its author must explain the code and validation. Tool output alone is neither evidence nor approval; Week 1 independent review evidence is recorded in `docs/weekly/WEEK01_REVIEW.md`; the Week 1 gate is controlled by the remaining plan exit criteria.
+15. Raw radio fields, decoded physical values and derived metrics must remain distinguishable. Record the decoding/conversion method and source when applicable.
+16. Cumulative telemetry counters must not be interpreted as instantaneous error rates. Use reset-aware differences and explicit time intervals when rate features are required.
+17. External repositories are references, not vendored project dependencies by default. Record repository URL, reviewed commit SHA, license, useful concept and limitations instead of copying large upstream repositories into this repository.
+18. External datasets and high-fidelity tools are benchmark/reference evidence unless explicitly calibrated to project hardware. Do not present AERPAW, Sionna, CST or third-party measurements as measurements of this UAV system.
 
 ## Weekly engineering records
 

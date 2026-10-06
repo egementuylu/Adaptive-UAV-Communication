@@ -43,5 +43,81 @@ MATLAB + Simulink are primary. Fusion 360 is secondary.
 ## D-011 — EIRP remains hand-calculation only in Week 1
 2026-09-28 — EIRP (`Ptx_dBm − Lfeed_dB + Gant_dBi`) remains hand-calculation only in Week 1 (20 dBm − 2 dB + 6 dBi = 24 dBm, synthetic). No EIRP, antenna-gain, or link-budget code will be implemented until the RF link-budget module is formally opened. `test_units.m` is limited to ratio↔dB, mW↔dBm, and input-domain checks. Decision owner: Technical Architect.
 
+## D-012 — Cross-layer research focus
+2026-10-06 — The project will evaluate a measured-data-calibrated, multi-link UAV communication digital twin that couples a common antenna tracker, telemetry link-quality estimation and adaptive video control under fixed RF-channel constraints.
+
+The primary research value is the interaction between the 900 MHz telemetry link, 5 GHz video link, common tracker, link-quality estimation and adaptive video policy. The project does not depend on claiming a novel antenna tracker, a novel Kalman filter or a novel DRL algorithm.
+
+## D-013 — Position age is a first-class tracker metric
+Tracker input freshness will be represented explicitly as:
+
+`position_age = t_now - t_position`
+
+Nominal GNSS rate, configured MAVLink stream rate and actual age of the most recently usable position are treated as different quantities.
+
+Position age may later be related to LOS angular rate, prediction uncertainty and pointing error. No fixed numerical relationship is frozen yet.
+
+## D-014 — Prediction benchmark
+Week 9 prediction evaluation will compare:
+
+`No Prediction -> Constant-Velocity Prediction -> Kalman Prediction`
+
+Constant-velocity prediction is the engineering baseline before a Kalman estimator is justified.
+
+Week 2 remains a pure geometry module:
+
+`position_GS + position_UAV -> azimuth + elevation`
+
+Prediction must wrap around the geometry module later rather than being implemented inside Week 2 geometry code.
+
+## D-015 — Link-specific pointing and antenna models
+The common tracker provides one mechanical pan/tilt orientation, but the 900 MHz Yagi and 5 GHz LiteBeam are not assumed to have perfectly identical electrical/mechanical boresights.
+
+Future antenna modelling therefore supports link-specific calibration offsets and patterns:
+
+- 900 MHz azimuth/elevation boresight offsets
+- 5 GHz azimuth/elevation boresight offsets
+- link-specific gain versus pointing error
+- 3D antenna-pattern and orientation effects where supported by evidence
+
+No calibration-offset numerical values are assumed until measured or otherwise justified.
+
+## D-016 — LQE methodology
+The first Link Quality Estimator will be transparent and multi-metric rather than ML-first.
+
+The intended processing chain is:
+
+`raw metrics -> validation/decoding -> time filtering -> normalization -> composite LQE -> hysteresis -> state`
+
+Evaluation will consider accuracy, reactivity, stability and efficiency.
+
+Raw radio fields and decoded physical values must remain distinguishable. Cumulative counters such as `rxerrors` and `fixed` must not be treated directly as instantaneous rates.
+
+## D-017 — Adaptive-video baseline
+The first adaptive-video controller changes bitrate only.
+
+The conceptual chain is:
+
+`LQE -> capacity estimate -> video budget -> encoder bitrate action`
+
+Telemetry/control continuity has higher priority than video quality. Video receives capacity only after required telemetry/control capacity, overhead and safety margin are accounted for.
+
+The first policy should support fast bitrate decrease under degradation and slower recovery after link improvement.
+
+GOP, FPS, resolution and other encoder controls remain later extensions and must be justified independently.
+
+## D-018 — Multi-fidelity digital-twin strategy
+MATLAB/Simulink remains the primary scientific environment.
+
+Model fidelity progresses approximately as:
+
+- L0: analytical baseline / scalar gains / FSPL
+- L1: measurement-calibrated propagation model
+- L2: 3D antenna pattern, orientation and pointing effects
+- L3: optional high-fidelity reference model using CST, Sionna or equivalent tools
+
+L3 tools are reference/validation tools and do not replace the primary MATLAB digital twin.
+
+LabVIEW is not a core project dependency.
 ## Change control
 Major architecture changes require a written change proposal and approval before merge.

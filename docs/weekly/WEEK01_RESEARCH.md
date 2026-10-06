@@ -1,8 +1,8 @@
-# Week 01 — Learning and Research Task Sheet
+# Week 01 ÔÇö Learning and Research Task Sheet
 
 Status: STUDENT A COMPLETE; STUDENT B INDEPENDENT REVIEW COMPLETE (SEE WEEK01_REVIEW.MD); OVERALL GATE OPEN. The questions and exercises below are retained as the original learning specification, not outstanding Student A tasks. Use any chosen research/learning tools. Preserve the responsibilities in [WEEK01_PLAN.md](WEEK01_PLAN.md).
 
-## Completion status — 2026-09-30
+## Completion status ÔÇö 2026-09-30
 
 **Student A Week 1: COMPLETE. Overall Week 1 project gate: OPEN.** Student A completion is recorded per the student's confirmation and the existing evidence; it does not constitute Student B approval.
 
@@ -11,7 +11,7 @@ Status: STUDENT A COMPLETE; STUDENT B INDEPENDENT REVIEW COMPLETE (SEE WEEK01_RE
 - [D-011](../../PROJECT_DECISIONS.md): scope decision recorded; EIRP/dBi remain conceptual and hand-calculation only. W/mW conversion remains theory/hand-calculation only; no additional Week 1 code is required.
 - [Environment audit](ENVIRONMENT_AUDIT.md) and [raw audit](MATLAB_ENVIRONMENT_AUDIT_RAW.txt): existing environment PASS. The historical audit is R2024b; the later unit-test run is R2026a. The audit's remaining Student A task list is historical and superseded by this completion record.
 
-Student B Week 1 completion — independent review recorded in [WEEK01_REVIEW.md](WEEK01_REVIEW.md):
+Student B Week 1 completion ÔÇö independent review recorded in [WEEK01_REVIEW.md](WEEK01_REVIEW.md):
 
 - Test execution: independently re-ran `startupProject` and `tests/unit/test_units.m` (8/8 PASS) on a separate machine; see [WEEK01_UNIT_TEST_RESULTS_STUDENT_B.txt](WEEK01_UNIT_TEST_RESULTS_STUDENT_B.txt).
 - Registries: independently cross-checked `SOURCE_REGISTRY.csv` and `PARAMETER_REGISTRY.csv`; resolved the RFD868x TX-power-setting-to-dBm mapping (P-007/P-008) using firsthand configuration evidence and the datasheet; one open gap remains (SRC-019).
@@ -64,8 +64,8 @@ Show intermediate steps, units, sign conventions, assumptions and an independent
 ## Student checkpoint before model freeze
 
 - [x] Student A completed Technical Note 001 as the [handwritten PDF](weekly_notes/WEEK01_Student_A_RF_Fundamentals_Handwritten.pdf), linked in [WEEK01_MASTER.md](WEEK01_MASTER.md); no Markdown transcription is required.
-- [x] Student A learning contribution is complete; the dated note and explanation evidence are indexed in MASTER. Student B must independently assess the explanations and source checks; no review approval is inferred.
-- [ ] A human reviewer records name, date, source checks, explanation evidence, corrections and decision in MASTER. Student B's required independent review remains separate and mandatory.
-- [x] Resolve blocking research errors before approving the affected formulas for implementation or freezing the model. No approval is implied by this sheet.
+- [x] Student A learning contribution is complete; the dated note and explanation evidence are indexed in MASTER.
+- [x] Student B independently reviewed Student A's RF-fundamentals work on 2026-10-03; reviewer/date/decision are recorded in `WEEK01_MASTER.md` and the independent review is recorded in `WEEK01_REVIEW.md`.
+- [x] Resolve blocking research errors before approving the affected formulas for implementation or freezing the model. No approval is implied for future-week models.
 
-Student A research status: **COMPLETE**. Independent human review approval: **PENDING (Student B)**; reviewer/date/findings remain unrecorded. Passing this checkpoint does not authorize future-week models or pass the Week 1 gate.
+Student A research status: **COMPLETE**. Independent human review approval for Student A's research: **APPROVED by Student B on 2026-10-03**. The overall Week 1 gate remains open until Student A independently reviews Student B's RF-fundamentals note. Passing this checkpoint does not authorize future-week models.

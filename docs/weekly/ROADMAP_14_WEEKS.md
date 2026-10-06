@@ -5,18 +5,18 @@ Responsibility target: Student A ~50%, Student B ~50%.
 | Week | Primary objective | Core deliverable |
 |---|---|---|
 | 1 | Repository, source/provenance discipline, environment audit, dB fundamentals | Reproducible project foundation |
-| 2 | 3D UAV-GCS geometry, NED/ENU, azimuth/elevation | Geometry library + tests |
-| 3 | RFD868x measured baseline analysis | Clean-vs-competition analysis |
-| 4 | RF link-budget engine | 868/900 MHz and 5 GHz analytical baselines |
-| 5 | Air-to-ground channel models | FSPL/log-distance/shadowing/two-ray/fading library |
-| 6 | Channel calibration with measured data | Fitted model + validation metrics |
-| 7 | Antenna patterns and joint Yagi/LiteBeam pointing | Gain-vs-pointing-error model |
+| 2 | Pure 3D UAV-GCS geometry, NED/ENU, azimuth/elevation | Geometry library + unit tests |
+| 3 | RFD868x measured baseline + common time-series schema | Clean-vs-competition baseline + normalized dataset structure |
+| 4 | RF link-budget engine + uncertainty bookkeeping | 868/900 MHz and 5 GHz analytical baselines |
+| 5 | Air-to-ground channel-model selection | FSPL -> CI/log-distance + shadowing baseline; optional higher-complexity candidates |
+| 6 | Calibration versus held-out validation | Fitted model + RMSE/MAE validation package |
+| 7 | 3D antenna patterns, orientation, boresight offsets and common pointing | Link-specific gain-vs-pointing-error models |
 | 8 | Tracker dynamics and control | Ideal/delayed/backlash tracker model |
-| 9 | GPS noise, Kalman/prediction | Predictive-tracking benchmark |
-| 10 | Telemetry continuity and LQE | Multi-metric state estimator |
-| 11 | Competition video/network baseline model | Fixed 3 Mbps baseline and transport model |
-| 12 | Adaptive video and rate-distortion/QoE | Fixed-vs-adaptive comparison |
-| 13 | Monte Carlo, sensitivity and joint optimization | Robustness + telemetry/video trade-off |
-| 14 | Integrated digital twin and validation package | Reproducible final simulation system |
+| 9 | Position age, GPS uncertainty and prediction | No-prediction vs constant-velocity vs Kalman benchmark |
+| 10 | Telemetry continuity and multi-metric LQE | Filtering + normalization + composite LQE + hysteresis evaluation |
+| 11 | Competition video/network baseline + capacity estimator | Fixed 3 Mbps baseline + link-capacity/video-budget model |
+| 12 | Bitrate-first adaptive video and QoE | Fixed-vs-adaptive comparison; optional flight-state predictors |
+| 13 | Monte Carlo, uncertainty, sensitivity and interaction analysis | Robustness + telemetry/tracker/video interaction study |
+| 14 | Multi-fidelity integrated digital twin | Reproducible calibrated and validated final simulation system |
 
 Week gates are mandatory under `PROJECT_RULES.md`: do not implement future-week modules before the current week gate passes. In Week 1, only the foundation work in `WEEK01_PLAN.md` is approved.
