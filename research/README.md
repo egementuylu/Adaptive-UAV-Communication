@@ -12,9 +12,9 @@ External datasets are benchmark/reference datasets unless explicitly calibrated 
 
 ## Registries
 
-- `LITERATURE_REGISTRY.csv` â€” peer-reviewed papers and technical literature.
-- `REPOSITORY_REGISTRY.csv` â€” external open-source implementations.
-- `DATASET_REGISTRY.csv` â€” external UAV/RF/network datasets.
+- `LITERATURE_REGISTRY.csv` — peer-reviewed papers and technical literature.
+- `REPOSITORY_REGISTRY.csv` — external open-source implementations.
+- `DATASET_REGISTRY.csv` — external UAV/RF/network datasets.
 
 ## Review discipline
 

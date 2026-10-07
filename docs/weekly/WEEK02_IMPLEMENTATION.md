@@ -1,4 +1,4 @@
-# Week 02 â€” Geometry Implementation Task Sheet
+# Week 02 — Geometry Implementation Task Sheet
 
 Status: BLOCKED UNTIL THE WEEK 2 RESEARCH/HUMAN-REVIEW CHECKPOINT IS RECORDED.
 

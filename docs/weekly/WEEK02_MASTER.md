@@ -1,17 +1,17 @@
-# Week 02 â€” Engineering Log
+# Week 02 — Engineering Log
 
-Status: ACTIVE â€” RESEARCH / HAND-CALCULATION PHASE.
+Status: ACTIVE — RESEARCH / HAND-CALCULATION PHASE.
 
 ## Week objective
 
-Implement only the pure 3D UAV-GCS geometry approved in `WEEK02_PLAN.md`.
+Research and hand-calculate only the pure 3D UAV-GCS geometry approved in `WEEK02_PLAN.md`. MATLAB implementation remains blocked until the research/human-review checkpoint is recorded.
 
 ## Research and understanding evidence
 
 | Contribution | Author / evidence | Human reviewer / date | Decision / corrections |
 |---|---|---|---|
-| ENU/NED + azimuth/elevation/range derivation | Student A â€” pending | Student B â€” pending | Pending |
-| WGS84 geodetic/ECEF + ECEF-delta/ENU derivation | Student B â€” pending | Student A â€” pending | Pending |
+| ENU/NED + azimuth/elevation/range derivation | Student A — pending | Student B — pending | Pending |
+| WGS84 geodetic/ECEF + ECEF-delta/ENU derivation | Student B — pending | Student A — pending | Pending |
 
 ## Frozen conventions
 
@@ -68,10 +68,11 @@ When implementation begins, record:
 - Exact altitude semantics of future MAVLink position fields remain `TO_BE_VERIFIED`.
 - Decide the authoritative WGS84/geodesy source used for constants and equations.
 - Decide whether longitude input is accepted only in `[-180,180]` or normalized/documented more broadly.
+- Before Week 3, follow up the provenance of RFD868x settings 10/30 versus 10/30 dBm (P-007/P-008); retain the current PARAMETER_REGISTRY.csv entries at this stage.
 - Any additional uncertainty must remain explicit rather than guessed.
 
 ## Week gate status
 
-**OPEN â€” Week 3 blocked.**
+**OPEN — Week 3 blocked.**
 
 Week 2 passes only after every criterion in `WEEK02_PLAN.md` is checked with evidence and `WEEK02_REVIEW.md` is completed.

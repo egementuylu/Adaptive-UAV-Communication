@@ -1,4 +1,4 @@
-# Week 02 â€” Pure 3D UAV-GCS Geometry
+# Week 02 — Pure 3D UAV-GCS Geometry
 
 Status: ACTIVE AFTER WEEK 1 PASS. Week 2 is limited to coordinate geometry and deterministic line-of-sight angles.
 
@@ -31,7 +31,7 @@ Project API convention to research, verify and freeze before implementation:
 
 The exact altitude semantics of future MAVLink data remain `TO_BE_VERIFIED`. Week 2 synthetic tests use explicitly defined positions in a consistent datum.
 
-## Student A â€” Geometry / integration (~50%)
+## Student A — Geometry / integration (~50%)
 
 - Research and derive ENU/NED conventions.
 - Research and derive azimuth/elevation from ENU.
@@ -41,7 +41,7 @@ The exact altitude semantics of future MAVLink data remain `TO_BE_VERIFIED`. Wee
 - Review Student B's WGS84/ECEF work.
 - Participate in integration wrapper and integration tests.
 
-## Student B â€” Geodesy / validation (~50%)
+## Student B — Geodesy / validation (~50%)
 
 - Research WGS84 ellipsoid definitions from authoritative sources.
 - Derive geodetic-to-ECEF equations with units and domains.

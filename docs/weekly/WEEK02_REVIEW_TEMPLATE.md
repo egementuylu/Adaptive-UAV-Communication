@@ -5,7 +5,7 @@ Independent Week 2 review. Complete only from actual evidence.
 ## Gate result
 
 - [ ] PASS
-- [ ] FAIL â€” Week 3 blocked
+- [ ] FAIL — Week 3 blocked
 
 ## Deliverables
 

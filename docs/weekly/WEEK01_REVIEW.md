@@ -26,7 +26,7 @@ Independent Week 1 review by Student B. Student A Week 1 is complete per student
 ## Learning and implementation evidence
 
 - Master log and linked technical note: `WEEK01_MASTER.md` indexes both Technical Note 001 (Student A) and Student B's own handwritten RF-fundamentals note (`weekly_notes/WEEK01_Student_B_RF_Fundamentals_Handwritten.pdf`).
-- Research checkpoint: author, own-words explanation, sources, reviewer, date and decision: recorded in `WEEK01_MASTER.md`'s "Student Understanding Check" table. Student A's research row — reviewed and approved by Student B (conceptual correctness) on 2026-10-03. Student B's own research row recorded; Student A's review is pending.
+- Research checkpoint: author, own-words explanation, sources, reviewer, date and decision: recorded in `WEEK01_MASTER.md`'s "Student Understanding Check" table. Student A's research row — reviewed and approved by Student B (conceptual correctness) on 2026-10-03. Student B's own research row — reviewed and approved by Student A on 2026-10-07.
 - Code checkpoint: author explanation, I/O, units, test results, reviewer, date and decision before merge: recorded in the same table — Student A's implementation row reviewed and approved by Student B on 2026-10-03.
 - Test command, MATLAB version and actual output reference: `startupProject; results = runtests('tests/unit/test_units.m'); assertSuccess(results)`. MATLAB R2024b Update 10 (Student B) and R2026a Update 5 (Student A / Codex); both report 8 Passed, 0 Failed, 0 Incomplete. See `WEEK01_UNIT_TEST_RESULTS_STUDENT_B.txt` and `WEEK01_UNIT_TEST_RESULTS.txt`.
 - All twelve `WEEK01_PLAN.md` exit criteria checked with evidence:
