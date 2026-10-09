@@ -1,6 +1,7 @@
 # Week 02 — Geometry Implementation Task Sheet
 
-Status: BLOCKED UNTIL THE WEEK 2 RESEARCH/HUMAN-REVIEW CHECKPOINT IS RECORDED.
+Status: ACTIVE — IMPLEMENTATION IN PROGRESS.
+Human review is required before the Week 2 exit gate closes.
 
 ## Implementation principle
 
