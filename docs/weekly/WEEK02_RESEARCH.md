@@ -1,4 +1,4 @@
-# Week 02 â€” Geometry Research and Hand-Calculation Tasks
+# Week 02 — Geometry Research and Hand-Calculation Tasks
 
 Status: ACTIVE. Research and hand checks precede MATLAB implementation.
 
