@@ -28,7 +28,7 @@ The raw `.BIN` files are intentionally excluded from Git. Their identity is veri
 
 Important:
 
-The value `10` is a modem/device setting. It must NOT be reported as `10 dBm` unless the exact RFD868x firmware/manual mapping is independently verified.
+Student B confirmed that the team-recorded RFD868x TX power setting of `10` corresponded to `10 dBm`, based on firsthand RFD Tools configuration experience and a cross-check against the RFDesign X-Series datasheet output-power range (SRC-006, p. 30). This value was not independently extracted from the raw `.BIN` log; see P-007.
 
 ### Intended use
 
@@ -64,7 +64,7 @@ This dataset is the canonical relatively clean RF reference used for:
 
 Important:
 
-The value `30` is a modem/device setting. It must NOT be reported as `30 dBm` unless the exact RFD868x firmware/manual mapping is independently verified.
+Student B confirmed that the team-recorded RFD868x TX power setting of `30` corresponded to `30 dBm`, based on firsthand RFD Tools configuration experience and a cross-check against the RFDesign X-Series datasheet output-power range (SRC-006, p. 30). This value was not independently extracted from the raw `.BIN` log; see P-008.
 
 ### Intended use
 
