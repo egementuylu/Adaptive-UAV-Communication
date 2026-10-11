@@ -1,8 +1,8 @@
 function tests = test_geometry
 %TEST_GEOMETRY Week 2 unit tests for pure 3D UAV-GCS geometry.
-%   Scope (WEEK02_PLAN.md): ENU/NED convention and ENU -> azimuth /
-%   elevation / range. No RF, antenna, tracker, prediction, Kalman, LQE or
-%   video logic.
+%   Scope (WEEK02_PLAN.md): WGS84 geodetic -> ECEF -> local ENU/NED ->
+%   azimuth / elevation / range. No RF, antenna, tracker, prediction,
+%   Kalman, LQE or video logic.
 %
 %   Run from the repository root:
 %       startupProject
@@ -18,8 +18,8 @@ function tests = test_geometry
 %   Sections
 %     - ENU -> NED                         (Student A, enuToNed.m)
 %     - ENU -> azimuth/elevation/range     (Student A, enuToAzEl.m)
-%     - input validation                   (Student A functions)
-%     - WGS84 / ECEF / ENU                 (Student B - to be added)
+%     - input validation                   (Student A/B functions)
+%     - WGS84 / ECEF / ENU                 (Student B, wgs84GeodeticToEcef.m ecefDeltaToEnu.m)
 %     - end-to-end geodetic -> az/el       (joint - to be added)
 
     tests = functiontests(localfunctions);
@@ -135,6 +135,35 @@ function test_enuToAzEl_azimuthWrapStaysBelow360(testCase)
     verifyEqual(testCase, az, 0, 'AbsTol', 1e-12);
 end
 
+%% ========================= WGS84 / ECEF / ENU =========================
+% Tolerance policy: AbsTol = 0.01 for both functions below, matching the 2-decimal
+%   precision the hand calculations were rounded to. This absorbs that
+%   rounding without masking a real formula error: these coordinates are
+%   on the order of 1e3-1e6 m, so a wrong sign or a missing e^2/rotation
+%   term would produce an error many orders of magnitude larger than 0.01.
+% Reference point: synthetic GCS at lat=30 deg, lon=60 deg, h=0 m.
+
+function test_wgs84GeodeticToEcef_referencePoint(testCase)
+% Hand calculation (lat=30, lon=60, h=0):
+%   N(30) = a / sqrt(1 - e^2*sin^2(30))
+%   X = N*cos(30)*cos(60), Y = N*cos(30)*sin(60), Z = N*(1-e^2)*sin(30)
+%   Expected: X ~= 2764128.32, Y ~= 4787610.69, Z ~= 3170373.74
+    [x, y, z] = wgs84GeodeticToEcef(30, 60, 0);
+    verifyEqual(testCase, x, 2764128.32, 'AbsTol', 0.01);
+    verifyEqual(testCase, y, 4787610.69, 'AbsTol', 0.01);
+    verifyEqual(testCase, z, 3170373.74, 'AbsTol', 0.01);
+end
+
+function test_ecefDeltaToEnu_referenceOrientation(testCase)
+% Hand calculation: GCS at (lat0=30, lon0=60), relative ECEF vector
+% (dX,dY,dZ) = (400, 250, 120) m (synthetic UAV offset).
+%   Expected: East ~= -221.41, North ~= -104.33, Up ~= 420.71
+    [east, north, up] = ecefDeltaToEnu(400, 250, 120, 30, 60);
+    verifyEqual(testCase, east,  -221.41, 'AbsTol', 0.01);
+    verifyEqual(testCase, north, -104.33, 'AbsTol', 0.01);
+    verifyEqual(testCase, up,     420.71, 'AbsTol', 0.01);
+end
+
 %% ========================== INPUT VALIDATION ==========================
 
 function test_studentAFunctions_rejectInvalidInput(testCase)
@@ -152,6 +181,15 @@ function test_studentAFunctions_rejectInvalidInput(testCase)
         verifyError(testCase, @() f([1 2], 0, 0),     'MATLAB:validation:IncompatibleSize');
         verifyError(testCase, @() f([], 0, 0),        'MATLAB:validation:IncompatibleSize');
     end
+end
+
+% Check rejection of out-of-range latitude/longitude and a NaN latitude.
+function test_studentBFunctions_rejectInvalidInput(testCase)
+    verifyError(testCase, @() wgs84GeodeticToEcef(95, 0, 0),  'MATLAB:validators:mustBeInRange');
+    verifyError(testCase, @() wgs84GeodeticToEcef(0, 200, 0), 'MATLAB:validators:mustBeInRange');
+    verifyError(testCase, @() ecefDeltaToEnu(0, 0, 0, 95, 0),  'MATLAB:validators:mustBeInRange');
+    verifyError(testCase, @() ecefDeltaToEnu(0, 0, 0, 0, 200), 'MATLAB:validators:mustBeInRange');
+    verifyError(testCase, @() wgs84GeodeticToEcef(NaN, 0, 0), 'MATLAB:validators:mustBeFinite');
 end
 
 %% ===================== LOCAL HELPERS (not tests) ======================
