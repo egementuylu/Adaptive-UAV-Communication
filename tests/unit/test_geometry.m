@@ -20,7 +20,7 @@ function tests = test_geometry
 %     - ENU -> azimuth/elevation/range     (Student A, enuToAzEl.m)
 %     - input validation                   (Student A/B functions)
 %     - WGS84 / ECEF / ENU                 (Student B, wgs84GeodeticToEcef.m ecefDeltaToEnu.m)
-%     - end-to-end geodetic -> az/el       (joint - to be added)
+%     - end-to-end geodetic -> az/el       (joint, geodeticToAzEl.m)
 
     tests = functiontests(localfunctions);
 end
@@ -136,7 +136,8 @@ function test_enuToAzEl_azimuthWrapStaysBelow360(testCase)
 end
 
 %% ========================= WGS84 / ECEF / ENU =========================
-% Tolerance policy: AbsTol = 0.01 for both functions below, matching the 2-decimal
+% Tolerance policy (rounded references): AbsTol = 0.01 for the two
+%   lat=30/lon=60 reference tests below, matching the 2-decimal
 %   precision the hand calculations were rounded to. This absorbs that
 %   rounding without masking a real formula error: these coordinates are
 %   on the order of 1e3-1e6 m, so a wrong sign or a missing e^2/rotation
@@ -162,6 +163,181 @@ function test_ecefDeltaToEnu_referenceOrientation(testCase)
     verifyEqual(testCase, east,  -221.41, 'AbsTol', 0.01);
     verifyEqual(testCase, north, -104.33, 'AbsTol', 0.01);
     verifyEqual(testCase, up,     420.71, 'AbsTol', 0.01);
+end
+
+% ---------------- Independent WGS84 / ECEF sanity points ----------------
+% Expected values follow from geometric facts that do not need the general
+% formula: on the equator sin(lat) = 0, so N(0) = a exactly; at the pole
+% the ellipsoid surface is at the semi-minor axis b = a(1 - f) (definition
+% of flattening f = (a - b)/a), a different expression from the
+% implementation's N(90)*(1 - e^2).
+%
+% Tolerance policy (exact references): ecefTol = 1e-6 m (1 micrometre).
+%   Coordinates are ~6.4e6 m; one double ULP there is ~9.3e-10 m, and
+%   deg2rad(90) makes cos() ~6e-17 instead of 0, giving X ~3.9e-10 m.
+%   1e-6 m is ~1000x above that rounding, yet a formula error (wrong a,
+%   missing (1-e^2) term -> ~42.8 km at the pole, height not added
+%   -> 100 m) is 8+ orders of magnitude larger.
+% Constants a and 1/f are the WGS84 defining parameters (SRC-022).
+
+function test_wgs84GeodeticToEcef_equatorPrimeMeridian(testCase)
+% lat=0, lon=0, h=0: point where the equator meets the prime meridian,
+% on the +X axis at distance a from the centre -> (a, 0, 0).
+    a_m = 6378137.0;
+    ecefTol = 1e-6;
+    [x, y, z] = wgs84GeodeticToEcef(0, 0, 0);
+    verifyEqual(testCase, x, a_m, 'AbsTol', ecefTol);
+    verifyEqual(testCase, y, 0,   'AbsTol', ecefTol);
+    verifyEqual(testCase, z, 0,   'AbsTol', ecefTol);
+end
+
+function test_wgs84GeodeticToEcef_equator90East(testCase)
+% lat=0, lon=90, h=0: equator at 90 deg E lies on the +Y axis -> (0, a, 0).
+    a_m = 6378137.0;
+    ecefTol = 1e-6;
+    [x, y, z] = wgs84GeodeticToEcef(0, 90, 0);
+    verifyEqual(testCase, x, 0,   'AbsTol', ecefTol);
+    verifyEqual(testCase, y, a_m, 'AbsTol', ecefTol);
+    verifyEqual(testCase, z, 0,   'AbsTol', ecefTol);
+end
+
+function test_wgs84GeodeticToEcef_northPole(testCase)
+% lat=90, lon=0, h=0: North Pole on the +Z axis at the semi-minor axis.
+%   b = a(1 - f) ~= 6356752.314245 m
+% The printed literal is also checked so the test constant itself is
+% traceable (literal differs from a(1-f) by ~1.8e-7 m).
+    a_m = 6378137.0;
+    f   = 1 / 298.257223563;
+    b_m = a_m * (1 - f);
+    ecefTol = 1e-6;
+    verifyEqual(testCase, b_m, 6356752.314245, 'AbsTol', ecefTol);
+
+    [x, y, z] = wgs84GeodeticToEcef(90, 0, 0);
+    verifyEqual(testCase, x, 0,   'AbsTol', ecefTol);
+    verifyEqual(testCase, y, 0,   'AbsTol', ecefTol);
+    verifyEqual(testCase, z, b_m, 'AbsTol', ecefTol);
+end
+
+function test_wgs84GeodeticToEcef_ellipsoidalHeight(testCase)
+% lat=0, lon=0, h=100: 100 m above the ellipsoid along the local normal,
+% which on the equator/prime meridian is the +X axis -> (a + 100, 0, 0)
+% = (6378237, 0, 0).
+    ecefTol = 1e-6;
+    [x, y, z] = wgs84GeodeticToEcef(0, 0, 100);
+    verifyEqual(testCase, x, 6378237, 'AbsTol', ecefTol);
+    verifyEqual(testCase, y, 0,       'AbsTol', ecefTol);
+    verifyEqual(testCase, z, 0,       'AbsTol', ecefTol);
+end
+
+% -------------- Independent ECEF delta -> ENU axis orientation ----------
+% GCS at lat0 = 0, lon0 = 0 (equator / prime meridian). There:
+%   local East  points along ECEF +Y  -> E = dY
+%   local North points along ECEF +Z  -> N = dZ
+%   local Up    points along ECEF +X  -> U = dX
+% (read directly from the geometry of the globe, not from the matrix).
+% enuTol = 1e-12 m: sin(0) = 0 and cos(0) = 1 are exact, so the result is
+% exact up to signed zeros; 1e-12 m only guards rounding at 100 m scale.
+
+function test_ecefDeltaToEnu_axisOrientationAtOrigin(testCase)
+    enuTol = 1e-12;
+    %        dX   dY   dZ    E    N    U
+    cases = [  0, 100,   0, 100,   0,   0;    % +Y  -> East
+               0,   0, 100,   0, 100,   0;    % +Z  -> North
+             100,   0,   0,   0,   0, 100];   % +X  -> Up
+    for k = 1:size(cases, 1)
+        c = cases(k, :);
+        [e, n, u] = ecefDeltaToEnu(c(1), c(2), c(3), 0, 0);
+        label = sprintf('deltaECEF [%g, %g, %g]', c(1), c(2), c(3));
+        verifyEqual(testCase, [e, n, u], c(4:6), 'AbsTol', enuTol, label);
+    end
+end
+
+%% ==================== END-TO-END GEODETIC -> AZ/EL ====================
+% geodeticToAzEl composes wgs84GeodeticToEcef -> (UAV - GCS) ->
+% ecefDeltaToEnu -> enuToAzEl. Expected values below come from global
+% geometry that can be checked by hand, NOT from calling the building
+% blocks separately.
+%
+% Tolerance policy
+%   rangeTol = 1e-6 m: same reasoning as ecefTol (ECEF-scale rounding
+%     ~1e-9 m; cos(deg2rad(90)) leaves ~3.9e-10 m).
+%   angleTol = 1e-9 deg: those position residuals over baselines of
+%     ~6.4e6 m change angles by ~1e-14 deg; a real error (reversed delta,
+%     wrong reference frame) changes them by tens of degrees.
+
+function test_geodeticToAzEl_coincidentPoints(testCase)
+% GCS and UAV at the same synthetic position (lat 41, lon 29, h 50 m).
+% The ECEF positions are identical, the GCS->UAV vector is exactly zero,
+% so the zero-range rule applies: Az = El = NaN, Rh = Rs = 0, ENU = 0.
+    [az, el, rh, rs, enu] = geodeticToAzEl(41, 29, 50, 41, 29, 50);
+    verifyTrue(testCase, isnan(az), 'Coincident-point azimuth must be NaN.');
+    verifyTrue(testCase, isnan(el), 'Coincident-point elevation must be NaN.');
+    verifyEqual(testCase, rh, 0);
+    verifyEqual(testCase, rs, 0);
+    verifyEqual(testCase, enu, [0, 0, 0]);
+end
+
+function test_geodeticToAzEl_verticalAtEquator(testCase)
+% GCS (0, 0, 0 m), UAV (0, 0, 100 m): ellipsoidal height is measured along
+% the ellipsoid normal, which is local Up, so the UAV is exactly 100 m
+% overhead: ENU = [0, 0, 100], Az = NaN, El = +90, Rh = 0, Rs = 100.
+% At lat = lon = 0 sin(0) = 0 and cos(0) = 1 are exact, so E and N are
+% exactly zero and the exact-zero vertical-axis rule is reached.
+    rangeTol = 1e-6;
+    angleTol = 1e-9;
+    [az, el, rh, rs, enu] = geodeticToAzEl(0, 0, 0, 0, 0, 100);
+    verifyTrue(testCase, isnan(az), 'Vertical-axis azimuth must be NaN.');
+    verifyEqual(testCase, el, 90, 'AbsTol', angleTol);
+    verifyEqual(testCase, rh, 0);
+    verifyEqual(testCase, rs, 100, 'AbsTol', rangeTol);
+    verifyEqual(testCase, enu, [0, 0, 100], 'AbsTol', rangeTol);
+end
+
+function test_geodeticToAzEl_equatorQuarterChord(testCase)
+% Both points on the equator (h = 0), 90 deg of longitude apart. The
+% equator of an ellipsoid of revolution is a circle of radius a, so:
+%   - the target lies due East (or West) in the GCS horizontal plane;
+%   - tangent-chord angle = half the 90 deg central angle -> El = -45 deg
+%     (the target is below the GCS horizon because the Earth curves away);
+%   - chord length = a*sqrt(2); horizontal leg = vertical leg = a.
+% Row 3 swaps GCS and UAV of row 1: from 90 E the origin lies due West.
+% A reversed delta (GCS - UAV) would give El = +45 and fail every row.
+    a_m = 6378137.0;
+    rangeTol = 1e-6;
+    angleTol = 1e-9;
+    %       gcsLat gcsLon uavLat uavLon  Az   El
+    cases = [   0,     0,     0,    90,  90, -45;    % GCS 0E  -> UAV 90E: East
+                0,     0,     0,   -90, 270, -45;    % GCS 0E  -> UAV 90W: West
+                0,    90,     0,     0, 270, -45];   % GCS 90E -> UAV 0E:  West
+    for k = 1:size(cases, 1)
+        c = cases(k, :);
+        [az, el, rh, rs] = geodeticToAzEl(c(1), c(2), 0, c(3), c(4), 0);
+        label = sprintf('GCS (%g,%g) -> UAV (%g,%g)', c(1), c(2), c(3), c(4));
+        verifyEqual(testCase, az, c(5),           'AbsTol', angleTol, [label ' azimuth']);
+        verifyEqual(testCase, el, c(6),           'AbsTol', angleTol, [label ' elevation']);
+        verifyEqual(testCase, rh, a_m,            'AbsTol', rangeTol, [label ' horizontal range']);
+        verifyEqual(testCase, rs, a_m * sqrt(2),  'AbsTol', rangeTol, [label ' slant range']);
+    end
+end
+
+function test_geodeticToAzEl_equatorToNorthPole(testCase)
+% GCS (0, 0, 0 m) on the +X axis at distance a; UAV at the North Pole on
+% the +Z axis at distance b = a(1 - f). Seen from the GCS tangent plane
+% (East = +Y, North = +Z, Up = +X): the pole is b to the North and a below.
+%   Az = 0 (due North), Rh = b, Rs = sqrt(a^2 + b^2),
+%   El = -atan(a/b) = -atan(1/(1 - f)) ~= -45.09621215 deg
+% (slightly below -45 deg because of the flattening: b < a).
+    a_m = 6378137.0;
+    f   = 1 / 298.257223563;
+    b_m = a_m * (1 - f);
+    rangeTol = 1e-6;
+    angleTol = 1e-9;
+    [az, el, rh, rs] = geodeticToAzEl(0, 0, 0, 90, 0, 0);
+    verifyEqual(testCase, az, 0,                      'AbsTol', angleTol);
+    verifyEqual(testCase, el, -atand(a_m / b_m),      'AbsTol', angleTol);
+    verifyEqual(testCase, el, -45.09621215,           'AbsTol', 1e-8);   % printed hand value
+    verifyEqual(testCase, rh, b_m,                    'AbsTol', rangeTol);
+    verifyEqual(testCase, rs, sqrt(a_m^2 + b_m^2),    'AbsTol', rangeTol);
 end
 
 %% ========================== INPUT VALIDATION ==========================
@@ -190,6 +366,16 @@ function test_studentBFunctions_rejectInvalidInput(testCase)
     verifyError(testCase, @() ecefDeltaToEnu(0, 0, 0, 95, 0),  'MATLAB:validators:mustBeInRange');
     verifyError(testCase, @() ecefDeltaToEnu(0, 0, 0, 0, 200), 'MATLAB:validators:mustBeInRange');
     verifyError(testCase, @() wgs84GeodeticToEcef(NaN, 0, 0), 'MATLAB:validators:mustBeFinite');
+end
+
+function test_geodeticToAzEl_rejectsInvalidInput(testCase)
+% The wrapper has no arguments block of its own: every input passes
+% through wgs84GeodeticToEcef, so validation is delegated, not duplicated.
+% These checks prove that both the GCS and the UAV inputs are reached.
+    verifyError(testCase, @() geodeticToAzEl(95, 0, 0, 0, 0, 0),         'MATLAB:validators:mustBeInRange');
+    verifyError(testCase, @() geodeticToAzEl(0, 0, 0, 0, 200, 0),        'MATLAB:validators:mustBeInRange');
+    verifyError(testCase, @() geodeticToAzEl(0, 0, NaN, 0, 0, 0),        'MATLAB:validators:mustBeFinite');
+    verifyError(testCase, @() geodeticToAzEl(0, 0, 0, 0, 0, single(1)),  'MATLAB:validators:mustBeA');
 end
 
 %% ===================== LOCAL HELPERS (not tests) ======================
