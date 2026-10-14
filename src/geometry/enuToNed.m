@@ -8,9 +8,9 @@ function [northNed_m, eastNed_m, downNed_m] = enuToNed(east_m, north_m, up_m)
 %     the same origin (the GCS) and the same local tangent plane:
 %       ENU = [East, North, Up]     geodesy / GIS convention
 %       NED = [North, East, Down]   aerospace / autopilot convention
-%   NBoth frames share the same origin. This is a pure coordinate-basis
-%   transformation: the horizontal component order changes and the
-%   vertical-axis sign is reversed. No translation is involved.
+%     Both frames share the same origin. This is a pure coordinate-basis
+%     transformation: the horizontal component order changes and the
+%     vertical-axis sign is reversed. No translation is involved.
 %
 %   Theory
 %       N_ned =  N_enu

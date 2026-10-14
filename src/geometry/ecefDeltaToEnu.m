@@ -23,8 +23,17 @@ function [east_m, north_m, up_m] = ecefDeltaToEnu(deltaX_m, deltaY_m, deltaZ_m, 
 %     length and is always invertible.
 %
 %   Singular cases
-%     None. The rotation matrix is well-defined and orthogonal for every
-%     ground-station latitude/longitude; no division or sqrt is used.
+%     The rotation matrix is computable (finite, orthogonal) for every
+%     valid ground-station latitude/longitude; no division or sqrt is used.
+%     At the poles (gsLat = +-90 deg), however, "local East" and "local
+%     North" are not unique geographically (at the North Pole every
+%     horizontal direction points south, at the South Pole every one
+%     points north), so the East/North pair obtained here depends on
+%     the chosen gsLon_deg (E = [-sin(lon0), cos(lon0), 0] in ECEF). Up is
+%     still unique (+-Z).
+%     The Week 2 baseline accepts this as valid because longitude is an
+%     explicit input: the horizontal orientation at a pole is defined by
+%     that input rather than hidden inside the function.
 %
 %   Inputs  (finite real scalar double)
 %     deltaX_m, deltaY_m, deltaZ_m   relative ECEF vector             [m]
@@ -43,8 +52,10 @@ function [east_m, north_m, up_m] = ecefDeltaToEnu(deltaX_m, deltaY_m, deltaZ_m, 
 %     - Pure geometry: no refraction, no antenna or tracker effects.
 %
 %   Validation
-%     tests/unit/test_geometry.m (ECEF-delta -> ENU orientation:
-%     GS lat=30, lon=60; delta=(400,250,120) -> E~=-221.41, N~=-104.33, U~=420.71).
+%     tests/unit/test_geometry.m:
+%       - GS lat=30, lon=60; delta=(400,250,120)
+%         -> E~=-221.41, N~=-104.33, U~=420.71
+%       - axis orientation at GS lat=0, lon=0 (E = dY, N = dZ, U = dX)
 %
 %   Source
 %     SRC-023 - IOGP Report 373-07-02, "Geomatics Guidance Note Number 7,

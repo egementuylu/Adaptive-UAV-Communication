@@ -48,14 +48,24 @@ function [x_m, y_m, z_m] = wgs84GeodeticToEcef(lat_deg, lon_deg, h_m)
 %     - Longitude convention fixed to [-180, 180] for this project.
 %
 %   Validation
-%     tests/unit/test_geometry.m (WGS84/ECEF reference point:
-%     lat=30, lon=60, h=0 -> x~=2764128.32, y~=4787610.69, z~=3170373.74).
+%     tests/unit/test_geometry.m:
+%       - reference point lat=30, lon=60, h=0
+%         -> x~=2764128.32, y~=4787610.69, z~=3170373.74
+%       - sanity points: (0,0,0) -> (a,0,0); (0,90,0) -> (0,a,0);
+%         (90,0,0) -> (0,0,b) with b = a(1-f); (0,0,100) -> (a+100,0,0)
 %
-%   Source
-%     SRC-022 - NGA STND.0036_1.0.0_WGS84, "Department of Defense World
-%     Geodetic System 1984: Its Definition and Relationships with Local
-%     Geodetic Systems", v1.0.0, 2014-07-08, Sections 3.1, 3.4, Table 3.1.
-%     Project convention frozen in docs/weekly/WEEK02_PLAN.md.
+%   Source (provenance kept separate per item)
+%     WGS84 constants / ellipsoid definition (a, 1/f):
+%       SRC-022 - NGA STND.0036_1.0.0_WGS84, "Department of Defense World
+%       Geodetic System 1984: Its Definition and Relationships with Local
+%       Geodetic Systems", v1.0.0, 2014-07-08, Sections 3.1, 3.4, Table 3.1.
+%     Geodetic -> ECEF equations (N(phi), X, Y, Z):
+%       SRC-023 - IOGP Report 373-07-02, "Geomatics Guidance Note Number 7,
+%       Part 2 - Coordinate Conversions and Transformations including
+%       Formulas", Revised September 2019, Section 4.1.1
+%       (Geographic/geocentric conversions, EPSG method 9602).
+%     Derived quantities f = 1/invf and e^2 = f(2-f): DERIVED from SRC-022.
+%     API conventions (units, domains): docs/weekly/WEEK02_PLAN.md.
 
     arguments
         lat_deg (1,1) {mustBeA(lat_deg, "double"), mustBeReal, mustBeFinite, mustBeInRange(lat_deg, -90, 90)}
