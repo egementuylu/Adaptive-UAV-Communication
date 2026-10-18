@@ -28,7 +28,7 @@ The raw `.BIN` files are intentionally excluded from Git. Their identity is veri
 
 Important:
 
-Student B confirmed that the team-recorded RFD868x TX power setting of `10` corresponded to `10 dBm`, based on firsthand RFD Tools configuration experience and a cross-check against the RFDesign X-Series datasheet output-power range (SRC-006, p. 30). This value was not independently extracted from the raw `.BIN` log; see P-007.
+Student B confirmed from firsthand RFD Tools configuration that the team-recorded RFD868x TXPOWER setting for this flight was `10 dBm`. The RFDesign Point-to-Point/SiK Firmware User Manual v1.4 defines S4 TXPOWER in dBm (SRC-024, Section 4.2, Table 4-3, printed p. 11). This is a user-recorded setting, not a value independently extracted from the raw `.BIN` log or a measurement of actual RF output power; see P-007. The exact historical modem variant and firmware remain `TO_BE_VERIFIED`.
 
 ### Intended use
 
@@ -64,7 +64,7 @@ This dataset is the canonical relatively clean RF reference used for:
 
 Important:
 
-Student B confirmed that the team-recorded RFD868x TX power setting of `30` corresponded to `30 dBm`, based on firsthand RFD Tools configuration experience and a cross-check against the RFDesign X-Series datasheet output-power range (SRC-006, p. 30). This value was not independently extracted from the raw `.BIN` log; see P-008.
+Student B confirmed from firsthand RFD Tools configuration that the team-recorded RFD868x TXPOWER setting for this flight was `30 dBm`. The RFDesign Point-to-Point/SiK Firmware User Manual v1.4 defines S4 TXPOWER in dBm (SRC-024, Section 4.2, Table 4-3, printed p. 11). This is a user-recorded setting, not a value independently extracted from the raw `.BIN` log or a measurement of actual RF output power; see P-008. The exact historical modem variant and firmware remain `TO_BE_VERIFIED`.
 
 ### Intended use
 
