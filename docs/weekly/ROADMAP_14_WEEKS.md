@@ -19,4 +19,4 @@ Responsibility target: Student A ~50%, Student B ~50%.
 | 13 | Monte Carlo, uncertainty, sensitivity and interaction analysis | Robustness + telemetry/tracker/video interaction study |
 | 14 | Multi-fidelity integrated digital twin | Reproducible calibrated and validated final simulation system |
 
-Week gates are mandatory under `PROJECT_RULES.md`: do not implement future-week modules before the current week gate passes. Week 1 passed on 2026-10-07. The active scope is now Week 2 pure geometry; Week 3+ modules remain blocked until the Week 2 gate passes.
+Week gates are mandatory under `PROJECT_RULES.md`: do not implement future-week modules before the current week gate passes. Week 1 passed on 2026-10-07. Week 2 passed on 2026-10-20. The active scope is now Week 3 (RFD868x measured baseline + common time-series schema); Week 4+ modules remain blocked until the Week 3 gate passes.
