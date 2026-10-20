@@ -1,7 +1,6 @@
 # Week 02 — Geometry Implementation Task Sheet
 
-Status: ACTIVE — IMPLEMENTATION IN PROGRESS.
-Human review is required before the Week 2 exit gate closes.
+Status: COMPLETE — implemented and tested (22/0/0, R2026a Update 5); Week 2 gate PASS 2026-10-20.
 
 ## Implementation principle
 

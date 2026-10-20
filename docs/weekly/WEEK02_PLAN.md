@@ -1,6 +1,6 @@
 # Week 02 — Pure 3D UAV-GCS Geometry
 
-Status: ACTIVE AFTER WEEK 1 PASS. Week 2 is limited to coordinate geometry and deterministic line-of-sight angles.
+Status: PASS — Week 2 gate closed on 2026-10-20 (see WEEK02_REVIEW.md). Scope was limited to coordinate geometry and deterministic line-of-sight angles.
 
 ## Goal
 

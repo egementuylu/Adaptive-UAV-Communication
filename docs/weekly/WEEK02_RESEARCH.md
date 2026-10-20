@@ -1,6 +1,6 @@
 # Week 02 — Geometry Research and Hand-Calculation Tasks
 
-Status: ACTIVE. Research and hand checks precede MATLAB implementation.
+Status: COMPLETE — research and hand checks done; face-to-face cross-review confirmed 2026-10-20 (see WEEK02_MASTER.md).
 
 ## Research objective
 

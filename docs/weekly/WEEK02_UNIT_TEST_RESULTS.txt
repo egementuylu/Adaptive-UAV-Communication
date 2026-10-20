@@ -1,0 +1,138 @@
+Week 02 unit-test results (actual MATLAB console output)
+
+MATLAB version: 26.1.0.3346908 (R2026a) Update 5
+Run date: 2026-10-14, ~18:24 Europe/Istanbul (console timestamp not printed)
+Executed by: Student A, local machine, repository root E:\Adaptive-UAV-Communication
+Code state: working tree later committed unchanged as 23cca73 on feature/week02-geometry
+Command:
+  startupProject; version
+  results = runtests('tests/unit/test_geometry.m'); disp(table(results)); assertSuccess(results)
+  results_all = runtests('tests/unit'); disp(table(results_all)); assertSuccess(results_all)
+
+WEEK02_RESULT test_geometry: 22 Passed, 0 Failed, 0 Incomplete
+WEEK02_RESULT tests/unit:    30 Passed, 0 Failed, 0 Incomplete (22 geometry + 8 Week 1 units)
+Both assertSuccess calls completed without error. No warnings printed.
+
+---------------------------------------------------------------- raw console output
+>> cd('E:\Adaptive-UAV-Communication')
+startupProject
+version
+results = runtests('tests/unit/test_geometry.m');
+disp(table(results))
+assertSuccess(results)
+results_all = runtests('tests/unit');
+disp(table(results_all))
+assertSuccess(results_all)
+Project root: E:\Adaptive-UAV-Communication
+Added 9 of 9 project folders to the path.
+
+ans =
+
+    '26.1.0.3346908 (R2026a) Update 5'
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+                                 Name                                  Passed    Failed    Incomplete    Duration       Details
+    _______________________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_geometry/test_enuToNed_orderAndSign'                   }    true      false       false          0.8861    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_cardinalDirections'            }    true      false       false         0.33043    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_horizontalDiagonals'           }    true      false       false         0.05436    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_3dDiagonal'                    }    true      false       false         0.03381    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_verticalUp'                    }    true      false       false        0.020105    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_verticalDown'                  }    true      false       false       0.0078751    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_zeroRange'                     }    true      false       false       0.0058433    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_azimuthWrapStaysBelow360'      }    true      false       false        0.056778    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_referencePoint'      }    true      false       false         0.16621    {1×1 struct}
+    {'test_geometry/test_ecefDeltaToEnu_referenceOrientation'     }    true      false       false        0.015862    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_equatorPrimeMeridian'}    true      false       false         0.01264    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_equator90East'       }    true      false       false       0.0088054    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_northPole'           }    true      false       false        0.011346    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_ellipsoidalHeight'   }    true      false       false        0.012243    {1×1 struct}
+    {'test_geometry/test_ecefDeltaToEnu_axisOrientationAtOrigin'  }    true      false       false        0.034486    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_coincidentPoints'         }    true      false       false         0.01831    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_verticalAtEquator'        }    true      false       false        0.014052    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_equatorQuarterChord'      }    true      false       false         0.03598    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_equatorToNorthPole'       }    true      false       false        0.015696    {1×1 struct}
+    {'test_geometry/test_studentAFunctions_rejectInvalidInput'    }    true      false       false         0.98528    {1×1 struct}
+    {'test_geometry/test_studentBFunctions_rejectInvalidInput'    }    true      false       false         0.14477    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_rejectsInvalidInput'      }    true      false       false        0.038937    {1×1 struct}
+
+
+ans =
+
+  1×22 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   22 Passed, 0 Failed, 0 Incomplete.
+   2.9099 seconds testing time.
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+Running test_units
+........
+Done test_units
+__________
+
+                                 Name                                  Passed    Failed    Incomplete    Duration       Details
+    _______________________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_geometry/test_enuToNed_orderAndSign'                   }    true      false       false        0.015429    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_cardinalDirections'            }    true      false       false        0.050769    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_horizontalDiagonals'           }    true      false       false          0.0382    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_3dDiagonal'                    }    true      false       false        0.016051    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_verticalUp'                    }    true      false       false        0.015171    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_verticalDown'                  }    true      false       false       0.0090397    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_zeroRange'                     }    true      false       false       0.0030996    {1×1 struct}
+    {'test_geometry/test_enuToAzEl_azimuthWrapStaysBelow360'      }    true      false       false       0.0071143    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_referencePoint'      }    true      false       false        0.013452    {1×1 struct}
+    {'test_geometry/test_ecefDeltaToEnu_referenceOrientation'     }    true      false       false        0.011015    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_equatorPrimeMeridian'}    true      false       false       0.0080062    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_equator90East'       }    true      false       false       0.0080414    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_northPole'           }    true      false       false        0.013915    {1×1 struct}
+    {'test_geometry/test_wgs84GeodeticToEcef_ellipsoidalHeight'   }    true      false       false       0.0096318    {1×1 struct}
+    {'test_geometry/test_ecefDeltaToEnu_axisOrientationAtOrigin'  }    true      false       false        0.013057    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_coincidentPoints'         }    true      false       false       0.0058947    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_verticalAtEquator'        }    true      false       false        0.012141    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_equatorQuarterChord'      }    true      false       false        0.042526    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_equatorToNorthPole'       }    true      false       false        0.014848    {1×1 struct}
+    {'test_geometry/test_studentAFunctions_rejectInvalidInput'    }    true      false       false         0.21552    {1×1 struct}
+    {'test_geometry/test_studentBFunctions_rejectInvalidInput'    }    true      false       false        0.056233    {1×1 struct}
+    {'test_geometry/test_geodeticToAzEl_rejectsInvalidInput'      }    true      false       false        0.056213    {1×1 struct}
+    {'test_units/test_mW2dBm_referencePoints'                     }    true      false       false         0.11553    {1×1 struct}
+    {'test_units/test_dBm2mW_referencePoints'                     }    true      false       false        0.070158    {1×1 struct}
+    {'test_units/test_ratio2dB_referencePoints'                   }    true      false       false       0.0046997    {1×1 struct}
+    {'test_units/test_dB2ratio_referencePoints'                   }    true      false       false        0.019032    {1×1 struct}
+    {'test_units/test_ratio2dB_unityAndReciprocal'                }    true      false       false       0.0097424    {1×1 struct}
+    {'test_units/test_mW_dBm_roundTrip'                           }    true      false       false       0.0046196    {1×1 struct}
+    {'test_units/test_belowOnemW_givesNegativedBm'                }    true      false       false        0.003675    {1×1 struct}
+    {'test_units/test_rejectsNonPositiveInput'                    }    true      false       false        0.031473    {1×1 struct}
+
+
+ans =
+
+  1×30 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   30 Passed, 0 Failed, 0 Incomplete.
+   0.8943 seconds testing time.
