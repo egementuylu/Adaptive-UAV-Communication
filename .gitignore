@@ -20,6 +20,10 @@ codegen/
 *.mat
 *.fig
 
+# Publisher-licensed papers (institutional access; listed by DOI in
+# research/LITERATURE_REGISTRY.csv, not redistributed)
+literature/papers/_local_licensed/
+
 # Generated results
 results/raw/*
 results/processed/*
