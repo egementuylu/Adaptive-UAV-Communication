@@ -1,0 +1,31 @@
+# Week 03 — Engineering Log
+
+Status: READ-ONLY DataFlash/RAD investigation documented; human review pending. Week 3 gate NOT PASSED.
+
+## Scope and baseline
+
+Documentation prepared 2026-10-20. GitHub main inspected at `2b5faa38b0504858f2814ff210cb4ea0788a19bb`.
+[Week 2 review](WEEK02_REVIEW.md) explicitly records PASS and closure on 2026-10-20. That decision is preserved.
+The local checkout and remote feature/week03-baseline were at `0041ad84284ada842cf35855f727349064cdc5d1`; neither inspected tree contained WEEK03_* records. This note does not reopen Week 2 or authorize implementation.
+
+## Evidence and provenance
+
+- [Data inventory and quality investigation](WEEK03_RESEARCH.md) is the detailed record.
+- Canonical identity and historical configuration remain in [FLIGHT_LOGS.md](../data/FLIGHT_LOGS.md).
+- RAD mapping is recorded in [COMMON_TIMESERIES_SCHEMA.md](../data/COMMON_TIMESERIES_SCHEMA.md).
+- Investigation source: user-supplied verified console results and referenced conversation `6ac53204-ac78-83eb-8e4b-b28d672fae95` (“Proje Bağlamını Yenileme”).
+- Evidence channel: `observed-from-user-console`; this is separate from parameter provenance classes.
+- Local B0/B1 files were accessible under E:/Adaptive-UAV-Communication. Only byte sizes and SHA-256 were independently checked in this documentation session; both matched the canonical identities. No DataFlash parsing, metric recomputation or MATLAB execution was performed here.
+- Firmware, ARM events, distributions and QA results below are transcribed observations, not independently reproduced analyses. Raw measurements remain MEASURED; historical TXPOWER settings remain USER_RECORDED.
+
+## Result and limitations
+
+Main active candidates are B0-S3 and B1-S1. Logging gaps associated with arming are not RF-outage evidence. B0 has a parser anomaly inside its active candidate; B1 has a suspect final active radio-status sample. Preserve all raw records and attach separate QA flags.
+
+No causal B0/B1 power comparison, RSSI-to-dBm conversion, RxErrors-to-PLR conversion, resampling, model fitting or MATLAB implementation is approved by this record.
+
+## Review and next checkpoint
+
+Human reviewer, review date and decision: pending; no approval inferred.
+Resolve parser-window scope, radio encoding and counter semantics; review segment selection and the flagged B1 sample before deciding analysis eligibility.
+No Week 3 gate PASS or phase advancement is recorded. This investigation does not define or satisfy a complete Week 3 exit gate.
