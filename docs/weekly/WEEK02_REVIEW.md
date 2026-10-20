@@ -34,7 +34,7 @@ Evidence compiled 2026-10-20 by Claude (AI assistant) from the repository. Human
 | 6 | Singular cases specified | PASS | `enuToAzEl.m` (vertical axis, zero range, 360° wrap), `ecefDeltaToEnu.m` (poles), `geodeticToAzEl.m` (real-site overflight note); tests `verticalUp/Down`, `zeroRange`, `azimuthWrapStaysBelow360`, `coincidentPoints` |
 | 7 | Geometry code contains no future-week logic | PASS | `src/geometry/` contains only the six planned files; no RF/antenna/tracker/Kalman/LQE/MAVLink/video code |
 | 8 | Independent unit tests cover required cases | PASS | Cardinal, diagonal, vertical, zero-range, ENU/NED, WGS84 sanity, ECEF→ENU orientation, 4 end-to-end geodetic tests, invalid input (22 tests) |
-| 9 | Actual MATLAB output recorded | PASS | R2026a Update 5, 2026-10-14: 22/0/0 and 30/0/0 — `WEEK02_UNIT_TEST_RESULTS.txt` |
+| 9 | Actual MATLAB output recorded | PASS | R2026a Update 5, 2026-10-14: 22/0/0 and 30/0/0 — `WEEK02_UNIT_TEST_RESULTS.txt`; independent Student B re-run 22/0/0 recorded in `WEEK02_MASTER.md` |
 | 10 | Both authors explain/review code | PASS | Face-to-face code explanation and cross-review, confirmed by Student A 2026-10-20 |
 | 11 | Reference comparison independent | PASS | Expected values from hand calculations / closed-form geometry (tangent-chord −45°, b = a(1−f), pole El = −atan(a/b)); no project function used to create expected values; no toolbox used |
 | 12 | Unresolved questions recorded, not guessed | PASS | Open questions below and in `WEEK02_MASTER.md` |
