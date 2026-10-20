@@ -77,3 +77,18 @@ Cumulative counters such as `rxerrors` and `fixed` are not instantaneous error r
 `position_age` is the age of the most recently usable position sample at the consumer, not merely the configured GNSS or MAVLink update period.
 
 The exact active subset, units and provenance are defined by each week's model and experiment record. This schema is a stable integration target; it does not authorize future-week implementation.
+## Week 3 read-only DataFlash/RAD mapping (provisional)
+
+This mapping documents user-console observations, not an implemented importer or a frozen model. See [WEEK03_RESEARCH.md](../weekly/WEEK03_RESEARCH.md) for segment definitions, QA and unresolved units.
+
+| DataFlash RAD | Logical field | Interpretation |
+|---|---|---|
+| TimeUS | timestamp | DERIVED seconds = TimeUS / 1e6; local log time, not UTC; origin TO_BE_VERIFIED |
+| RSSI / RemRSSI | rssi_raw / remote_rssi_raw | raw values; no calibrated conversion |
+| Noise / RemNoise | noise_raw / remote_noise_raw | raw values; no calibrated conversion |
+| RxErrors / Fixed | rxerrors / fixed | preserve raw counters; semantics and reset/wrap handling need verification |
+| TxBuf | txbuf | raw; reported FMTU specifies no unit |
+
+Keep decoded radio fields unavailable until an exact modem/firmware conversion is source-verified. Packet loss, latency, jitter, goodput and LQE remain unavailable from these observations. No Fixed distribution or interval feature was established here.
+
+Record dataset identity/hash, historical RFD868x configuration, autopilot and modem firmware separately, segment identifier, original record index/byte offset, time basis, evidence channel and QA flags in companion metadata. Proposed flags are `PARSE_ANOMALY_WINDOW` and `SUSPECT_RADIO_STATUS`; they are not new measured radio fields. Preserve raw values and any inclusion decision separately.

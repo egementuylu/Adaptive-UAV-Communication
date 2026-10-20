@@ -25,3 +25,8 @@ Unknown information remains blank or explicitly marked `TO_BE_VERIFIED`; it must
 `reviewed_commit_sha` refers to the exact upstream revision inspected at code level. The previous research conversation did not preserve all reviewed SHAs, so those fields remain `TO_BE_VERIFIED` until the next code-level review.
 
 Only sufficiently identified literature is populated here. Any earlier shorthand reference whose exact bibliographic identity is uncertain should be added only after its title/authors/identifier are verified.
+
+
+## Internal Week 3 investigation
+
+[WEEK03_RESEARCH.md](../docs/weekly/WEEK03_RESEARCH.md) records the canonical B0/B1 DataFlash/RAD read-only inventory and quality investigation. Its findings are `observed-from-user-console`, with local file identity checks documented separately. It is not an external dataset review; no DATA-* entry or reviewed upstream commit is invented. Human review remains pending.
