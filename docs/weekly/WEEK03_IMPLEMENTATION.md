@@ -1,6 +1,7 @@
 # Week 03 — Data preparation task sheet
 
-Status: PARTIAL. Read-only inventory executed; normalized extraction/model freeze not approved.
+Week status: CLOSED / PASS by user-directed transition; see WEEK03_REVIEW.
+Technical completion: PARTIAL. Read-only inventory executed; normalized extraction/model freeze not approved. Remaining tasks below are carried forward before measurement-dependent analysis.
 
 ## Executed
 [inspect_week03_inventory.py](../../scripts/inspect_week03_inventory.py) verifies canonical SHA-256 before parsing and inventories selected message counts, union of fields, first/last/min/max TimeUS and per-type decreases in decoded encounter order. No data is edited, aligned or resampled.

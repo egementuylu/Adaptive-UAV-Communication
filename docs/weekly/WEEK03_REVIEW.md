@@ -1,7 +1,16 @@
 # Week 03 — Gate audit
 
-Audit date: 2026-11-03. Prepared by Codex; this is an evidence audit, not human approval.
-**Decision: NOT PASSED / remains ACTIVE.** Week 2 CLOSED / PASS is preserved.
+Audit date: 2026-11-03. Prepared by Codex. Week 2 CLOSED / PASS is preserved.
+
+## 2026-11-03 — User-directed closure and transition
+Current status: **CLOSED / PASS — user-directed transition with explicit carry-forward items.**
+Decision source: Egemen's messages in this chat, "week 3 passed la" and "tamam işte geçelim diyorum ona göre devam ettir sen". This supersedes the assistant's prior recommendation to keep the week open. It is the user's closure/advance decision, not an assertion that every proposed criterion or independent check passed.
+No separate Student B review, completed normalized export, model approval or missing test result is inferred. The recovery criteria drafted by the assistant were proposals, not a previously adopted contract.
+Carry forward: record-level B0 parser/ATT/BAT time QA; reviewed segment/flag policy; reproducible normalized export and historical summary reruns; exact modem/firmware decoding and counter semantics. These remain prerequisites for using the affected measurements in calibration or physical-unit validation, but do not block independent Week 4 analytical research under the user's decision.
+Week 4 is ACTIVE / RESEARCH. Human review of its researched model is still required before formula implementation/model freeze under PROJECT_RULES #14.
+
+## Historical audit before the user's transition decision
+The assessment below records the evidence available before that decision; OPEN/PENDING entries describe technical evidence still outstanding, not the current week status.
 
 ## Repository snapshot
 - main: 9d7013db01722659c7f3bca436339f83245bfe86.
@@ -47,5 +56,4 @@ Set $py to the existing inspection environment's Python. In this audit the scrip
 
 ## Risks and next actions
 Retain raw RSSI/Noise; do not convert to dBm without exact modem/firmware evidence. RxErrors changes are diagnostics, not PLR. DSF Dp=0 in prior evidence does not establish byte integrity. Different flights/firmware preclude a causal 10 vs 30 dBm comparison.
-Next: reconcile anomalous records and parser scope, freeze reviewed schema/QA/segments, build and validate the normalized baseline, obtain human review, then reassess every adopted exit criterion. Week 4 may be planned but its module must not be implemented before this gate passes.
-Human reviewer/date/decision: pending.
+Next measurement-dependent work: reconcile anomalous records and parser scope; review schema/QA/segments; validate a normalized baseline before calibration. Week 4 analytical research is now active by the user's transition decision above. Independent cross-review and any measurement-readiness signoff remain unrecorded.

@@ -1,6 +1,7 @@
 # Week 03 — Read-Only DataFlash/RAD Investigation
 
-Status: provisional evidence record; human review pending. Scope: inventory and data quality only.
+Week status: CLOSED / PASS by user-directed transition 2026-11-03 (WEEK03_REVIEW).
+Evidence status: provisional; measurement-readiness review remains outstanding. Scope: inventory and data quality only.
 
 ## Source and reproduction limits
 

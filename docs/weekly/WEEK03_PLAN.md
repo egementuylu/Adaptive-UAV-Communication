@@ -1,10 +1,11 @@
 # Week 03 — Measured baseline and common schema
 
-Status: ACTIVE / NOT PASSED. Recovery plan proposed 2026-11-03; human scope/research review pending.
+Status: CLOSED / PASS by user-directed transition 2026-11-03; see [decision and carry-forward](WEEK03_REVIEW.md).
+The recovery plan below is retained as an unadopted proposal and follow-up checklist; it is not a claim of completed criteria.
 
 ## Scope and authority
 [Roadmap](ROADMAP_14_WEEKS.md) requires a clean-vs-competition RFD868x baseline and normalized dataset structure. No WEEK03_PLAN or WEEK03_IMPLEMENTATION exists in main at 9d7013db01722659c7f3bca436339f83245bfe86 or in the inspected feature/week03-baseline tree. This plan makes the missing acceptance contract explicit; it is not a retroactive approved gate or permission to weaken prior requirements.
-Week 2 remains CLOSED / PASS per [review](WEEK02_REVIEW.md). Week 4 implementation stays blocked.
+Week 2 remains CLOSED / PASS per [review](WEEK02_REVIEW.md). Week 4 research is active; formula implementation still requires its own human research checkpoint.
 
 ## Work allocation (proposed)
 Student A (~50%): raw/decoded/derived semantics, time/schema contract, interpretation limits, baseline report; review B's preparation.
@@ -21,4 +22,4 @@ Student B (~50%): reproducible read-only extraction, QA/index/offset evidence, i
 8. Actual applicable validation output is retained; authors explain implementation and each other's review is recorded.
 9. Named human research/gate review records date, evidence, unresolved risks and decision in WEEK03_REVIEW; all written criteria and PROJECT_RULES satisfied.
 
-These criteria require human adoption. Absence of the historical plan is itself a governance gap, not evidence of PASS.
+These proposed criteria were not adopted as a historical gate. User-directed closure supersedes their use as a transition blocker; unresolved technical work remains in WEEK03_REVIEW.

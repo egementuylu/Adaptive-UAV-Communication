@@ -1,6 +1,16 @@
 # Week 03 — Engineering Log
 
-Status: READ-ONLY DataFlash/RAD investigation documented; human review pending. Week 3 gate NOT PASSED.
+Status: CLOSED / PASS — user-directed transition on 2026-11-03; technical carry-forward items remain.
+
+## 2026-11-03 — User-directed closure and transition
+Current status: **CLOSED / PASS — user-directed transition with explicit carry-forward items.**
+Decision source: Egemen's messages in this chat, "week 3 passed la" and "tamam işte geçelim diyorum ona göre devam ettir sen". This supersedes the assistant's prior recommendation to keep the week open. It is the user's closure/advance decision, not an assertion that every proposed criterion or independent check passed.
+No separate Student B review, completed normalized export, model approval or missing test result is inferred. The recovery criteria drafted by the assistant were proposals, not a previously adopted contract.
+Carry forward: record-level B0 parser/ATT/BAT time QA; reviewed segment/flag policy; reproducible normalized export and historical summary reruns; exact modem/firmware decoding and counter semantics. These remain prerequisites for using the affected measurements in calibration or physical-unit validation, but do not block independent Week 4 analytical research under the user's decision.
+Week 4 is ACTIVE / RESEARCH. Human review of its researched model is still required before formula implementation/model freeze under PROJECT_RULES #14.
+
+## Historical engineering record
+The following entries describe earlier states and are retained for traceability.
 
 ## Scope and baseline
 

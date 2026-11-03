@@ -1,9 +1,9 @@
 # Week 04 — RF link budget and uncertainty
 
-Status: PREPARATION ONLY / IMPLEMENTATION BLOCKED by Week 3 gate. Proposed scope, not model approval.
+Status: ACTIVE / RESEARCH as of 2026-11-03, following the user-directed Week 3 closure. Model approval remains pending.
 
 ## Goal
-After Week 3 PASS and human research review, develop analytical 868/900 MHz telemetry and 5 GHz video link budgets with explicit uncertainty and provenance, as required by the roadmap.
+Develop analytical 868/900 MHz telemetry and 5 GHz video link budgets with explicit uncertainty and provenance, as required by the roadmap.
 
 ## Scope
 Separate historical RFD868x configuration, proposed RFD900x simulation and 5 GHz video scenarios. Inputs must carry source, units, verification status and uncertainty; unsupported inputs remain unavailable. Proposed outputs are component losses/gains, received-power estimate and margin only when receiver threshold/configuration is justified. No measured validation or calibrated radio decoding is implied.
@@ -11,9 +11,12 @@ Separate historical RFD868x configuration, proposed RFD900x simulation and 5 GHz
 Student A (~50%): equations, units, scenario definitions and uncertainty contract; implementation explanation.
 Student B (~50%): source/parameter audit, independent hand references, validation and review. Both cross-review.
 
+## First research increment completed
+Primary ITU-R P.525-5 point-to-point reference checked; existing parameter/source registries audited. See WEEK04_RESEARCH for equations, input gaps and implementation checkpoint. No full hardware budget is yet defensible.
+
 ## Entry criteria
-- Week 3 adopted exit criteria all verified and human gate PASS recorded.
-- Human research checkpoint for this module recorded before formulas are implemented or frozen.
+- Week transition: satisfied by the user's explicit Week 3 closure; outstanding measurement work is tracked in WEEK03_REVIEW and excluded from analytical validation.
+- Research is open now. Before implementation/model freeze, record the human research checkpoint for this module.
 - Scenario-specific inputs/source versions, antenna assumptions and uncertainty representation reviewed.
 
 ## Proposed exit criteria
