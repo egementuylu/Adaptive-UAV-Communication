@@ -29,3 +29,9 @@ No causal B0/B1 power comparison, RSSI-to-dBm conversion, RxErrors-to-PLR conver
 Human reviewer, review date and decision: pending; no approval inferred.
 Resolve parser-window scope, radio encoding and counter semantics; review segment selection and the flagged B1 sample before deciding analysis eligibility.
 No Week 3 gate PASS or phase advancement is recorded. This investigation does not define or satisfy a complete Week 3 exit gate.
+
+## 2026-11-03 — Gate audit and actual inventory
+Main verified at 9d7013db01722659c7f3bca436339f83245bfe86; PR #22 is merged. [Gate audit](WEEK03_REVIEW.md) records NOT PASSED. Missing PLAN/IMPLEMENTATION are now proposed recovery records, not retrospectively approved documents.
+Both canonical files were accessible read-only at E:/Adaptive-UAV-Communication and their sizes/hashes matched. The new selected-message inventory was actually executed with Python 3.11.1 / pymavlink 2.4.50. See [task sheet](WEEK03_IMPLEMENTATION.md) and [JSON evidence](evidence/week03/2026-11-03_inventory.json).
+B0 ATT/BAT time defects require additional QA; no alignment, resampling, normalized export, historical-summary rerun or MATLAB test is claimed. Existing prior-console evidence remains separately attributed.
+Week 4 preparation exists; implementation remains blocked.

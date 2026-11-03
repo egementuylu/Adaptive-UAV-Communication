@@ -103,3 +103,7 @@ Before analysis eligibility is frozen:
 - Obtain named human review and decision; no reviewer/date/approval is fabricated.
 
 No RSSI→dBm, RxErrors→PLR, gap→RF-outage or calibrated B0/B1 performance conclusion follows from this investigation.
+
+## 2026-11-03 independent follow-up
+The previous reproduction limits above describe the 2026-10-20 work. A new read-only inventory on both hash-matched BINs now verifies selected counts/field names/time bounds independently; see [WEEK03_REVIEW](WEEK03_REVIEW.md) and its evidence links. This supersedes the previously unexecuted GPS/GPA/POS/ATT/MODE/BAT/POWR inventory step only.
+B0 ATT has two TimeUS decreases and BAT one, with implausibly large decoded maxima. Investigate original indices/offsets and neighbours; do not sort these away or assume the parser bracket explains every affected record. GPS fix/accuracy, altitude datum, sensor-instance handling and a common time-alignment policy have not been validated. Historical distributions, DSF value checks, segment counts and anomaly attribution are not independently rerun by this inventory.
