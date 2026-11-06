@@ -1,0 +1,430 @@
+{
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "pymavlink": "2.4.50",
+  "datasets": [
+    {
+      "file": "00000030.BIN",
+      "bytes": 22515712,
+      "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+      "messages": {
+        "RAD": {
+          "count": 856,
+          "timed_count": 856,
+          "first_time_us": 259569468,
+          "last_time_us": 1148769580,
+          "min_time_us": 259569468,
+          "max_time_us": 1148769580,
+          "time_regressions": 0,
+          "fields": [
+            "Fixed",
+            "Noise",
+            "RSSI",
+            "RemNoise",
+            "RemRSSI",
+            "RxErrors",
+            "TimeUS",
+            "TxBuf",
+            "mavpackettype"
+          ]
+        },
+        "ARM": {
+          "count": 6,
+          "timed_count": 6,
+          "first_time_us": 269109605,
+          "last_time_us": 793709961,
+          "min_time_us": 269109605,
+          "max_time_us": 793709961,
+          "time_regressions": 0,
+          "fields": [
+            "ArmChecks",
+            "ArmState",
+            "Forced",
+            "Method",
+            "TimeUS",
+            "mavpackettype"
+          ]
+        },
+        "DSF": {
+          "count": 418,
+          "timed_count": 418,
+          "first_time_us": 259170027,
+          "last_time_us": 1149150188,
+          "min_time_us": 259170027,
+          "max_time_us": 1149150188,
+          "time_regressions": 0,
+          "fields": [
+            "Blk",
+            "Bytes",
+            "Dp",
+            "FAv",
+            "FMn",
+            "FMx",
+            "TimeUS",
+            "mavpackettype"
+          ]
+        },
+        "GPS": {
+          "count": 2125,
+          "timed_count": 2125,
+          "first_time_us": 258989261,
+          "last_time_us": 1149150064,
+          "min_time_us": 258989261,
+          "max_time_us": 1149150064,
+          "time_regressions": 0,
+          "fields": [
+            "Alt",
+            "GCrs",
+            "GMS",
+            "GWk",
+            "HDop",
+            "I",
+            "Lat",
+            "Lng",
+            "NSats",
+            "Spd",
+            "Status",
+            "TimeUS",
+            "U",
+            "VZ",
+            "Yaw",
+            "mavpackettype"
+          ]
+        },
+        "GPA": {
+          "count": 2125,
+          "timed_count": 2125,
+          "first_time_us": 258989261,
+          "last_time_us": 1149150064,
+          "min_time_us": 258989261,
+          "max_time_us": 1149150064,
+          "time_regressions": 0,
+          "fields": [
+            "AEl",
+            "Delta",
+            "HAcc",
+            "I",
+            "RTCMFD",
+            "RTCMFU",
+            "SAcc",
+            "SMS",
+            "TimeUS",
+            "VAcc",
+            "VDop",
+            "VV",
+            "YAcc",
+            "mavpackettype"
+          ]
+        },
+        "POS": {
+          "count": 10629,
+          "timed_count": 10629,
+          "first_time_us": 258929904,
+          "last_time_us": 1149290148,
+          "min_time_us": 258929904,
+          "max_time_us": 1149290148,
+          "time_regressions": 0,
+          "fields": [
+            "Alt",
+            "Lat",
+            "Lng",
+            "RelHomeAlt",
+            "RelOriginAlt",
+            "TimeUS",
+            "mavpackettype"
+          ]
+        },
+        "ATT": {
+          "count": 10630,
+          "timed_count": 10630,
+          "first_time_us": 258929435,
+          "last_time_us": 1149329400,
+          "min_time_us": 258929435,
+          "max_time_us": 1730508707469948200,
+          "time_regressions": 2,
+          "fields": [
+            "AEKF",
+            "DesPitch",
+            "DesRoll",
+            "DesYaw",
+            "Pitch",
+            "Roll",
+            "TimeUS",
+            "Yaw",
+            "mavpackettype"
+          ]
+        },
+        "MODE": {
+          "count": 9,
+          "timed_count": 9,
+          "first_time_us": 259609934,
+          "last_time_us": 1131569588,
+          "min_time_us": 259609934,
+          "max_time_us": 1131569588,
+          "time_regressions": 0,
+          "fields": [
+            "Mode",
+            "ModeNum",
+            "Rsn",
+            "TimeUS",
+            "mavpackettype"
+          ]
+        },
+        "BAT": {
+          "count": 4250,
+          "timed_count": 4250,
+          "first_time_us": 259009389,
+          "last_time_us": 1149309932,
+          "min_time_us": 259009389,
+          "max_time_us": 18155411512718464,
+          "time_regressions": 1,
+          "fields": [
+            "Curr",
+            "CurrTot",
+            "EnrgTot",
+            "H",
+            "Inst",
+            "RemPct",
+            "Res",
+            "SH",
+            "Temp",
+            "TimeUS",
+            "Volt",
+            "VoltR",
+            "mavpackettype"
+          ]
+        },
+        "POWR": {
+          "count": 4249,
+          "timed_count": 4249,
+          "first_time_us": 259009349,
+          "last_time_us": 1149309920,
+          "min_time_us": 259009349,
+          "max_time_us": 1149309920,
+          "time_regressions": 0,
+          "fields": [
+            "AccFlags",
+            "Flags",
+            "Safety",
+            "TimeUS",
+            "VServo",
+            "Vcc",
+            "mavpackettype"
+          ]
+        }
+      },
+      "initialization_diagnostic_count": 0
+    },
+    {
+      "file": "00000143.BIN",
+      "bytes": 43298816,
+      "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+      "messages": {
+        "RAD": {
+          "count": 1620,
+          "timed_count": 1620,
+          "first_time_us": 842533284,
+          "last_time_us": 1907353463,
+          "min_time_us": 842533284,
+          "max_time_us": 1907353463,
+          "time_regressions": 0,
+          "fields": [
+            "Fixed",
+            "Noise",
+            "RSSI",
+            "RemNoise",
+            "RemRSSI",
+            "RxErrors",
+            "TimeUS",
+            "TxBuf",
+            "mavpackettype"
+          ]
+        },
+        "ARM": {
+          "count": 3,
+          "timed_count": 3,
+          "first_time_us": 849673730,
+          "last_time_us": 1892974558,
+          "min_time_us": 849673730,
+          "max_time_us": 1892974558,
+          "time_regressions": 0,
+          "fields": [
+            "ArmChecks",
+            "ArmState",
+            "Forced",
+            "Method",
+            "TimeUS",
+            "mavpackettype"
+          ]
+        },
+        "DSF": {
+          "count": 796,
+          "timed_count": 796,
+          "first_time_us": 841894432,
+          "last_time_us": 1906934968,
+          "min_time_us": 841894432,
+          "max_time_us": 1906934968,
+          "time_regressions": 0,
+          "fields": [
+            "Blk",
+            "Bytes",
+            "Dp",
+            "FAv",
+            "FMn",
+            "FMx",
+            "TimeUS",
+            "mavpackettype"
+          ]
+        },
+        "GPS": {
+          "count": 4057,
+          "timed_count": 4057,
+          "first_time_us": 841893071,
+          "last_time_us": 1907633390,
+          "min_time_us": 841893071,
+          "max_time_us": 1907633390,
+          "time_regressions": 0,
+          "fields": [
+            "Alt",
+            "GCrs",
+            "GMS",
+            "GWk",
+            "HDop",
+            "I",
+            "Lat",
+            "Lng",
+            "NSats",
+            "Spd",
+            "Status",
+            "TimeUS",
+            "U",
+            "VZ",
+            "Yaw",
+            "mavpackettype"
+          ]
+        },
+        "GPA": {
+          "count": 4057,
+          "timed_count": 4057,
+          "first_time_us": 841893071,
+          "last_time_us": 1907633390,
+          "min_time_us": 841893071,
+          "max_time_us": 1907633390,
+          "time_regressions": 0,
+          "fields": [
+            "AEl",
+            "Delta",
+            "HAcc",
+            "I",
+            "RTCMFD",
+            "RTCMFU",
+            "SAcc",
+            "SMS",
+            "TimeUS",
+            "VAcc",
+            "VDop",
+            "VV",
+            "YAcc",
+            "mavpackettype"
+          ]
+        },
+        "POS": {
+          "count": 20278,
+          "timed_count": 20278,
+          "first_time_us": 841894135,
+          "last_time_us": 1907693427,
+          "min_time_us": 841894135,
+          "max_time_us": 1907693427,
+          "time_regressions": 0,
+          "fields": [
+            "Alt",
+            "Lat",
+            "Lng",
+            "RelHomeAlt",
+            "RelOriginAlt",
+            "TimeUS",
+            "mavpackettype"
+          ]
+        },
+        "ATT": {
+          "count": 20279,
+          "timed_count": 20279,
+          "first_time_us": 841893592,
+          "last_time_us": 1907734683,
+          "min_time_us": 841893592,
+          "max_time_us": 1907734683,
+          "time_regressions": 0,
+          "fields": [
+            "AEKF",
+            "DesPitch",
+            "DesRoll",
+            "DesYaw",
+            "Pitch",
+            "Roll",
+            "TimeUS",
+            "Yaw",
+            "mavpackettype"
+          ]
+        },
+        "MODE": {
+          "count": 16,
+          "timed_count": 16,
+          "first_time_us": 842913188,
+          "last_time_us": 1802973819,
+          "min_time_us": 842913188,
+          "max_time_us": 1802973819,
+          "time_regressions": 0,
+          "fields": [
+            "Mode",
+            "ModeNum",
+            "Rsn",
+            "TimeUS",
+            "mavpackettype"
+          ]
+        },
+        "BAT": {
+          "count": 8110,
+          "timed_count": 8110,
+          "first_time_us": 841973032,
+          "last_time_us": 1907673194,
+          "min_time_us": 841973032,
+          "max_time_us": 1907673194,
+          "time_regressions": 0,
+          "fields": [
+            "Curr",
+            "CurrTot",
+            "EnrgTot",
+            "H",
+            "Inst",
+            "RemPct",
+            "Res",
+            "SH",
+            "Temp",
+            "TimeUS",
+            "Volt",
+            "VoltR",
+            "mavpackettype"
+          ]
+        },
+        "POWR": {
+          "count": 8110,
+          "timed_count": 8110,
+          "first_time_us": 841972917,
+          "last_time_us": 1907673178,
+          "min_time_us": 841972917,
+          "max_time_us": 1907673178,
+          "time_regressions": 0,
+          "fields": [
+            "AccFlags",
+            "Flags",
+            "Safety",
+            "TimeUS",
+            "VServo",
+            "Vcc",
+            "mavpackettype"
+          ]
+        }
+      },
+      "initialization_diagnostic_count": 0
+    }
+  ]
+}

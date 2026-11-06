@@ -1,6 +1,16 @@
 # Week 03 — Engineering Log
 
-Status: READ-ONLY DataFlash/RAD investigation documented; human review pending. Week 3 gate NOT PASSED.
+Status: CLOSED / PASS — user-directed transition on 2026-11-03; technical carry-forward items remain.
+
+## 2026-11-03 — User-directed closure and transition
+Current status: **CLOSED / PASS — user-directed transition with explicit carry-forward items.**
+Decision source: Egemen's messages in this chat, "week 3 passed la" and "tamam işte geçelim diyorum ona göre devam ettir sen". This supersedes the assistant's prior recommendation to keep the week open. It is the user's closure/advance decision, not an assertion that every proposed criterion or independent check passed.
+No separate Student B review, completed normalized export, model approval or missing test result is inferred. The recovery criteria drafted by the assistant were proposals, not a previously adopted contract.
+Carry forward: record-level B0 parser/ATT/BAT time QA; reviewed segment/flag policy; reproducible normalized export and historical summary reruns; exact modem/firmware decoding and counter semantics. These remain prerequisites for using the affected measurements in calibration or physical-unit validation, but do not block independent Week 4 analytical research under the user's decision.
+Week 4 is ACTIVE / RESEARCH. Human review of its researched model is still required before formula implementation/model freeze under PROJECT_RULES #14.
+
+## Historical engineering record
+The following entries describe earlier states and are retained for traceability.
 
 ## Scope and baseline
 
@@ -29,3 +39,9 @@ No causal B0/B1 power comparison, RSSI-to-dBm conversion, RxErrors-to-PLR conver
 Human reviewer, review date and decision: pending; no approval inferred.
 Resolve parser-window scope, radio encoding and counter semantics; review segment selection and the flagged B1 sample before deciding analysis eligibility.
 No Week 3 gate PASS or phase advancement is recorded. This investigation does not define or satisfy a complete Week 3 exit gate.
+
+## 2026-11-03 — Gate audit and actual inventory
+Main verified at 9d7013db01722659c7f3bca436339f83245bfe86; PR #22 is merged. [Gate audit](WEEK03_REVIEW.md) records NOT PASSED. Missing PLAN/IMPLEMENTATION are now proposed recovery records, not retrospectively approved documents.
+Both canonical files were accessible read-only at E:/Adaptive-UAV-Communication and their sizes/hashes matched. The new selected-message inventory was actually executed with Python 3.11.1 / pymavlink 2.4.50. See [task sheet](WEEK03_IMPLEMENTATION.md) and [JSON evidence](evidence/week03/2026-11-03_inventory.json).
+B0 ATT/BAT time defects require additional QA; no alignment, resampling, normalized export, historical-summary rerun or MATLAB test is claimed. Existing prior-console evidence remains separately attributed.
+Week 4 preparation exists; implementation remains blocked.
