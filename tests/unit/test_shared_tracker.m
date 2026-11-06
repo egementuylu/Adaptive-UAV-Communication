@@ -50,10 +50,62 @@ function testPatternCapsAndInvalid(tc)
     verifyError(tc,@()assumedDirectionalGain(0,0,0,0,p),'antenna:InvalidPattern');
 end
 
+
+function testHighElevationThreeDimensionalPointing(tc)
+    % F-01 regression: el=60°, delta az=20° is only ~9.96° in 3D.
+    p=patternFixture();
+    p.beamwidthAz_deg=20;
+    p.beamwidthEl_deg=20;
+    [~,loss,~,~,sep]=assumedDirectionalGain(0,60,20,60,p);
+    verifyEqual(tc,sep,acosd(0.75+0.25*cosd(20)),'AbsTol',1e-8);
+    verifyLessThan(tc,loss,3.2);
+    verifyGreaterThan(tc,loss,2.8);
+    [~,nearZenith]=assumedDirectionalGain(0,85,20,85,p);
+    verifyLessThan(tc,nearZenith,0.2);
+end
+
+function testZenithGainIndependenceOfPan(tc)
+    % F-03: azimuth is undefined at exact zenith but range/link are valid.
+    p=patternFixture();
+    [g1,loss1]=assumedDirectionalGain(0,90,NaN,90,p);
+    [g2,loss2]=assumedDirectionalGain(180,90,NaN,90,p);
+    verifyEqual(tc,g1,g2,'AbsTol',1e-10);
+    verifyLessThan(tc,max(abs([loss1,loss2])),1e-10);
+end
+
+function testRigidbodyMountOffsetAtHighTilt(tc)
+    % F-06: a local 5-degree yaw offset on a tilting mount is not
+    % equivalent to global azimuth+5 degrees at high elevation.
+    p=patternFixture();
+    p.azOffset_deg=5;
+    [~,lossAtBore]=assumedDirectionalGain(0,80, ...
+        atan2d(sind(5),cosd(5)*cosd(80)), ...
+        asind(cosd(5)*sind(80)),p);
+    verifyLessThan(tc,lossAtBore,1e-8);
+end
+
+function testPan180TieAndLowerTiltBound(tc)
+    p=trackerFixture();
+    s=struct('pan_deg',0,'tilt_deg',0);
+    next=advanceCommonTracker(s,struct('pan_deg',180,'tilt_deg',-90),p,1);
+    verifyEqual(tc,next.pan_deg,330,'AbsTol',1e-12);
+    verifyEqual(tc,next.tilt_deg,-20,'AbsTol',1e-12);
+end
+
+function testIdealRateLimit(tc)
+    p=trackerFixture();
+    p.panRate_deg_s=Inf;
+    p.tiltRate_deg_s=Inf;
+    s=struct('pan_deg',0,'tilt_deg',0);
+    next=advanceCommonTracker(s,struct('pan_deg',90,'tilt_deg',30),p,0);
+    verifyEqual(tc,next.pan_deg,90,'AbsTol',1e-12);
+    verifyEqual(tc,next.tilt_deg,30,'AbsTol',1e-12);
+end
+
 function p=trackerFixture()
     p=struct('mode','SLEW','initialPan_deg',0,'initialTilt_deg',0, ...
         'panRate_deg_s',30,'tiltRate_deg_s',20, ...
-        'tiltMin_deg',-20,'tiltMax_deg',60,'commandLatency_s',0);
+        'tiltMin_deg',-20,'tiltMax_deg',60,'commandLatency_s',0,'keyholeElevation_deg',85);
 end
 
 function p=patternFixture()

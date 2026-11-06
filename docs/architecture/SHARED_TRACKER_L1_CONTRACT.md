@@ -1,95 +1,108 @@
-# Shared tracker L1 synthetic model — technical contract
+# L1 shared tracker — correction contract (Claude review F-01/F-02/F-03)
 
-Created 2026-11-06. Status: DRAFT / REVIEW NEEDED / MATLAB NOT RUN.
+Status: DRAFT; independent review and MATLAB execution PENDING.
+Authoring: GPT-assisted response to Claude independent technical report,
+6 November 2026. These are synthetic models, NOT measured RF models.
 
-## Data flow and boundaries
+## Scope / architecture
 
-Synthetic WGS84 GCS/UAV coordinates (ellipsoidal height) are converted
-by the existing Week 2 geometry library to GCS-to-UAV azimuth, elevation
-and slant range. A **single** pan/tilt mount supplies orientation to two
-independent receive antenna pattern approximations. Each receives a
-separate ideal free-space link budget.
+WGS84 positions -> ECEF -> ENU -> GCS-to-UAV azimuth/elevation/range
+-> common pan/tilt mount -> independent telemetry 900 MHz and video 5 GHz
+antenna gain approximations -> independent free-space RF budgets.
+2.4 GHz safety RC is entirely separate.
 
-    GCS + UAV WGS84 -> ECEF -> ENU -> Az/El/Range
-                                         |
-                                 COMMON PAN/TILT
-                                /               \
-                       ~900 MHz gain         ~5 GHz gain
-                            |                     |
-                    telemetry RF budget     video RF budget
+## F-01: antenna-local 3D pointing
 
-The safety RC link at 2.4 GHz is independent and NOT simulated.
-No RF capacity pooling. No direct actuator commands.
+The former model used the raw difference of global azimuth and elevation,
+which over-penalized high-elevation tracking. New antenna model uses
+orthonormal ENU axes from mount pan/tilt and rigid mount-local offsets:
 
-## Model interfaces and units
+    f=[sin(pan)cos(tilt),cos(pan)cos(tilt),sin(tilt)]
+    r=[cos(pan),-sin(pan),0]
+    v=cross(r,f)
+    fYaw=cos(azOffset)*f + sin(azOffset)*r
+    boresight=cos(elOffset)*fYaw + sin(elOffset)*v
+    rA=cos(azOffset)*r - sin(azOffset)*f
+    vA=-sin(elOffset)*fYaw + cos(elOffset)*v
+    crossAz=atan2(dot(LOS,rA),dot(LOS,boresight))
+    localEl=asin(dot(LOS,vA))
+    loss_dB=min(maxAtten, 12*(crossAz/HPBWaz)^2 + 12*(localEl/HPBWel)^2)
 
-- advanceCommonTracker(state,target,spec,dt_s): degrees and seconds.
-- assumedDirectionalGain(pan,tilt,LOSaz,LOSel,pattern): gain in dBi;
-  attenuation in dB, angular errors in degrees.
-- simulateCommonTrackerLinks(t,LOSaz,LOSel,range,tracker,tele,video):
-  REQUIRED Nx1 column-vector time series; seconds/metres/degrees.
-  Returns tracker pan/tilt, geometry-valid flag, command age and TWO
-  independent predicted receive powers, path losses and margins.
+All MATLAB angle functions use degrees. At 60deg elevation, 20deg
+azimuth difference and HPBW=20deg, the assumed loss is ~2.978 dB,
+versus the incorrect 12 dB from global azimuth subtraction. At 85deg
+elevation this becomes approximately 0.090 dB. These are analytical
+regression references, NOT hardware radiation pattern measurements.
 
-Unknown receiver threshold means marginAvailable=false and NaN margin.
-Missing feed losses and gains must not silently be treated as zero;
-all example zeros are explicitly ASSUMED ideal reference inputs.
+The two independent antenna boresight offsets rotate with the shared
+mount. The commanded pointing policy remains the ZERO-OFFSET central
+mechanical axis; future optimization between competing antenna objectives
+remains unresolved.
 
-## Tracker dynamics
+## F-02: event-time command latency
 
-- IDEAL: instantaneous LOS reference, bounded by mechanical tilt limits.
-- SLEW: independently rate-limited pan/tilt, explicit limits and start
-  angles; no acceleration, inertia, backlash or controller overshoot.
-- Pan is cyclic, shortest path in [-180,180) degrees. Exactly 180deg
-  takes the negative path. No hardware cable wrap/pan hard stop model.
-- On interval [t(k-1),t(k)], SLEW follows the most recent valid command
-  at or before t(k-1)-commandLatency_s. If unavailable it holds its pose.
-  Thus even latency zero has one sample of update lag. This is a discrete
-  sample-and-hold abstraction, NOT exact asynchronous transport latency.
-- Invalid LOS/range samples produce NaN RF outputs, with explicit
-  geometryValid=false; no forced azimuth 0 at undefined zenith.
-- Mechanical safety limits are not complete. Physical use requires
-  servo calibration, cable handling, hard stops and fail-safe review.
+The simulator has an output time grid (Nx1 column arrays) and OPTIONAL
+independent command-time stream in trackerSpec with ALL fields:
 
-## Synthetic antenna model
+    commandTime_s, commandAz_deg, commandEl_deg
 
-For each frequency-specific pattern provided explicitly:
+If these are absent, the output LOS samples also supply the command
+stream, preserving the previous call form. A command arrives at its
+source timestamp plus commandLatency_s. Within any output interval,
+the integrator splits movement at arrival times, avoiding an extra
+simulation step of unmodelled latency. Last valid arrived command is
+held until a newer valid command is available.
 
-    azErr_deg = wrap180(LOSaz - (pan + azOffset_deg))
-    elErr_deg = LOSel - (tilt + elOffset_deg)
-    A_dB = min(maxAtten_dB, 12*(azErr/BWaz)^2 + 12*(elErr/BWel)^2)
-    G_rx_dBi = peakGain_dBi - A_dB
+The returned commandAge_s is the age of the most recent active source
+command at each output timestamp; it is NOT necessarily the configured
+latency, since source cadence and time alignment also matter. Infinity
+as pan/tilt rate is permitted ONLY for the mathematical instantaneous
+actuator limit (SLEW with zero latency matches IDEAL at output samples).
+Finite-rate motion remains bounded and continuous.
 
-The separable quadratic pattern is an ASSUMED approximation; it gives
-about 3dB at +/- half the assumed half-power beamwidth on one axis.
-It does not represent measured 3D Yagi or LiteBeam patterns. It is
-especially unreliable near zenith and ignores polarization and UAV
-transmitter antenna orientation.
+## F-03: zenith/keyhole behavior
 
-## Scientific status and reproducibility
+Exactly vertical LOS with NaN azimuth, elevation +/-90 degrees and
+valid positive slant range remains geometryValid=true. The 3D gain
+calculation uses the vertical unit vector, so no fake northern azimuth
+is created. For absolute elevation >= required, explicitly ASSUMED
+keyholeElevation_deg, the tracker holds current pan and commands tilt.
+The Week 2 geometry functions have not been altered.
 
-The RF budget is ideal ITU-R P.525-5 free space only. No obstruction,
-fading, interference, physical sensitivity, measured antenna pattern,
-hardware acceptance, prediction, Kalman, LQE or video QoE yet.
+This is a numerical/synthetic simplification, NOT a physically
+validated strategy for passing directly overhead. Mechanical stops,
+wiring, actuator dynamics and actual keyhole planning are open.
 
-Historical B0/B1 RFD868x DataFlash logs are distinct from a proposed
-RFD900x system. Raw RSSI is not dBm. RxErrors is not PLR. Unresolved
-log parser/time anomalies are not corrected by this simulator.
+## Inputs, provenance and limitations
 
-Synthetic baseline: compare IDEAL and SLEW with identical trajectories
-while recording pointing attenuation and independent link received power.
-No measured performance claims, no causal B0/B1 TX-power conclusion.
+- Pan cyclic [0,360), shortest route; no cable wrap or pan hard stop.
+- Tilt degrees in [-90,90], rate limits in deg/s; independent axes.
+- All time inputs in seconds, distance in metres, RF in Hz/dBm/dBi/dB.
+- Invalid/zero range -> NaN RF power. At zenith only azimuth may be NaN.
+- Unknown receiver sensitivity -> marginAvailable false, margin NaN.
+- Demo values are ASSUMED in config/week04_tracker_synthetic_case.json.
+- Historical B0/B1 RFD868x RAW fields are NOT RFD900x measurements.
+- Beamwidths, gains, polarizations, offsets and power levels are NOT
+  empirically verified for a chosen Yagi/LiteBeam variant.
+- The RF channel is ideal free space; near-field validity, fading,
+  blockage, body orientation, multi-path and site interference remain open.
+- No failsafe for real motors; prototype MUST NOT command physical servos.
+- No measured packet loss, LQE, Kalman, video bitrate or throughput model.
+- Paper-quality performance claims require actual MATLAB reproduction,
+  calibration/holdout evidence and independent human acceptance.
 
-Run from repo root in MATLAB:
+## Repro commands (MATLAB from repository root)
 
     startupProject
-    r1=runtests('tests/unit/test_rf_baseline.m');
-    r2=runtests('tests/integration/test_geo_rf_slice.m');
-    r3=runtests('tests/unit/test_shared_tracker.m');
-    r4=runtests('tests/integration/test_shared_tracker_links.m');
-    assertSuccess(r1);assertSuccess(r2);assertSuccess(r3);assertSuccess(r4);
-    run('experiments/demo_shared_tracker_l1.m')
+    a=runtests('tests/unit/test_rf_baseline.m');
+    b=runtests('tests/integration/test_geo_rf_slice.m');
+    c=runtests('tests/unit/test_shared_tracker.m');
+    d=runtests('tests/integration/test_shared_tracker_links.m');
+    assertSuccess(a);assertSuccess(b);assertSuccess(c);assertSuccess(d);
+    run('experiments/demo_week04_l0.m');
+    run('experiments/demo_shared_tracker_l1.m');
 
-This assistant has NOT executed MATLAB. Version, commands, actual test
-results, peer review and model-freeze/flight acceptance must be recorded
-before PASS. Source authoring is not evidence of execution.
+All MATLAB tests are NOT RUN in the assistant's environment.
+Independent Python calculations are preliminary numerical cross-checks,
+not MATLAB PASS or hardware validation.
+

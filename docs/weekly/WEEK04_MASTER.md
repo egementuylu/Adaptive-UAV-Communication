@@ -93,3 +93,37 @@ API/limitations:
 [SHARED_TRACKER_L1_CONTRACT](../architecture/SHARED_TRACKER_L1_CONTRACT.md).
 PR dependency: #23 -> #24 -> #25; do not merge without reviews and
 real test evidence.
+
+## 2026-11-06 — Claude independent audit and proposed critical corrections
+
+Owner provided an independent Claude (AI) technical audit of PRs #23–#25.
+Audit decision: #25 must NOT be merged unchanged; three high-severity
+issues F-01/F-02/F-03 and further medium/low limitations recorded.
+This is AI review evidence, NOT human Student A/B signoff.
+
+A correction branch was created. Changes proposed:
+- F-01: replace global az/el subtraction with 3D antenna-local LOS
+  and rigid boresight offsets; synthetic Python reference verified
+  60deg elevation/20deg az difference with 20deg HPBW gives
+  ~2.9778dB rather than the previous 12dB; at 85deg ~0.0902dB.
+- F-02: event-time source command arrivals at sourceTime+latency,
+  optionally separate command stream, with integration splitting at
+  arrivals; additional zero-latency infinite-rate equivalence tests.
+- F-03: valid exact-zenith RF with undefined azimuth, plus required
+  keyholeElevation_deg pan-hold policy.
+- F-04/F-05: demo parameters externalized in an explicit ASSUMED JSON
+  scenario and acquisition vs post-warmup summaries separated.
+- F-06: mount offsets now rigidly rotate locally; central mount
+  pointing policy remains an OPEN design decision.
+- F-07: regression cases expanded and high-precision FSPL case added.
+- F-08: Python-only CI paths updated. MATLAB CI NOT configured.
+
+Contract and change-control evidence:
+[CHANGE_PROPOSAL_L1_001](../architecture/CHANGE_PROPOSAL_L1_001.md).
+Independent re-review handoff:
+[CLAUDE_REVIEW_HANDOFF](../workflows/CLAUDE_REVIEW_HANDOFF.md).
+
+Actual MATLAB execution: NOT RUN by assistant.
+Automated test success in this correction branch: NOT claimed.
+Week 4 gate: still OPEN. Human model approval: PENDING.
+No merge or field safety approval.

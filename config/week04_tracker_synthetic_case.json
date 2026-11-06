@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "provenance": "ASSUMED",
+  "verification": "SYNTHETIC_NO_HARDWARE_VALIDATION",
+  "comment": "All scenario values are illustrative, NOT verified actual Yagi, LiteBeam, or UAV radio hardware. Explicit zeros are ASSUMED ideal reference values.",
+  "gcs": {
+    "latitude_deg": 0,
+    "longitude_deg": 0,
+    "heightEllipsoid_m": 0
+  },
+  "trajectory": {
+    "duration_s": 20,
+    "outputStep_s": 0.5,
+    "latitude_deg": 0.005,
+    "longitudeBase_deg": 0.005,
+    "longitudeAmplitude_deg": 0.005,
+    "ellipsoidHeight_m": 500
+  },
+  "tracker": {
+    "mode": "SLEW",
+    "initialPan_deg": 0,
+    "initialTilt_deg": 0,
+    "panRate_deg_s": 25,
+    "tiltRate_deg_s": 15,
+    "tiltMin_deg": -10,
+    "tiltMax_deg": 80,
+    "commandLatency_s": 0.5,
+    "keyholeElevation_deg": 85
+  },
+  "telemetry": {
+    "rf": {
+      "frequency_Hz": 900000000,
+      "txPower_dBm": 20,
+      "txFeedLoss_dB": 0,
+      "txGain_dBi": 0,
+      "rxFeedLoss_dB": 0,
+      "otherLoss_dB": 0
+    },
+    "pattern": {
+      "peakGain_dBi": 6,
+      "beamwidthAz_deg": 60,
+      "beamwidthEl_deg": 60,
+      "maxAtten_dB": 25,
+      "azOffset_deg": 0,
+      "elOffset_deg": 0
+    }
+  },
+  "video": {
+    "rf": {
+      "frequency_Hz": 5735000000,
+      "txPower_dBm": 20,
+      "txFeedLoss_dB": 0,
+      "txGain_dBi": 0,
+      "rxFeedLoss_dB": 0,
+      "otherLoss_dB": 0
+    },
+    "pattern": {
+      "peakGain_dBi": 12,
+      "beamwidthAz_deg": 20,
+      "beamwidthEl_deg": 20,
+      "maxAtten_dB": 30,
+      "azOffset_deg": 5,
+      "elOffset_deg": -2
+    }
+  },
+  "metricStart_s": 4,
+  "thresholdPenalty_dB": 3
+}
