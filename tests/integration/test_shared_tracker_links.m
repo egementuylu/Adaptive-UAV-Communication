@@ -13,8 +13,8 @@ function testLatencyAndHold(tc)
     % k=2 no command; k=3 uses t=0; k=4 uses t=1.
     verifyEqual(tc,r.pan_deg,[0;0;30;60],'AbsTol',1e-12);
     verifyTrue(tc,isnan(r.commandAge_s(1)));
-    verifyTrue(tc,isnan(r.commandAge_s(2)));
-    verifyEqual(tc,r.commandAge_s(3:4),[2;2],'AbsTol',1e-12);
+    verifyEqual(tc,r.commandAge_s(2),1,'AbsTol',1e-12);
+    verifyEqual(tc,r.commandAge_s(3:4),[1;1],'AbsTol',1e-12);
 end
 
 function testSharedPoseDistinctBoresights(tc)
@@ -66,6 +66,88 @@ function testMissingLossRejected(tc)
         [0;0],[1000;1000],tracker,tele,video),'tracker:MissingLinkField');
 end
 
+
+function testExactZenithAndKeyholeHold(tc)
+    tracker=trackerFixture(); tracker.mode='IDEAL';
+    [tele,video]=linkFixtures();
+    az=[0;NaN;180]; el=[80;90;89.99]; d=1000*ones(3,1);
+    r=simulateCommonTrackerLinks([0;1;2],az,el,d,tracker,tele,video);
+    verifyTrue(tc,all(r.geometryValid));
+    verifyEqual(tc,r.keyholeActive,[false;true;true]);
+    verifyEqual(tc,r.pan_deg,[0;0;0],'AbsTol',1e-10);
+    verifyTrue(tc,all(isfinite(r.telemetry.rxPower_dBm)));
+    verifyTrue(tc,all(isfinite(r.video.rxPower_dBm)));
+    verifyLessThan(tc,abs(r.telemetry.attenuation_dB(2)),1e-8);
+end
+
+function testIndependentArrivalTimesDoNotDependOnOutputStep(tc)
+    % F-02: commands arrive at 0.5, 1.5, 2.5 s regardless of
+    % the output/integration sampling grid.
+    tracker=trackerFixture();
+    tracker.panRate_deg_s=Inf;
+    tracker.tiltRate_deg_s=Inf;
+    tracker.commandLatency_s=0.5;
+    tracker.commandTime_s=[0;1;2];
+    tracker.commandAz_deg=[0;40;80];
+    tracker.commandEl_deg=[0;0;0];
+    [tele,video]=linkFixtures();
+
+    ta=(0:0.1:2)';
+    tb=(0:0.05:2)';
+    a=simulateCommonTrackerLinks(ta,20*ta,zeros(size(ta)), ...
+        1000*ones(size(ta)),tracker,tele,video);
+    b=simulateCommonTrackerLinks(tb,20*tb,zeros(size(tb)), ...
+        1000*ones(size(tb)),tracker,tele,video);
+    ia=find(abs(ta-1.5)<1e-10,1);
+    ib=find(abs(tb-1.5)<1e-10,1);
+    verifyEqual(tc,a.pan_deg(ia),40,'AbsTol',1e-10);
+    verifyEqual(tc,b.pan_deg(ib),40,'AbsTol',1e-10);
+    verifyEqual(tc,a.commandAge_s(ia),0.5,'AbsTol',1e-9);
+    verifyEqual(tc,b.commandAge_s(ib),0.5,'AbsTol',1e-9);
+end
+
+function testZeroLatencyInfiniteRateMatchesIdeal(tc)
+    tracker=trackerFixture();
+    tracker.panRate_deg_s=Inf;
+    tracker.tiltRate_deg_s=Inf;
+    tracker.commandLatency_s=0;
+    [tele,video]=linkFixtures();
+    t=(0:0.2:2)';
+    az=10+25*t;
+    el=10+5*t;
+    d=1000*ones(size(t));
+    s=simulateCommonTrackerLinks(t,az,el,d,tracker,tele,video);
+    tracker.mode='IDEAL';
+    ideal=simulateCommonTrackerLinks(t,az,el,d,tracker,tele,video);
+    verifyEqual(tc,s.pan_deg,ideal.pan_deg,'AbsTol',1e-9);
+    verifyEqual(tc,s.tilt_deg,ideal.tilt_deg,'AbsTol',1e-9);
+    verifyEqual(tc,s.video.rxPower_dBm,ideal.video.rxPower_dBm, ...
+        'AbsTol',1e-9);
+end
+
+function testReceiverThresholdOptionalMargin(tc)
+    tracker=trackerFixture(); tracker.mode='IDEAL';
+    [tele,video]=linkFixtures();
+    tele.rf.receiverThreshold_dBm=-110;
+    r=simulateCommonTrackerLinks([0;1],[0;0],[0;0], ...
+        [1000;1000],tracker,tele,video);
+    verifyTrue(tc,r.telemetry.marginAvailable);
+    verifyTrue(tc,all(isfinite(r.telemetry.margin_dB)));
+    verifyFalse(tc,r.video.marginAvailable);
+    verifyTrue(tc,all(isnan(r.video.margin_dB)));
+end
+
+function testInvalidInputShapeAndTime(tc)
+    tracker=trackerFixture();
+    [tele,video]=linkFixtures();
+    verifyError(tc,@()simulateCommonTrackerLinks([0,1],[0,0], ...
+        [0,0],[1000,1000],tracker,tele,video), ...
+        'tracker:InvalidSeries');
+    verifyError(tc,@()simulateCommonTrackerLinks([0;0],[0;0], ...
+        [0;0],[1000;1000],tracker,tele,video), ...
+        'tracker:InvalidTime');
+end
+
 function [tele,video]=linkFixtures()
     p=struct('peakGain_dBi',10,'beamwidthAz_deg',30, ...
         'beamwidthEl_deg',30,'maxAtten_dB',30, ...
@@ -81,5 +163,5 @@ end
 function p=trackerFixture()
     p=struct('mode','SLEW','initialPan_deg',0,'initialTilt_deg',0, ...
         'panRate_deg_s',30,'tiltRate_deg_s',20, ...
-        'tiltMin_deg',-20,'tiltMax_deg',60,'commandLatency_s',0);
+        'tiltMin_deg',-20,'tiltMax_deg',60,'commandLatency_s',0,'keyholeElevation_deg',85);
 end
