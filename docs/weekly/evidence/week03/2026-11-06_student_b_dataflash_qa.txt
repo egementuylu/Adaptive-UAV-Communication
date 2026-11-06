@@ -1,0 +1,74 @@
+python 3.13.18 pymavlink 2.4.50 numpy 2.5.3
+========================================================================
+00000030.BIN  sha256=8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB  bytes=22515712
+counts: {'RAD': 856, 'ARM': 6, 'GPS': 2125, 'GPA': 2125, 'POS': 10629, 'ATT': 10630, 'BAT': 4250, 'ORGN': 22, 'MSG': 99}
+  firmware/board MSG: ArduPlane V4.6.3 (3fc7011a)
+  firmware/board MSG: ChibiOS: 88b84600
+  firmware/board MSG: CubeOrangePlus 0046003D 33335112 39333738
+parser bad-header bytes: 1680  span [9586197, 9600508]
+  RAD bracketing window: idx 362 (off 9567100, t=904.793s) -> idx 363 (off 9614648, t=905.693s)
+  RAD records decoded with offset inside span: 0
+  GPS records decoded with offset inside span: 2
+  POS records decoded with offset inside span: 6
+  ATT records decoded with offset inside span: 7
+  BAT records decoded with offset inside span: 3
+  TIME REGRESSION ATT: idx 4525 (off 9586618, T=74309463476259667) -> idx 4526 (off 9589124, T=905209636)
+  TIME REGRESSION ATT: idx 4531 (off 9599804, T=1730508707469948121) -> idx 4532 (off 9601822, T=905450220)
+  IMPLAUSIBLE TimeUS ATT: idx 4525 off 9586618 T=74309463476259667
+  IMPLAUSIBLE TimeUS ATT: idx 4531 off 9599804 T=1730508707469948121
+  TIME REGRESSION BAT: idx 1810 (off 9599711, T=18155411512718463) -> idx 1811 (off 9606170, T=905509504)
+  IMPLAUSIBLE TimeUS BAT: idx 1810 off 9599711 T=18155411512718463
+  first HOME   (ORGN Type 1): {'Lat': 40.9661703, 'Lng': 29.34009, 'Alt': 69.42}
+  first ORIGIN (ORGN Type 0): {'Lat': 40.9661662, 'Lng': 29.3400436, 'Alt': 68.96}
+ARM events (s, state): [(269.11, 0), (438.61, 1), (448.71, 0), (774.41, 1), (783.21, 0), (793.71, 1)]
+-- armed segment 438.610-448.710 s [closed] RAD n=20 GPS n=50
+   short segment: statistics skipped
+-- armed segment 774.410-783.210 s [closed] RAD n=18 GPS n=44
+   short segment: statistics skipped
+-- armed segment 793.710-1148.770 s [OPEN_END_last_RAD] RAD n=717 GPS n=1776
+   RAD dt [s] p0/5/50/95/100: [0.0, 0.06, 0.379, 0.902, 1.041]  near-duplicates(<10 ms): 1
+   GPS dt [s]: [0.176, 0.177, 0.2, 0.223, 0.243]  instances: [0]
+   GPS Status counts: {4: 1776}
+   NSats: [31.0, 31.0, 32.0, 32.0, 32.0]  HDop: [0.45, 0.46, 0.47, 0.48, 0.5]
+   GPA HAcc [m]: [0.33, 0.34, 0.37, 0.542, 1.16]  VAcc [m]: [0.48, 0.49, 0.53, 0.73, 1.45]
+   age of latest GPS at each RAD time [s]: [0.0, 0.0, 0.057, 0.2, 0.22]
+   (GPS time - log time): spread 59.2 ms, linear drift 23.6 ppm
+   RxErrors: first 1 last 200 max 200 drops 0 sum_positive_delta 199
+   Fixed: first 0 last 0 max 0 drops 0 sum_positive_delta 0
+   RSSI raw p0/5/50/95/100: [122.0, 126.0, 138.0, 167.0, 199.0]  ==0: 0  >=206: 0
+   RemRSSI raw p0/5/50/95/100: [120.0, 132.0, 147.0, 175.2, 206.0]  ==0: 0  >=206: 18
+   Noise raw p0/5/50/95/100: [55.0, 63.0, 86.0, 101.0, 103.0]  ==0: 0  >=206: 0
+   RemNoise raw p0/5/50/95/100: [33.0, 37.0, 39.0, 45.0, 52.0]  ==0: 0  >=206: 0
+   TxBuf raw p0/5/50/95/100: [86.0, 91.0, 99.0, 100.0, 100.0]  ==0: 0  >=206: 0
+   last RAD in segment: {'TimeUS': 1148769580, 'RSSI': 133, 'RemRSSI': 145, 'TxBuf': 100, 'Noise': 86, 'RemNoise': 39, 'RxErrors': 200, 'Fixed': 0}
+   horizontal range from HOME [m] p0/50/95/100: [0.914, 174.342, 342.744, 428.899]  max slant 432.0 m  rel-alt p0/50/100: [4.58, 51.795, 76.58]
+   max GPS Spd [m/s]: 43.08
+========================================================================
+00000143.BIN  sha256=367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE  bytes=43298816
+counts: {'RAD': 1620, 'ARM': 3, 'GPS': 4057, 'GPA': 4057, 'POS': 20278, 'ATT': 20279, 'BAT': 8110, 'ORGN': 20, 'MSG': 152}
+  firmware/board MSG: ArduPlane V4.7.0-dev (bade6273)
+  firmware/board MSG: ChibiOS: c6d0293e
+  firmware/board MSG: CubeOrangePlus 00340027 33335112 39333738
+parser bad-header bytes: 0
+  first HOME   (ORGN Type 1): {'Lat': 37.979749, 'Lng': 41.8431285, 'Alt': 610.97}
+  first ORIGIN (ORGN Type 0): {'Lat': 37.9795941, 'Lng': 41.8432311, 'Alt': 592.13}
+ARM events (s, state): [(849.674, 0), (1119.376, 1), (1892.975, 0)]
+-- armed segment 1119.376-1892.975 s [closed] RAD n=1547 GPS n=3868
+   RAD dt [s] p0/5/50/95/100: [0.076, 0.26, 0.5, 0.74, 1.545]  near-duplicates(<10 ms): 0
+   GPS dt [s]: [0.159, 0.176, 0.2, 0.224, 0.24]  instances: [0]
+   GPS Status counts: {3: 2470, 4: 1398}
+   NSats: [28.0, 29.0, 31.0, 32.0, 32.0]  HDop: [0.48, 0.48, 0.5, 0.54, 0.56]
+   GPA HAcc [m]: [0.43, 0.48, 0.58, 0.65, 0.87]  VAcc [m]: [0.7, 0.78, 0.92, 1.01, 1.43]
+   age of latest GPS at each RAD time [s]: [0.0, 0.0, 0.117, 0.182, 0.201]
+   (GPS time - log time): spread 60.4 ms, linear drift 35.5 ppm
+   RxErrors: first 154 last 1 max 1501 drops 1 sum_positive_delta 1347
+   Fixed: first 0 last 0 max 0 drops 0 sum_positive_delta 0
+   RSSI raw p0/5/50/95/100: [45.0, 166.3, 182.0, 194.0, 206.0]  ==0: 0  >=206: 26
+   RemRSSI raw p0/5/50/95/100: [0.0, 169.0, 186.0, 198.0, 206.0]  ==0: 1  >=206: 27
+   Noise raw p0/5/50/95/100: [17.0, 56.0, 105.0, 151.0, 182.0]  ==0: 0  >=206: 0
+   RemNoise raw p0/5/50/95/100: [0.0, 47.0, 80.0, 131.0, 167.0]  ==0: 1  >=206: 0
+   TxBuf raw p0/5/50/95/100: [92.0, 94.0, 97.0, 100.0, 100.0]  ==0: 0  >=206: 0
+   last RAD in segment: {'TimeUS': 1892534732, 'RSSI': 45, 'RemRSSI': 0, 'TxBuf': 100, 'Noise': 91, 'RemNoise': 0, 'RxErrors': 1, 'Fixed': 0}
+   horizontal range from HOME [m] p0/50/95/100: [1.151, 572.902, 823.742, 914.467]  max slant 917.3 m  rel-alt p0/50/100: [-2.67, 81.41, 89.85]
+   max GPS Spd [m/s]: 36.62
+READ-ONLY QA. No decoding to dBm, no PLR, no resampling, no fitting.
