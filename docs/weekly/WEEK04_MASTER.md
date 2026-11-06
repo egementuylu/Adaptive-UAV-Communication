@@ -24,3 +24,20 @@ Week 4 exit gate: OPEN.
 
 ## Validation of this increment
 Documentation relative links and source-ID uniqueness checked before commit. Prior read-only Week 3 inventory evidence retained unchanged. No fabricated simulation or test result.
+
+## 2026-11-06 — Owner-authorized AI-first acceleration (new state)
+Status: ACTIVE / AI-FIRST L0 PROTOTYPE; WEEK 4 GATE OPEN.
+Owner confirmed two students and tooling: Student A GPT Plus + Claude Pro;
+Student B Claude Pro. See [workflow](../workflows/TWO_STUDENT_AI_WORKFLOW.md).
+Historical record above remains preserved; former no-implementation statement
+describes its 2026-11-03 checkpoint and is superseded for synthetic L0 prototype.
+
+A separate feature branch adds pure MATLAB FSPL, mandatory component budget,
+WGS84->RF wrapper, synthetic example and unit/integration test source.
+Model assumptions are NOT equipment measurements or a calibrated fit.
+Week 3 DataFlash QA carry-forward remains unresolved for calibration.
+
+MATLAB version, execution, actual pass/fail, student human cross-review and
+Week 4 gate decision: PENDING. The existence of test source is not test PASS.
+No merge or field validation is claimed.
+
