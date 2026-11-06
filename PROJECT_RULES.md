@@ -24,3 +24,17 @@
 Use `docs/weekly/WEEKnn_PLAN.md` for scope, `WEEKnn_RESEARCH.md` for learning tasks, `WEEKnn_IMPLEMENTATION.md` for coding-learning tasks and `WEEKnn_MASTER.md` for the engineering log. Complete `WEEKnn_REVIEW.md` from the review template when evidence is available. The plan's exit criteria control the gate; creating these records does not pass it.
 
 Record parameter provenance using the existing classes: `MEASURED`, `USER_RECORDED`, `DATASHEET`, `LITERATURE`, `FITTED`, `DERIVED`, `ASSUMED`, `UNKNOWN`, `TO_BE_VERIFIED`. Keep the provenance class and verification status distinct in the registries.
+## 2026-11-06 owner amendment — AI-first fast track (proposed; pending merge)
+
+This amendment takes precedence over the *timing* restrictions in rules 11
+and 14 for **synthetic, isolated prototype work**: AI can implement code
+and tests directly, including parallel candidate modules from later weeks,
+without prior student tutorial or hand calculations. Learning can follow.
+It does not bypass actual MATLAB tests, documentation, provenance, human
+cross-review before merge, model-freeze signoff or physical flight safety.
+
+Week gate labels remain evidence-based (or explicitly user-directed with
+carry-forward), and unverified data cannot be fitted, calibrated or reported
+as measured hardware performance. Keep reviewer, authorship and AI-use
+disclosure records. See [AI-first execution decision](docs/project/AI_FIRST_FAST_TRACK.md)
+and [two-student workflow](docs/workflows/TWO_STUDENT_AI_WORKFLOW.md).
