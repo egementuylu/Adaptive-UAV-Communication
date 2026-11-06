@@ -127,3 +127,32 @@ Actual MATLAB execution: NOT RUN by assistant.
 Automated test success in this correction branch: NOT claimed.
 Week 4 gate: still OPEN. Human model approval: PENDING.
 No merge or field safety approval.
+## 2026-11-06 — Second Claude audit: CHANGES REQUIRED; child correction branch
+
+The owner supplied a second independent Claude report for PR #26.
+The analytical F-01 3D antenna frame and F-02 event-time core were
+verified by Claude's independent numerical port, but **MATLAB remained
+NOT RUN**, and the reported review decision was **CHANGES REQUIRED**.
+This was NOT a human technical acceptance.
+
+A separate CHILD branch fix/pr26-claude-r01-r05 addresses:
+- R-01: correct impossible zenith-test fixture (90deg reachable mount)
+  and add 60deg mechanical-limit reference (12dB expected).
+- R-03: threshold 90deg explicitly disallowed.
+- R-04: distinct 0.2s ASSUMED command source sampled independently
+  of the demo's output time grid.
+- R-05: finite-slew sub-step event regression (command times
+  0/0.83/1.61s, latency 0.37s, output grids 0.5s/0.01s).
+- R-06: update obsolete timing comment.
+- R-10: document explicit deviation of synthetic manifest numbers
+  from registry P-014/P-017, WITHOUT claiming hardware calibration.
+
+R-02 pan-hold keyhole crossover remains **OPEN**. A proposed
+[CP-L1-002](../architecture/CHANGE_PROPOSAL_L1_002.md) documents
+horizontal-range/early-pan/flip-over alternatives but implements none.
+The demo now omits comparative performance claims for trajectories
+that enter any keyhole; plotting remains diagnostic.
+
+Status: child branch review candidate, Week 4 gate OPEN, actual MATLAB
+tests NOT RUN, independent Student A/B human review PENDING. No PR merge.
+
