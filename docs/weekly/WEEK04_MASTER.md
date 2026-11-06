@@ -67,3 +67,29 @@ No merge or field validation is claimed.
 - Requested human acceptance: Student B repeats test cases in MATLAB,
   reviews sign/reference-plane/provenance and logs release and results;
   Student A reviews the interface, two-link assumptions and integration.
+
+## 2026-11-06 — Parallel L1 shared tracker exploratory branch (PR #25)
+
+Owner-authorized AI-first implementation created a separate proposed
+prototype extending the Week 4 L0 budget (PR #24), while the Week 3/4
+transition stays in draft PR #23. The L1 branch includes independent
+pan/tilt slew constraints, discrete delayed LOS commands, link-specific
+assumed antenna gain/boresight models and **two independent** free-space
+RF predictions on one mechanical platform. It includes function-based
+MATLAB unit/integration test source and a synthetic moving-WGS84 demo.
+
+This is explicitly **parallel experimental work beyond the Week 4
+baseline**, not a retroactive Week 4 gate PASS or a claim to have completed
+Week 7/8 tracker modelling. The antenna patterns, rate bounds, transmit
+power and frequency choices in the demonstration are ASSUMED test values,
+not new datasheet verification or real UAV hardware results.
+
+Actual MATLAB execution: NOT RUN in this assistant session; no MATLAB
+runtime available. Static interface reasoning is not executable evidence.
+Independent Claude/Student B review: REQUESTED; human acceptance PENDING.
+Review checklist and commands:
+[CLAUDE_REVIEW_HANDOFF](../workflows/CLAUDE_REVIEW_HANDOFF.md).
+API/limitations:
+[SHARED_TRACKER_L1_CONTRACT](../architecture/SHARED_TRACKER_L1_CONTRACT.md).
+PR dependency: #23 -> #24 -> #25; do not merge without reviews and
+real test evidence.
