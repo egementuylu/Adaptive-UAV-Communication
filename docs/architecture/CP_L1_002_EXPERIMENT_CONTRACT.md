@@ -62,16 +62,14 @@ not a test result for this branch.
 From a clean repo root with this branch checked out:
 
     startupProject
-    old = [ ...
-        runtests('tests/unit/test_rf_baseline.m'); ...
-        runtests('tests/integration/test_geo_rf_slice.m'); ...
-        runtests('tests/unit/test_shared_tracker.m'); ...
-        runtests('tests/integration/test_shared_tracker_links.m') ...
-    ];
-    new = runtests('tests/integration/test_cp_l1_002_overhead.m');
-    disp(table([old;new]));
-    assertSuccess(old);
-    assertSuccess(new);
+    a=runtests('tests/unit/test_rf_baseline.m');
+    b=runtests('tests/integration/test_geo_rf_slice.m');
+    c=runtests('tests/unit/test_shared_tracker.m');
+    d=runtests('tests/integration/test_shared_tracker_links.m');
+    e=runtests('tests/integration/test_cp_l1_002_overhead.m');
+    assertSuccess(a); assertSuccess(b); assertSuccess(c);
+    assertSuccess(d); assertSuccess(e);
+    disp(table([a b c d e]));
     run('experiments/demo_cp_l1_002_overhead.m');
 
 Record MATLAB version/update, exact test counts, screenshots and demo
