@@ -4,8 +4,15 @@ on:
   push:
     branches:
       - 'feature/week04-ai-first-l0-slice'
+      - 'feature/integrated-shared-tracker-l1'
+      - 'fix/pr25-claude-audit-critical'
   pull_request:
     paths:
+      - 'config/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'experiments/**'
+      - 'docs/architecture/SHARED_TRACKER_L1_CONTRACT.md'
       - 'config/week04_l0_synthetic_cases.json'
       - 'scripts/week04_l0_reference_checker.py'
       - '.github/workflows/week04_l0_reference.yml'
