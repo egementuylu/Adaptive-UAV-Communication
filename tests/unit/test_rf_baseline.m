@@ -11,6 +11,14 @@ function test_p525RoundedReference(tc)
     verifyEqual(tc,freeSpacePathLoss(1000,1e9),92.4,'AbsTol',0.06);
 end
 
+
+function testHighPrecisionP525IndependentReference(tc)
+    % Independent wavelength-ratio reference, SI c=299792458 m/s.
+    % This stricter synthetic case rejects c=3e8 approximations.
+    verifyEqual(tc,freeSpacePathLoss(1000,900e6), ...
+        91.532633410670,'AbsTol',1e-9);
+end
+
 function test_doubleDistanceAndFrequency(tc)
 % Hand-rule: 20*log10(2) ~6.0206 dB.
     x = freeSpacePathLoss(1000,900e6);
