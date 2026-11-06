@@ -64,5 +64,14 @@
     }
   },
   "metricStart_s": 4,
-  "thresholdPenalty_dB": 3
+  "thresholdPenalty_dB": 3,
+  "commandPeriod_s": 0.2,
+  "commandPeriodProvenance": "ASSUMED; illustrative 5 Hz; P-021 discusses GPS rates but this is not verified actual command cadence",
+  "registryReconciliation": {
+    "status": "TO_BE_VERIFIED; do not interpret these gain/beamwidth pairs as actual equipment",
+    "telemetry": "ASSUMED 6 dBi / 60x60 deg differs from P-017 Yagi vertical HPBW 50deg; synthetic sensitivity fixture only",
+    "video": "ASSUMED 12 dBi / 20x20 deg differs from P-014 LiteBeam 23 dBi; synthetic sensitivity fixture only",
+    "peakGainAndWidth": "Independent assumed numbers may violate physical gain-beamwidth relationships; no actual hardware model fitting"
+  },
+  "zenithMetricsPolicy": "EXCLUDE any keyholeActive geometry rows from performance summaries; this is not physical solution for overhead passage"
 }
