@@ -79,4 +79,31 @@ Report file/line, severity, reproduction and patches, identify all
 remaining scientific, dimensional, provenance, real-time and physical
 safety blockers, and return a PASS/CHANGES REQUIRED/BLOCKED decision.
 Do not merge and do not label synthetic outputs field-validated.
+## Follow-up from second Claude review (2026-11-06)
+
+The second independent audit of PR #26 returned **CHANGES REQUIRED**
+(R-01..R-10). It affirmed F-01 3D frame, F-02 event-time simulator
+core and exact-zenith RF physics, but found a test fixture mismatch and
+incomplete demo/regression proof. Review the CHILD branch
+fix/pr26-claude-r01-r05 rather than repeating an older PR #26 head.
+
+Checklist for Student B / Claude:
+1. Reproduce corrected R-01 test with tiltMax=90, alongside explicit
+   tiltMax=60 test expecting 12 dB zenith penalty (synthetic HPBW30).
+2. Run finite-rate R-05 event split regression at output 0.5 and 0.01s,
+   with source times 0/0.83/1.61s, L=0.37s; verify expected pan and
+   tilt at t=1,2,3s.
+3. Confirm R-04 independent 0.2s synthetic command period does NOT
+   change if visualization/outputStep_s changes.
+4. Confirm threshold 90deg is rejected (R-03). Independently evaluate
+   remaining R-02 crossing policy; it is still OPEN and deliberately
+   excluded from comparative simulation statistics.
+5. Review R-07/R-08/R-09, MATLAB CI, far-field applicability, real
+   hardware stops and governance as *unresolved* unless actually fixed.
+6. Run MATLAB R2024b (or record actual version), attach exact results
+   and figures. DO NOT infer MATLAB PASS from the independent Python CI.
+
+Review decision should explicitly say which R-IDs are fixed, which are
+still open, and any newly discovered defect. Report only reproduced
+results; no auto-merge.
 

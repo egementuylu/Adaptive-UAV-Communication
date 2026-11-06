@@ -9,8 +9,8 @@ function testLatencyAndHold(tc)
     [tele,video]=linkFixtures();
     r=simulateCommonTrackerLinks((0:3)',90*ones(4,1),zeros(4,1), ...
         1000*ones(4,1),tracker,tele,video);
-    % Commands are eligible only at the START of each interval.
-    % k=2 no command; k=3 uses t=0; k=4 uses t=1.
+    % Source t=0 arrives at t=1; finite rate starts moving only after
+    % its arrival. At t=2 old t=0 source has moved the mount 30 degrees.
     verifyEqual(tc,r.pan_deg,[0;0;30;60],'AbsTol',1e-12);
     verifyTrue(tc,isnan(r.commandAge_s(1)));
     verifyEqual(tc,r.commandAge_s(2),1,'AbsTol',1e-12);
@@ -69,6 +69,7 @@ end
 
 function testExactZenithAndKeyholeHold(tc)
     tracker=trackerFixture(); tracker.mode='IDEAL';
+    tracker.tiltMax_deg=90; % Full-zenith analytical case only.
     [tele,video]=linkFixtures();
     az=[0;NaN;180]; el=[80;90;89.99]; d=1000*ones(3,1);
     r=simulateCommonTrackerLinks([0;1;2],az,el,d,tracker,tele,video);
@@ -146,6 +147,58 @@ function testInvalidInputShapeAndTime(tc)
     verifyError(tc,@()simulateCommonTrackerLinks([0;0],[0;0], ...
         [0;0],[1000;1000],tracker,tele,video), ...
         'tracker:InvalidTime');
+end
+
+
+function testZenithWithPhysicalTiltLimit(tc)
+    % R-01: a mount capped at 60deg really is 30deg away from zenith.
+    tr=trackerFixture(); tr.mode='IDEAL'; tr.tiltMax_deg=60;
+    [tele,video]=linkFixtures();
+    r=simulateCommonTrackerLinks(0,NaN,90,1000,tr,tele,video);
+    verifyTrue(tc,r.geometryValid);
+    verifyEqual(tc,r.tilt_deg,60,'AbsTol',1e-12);
+    verifyEqual(tc,r.telemetry.attenuation_dB,12,'AbsTol',1e-8);
+    verifyTrue(tc,isfinite(r.video.rxPower_dBm));
+end
+
+function testFiniteRateBetweenArrivalGridPoints(tc)
+    % R-05: source arrivals are 0.37, 1.20, 1.98 seconds,
+    % which do NOT coincide with both output grids. Finite slew must
+    % integrate the exact event sub-intervals consistently.
+    tracker=trackerFixture();
+    tracker.commandLatency_s=0.37;
+    tracker.commandTime_s=[0;0.83;1.61];
+    tracker.commandAz_deg=[50;120;10];
+    tracker.commandEl_deg=[20;45;5];
+    [tele,video]=linkFixtures();
+    coarse=(0:0.5:3)';
+    fine=(0:0.01:3)';
+    a=simulateCommonTrackerLinks(coarse,zeros(size(coarse)), ...
+        zeros(size(coarse)),1000*ones(size(coarse)),tracker,tele,video);
+    b=simulateCommonTrackerLinks(fine,zeros(size(fine)), ...
+        zeros(size(fine)),1000*ones(size(fine)),tracker,tele,video);
+    expectedPan=[18.9;47.7;17.7];
+    expectedTilt=[12.6;31.8;11.8];
+    for j=1:3
+        ia=find(abs(coarse-j)<1e-10,1);
+        ib=find(abs(fine-j)<1e-10,1);
+        verifyEqual(tc,a.pan_deg(ia),expectedPan(j),'AbsTol',1e-8);
+        verifyEqual(tc,b.pan_deg(ib),expectedPan(j),'AbsTol',1e-8);
+        verifyEqual(tc,a.tilt_deg(ia),expectedTilt(j),'AbsTol',1e-8);
+        verifyEqual(tc,b.tilt_deg(ib),expectedTilt(j),'AbsTol',1e-8);
+        verifyEqual(tc,a.pan_deg(ia),b.pan_deg(ib),'AbsTol',1e-9);
+        verifyEqual(tc,a.tilt_deg(ia),b.tilt_deg(ib),'AbsTol',1e-9);
+    end
+end
+
+function testKeyhole90ThresholdRejected(tc)
+    % R-03: exact 90deg threshold fails to filter numerically
+    % ill-conditioned but finite near-zenith bearings.
+    tracker=trackerFixture(); tracker.keyholeElevation_deg=90;
+    [tele,video]=linkFixtures();
+    verifyError(tc,@()simulateCommonTrackerLinks([0;1],[0;86.25], ...
+        [80;89.9999999999],[1000;1000],tracker,tele,video), ...
+        'tracker:InvalidSpec');
 end
 
 function [tele,video]=linkFixtures()
