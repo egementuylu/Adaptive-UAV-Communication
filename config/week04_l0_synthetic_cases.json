@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "model": "IDEAL_FREE_SPACE_UNCALIBRATED",
+  "provenance": "ASSUMED",
+  "purpose": "Synthetic independent 1 km reference values for unit/integration testing, not UAV hardware performance",
+  "height_datum_note": "These scalar RF tests do not assert real GNSS altitude; MATLAB end-to-end demo uses synthetic WGS84 ellipsoidal heights",
+  "receiver_threshold_status": "UNKNOWN; margin deliberately unavailable",
+  "scenarios": [
+    {
+      "id": "L0-900-1km",
+      "link": "telemetry_ideal_reference",
+      "parameter_provenance": "ASSUMED",
+      "parameters": {
+        "distance_m": 1000.0,
+        "frequency_Hz": 900000000.0,
+        "txPower_dBm": 20.0,
+        "txFeedLoss_dB": 0.0,
+        "txGain_dBi": 0.0,
+        "rxGain_dBi": 0.0,
+        "rxFeedLoss_dB": 0.0,
+        "otherLoss_dB": 0.0
+      }
+    },
+    {
+      "id": "L0-5735-1km",
+      "link": "video_ideal_reference",
+      "parameter_provenance": "ASSUMED",
+      "parameters": {
+        "distance_m": 1000.0,
+        "frequency_Hz": 5735000000.0,
+        "txPower_dBm": 20.0,
+        "txFeedLoss_dB": 0.0,
+        "txGain_dBi": 0.0,
+        "rxGain_dBi": 0.0,
+        "rxFeedLoss_dB": 0.0,
+        "otherLoss_dB": 0.0
+      }
+    }
+  ]
+}
