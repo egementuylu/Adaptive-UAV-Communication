@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "project": "Adaptive-UAV-Communication",
+  "experiment": "CP-L1-002 synthetic overhead keyhole diagnostics",
+  "provenance": "ASSUMED",
+  "field_measurement": false,
+  "goal": "Assess limitations of an existing pan-hold threshold, not approve a control policy",
+  "scenario": {
+    "duration_s": 20,
+    "crossingTime_s": 10,
+    "outputPeriod_s": 0.1,
+    "commandPeriod_s": 0.2,
+    "eastSpeed_m_s": [
+      10,
+      15
+    ],
+    "northMiss_m": [
+      0,
+      5,
+      20
+    ],
+    "heightUp_m": [
+      100,
+      150
+    ],
+    "localFrame": "ENU ground-station local tangent; ideal straight line"
+  },
+  "tracker": {
+    "mode": "SLEW",
+    "initialPan_deg": 90,
+    "initialTilt_deg": 0,
+    "panRate_deg_s": 60,
+    "tiltRate_deg_s": 30,
+    "tiltMin_deg": 0,
+    "tiltMax_deg": 90,
+    "commandLatency_s": 0.1,
+    "keyholeElevation_deg": 85
+  },
+  "comparisonThresholds_deg": [
+    85,
+    89.9
+  ],
+  "telemetry": {
+    "rf": {
+      "frequency_Hz": 900000000,
+      "txPower_dBm": 20,
+      "txFeedLoss_dB": 0,
+      "txGain_dBi": 0,
+      "rxFeedLoss_dB": 0,
+      "otherLoss_dB": 0
+    },
+    "pattern": {
+      "peakGain_dBi": 6,
+      "beamwidthAz_deg": 60,
+      "beamwidthEl_deg": 60,
+      "maxAtten_dB": 25,
+      "azOffset_deg": 0,
+      "elOffset_deg": 0
+    }
+  },
+  "video": {
+    "rf": {
+      "frequency_Hz": 5735000000,
+      "txPower_dBm": 20,
+      "txFeedLoss_dB": 0,
+      "txGain_dBi": 0,
+      "rxFeedLoss_dB": 0,
+      "otherLoss_dB": 0
+    },
+    "pattern": {
+      "peakGain_dBi": 12,
+      "beamwidthAz_deg": 20,
+      "beamwidthEl_deg": 20,
+      "maxAtten_dB": 30,
+      "azOffset_deg": 0,
+      "elOffset_deg": 0
+    }
+  },
+  "penaltyThreshold_dB": 3,
+  "hardware_registry": "UNVERIFIED; synthetic values deliberately distinct from P-014 and P-017; do not use for antenna sizing",
+  "physical_hard_stops": "NOT MODELLED",
+  "cable_wrap": "NOT MODELLED",
+  "command_freshness_watchdog": "NOT MODELLED",
+  "human_approval": "PENDING"
+}
