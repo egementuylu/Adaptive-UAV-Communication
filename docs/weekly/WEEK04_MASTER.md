@@ -41,3 +41,29 @@ MATLAB version, execution, actual pass/fail, student human cross-review and
 Week 4 gate decision: PENDING. The existence of test source is not test PASS.
 No merge or field validation is claimed.
 
+## 2026-11-06 — Independent numerical oracle and repeatable CI source
+
+- Added [synthetic scenario manifest](../../config/week04_l0_synthetic_cases.json)
+  and [standalone Python check](../../scripts/week04_l0_reference_checker.py).
+  Cases are ASSUMED ideal isotropic 1 km links, 900 MHz and 5.735 GHz,
+  both with 20 dBm conducted *synthetic* power; these are not manufacturer
+  or measured transmitter specifications. Receiver threshold is omitted.
+- **Actual execution in the assistant's Python 3 environment:** script
+  succeeded. Reference FSPL was 91.532633411 dB at 900 MHz and
+  107.618451667 dB at 5.735 GHz, independent wavelength-ratio form.
+  Analytic 1 GHz/1 km reference agrees with P.525's rounded 92.4 dB
+  within the documented 0.06 dB tolerance. Doubling range/frequency,
+  +/- 1 dB gain/feed-loss signs, and carrier separation checks passed.
+  `python -m py_compile scripts/week04_l0_reference_checker.py` passed.
+- GitHub Actions workflow
+  [week04_l0_reference.yml](../../.github/workflows/week04_l0_reference.yml)
+  was added to rerun those Python checks on a GitHub runner.
+  **GitHub Actions outcome: pending/not claimed**, distinct from the
+  local Python result.
+- **MATLAB unit/integration tests: still NOT RUN.** Python's independent
+  oracle neither executes nor certifies the MATLAB implementation.
+- No flight log was accessed or modified; no field RF measurement,
+  packet-loss estimate, calibrated link margin or Week 4 gate PASS claimed.
+- Requested human acceptance: Student B repeats test cases in MATLAB,
+  reviews sign/reference-plane/provenance and logs release and results;
+  Student A reviews the interface, two-link assumptions and integration.
