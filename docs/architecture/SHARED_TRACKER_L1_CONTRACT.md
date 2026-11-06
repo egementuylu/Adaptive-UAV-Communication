@@ -105,4 +105,30 @@ wiring, actuator dynamics and actual keyhole planning are open.
 All MATLAB tests are NOT RUN in the assistant's environment.
 Independent Python calculations are preliminary numerical cross-checks,
 not MATLAB PASS or hardware validation.
+## 2026-11-06 follow-up after Claude PR #26 re-review (R-01 to R-10)
+
+This appendix supersedes conflicting earlier statements when discussing the
+follow-up correction branch; source equations and core F-01/F-02/F-03
+analytical fixes stay in force.
+
+- **R-01:** exact zenith loss ~0 dB is only expected in an analytical
+  tracker test where tiltMax_deg=90. If real/synthetic mechanics stop at
+  tiltMax_deg=60, the zenith has 30deg elevation error and an assumed
+  30deg HPBW produces 12 dB attenuation. Both cases are tested.
+- **R-03:** keyholeElevation_deg must satisfy 0 < threshold < 90; using
+  90deg risks tracking numerically unstable near-zenith azimuth.
+- **R-04:** the demo now builds a distinct synthetic 5Hz command series
+  from the same geodetic path, whereas display/output time steps are
+  independent. Exact source cadence remains ASSUMED, not real UAV logs.
+- **R-05:** the finite-rate event splitter is tested with command arrivals
+  between output samples (source times 0,0.83,1.61s; latency 0.37s)
+  across distinct output rates; independent expected pan/tilt checkpoints.
+- **R-02:** the keyhole pan-hold policy is NOT solved. See
+  [CP-L1-002](CHANGE_PROPOSAL_L1_002.md). For any trajectory that enters
+  a keyhole, the synthetic demo suppresses comparative pointing metrics
+  for the ENTIRE trajectory, while still allowing diagnostic plots.
+  No safe real overhead-crossing policy or control command is claimed.
+- **R-10:** registry contradictions are recorded in the JSON manifest
+  with source IDs P-014 and P-017. Assumed figures remain nonhardware.
+- **Actual MATLAB tests:** NOT RUN by assistant; independent rerun required.
 
