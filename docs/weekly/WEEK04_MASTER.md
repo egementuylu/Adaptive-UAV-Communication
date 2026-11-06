@@ -1,6 +1,7 @@
 # Week 04 — Engineering log
 
-Status: ACTIVE / RESEARCH, opened 2026-11-03.
+Status: ACTIVE. Local MATLAB verification PASS. Week 4 exit gate OPEN.
+Opened 2026-11-03. The entries below record successive checkpoints.
 
 ## Transition decision
 Egemen explicitly confirmed Week 3 PASS and instructed continuation in the chat. [Week 3 review](WEEK03_REVIEW.md) records user-directed closure with carried technical gaps; this is not a claim those gaps were experimentally resolved. Week 2 remains CLOSED / PASS.
@@ -155,4 +156,78 @@ that enter any keyhole; plotting remains diagnostic.
 
 Status: child branch review candidate, Week 4 gate OPEN, actual MATLAB
 tests NOT RUN, independent Student A/B human review PENDING. No PR merge.
+
+## 2026-11-06 — Post-merge Windows MATLAB verification
+
+GitHub `main` resolved to `ff3bc34039651ac0c06acc4de765ff7f5fa3f404`,
+the PR #28 merge of `fix/pr26-claude-r01-r05`. The existing
+`E:\Adaptive-UAV-Communication` checkout was on `docs/week03-data-inventory`
+at `7f22f82c3f3623627ce6562764fb993a4904c4bb`, equal to its locally cached
+upstream. Its local `main` was `d7b5a60`. Untracked `Claude outputs/` and
+`tmp/` were present and the stash list was empty. An isolated local clone
+of GitHub `main` provided the test checkout.
+
+**Local MATLAB verification: PASS.** MATLAB R2024b Update 9
+(`24.2.0.3212159`, `PCWIN64`) loaded 9/9 project folders with
+`startupProject`. The final batch exited with code 0.
+
+| MATLAB suite | Passed | Failed | Incomplete |
+| --- | ---: | ---: | ---: |
+| `tests/unit/test_rf_baseline.m` | 7 | 0 | 0 |
+| `tests/integration/test_geo_rf_slice.m` | 3 | 0 | 0 |
+| `tests/unit/test_shared_tracker.m` | 11 | 0 | 0 |
+| `tests/integration/test_shared_tracker_links.m` | 13 | 0 | 0 |
+| Total | 34 | 0 | 0 |
+
+- **R-01** passed `testExactZenithAndKeyholeHold` and
+  `testZenithWithPhysicalTiltLimit`, including the 60° tilt-limit fixture
+  with 12 dB expected attenuation.
+- **R-05** passed `testFiniteRateBetweenArrivalGridPoints`, covering
+  off-grid command arrival times with finite slew rates.
+- **L0 demo** completed. At 1 km, FSPL was 91.533 dB at 900 MHz and
+  107.618 dB at 5.735 GHz. Predicted received powers were −71.533 dBm
+  and −87.618 dBm, respectively. Link margin remains unavailable.
+- **L1 demo** completed with 41 valid samples, 101 commands and zero
+  keyhole samples. For t ≥ 4 s, P95 pointing attenuation was 0.164 dB
+  for telemetry and 4.376 dB for video.
+- **CP-L1-002 / R-02 remains OPEN.** The exact-zenith regression covers
+  the present pan-hold behavior. The synthetic demo exercised no
+  overhead crossing. Week 4 exit gate remains OPEN and independent
+  Student A/B acceptance is pending.
+
+The first MATLAB launch stopped before project execution with
+`std::exception::what: System Error: File system inconsistency`.
+No MATLAB stack was emitted. Both batches in the normal Windows
+session completed without MATLAB test or demo errors.
+
+Evidence: [final MATLAB log](evidence/week04/2026-11-06_matlab_r2024b.log),
+[initial completed batch](evidence/week04/2026-11-06_matlab_r2024b_initial.log),
+[L1 diagnostic plot](evidence/week04/2026-11-06_l1_demo.png),
+[batch runner](evidence/week04/run_week04_matlab.m).
+
+To repeat the verification, run the archived runner with the tested commit
+checked out and the runner placed at the evidence path shown above. From the
+repository root:
+
+```powershell
+matlab -batch "addpath('docs/weekly/evidence/week04'); run_week04_matlab"
+```
+
+### Week 4 exit criteria review
+
+The [Week 4 plan](WEEK04_PLAN.md#proposed-exit-criteria) lists seven proposed
+criteria. This checkpoint records the evidence available for each:
+
+| Criterion | Status at this checkpoint |
+| --- | --- |
+| 1. Traceable model and assumptions | Equations and provenance are documented in [Week 4 research](WEEK04_RESEARCH.md). Human review remains pending. |
+| 2. Separate scenarios and parameters | The 900 MHz telemetry and 5 GHz video synthetic cases are separate. Review of the historical 868 MHz, proposed 900 MHz and video inputs against the registries remains pending. |
+| 3. Deterministic MATLAB interfaces | Local L0 unit and integration tests passed, including component gains and losses, invalid geometry and unknown receiver thresholds. |
+| 4. Independent reference cases | The standalone Python oracle and MATLAB regression results are recorded above. Independent student review remains pending. |
+| 5. Executed MATLAB evidence | The release, tested commit, runner, suite results and both demo outputs are recorded above. |
+| 6. Uncertainty and limitations | The research record documents input gaps and limitations. The synthetic L0 demo leaves link margin unavailable. |
+| 7. Human acceptance | Student A and Student B still need to record their explanations, independent cross-reviews and named gate decision. |
+
+**Week 4 exit gate remains OPEN.** CP-L1-002 overhead/keyhole strategy
+validation remains open as separate L1 work.
 

@@ -1,0 +1,103 @@
+Commit: ff3bc34039651ac0c06acc4de765ff7f5fa3f404
+MATLAB: 24.2.0.3212159 (R2024b) Update 9 (PCWIN64)
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\week04-verification
+Added 9 of 9 project folders to the path.
+
+=== tests/unit/test_rf_baseline.m ===
+Running test_rf_baseline
+.......
+Done test_rf_baseline
+__________
+
+                                 Name                                 Passed    Failed    Incomplete    Duration      Details   
+    ______________________________________________________________    ______    ______    __________    ________    ____________
+
+    {'test_rf_baseline/test_p525RoundedReference'                }    true      false       false        0.28757    {1x1 struct}
+    {'test_rf_baseline/testHighPrecisionP525IndependentReference'}    true      false       false       0.017709    {1x1 struct}
+    {'test_rf_baseline/test_doubleDistanceAndFrequency'          }    true      false       false       0.019968    {1x1 struct}
+    {'test_rf_baseline/test_domainChecks'                        }    true      false       false       0.073921    {1x1 struct}
+    {'test_rf_baseline/test_handBudget'                          }    true      false       false       0.038863    {1x1 struct}
+    {'test_rf_baseline/test_unknownThreshold'                    }    true      false       false       0.007233    {1x1 struct}
+    {'test_rf_baseline/test_signsAndRequiredLosses'              }    true      false       false        0.14485    {1x1 struct}
+
+TOTAL 7 PASSED 7 FAILED 0 INCOMPLETE 0
+
+=== tests/integration/test_geo_rf_slice.m ===
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+                                Name                                Passed    Failed    Incomplete    Duration       Details   
+    ____________________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_geo_rf_slice/test_verticalOneKm'                    }    true      false       false        0.061317    {1x1 struct}
+    {'test_geo_rf_slice/test_twoIndependentCarriers'           }    true      false       false       0.0086876    {1x1 struct}
+    {'test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected'}    true      false       false        0.023832    {1x1 struct}
+
+TOTAL 3 PASSED 3 FAILED 0 INCOMPLETE 0
+
+=== tests/unit/test_shared_tracker.m ===
+Running test_shared_tracker
+.......... .
+Done test_shared_tracker
+__________
+
+                                  Name                                   Passed    Failed    Incomplete    Duration       Details   
+    _________________________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_shared_tracker/testWrap359To1'                           }    true      false       false       0.0073375    {1x1 struct}
+    {'test_shared_tracker/testSlewAndLimits'                        }    true      false       false        0.007047    {1x1 struct}
+    {'test_shared_tracker/testZeroRateRejected'                     }    true      false       false         0.02543    {1x1 struct}
+    {'test_shared_tracker/testPatternBoresightAndHalfWidth'         }    true      false       false        0.037401    {1x1 struct}
+    {'test_shared_tracker/testPatternOffsetWrap'                    }    true      false       false       0.0048461    {1x1 struct}
+    {'test_shared_tracker/testPatternCapsAndInvalid'                }    true      false       false        0.013922    {1x1 struct}
+    {'test_shared_tracker/testHighElevationThreeDimensionalPointing'}    true      false       false        0.015436    {1x1 struct}
+    {'test_shared_tracker/testZenithGainIndependenceOfPan'          }    true      false       false       0.0041203    {1x1 struct}
+    {'test_shared_tracker/testRigidbodyMountOffsetAtHighTilt'       }    true      false       false       0.0013404    {1x1 struct}
+    {'test_shared_tracker/testPan180TieAndLowerTiltBound'           }    true      false       false       0.0062291    {1x1 struct}
+    {'test_shared_tracker/testIdealRateLimit'                       }    true      false       false       0.0040358    {1x1 struct}
+
+TOTAL 11 PASSED 11 FAILED 0 INCOMPLETE 0
+
+=== tests/integration/test_shared_tracker_links.m ===
+Running test_shared_tracker_links
+.......... ...
+Done test_shared_tracker_links
+__________
+
+                                          Name                                          Passed    Failed    Incomplete    Duration       Details   
+    ________________________________________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_shared_tracker_links/testLatencyAndHold'                                }    true      false       false         0.05246    {1x1 struct}
+    {'test_shared_tracker_links/testSharedPoseDistinctBoresights'                  }    true      false       false        0.013712    {1x1 struct}
+    {'test_shared_tracker_links/testFiniteSlewVsIdeal'                             }    true      false       false        0.023346    {1x1 struct}
+    {'test_shared_tracker_links/testInvalidGeometryNeverProducesRF'                }    true      false       false        0.027072    {1x1 struct}
+    {'test_shared_tracker_links/testMissingLossRejected'                           }    true      false       false        0.012156    {1x1 struct}
+    {'test_shared_tracker_links/testExactZenithAndKeyholeHold'                     }    true      false       false       0.0084715    {1x1 struct}
+    {'test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep'}    true      false       false        0.022033    {1x1 struct}
+    {'test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal'           }    true      false       false         0.01136    {1x1 struct}
+    {'test_shared_tracker_links/testReceiverThresholdOptionalMargin'               }    true      false       false       0.0051069    {1x1 struct}
+    {'test_shared_tracker_links/testInvalidInputShapeAndTime'                      }    true      false       false        0.010268    {1x1 struct}
+    {'test_shared_tracker_links/testZenithWithPhysicalTiltLimit'                   }    true      false       false        0.015594    {1x1 struct}
+    {'test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints'            }    true      false       false        0.087393    {1x1 struct}
+    {'test_shared_tracker_links/testKeyhole90ThresholdRejected'                    }    true      false       false       0.0040844    {1x1 struct}
+
+TOTAL 13 PASSED 13 FAILED 0 INCOMPLETE 0
+
+=== experiments/demo_week04_l0.m ===
+SYNTHETIC: slant 1000.0 m, elev 90.0 deg, azimuth undefined
+900MHz L0: FSPL 91.533 dB, Prx -71.533 dBm
+5.735GHz L0: FSPL 107.618 dB, Prx -87.618 dBm
+Link margin unavailable until receiver thresholds are justified.
+DEMO COMPLETED
+
+=== experiments/demo_shared_tracker_l1.m ===
+SYNTHETIC N=41, commands=101, valid=41, keyhole=0
+telemetry FULL: P50=0.077 dB P95=8.255 dB >3.0 dB=9.76%
+telemetry POST(t>=4.0s): P50=0.042 dB P95=0.164 dB >3.0 dB=0.00%
+telemetry IDEAL: P50=0.000 dB (offsets may be nonzero)
+video FULL: P50=1.368 dB P95=30.000 dB >3.0 dB=34.15%
+video POST(t>=4.0s): P50=1.242 dB P95=4.376 dB >3.0 dB=27.27%
+video IDEAL: P50=0.870 dB (offsets may be nonzero)
+DEMO COMPLETED
