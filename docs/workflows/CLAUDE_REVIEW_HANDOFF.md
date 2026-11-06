@@ -1,94 +1,82 @@
-# Independent Claude / Student B review handoff
+# Claude Pro independent re-review — audit corrections to PR #25
 
-Date: 2026-11-06. Status: REQUESTED / NOT PASSED.
-AI-authored MATLAB synthetic engineering prototype. Student A owns
-integration/RF/tracker; Student B owns independent validation/data/video.
-Tools: Student A GPT Plus + Claude Pro; Student B Claude Pro.
+Status: PENDING / no human acceptance / MATLAB tests NOT RUN.
+Project: egementuylu/Adaptive-UAV-Communication.
+Start with this branch's docs/architecture/CHANGE_PROPOSAL_L1_001.md
+and docs/architecture/SHARED_TRACKER_L1_CONTRACT.md.
 
-## Branch / merge order
+## Merge order and scope
+- PR #23: Week 3 user-directed transition.
+- PR #24: synthetic WGS84 -> L0 RF budget.
+- PR #25: initial common tracker and two-link model — NOT ACCEPTED.
+- This correction PR: separate branch against PR #25.
+No PR has been merged by the assistant.
 
-- PR #23: docs/week03-gate-week04-preparation -> main (draft)
-- PR #24: feature/week04-ai-first-l0-slice -> branch of #23 (draft)
-- Current L1 PR: feature/integrated-shared-tracker-l1 -> branch of #24
+## Corrections proposed (NOT yet independently validated)
+- F-01: mount-local 3D LOS, boresight and link-specific rigid offsets,
+  replaces raw global-azimuth pointing penalty. Approx. 2.978 dB
+  at el=60deg, delta az=20deg, HPBW=20deg; 0.090 dB at 85deg.
+- F-02: event-time command arrivals within integration intervals,
+  with OPTIONAL independent commandTime_s/commandAz_deg/commandEl_deg.
+  End-of-step artificial latency removed; +Inf slew is a test-only
+  ideal actuator limit.
+- F-03: exactly vertical LOS keeps valid link predictions with
+  NaN azimuth, pan-hold policy in keyholeElevation_deg.
+- F-04/05: demo inputs moved into ASSUMED manifest;
+  full-run acquisition and post-warmup metrics separated.
+- F-06: offsets rotate rigidly in antenna-local frame. Choice of
+  telemetry-vs-video target direction still OPEN.
+- F-07: high-elevation, zenith, command timing, dimensions, margin
+  and strict FSPL regression cases expanded.
+- F-08: Python workflow triggers on source/test changes but does NOT
+  execute MATLAB. Actual MATLAB tests are still required.
 
-Please review all three stacked changes. Do not merge out of order.
-No direct main updates and no forced pushes.
-
-## Architecture to independently audit
-
-WGS84 -> existing geometry (GCS->UAV az/el/slant range)
--> one discrete shared pan/tilt tracker
--> separate synthetic 900MHz and 5.735GHz receive gain approximations
--> independent free-space RF power budgets.
-The 2.4GHz RC safety link is excluded.
-
-Read:
-- PROJECT_RULES.md and PROJECT_DECISIONS.md.
-- docs/architecture/SHARED_TRACKER_L1_CONTRACT.md.
-- src/rf/freeSpacePathLoss.m, freeSpaceLinkBudget.m,
-  geodeticRfBaseline.m.
-- src/tracker/advanceCommonTracker.m,
-  simulateCommonTrackerLinks.m.
-- src/antenna/assumedDirectionalGain.m.
-- tests/unit/test_rf_baseline.m, test_shared_tracker.m.
-- tests/integration/test_geo_rf_slice.m,
-  test_shared_tracker_links.m.
-- experiments/demo_week04_l0.m and demo_shared_tracker_l1.m.
-- config/week04_l0_synthetic_cases.json and
-  scripts/week04_l0_reference_checker.py.
-
-## Exact reproducibility commands
-
-Run from MATLAB project root:
+## Exact MATLAB commands (run from repo root)
 
     startupProject
     a=runtests('tests/unit/test_rf_baseline.m');
     b=runtests('tests/integration/test_geo_rf_slice.m');
     c=runtests('tests/unit/test_shared_tracker.m');
     d=runtests('tests/integration/test_shared_tracker_links.m');
-    assertSuccess(a);assertSuccess(b);assertSuccess(c);assertSuccess(d);
-    run('experiments/demo_week04_l0.m')
-    run('experiments/demo_shared_tracker_l1.m')
+    disp(version);
+    disp(table([a b c d]));
+    assertSuccess(a); assertSuccess(b); assertSuccess(c); assertSuccess(d);
+    run('experiments/demo_week04_l0.m');
+    run('experiments/demo_shared_tracker_l1.m');
 
-Python stdlib reference oracle:
+Python independent numeric check (not a MATLAB test):
 
     python scripts/week04_l0_reference_checker.py
 
-Document exact MATLAB release, result counts, failing test names,
-tracebacks and screenshots/plot observations. If you cannot run MATLAB,
-explicitly mark the run NOT EXECUTED; never invent PASS.
+## Requested findings from Claude and Student B
+1. Run all MATLAB tests and both demos; report exact release/version,
+   test names/count, errors and expected-vs-actual, with no invented PASS.
+2. Check MATLAB syntax, function argument validation, use of +Inf rates,
+   event processing at exact arrival times and handling of stale commands.
+3. Derive local frame geometry independently, high-elevation angular
+   separation and rigid mount offsets. Verify zenith and near zenith.
+4. Run same independent command stream across different output steps,
+   verify arrival times are unchanged. Confirm SLEW(+Inf,L=0)=IDEAL.
+5. Audit all negative/zero/NaN inputs, Nx1 enforced shape, receiver
+   threshold/margin handling and separate telemetry/video links.
+6. Review whether the keyhole pan-hold strategy is physically adequate.
+   It is a simulation placeholder, NOT certified actuator safety.
+7. Audit manifest assumptions vs parameter registry and datasheets.
+   No actual RFD868x log can validate RFD900x without justified model.
+8. Record OPEN items F-06 target policy, physical hard stops/failsafe,
+   far-field validity, real antenna patterns, governance and MATLAB CI.
+9. Submit review as file+line issues and minimal reproductions. Propose
+   a patch in a separate branch, but don't merge/rewrite code unilaterally.
 
-## Priority review checklist
+## Prompt for Claude
+Perform an adversarial MATLAB/antenna/tracker engineering re-review of
+fix/pr25-claude-audit-critical in egementuylu/Adaptive-UAV-Communication
+against the uploaded 2026-11-06 independent review (F-01 through F-16).
+First verify whether F-01/F-02/F-03 are ACTUALLY fixed in geometry,
+timing and tests; inspect source, don't trust this handoff's claims.
+Run tests if MATLAB exists; if not, explicitly label them NOT RUN.
+Report file/line, severity, reproduction and patches, identify all
+remaining scientific, dimensional, provenance, real-time and physical
+safety blockers, and return a PASS/CHANGES REQUIRED/BLOCKED decision.
+Do not merge and do not label synthetic outputs field-validated.
 
-1. Verify MATLAB syntax/API and function-based unit test behavior.
-2. Check shortest-way pan 359->1, 180 tie, tilt limits, slew rates,
-   nonnegative time and sample-and-hold latency timing.
-3. Independently derive the P.525 path loss and signs of gains/losses;
-   verify no measured output power or threshold is invented.
-4. Inspect NaN/Inf/zero range, wrong vector shape and missing-field
-   handling; undefined azimuth MUST NOT become zero North.
-5. Check link-specific offset and assumed beamwidth/cap math. No
-   measured radiation pattern or real field link-quality claim.
-6. Check whether high elevation causes az/el model artifacts.
-7. Verify IDEAL vs SLEW under the *same* synthetic trajectory; inspect
-   figures and output dimensions.
-8. Identify missing physical safeguards, such as pan cable stops,
-   acceleration/backlash, motor saturation, GPS datum and time age,
-   failsafe on telemetry loss and receiver sensitivity.
-9. Check provenance and reproducibility. Historical RFD868x B0/B1
-   raw RAD fields are uncalibrated; no RFD900x measured validation.
-10. Keep Week 4 technical gate OPEN until real tests/human review.
-
-## Prompt for Student B's Claude Pro
-
-Inspect GitHub egementuylu/Adaptive-UAV-Communication and the stacked
-PRs #23, #24 and the latest shared-tracker L1 PR. Read
-docs/workflows/CLAUDE_REVIEW_HANDOFF.md and
-docs/architecture/SHARED_TRACKER_L1_CONTRACT.md before changing code.
-You are an independent MATLAB, RF, controls and scientific
-reproducibility reviewer. Inspect every code path, independently
-derive the test expectations and execute available tests. Report
-precise file/line, minimal reproduction, expected/actual, severity
-and suggested patch. If MATLAB is unavailable explicitly say NOT RUN.
-If fixes are needed, propose a separate review branch and PR, not
-direct edits to main or a merge. No measured-link or flight-safe PASS.
