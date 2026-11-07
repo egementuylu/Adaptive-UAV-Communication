@@ -5,6 +5,7 @@ scientific readiness BLOCKED, not parser execution success. Never sorts records.
 Requires numpy, pymavlink==2.4.50 and matplotlib (recorded in report).
 """
 import argparse
+import csv
 import hashlib
 import importlib.metadata
 import json
@@ -94,9 +95,17 @@ def main():
             # No extrapolation past either end; no age cutoff invented here.
             valid = (k >= 0) & (tr <= tg[-1])
             age = (tr[valid] - tg[k[valid]]) / 1e6
+            with (args.out/(f.stem+'-gps-age.csv')).open('w', newline='', encoding='utf-8') as stream:
+                writer = csv.writer(stream)
+                writer.writerow(['rad_idx', 'rad_end_offset', 'rad_TimeUS', 'gps_idx', 'gps_end_offset', 'gps_TimeUS', 'precedingGpsAge_s', 'provenance'])
+                for i in np.flatnonzero(valid):
+                    g = gps[int(k[i])]
+                    writer.writerow([rad[i]['idx'], rad[i]['off'], rad[i]['TimeUS'], g['idx'], g['off'], g['TimeUS'],
+                                     (tr[i]-tg[k[i]])/1e6, 'DERIVED_DIAGNOSTIC_NOT_ACCEPTED'])
             alignment = {'status': 'DIAGNOSTIC_ONLY_REVIEW_PENDING', 'pairedCount': int(valid.sum()),
                          'outsideGpsSupport': int((~valid).sum()), 'maxPrecedingGpsAge_s': float(age.max())}
             ax.plot(tr[valid]/1e6, age, '.', ms=2)
+            ax.set_yscale('symlog', linthresh=.25)
         ax.set(title=f'{f.name}: measured RAD to preceding GPS (no resampling)',
                xlabel='TimeUS boot clock [s], per log', ylabel='GPS age [s]')
         ax.grid(alpha=.3)
