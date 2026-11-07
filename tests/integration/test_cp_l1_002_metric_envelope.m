@@ -77,6 +77,12 @@ function testPhaseSeparationWithRealRFInterface(tc)
     verifyGreaterThanOrEqual(tc,p.overhead.video.timeFractionAtCap,0);
     verifyTrue(tc,isfinite(p.overhead.telemetry.timeWeightedP95_dB));
     verifyFalse(tc,p.policyApproved);
+    e=envelope(90);
+    d=analyzeSampledPanEnvelope(t,s.pan_deg,s.tilt_deg, ...
+        los.azimuth_deg,los.horizontalRange_m,e);
+    verifyEqual(tc,d.maxFiniteLosRateDemand_deg_s,0);
+    verifyEqual(tc,d.losAzRateUndefinedIntervalCount,2);
+    verifyFalse(tc,d.losAzRateFullyObservable);
 end
 
 function r=envelope(start)
