@@ -5,6 +5,12 @@ Week4 completion/review preparation. Student B receives fresh work in Week5.
 This explicitly replaces the requirement to wait for Student B's Week4 signoff;
 it does not fabricate either student's understanding or signature.
 
+> **Correction (Student B, 2026-11-07):** "unavailable" describes the owner's
+> 2026-11-07 staffing instruction only. Student B did perform Week4 work on
+> 2026-11-06 (PR #24 review, executed MATLAB tests, Week3 QA carry-forward); see
+> [Student B Week4 contribution record](#student-b-week4-contribution-record-added-2026-11-07).
+> The owner's closure decision below is unchanged.
+
 Status: CLOSED / PASS for Week4 synthetic analytical software, confirmed by Egemen on 2026-11-07. Review at 0d2274144d4b41a715c1c55818833a26f20339ba:
 [report](../reviews/PR39_WEEK4_S1_CLAUDE_20261107.md),
 [finding disposition](../reviews/PR39_REVIEW_DISPOSITION.md).
@@ -20,7 +26,7 @@ No merge, model freeze, hardware approval or academic understanding signoff.
 | 4 Independent references | Existing wavelength-ratio Python oracle, rounded P.525 reference tolerance0.06dB, scaling/sign and WGS84 regression fixtures. No new Python execution claimed in this review. Actual MATLAB run includes those RF tests. |
 | 5 Real executed MATLAB | Tested e8cb89a5ffe4729b25f98ddf705b1806546ce358, R2024b Update9,55PASS,exit0, clean pre/post; evidence/s1-refined-r2024b-20261107. Earlier Week4 L0/L1 demo evidence retained under weekly/evidence/week04. Source/config/experiments/scripts/tests at that SHA remain unchanged except new documentary provenance manifest. |
 | 6 Uncertainty and limits | No calibrated RF budget/margin, guessed hardware losses, measured pattern, lawful EIRP assertion or uncertainty distribution. P.525 is ideal unobstructed free space. Hardware uncertainty can dominate numerical output-step error. |
-| 7 Staffing / gate decision | Owner explicitly reassigns Week4 Student B work to owner+Codex; no Student B signoff required for this operational week transition. Actual student learning/cross-review is unperformed and remains required before academic/external claims. Independent Claude PASS recorded; owner Egemen confirmed closure on 2026-11-07. |
+| 7 Staffing / gate decision | Owner explicitly reassigns Week4 Student B work to owner+Codex; no Student B signoff required for this operational week transition. Actual student learning/cross-review is unperformed and remains required before academic/external claims. *(Student B correction: an AI-assisted Student B review of PR #24 and Student B-executed MATLAB tests exist; see the contribution record below. A Student B learning assessment and S1 review remain unperformed.)* Independent Claude PASS recorded; owner Egemen confirmed closure on 2026-11-07. |
 
 ## Completed extension, not additional Week4 blockers
 
@@ -82,3 +88,23 @@ This resolves W-2 and closes the operational Week4 gate. Student B did not sign
 Week4; the deferred S1 human review remains a Week5 task. No PR merge or hardware
 operation is authorized. CP-L1-002 POLICY OPEN; hardware/data QA carry-forward
 items above remain unresolved. Closing the week does not close Issue33 or PR39.
+
+## Student B Week4 contribution record (added 2026-11-07)
+
+Added by Student B to complete the record; it does not alter the owner's
+closure decision, add a Student B signature to the Week4 gate, or claim a
+learning assessment. All items are verifiable on GitHub.
+
+| Date (UTC) | Contribution | Evidence |
+|---|---|---|
+| 2026-11-06 16:43 | Independent review of PR #24 (AI-assisted with Claude; posted by Student B): formulas, units and signs confirmed; 40-digit independent reference values; three test-strength change requests (0.06 dB absolute tolerance, `throwsAny`, silently ignored struct fields) | [PR #24 review comment](https://github.com/egementuylu/Adaptive-UAV-Communication/pull/24#issuecomment-6690153437) |
+| 2026-11-06 | PR #24 MATLAB tests **executed by Student B** on Student B's machine, R2024b Update 10, commit e932b25: `test_rf_baseline` 6/6, `test_geo_rf_slice` 3/3, `test_geometry` 22/22, demo output recorded | `docs/weekly/evidence/week04/2026-11-06_student_b_matlab_results.txt` (PR #27; re-submitted to `main` in PR #45) |
+| 2026-11-06 | Week3 carry-forward DataFlash QA (hash-verified, read-only) and 5 GHz video link assessment | PR #27 (merged into `feature/week04-ai-first-l0-slice` after PR #24 had already merged, so it did not reach `main`); re-submitted in PR #45 |
+
+Disposition of the PR #24 change requests on `main` (checked 2026-11-07):
+an exact 900 MHz FSPL check at 1e-9 dB was added; `throwsAny`, the 0.06 dB
+absolute tolerance in `test_handBudget` and unknown-field rejection in
+`freeSpaceLinkBudget` remain open.
+
+Still pending for Student B (unchanged by this record): S1 human review,
+CP-L1-002 review and the Week5 review.
