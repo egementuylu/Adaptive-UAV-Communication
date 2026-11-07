@@ -1,0 +1,698 @@
+Tested SHA: 355b1fb196d8101cbaadb3920954de86ffdbed0d
+   07-Nov-2026 10:55:28
+
+24.2.0.3212159 (R2024b) Update 9
+                       Name                        Version       Release            Date      
+    ___________________________________________    ________    ____________    _______________
+
+    {'5G Toolbox'                             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'AUTOSAR Blockset'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Aerospace Blockset'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Aerospace Toolbox'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Antenna Toolbox'                        }    {'24.2'}    {'(R2024b)'}    {'29-Jul-2024'}
+    {'Audio Toolbox'                          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Automated Driving Toolbox'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Bioinformatics Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Bluetooth Toolbox'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'C2000 Microcontroller Blockset'         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Communications Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Computer Vision Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'12-Jul-2024'}
+    {'Control System Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Curve Fitting Toolbox'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'DDS Blockset'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'DSP HDL Toolbox'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'DSP System Toolbox'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Data Acquisition Toolbox'               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Database Toolbox'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Datafeed Toolbox'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Deep Learning HDL Toolbox'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Deep Learning Toolbox'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Econometrics Toolbox'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Embedded Coder'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Filter Design HDL Coder'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Financial Instruments Toolbox'          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Financial Toolbox'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Fixed-Point Designer'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Fuzzy Logic Toolbox'                    }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'GPU Coder'                              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Global Optimization Toolbox'            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'HDL Coder'                              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'HDL Verifier'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Image Acquisition Toolbox'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Image Processing Toolbox'               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Industrial Communication Toolbox'       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Instrument Control Toolbox'             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'LTE Toolbox'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Lidar Toolbox'                          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB'                                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Coder'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Compiler'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Compiler SDK'                    }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Report Generator'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Test'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Mapping Toolbox'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Medical Imaging Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Mixed-Signal Blockset'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Model Predictive Control Toolbox'       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Model-Based Calibration Toolbox'        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Motor Control Blockset'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Navigation Toolbox'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Optimization Toolbox'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Parallel Computing Toolbox'             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Partial Differential Equation Toolbox'  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Phased Array System Toolbox'            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Powertrain Blockset'                    }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Predictive Maintenance Toolbox'         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'RF Blockset'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'RF PCB Toolbox'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'RF Toolbox'                             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'ROS Toolbox'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Radar Toolbox'                          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Reinforcement Learning Toolbox'         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Requirements Toolbox'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Risk Management Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Robotics System Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Robust Control Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Satellite Communications Toolbox'       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Sensor Fusion and Tracking Toolbox'     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'SerDes Toolbox'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Signal Integrity Toolbox'               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Signal Processing Toolbox'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'SimBiology'                             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'SimEvents'                              }    {'24.2'}    {'(R2024b)'}    {'17-Nov-2023'}
+    {'Simscape'                               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Battery'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Driveline'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Electrical'                    }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Fluids'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Multibody'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink'                               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink 3D Animation'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Check'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Code Inspector'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Coder'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Compiler'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Control Design'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Coverage'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Design Optimization'           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Design Verifier'               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Desktop Real-Time'             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Fault Analyzer'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink PLC Coder'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Real-Time'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Report Generator'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Test'                          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'SoC Blockset'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Spreadsheet Link'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Stateflow'                              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Statistics and Machine Learning Toolbox'}    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Symbolic Math Toolbox'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'System Composer'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'System Identification Toolbox'          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Text Analytics Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'UAV Toolbox'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Vehicle Dynamics Blockset'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Vehicle Network Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Vision HDL Toolbox'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'WLAN Toolbox'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Wavelet Toolbox'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Wireless HDL Toolbox'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Wireless Testbench'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\pr34-clean-test
+Added 9 of 9 project folders to the path.
+ Running test_rf_baseline
+  Setting up test_rf_baseline
+  Done setting up test_rf_baseline in 0.0005848 seconds
+   Running test_rf_baseline/test_p525RoundedReference
+   Done test_rf_baseline/test_p525RoundedReference in 0.25906 seconds
+   Running test_rf_baseline/testHighPrecisionP525IndependentReference
+   Done test_rf_baseline/testHighPrecisionP525IndependentReference in 0.019866 seconds
+   Running test_rf_baseline/test_doubleDistanceAndFrequency
+   Done test_rf_baseline/test_doubleDistanceAndFrequency in 0.026333 seconds
+   Running test_rf_baseline/test_domainChecks
+   Done test_rf_baseline/test_domainChecks in 0.079519 seconds
+   Running test_rf_baseline/test_handBudget
+   Done test_rf_baseline/test_handBudget in 0.043396 seconds
+   Running test_rf_baseline/test_unknownThreshold
+   Done test_rf_baseline/test_unknownThreshold in 0.0080407 seconds
+   Running test_rf_baseline/test_signsAndRequiredLosses
+   Done test_rf_baseline/test_signsAndRequiredLosses in 0.17063 seconds
+  Tearing down test_rf_baseline
+  Done tearing down test_rf_baseline in 0.0003009 seconds
+ Done test_rf_baseline in 0.60773 seconds
+__________
+
+ Running test_geo_rf_slice
+  Setting up test_geo_rf_slice
+  Done setting up test_geo_rf_slice in 0.0003306 seconds
+   Running test_geo_rf_slice/test_verticalOneKm
+   Done test_geo_rf_slice/test_verticalOneKm in 0.064626 seconds
+   Running test_geo_rf_slice/test_twoIndependentCarriers
+   Done test_geo_rf_slice/test_twoIndependentCarriers in 0.0096031 seconds
+   Running test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected
+   Done test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected in 0.026932 seconds
+  Tearing down test_geo_rf_slice
+  Done tearing down test_geo_rf_slice in 0.0002872 seconds
+ Done test_geo_rf_slice in 0.10178 seconds
+__________
+
+ Running test_shared_tracker
+  Setting up test_shared_tracker
+  Done setting up test_shared_tracker in 0.0001567 seconds
+   Running test_shared_tracker/testWrap359To1
+   Done test_shared_tracker/testWrap359To1 in 0.0064123 seconds
+   Running test_shared_tracker/testSlewAndLimits
+   Done test_shared_tracker/testSlewAndLimits in 0.006659 seconds
+   Running test_shared_tracker/testZeroRateRejected
+   Done test_shared_tracker/testZeroRateRejected in 0.022535 seconds
+   Running test_shared_tracker/testPatternBoresightAndHalfWidth
+   Done test_shared_tracker/testPatternBoresightAndHalfWidth in 0.033369 seconds
+   Running test_shared_tracker/testPatternOffsetWrap
+   Done test_shared_tracker/testPatternOffsetWrap in 0.0042968 seconds
+   Running test_shared_tracker/testPatternCapsAndInvalid
+   Done test_shared_tracker/testPatternCapsAndInvalid in 0.01293 seconds
+   Running test_shared_tracker/testHighElevationThreeDimensionalPointing
+   Done test_shared_tracker/testHighElevationThreeDimensionalPointing in 0.013694 seconds
+   Running test_shared_tracker/testZenithGainIndependenceOfPan
+   Done test_shared_tracker/testZenithGainIndependenceOfPan in 0.0041331 seconds
+   Running test_shared_tracker/testRigidbodyMountOffsetAtHighTilt
+   Done test_shared_tracker/testRigidbodyMountOffsetAtHighTilt in 0.0014577 seconds
+   Running test_shared_tracker/testPan180TieAndLowerTiltBound
+   Done test_shared_tracker/testPan180TieAndLowerTiltBound in 0.0056734 seconds
+   Running test_shared_tracker/testIdealRateLimit
+   Done test_shared_tracker/testIdealRateLimit in 0.0035043 seconds
+  Tearing down test_shared_tracker
+  Done tearing down test_shared_tracker in 0.0001997 seconds
+ Done test_shared_tracker in 0.11502 seconds
+__________
+
+ Running test_shared_tracker_links
+  Setting up test_shared_tracker_links
+  Done setting up test_shared_tracker_links in 0.000168 seconds
+   Running test_shared_tracker_links/testLatencyAndHold
+   Done test_shared_tracker_links/testLatencyAndHold in 0.04758 seconds
+   Running test_shared_tracker_links/testSharedPoseDistinctBoresights
+   Done test_shared_tracker_links/testSharedPoseDistinctBoresights in 0.010702 seconds
+   Running test_shared_tracker_links/testFiniteSlewVsIdeal
+   Done test_shared_tracker_links/testFiniteSlewVsIdeal in 0.020905 seconds
+   Running test_shared_tracker_links/testInvalidGeometryNeverProducesRF
+   Done test_shared_tracker_links/testInvalidGeometryNeverProducesRF in 0.023086 seconds
+   Running test_shared_tracker_links/testMissingLossRejected
+   Done test_shared_tracker_links/testMissingLossRejected in 0.0093811 seconds
+   Running test_shared_tracker_links/testExactZenithAndKeyholeHold
+   Done test_shared_tracker_links/testExactZenithAndKeyholeHold in 0.0068836 seconds
+   Running test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep
+   Done test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep in 0.019211 seconds
+   Running test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal
+   Done test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal in 0.011339 seconds
+   Running test_shared_tracker_links/testReceiverThresholdOptionalMargin
+   Done test_shared_tracker_links/testReceiverThresholdOptionalMargin in 0.0046373 seconds
+   Running test_shared_tracker_links/testInvalidInputShapeAndTime
+   Done test_shared_tracker_links/testInvalidInputShapeAndTime in 0.0091624 seconds
+   Running test_shared_tracker_links/testZenithWithPhysicalTiltLimit
+   Done test_shared_tracker_links/testZenithWithPhysicalTiltLimit in 0.014492 seconds
+   Running test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints
+   Done test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints in 0.07917 seconds
+   Running test_shared_tracker_links/testKeyhole90ThresholdRejected
+   Done test_shared_tracker_links/testKeyhole90ThresholdRejected in 0.0038983 seconds
+  Tearing down test_shared_tracker_links
+  Done tearing down test_shared_tracker_links in 0.0002174 seconds
+ Done test_shared_tracker_links in 0.26083 seconds
+__________
+
+ Running test_cp_l1_002_overhead
+  Setting up test_cp_l1_002_overhead
+  Done setting up test_cp_l1_002_overhead in 0.0005891 seconds
+   Running test_cp_l1_002_overhead/testVerticalAtCrossing
+   Done test_cp_l1_002_overhead/testVerticalAtCrossing in 0.015703 seconds
+   Running test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss
+   Done test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss in 0.0074687 seconds
+   Running test_cp_l1_002_overhead/testInvalidTimeAndHeight
+   Done test_cp_l1_002_overhead/testInvalidTimeAndHeight in 0.016163 seconds
+   Running test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval
+   Done test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval in 0.086919 seconds
+   Running test_cp_l1_002_overhead/testDiagnosticRateLimit
+   Done test_cp_l1_002_overhead/testDiagnosticRateLimit in 0.043031 seconds
+  Tearing down test_cp_l1_002_overhead
+  Done tearing down test_cp_l1_002_overhead in 0.000662 seconds
+ Done test_cp_l1_002_overhead in 0.17054 seconds
+__________
+
+ Running test_cp_l1_002_metric_envelope
+  Setting up test_cp_l1_002_metric_envelope
+  Done setting up test_cp_l1_002_metric_envelope in 9.7e-06 seconds
+   Running test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap
+   Done test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap in 0.028992 seconds
+   Running test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap
+   Done test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap in 0.013975 seconds
+   Running test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate
+   Done test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate in 0.017381 seconds
+   Running test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity
+   Done test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity in 0.0067961 seconds
+   Running test_cp_l1_002_metric_envelope/testInvalidStartUnwrap
+   Done test_cp_l1_002_metric_envelope/testInvalidStartUnwrap in 0.0043318 seconds
+   Running test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface
+   Done test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface in 0.041195 seconds
+  Tearing down test_cp_l1_002_metric_envelope
+  Done tearing down test_cp_l1_002_metric_envelope in 9.8e-06 seconds
+ Done test_cp_l1_002_metric_envelope in 0.11269 seconds
+__________
+
+                                         Name                                         Passed    Failed    Incomplete    Duration_s
+    ______________________________________________________________________________    ______    ______    __________    __________
+
+    "test_rf_baseline/test_p525RoundedReference"                                      true      false       false         0.25964 
+    "test_rf_baseline/testHighPrecisionP525IndependentReference"                      true      false       false        0.019866 
+    "test_rf_baseline/test_doubleDistanceAndFrequency"                                true      false       false        0.026333 
+    "test_rf_baseline/test_domainChecks"                                              true      false       false        0.079519 
+    "test_rf_baseline/test_handBudget"                                                true      false       false        0.043396 
+    "test_rf_baseline/test_unknownThreshold"                                          true      false       false       0.0080407 
+    "test_rf_baseline/test_signsAndRequiredLosses"                                    true      false       false         0.17093 
+    "test_geo_rf_slice/test_verticalOneKm"                                            true      false       false        0.064957 
+    "test_geo_rf_slice/test_twoIndependentCarriers"                                   true      false       false       0.0096031 
+    "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected"                        true      false       false        0.027219 
+    "test_shared_tracker/testWrap359To1"                                              true      false       false        0.006569 
+    "test_shared_tracker/testSlewAndLimits"                                           true      false       false        0.006659 
+    "test_shared_tracker/testZeroRateRejected"                                        true      false       false        0.022535 
+    "test_shared_tracker/testPatternBoresightAndHalfWidth"                            true      false       false        0.033369 
+    "test_shared_tracker/testPatternOffsetWrap"                                       true      false       false       0.0042968 
+    "test_shared_tracker/testPatternCapsAndInvalid"                                   true      false       false         0.01293 
+    "test_shared_tracker/testHighElevationThreeDimensionalPointing"                   true      false       false        0.013694 
+    "test_shared_tracker/testZenithGainIndependenceOfPan"                             true      false       false       0.0041331 
+    "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt"                          true      false       false       0.0014577 
+    "test_shared_tracker/testPan180TieAndLowerTiltBound"                              true      false       false       0.0056734 
+    "test_shared_tracker/testIdealRateLimit"                                          true      false       false        0.003704 
+    "test_shared_tracker_links/testLatencyAndHold"                                    true      false       false        0.047748 
+    "test_shared_tracker_links/testSharedPoseDistinctBoresights"                      true      false       false        0.010702 
+    "test_shared_tracker_links/testFiniteSlewVsIdeal"                                 true      false       false        0.020905 
+    "test_shared_tracker_links/testInvalidGeometryNeverProducesRF"                    true      false       false        0.023086 
+    "test_shared_tracker_links/testMissingLossRejected"                               true      false       false       0.0093811 
+    "test_shared_tracker_links/testExactZenithAndKeyholeHold"                         true      false       false       0.0068836 
+    "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep"    true      false       false        0.019211 
+    "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal"               true      false       false        0.011339 
+    "test_shared_tracker_links/testReceiverThresholdOptionalMargin"                   true      false       false       0.0046373 
+    "test_shared_tracker_links/testInvalidInputShapeAndTime"                          true      false       false       0.0091624 
+    "test_shared_tracker_links/testZenithWithPhysicalTiltLimit"                       true      false       false        0.014492 
+    "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints"                true      false       false         0.07917 
+    "test_shared_tracker_links/testKeyhole90ThresholdRejected"                        true      false       false       0.0041157 
+    "test_cp_l1_002_overhead/testVerticalAtCrossing"                                  true      false       false        0.016292 
+    "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss"                              true      false       false       0.0074687 
+    "test_cp_l1_002_overhead/testInvalidTimeAndHeight"                                true      false       false        0.016163 
+    "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval"                      true      false       false        0.086919 
+    "test_cp_l1_002_overhead/testDiagnosticRateLimit"                                 true      false       false        0.043693 
+    "test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap"                 true      false       false        0.029001 
+    "test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap"                  true      false       false        0.013975 
+    "test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate"                    true      false       false        0.017381 
+    "test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity"                            true      false       false       0.0067961 
+    "test_cp_l1_002_metric_envelope/testInvalidStartUnwrap"                           true      false       false       0.0043318 
+    "test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface"           true      false       false        0.041204 
+
+TOTAL 45 PASS 45 FAIL 0 INCOMPLETE 0
+ASSUMED/UNVALIDATED 24-row phase and mechanical diagnostics (NOT policy ranking):
+    speed_m_s    miss_m    height_m    keyhole_deg    acqVideoP95_dB    overheadVideoP95_dB    overheadVideoCapFrac    overheadVideoAbove3dBFrac    overheadAngleP95_deg    panTravelEstimate_deg    panNetEstimate_deg    panHardStopEstimateViolated    cableBudgetEstimateViolated    maxLosRateDemand_deg_s    losAzRateUndefinedIntervalCount    losAzRateFullyObservable    halfTurnAmbiguousCount
+    _________    ______    ________    ___________    ______________    ___________________    ____________________    _________________________    ____________________    _____________________    __________________    ___________________________    ___________________________    ______________________    _______________________________    ________________________    ______________________
+
+       10           0        100            85              30                 8.4502                   0                         0.25                     16.757                     360                    -360                     true                           true                             0                           2                            false                        0           
+       10           0        100          89.9              30                 5.2965                   0                          0.2                     13.257                     360                    -360                     true                           true                             0                           2                            false                        0           
+       10           0        150            85              30                 4.1313                   0                        0.125                     11.734                     360                    -360                     true                           true                             0                           2                            false                        0           
+       10           0        150          89.9              30                 2.3717                   0                            0                     8.8825                     360                    -360                     true                           true                             0                           2                            false                        0           
+       10           5        100            85              30                 4.6007                   0                        0.225                     12.362                  349.13                 -2.9207                     false                          false                        113.1                           0                            true                         0           
+       10           5        100          89.9              30                0.40933                   0                            0                     3.6938                  349.13                 -2.9207                     false                          false                        113.1                           0                            true                         0           
+       10           5        150            85              30                 3.8581                   0                         0.15                     11.328                  349.13                 -2.9207                     false                          false                        113.1                           0                            true                         0           
+       10           5        150          89.9              30                0.18326                   0                            0                     2.4716                  349.13                 -2.9207                     false                          false                        113.1                           0                            true                         0           
+       10          20        100            85              30               0.085113                   0                            0                     1.6844                  318.22                 -11.535                     false                          false                       28.624                           0                            true                         0           
+       10          20        100          89.9              30               0.085113                   0                            0                     1.6844                  318.22                 -11.535                     false                          false                       28.624                           0                            true                         0           
+       10          20        150            85              30               0.038682                   0                            0                     1.1355                  318.22                 -11.535                     false                          false                       28.624                           0                            true                         0           
+       10          20        150          89.9              30               0.038682                   0                            0                     1.1355                  318.22                 -11.535                     false                          false                       28.624                           0                            true                         0           
+       15           0        100            85              30                 15.565                   0                          0.3                     22.644                     360                    -360                     true                           true                             0                           2                            false                        0           
+       15           0        100          89.9              30                 11.672                   0                          0.3                     19.638                     360                    -360                     true                           true                             0                           2                            false                        0           
+       15           0        150            85              30                 8.4502                   0                         0.25                     16.757                     360                    -360                     true                           true                             0                           2                            false                        0           
+       15           0        150          89.9              30                 5.2965                   0                          0.2                     13.257                     360                    -360                     true                           true                             0                           2                            false                        0           
+       15           5        100            85              30                 8.9034                   0                          0.3                     17.174                  352.75                 -1.9481                     false                          false                       166.99                           0                            true                         0           
+       15           5        100          89.9              30                 1.7911                   0                            0                     7.7262                  352.75                 -1.9481                     false                          false                       166.99                           0                            true                         0           
+       15           5        150            85              30                 6.9315                   0                         0.25                     15.159                  352.75                 -1.9481                     false                          false                       166.99                           0                            true                         0           
+       15           5        150          89.9              30                0.80646                   0                            0                     5.1846                  352.75                 -1.9481                     false                          false                       166.99                           0                            true                         0           
+       15          20        100            85              30                0.19119                   0                            0                     2.5244                  331.27                 -7.7478                     false                          false                       42.892                           0                            true                         0           
+       15          20        100          89.9              30                0.19119                   0                            0                     2.5244                  331.27                 -7.7478                     false                          false                       42.892                           0                            true                         0           
+       15          20        150            85              30                0.08697                   0                            0                     1.7026                  331.27                 -7.7478                     false                          false                       42.892                           0                            true                         0           
+       15          20        150          89.9              30                0.08697                   0                            0                     1.7026                  331.27                 -7.7478                     false                          false                       42.892                           0                            true                         0           
+
+Warning: pan travel is sampled shortest-path estimate; no actual unwrapped encoder or field mechanical constraints are measured.
+No policy selection: still only two keyhole thresholds of one unapproved pan-hold controller. CP-L1-002 remains OPEN.
+Subscripted assignment between dissimilar structures.
+
+Error in collect_phases (line 16)
+            phaseRows(q)=struct('scenario',r,'phase',names{a},'link',links{b},'duration_s',s.duration_s, ...
+            ^^^^^^^^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in verify_pr34 (line 29)
+run(fullfile(root,'collect_phases.m'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Tested SHA: 355b1fb196d8101cbaadb3920954de86ffdbed0d
+   07-Nov-2026 10:56:32
+
+24.2.0.3212159 (R2024b) Update 9
+                       Name                        Version       Release            Date      
+    ___________________________________________    ________    ____________    _______________
+
+    {'5G Toolbox'                             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'AUTOSAR Blockset'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Aerospace Blockset'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Aerospace Toolbox'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Antenna Toolbox'                        }    {'24.2'}    {'(R2024b)'}    {'29-Jul-2024'}
+    {'Audio Toolbox'                          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Automated Driving Toolbox'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Bioinformatics Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Bluetooth Toolbox'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'C2000 Microcontroller Blockset'         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Communications Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Computer Vision Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'12-Jul-2024'}
+    {'Control System Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Curve Fitting Toolbox'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'DDS Blockset'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'DSP HDL Toolbox'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'DSP System Toolbox'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Data Acquisition Toolbox'               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Database Toolbox'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Datafeed Toolbox'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Deep Learning HDL Toolbox'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Deep Learning Toolbox'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Econometrics Toolbox'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Embedded Coder'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Filter Design HDL Coder'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Financial Instruments Toolbox'          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Financial Toolbox'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Fixed-Point Designer'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Fuzzy Logic Toolbox'                    }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'GPU Coder'                              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Global Optimization Toolbox'            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'HDL Coder'                              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'HDL Verifier'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Image Acquisition Toolbox'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Image Processing Toolbox'               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Industrial Communication Toolbox'       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Instrument Control Toolbox'             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'LTE Toolbox'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Lidar Toolbox'                          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB'                                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Coder'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Compiler'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Compiler SDK'                    }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Report Generator'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'MATLAB Test'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Mapping Toolbox'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Medical Imaging Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Mixed-Signal Blockset'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Model Predictive Control Toolbox'       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Model-Based Calibration Toolbox'        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Motor Control Blockset'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Navigation Toolbox'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Optimization Toolbox'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Parallel Computing Toolbox'             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Partial Differential Equation Toolbox'  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Phased Array System Toolbox'            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Powertrain Blockset'                    }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Predictive Maintenance Toolbox'         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'RF Blockset'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'RF PCB Toolbox'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'RF Toolbox'                             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'ROS Toolbox'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Radar Toolbox'                          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Reinforcement Learning Toolbox'         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Requirements Toolbox'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Risk Management Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Robotics System Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Robust Control Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Satellite Communications Toolbox'       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Sensor Fusion and Tracking Toolbox'     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'SerDes Toolbox'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Signal Integrity Toolbox'               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Signal Processing Toolbox'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'SimBiology'                             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'SimEvents'                              }    {'24.2'}    {'(R2024b)'}    {'17-Nov-2023'}
+    {'Simscape'                               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Battery'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Driveline'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Electrical'                    }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Fluids'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simscape Multibody'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink'                               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink 3D Animation'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Check'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Code Inspector'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Coder'                         }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Compiler'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Control Design'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Coverage'                      }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Design Optimization'           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Design Verifier'               }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Desktop Real-Time'             }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Fault Analyzer'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink PLC Coder'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Real-Time'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Report Generator'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Simulink Test'                          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'SoC Blockset'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Spreadsheet Link'                       }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Stateflow'                              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Statistics and Machine Learning Toolbox'}    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Symbolic Math Toolbox'                  }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'System Composer'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'System Identification Toolbox'          }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Text Analytics Toolbox'                 }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'UAV Toolbox'                            }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Vehicle Dynamics Blockset'              }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Vehicle Network Toolbox'                }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Vision HDL Toolbox'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'WLAN Toolbox'                           }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Wavelet Toolbox'                        }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Wireless HDL Toolbox'                   }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+    {'Wireless Testbench'                     }    {'24.2'}    {'(R2024b)'}    {'21-Jun-2024'}
+
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\pr34-clean-test
+Added 9 of 9 project folders to the path.
+ Running test_rf_baseline
+  Setting up test_rf_baseline
+  Done setting up test_rf_baseline in 0.0006182 seconds
+   Running test_rf_baseline/test_p525RoundedReference
+   Done test_rf_baseline/test_p525RoundedReference in 0.29391 seconds
+   Running test_rf_baseline/testHighPrecisionP525IndependentReference
+   Done test_rf_baseline/testHighPrecisionP525IndependentReference in 0.017155 seconds
+   Running test_rf_baseline/test_doubleDistanceAndFrequency
+   Done test_rf_baseline/test_doubleDistanceAndFrequency in 0.020943 seconds
+   Running test_rf_baseline/test_domainChecks
+   Done test_rf_baseline/test_domainChecks in 0.075834 seconds
+   Running test_rf_baseline/test_handBudget
+   Done test_rf_baseline/test_handBudget in 0.040506 seconds
+   Running test_rf_baseline/test_unknownThreshold
+   Done test_rf_baseline/test_unknownThreshold in 0.0074577 seconds
+   Running test_rf_baseline/test_signsAndRequiredLosses
+   Done test_rf_baseline/test_signsAndRequiredLosses in 0.14273 seconds
+  Tearing down test_rf_baseline
+  Done tearing down test_rf_baseline in 0.0003098 seconds
+ Done test_rf_baseline in 0.59946 seconds
+__________
+
+ Running test_geo_rf_slice
+  Setting up test_geo_rf_slice
+  Done setting up test_geo_rf_slice in 0.0002576 seconds
+   Running test_geo_rf_slice/test_verticalOneKm
+   Done test_geo_rf_slice/test_verticalOneKm in 0.054501 seconds
+   Running test_geo_rf_slice/test_twoIndependentCarriers
+   Done test_geo_rf_slice/test_twoIndependentCarriers in 0.0088135 seconds
+   Running test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected
+   Done test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected in 0.022267 seconds
+  Tearing down test_geo_rf_slice
+  Done tearing down test_geo_rf_slice in 0.0001755 seconds
+ Done test_geo_rf_slice in 0.086015 seconds
+__________
+
+ Running test_shared_tracker
+  Setting up test_shared_tracker
+  Done setting up test_shared_tracker in 0.0001816 seconds
+   Running test_shared_tracker/testWrap359To1
+   Done test_shared_tracker/testWrap359To1 in 0.0072976 seconds
+   Running test_shared_tracker/testSlewAndLimits
+   Done test_shared_tracker/testSlewAndLimits in 0.0070835 seconds
+   Running test_shared_tracker/testZeroRateRejected
+   Done test_shared_tracker/testZeroRateRejected in 0.025982 seconds
+   Running test_shared_tracker/testPatternBoresightAndHalfWidth
+   Done test_shared_tracker/testPatternBoresightAndHalfWidth in 0.03809 seconds
+   Running test_shared_tracker/testPatternOffsetWrap
+   Done test_shared_tracker/testPatternOffsetWrap in 0.0048656 seconds
+   Running test_shared_tracker/testPatternCapsAndInvalid
+   Done test_shared_tracker/testPatternCapsAndInvalid in 0.014297 seconds
+   Running test_shared_tracker/testHighElevationThreeDimensionalPointing
+   Done test_shared_tracker/testHighElevationThreeDimensionalPointing in 0.015459 seconds
+   Running test_shared_tracker/testZenithGainIndependenceOfPan
+   Done test_shared_tracker/testZenithGainIndependenceOfPan in 0.0045399 seconds
+   Running test_shared_tracker/testRigidbodyMountOffsetAtHighTilt
+   Done test_shared_tracker/testRigidbodyMountOffsetAtHighTilt in 0.0015315 seconds
+   Running test_shared_tracker/testPan180TieAndLowerTiltBound
+   Done test_shared_tracker/testPan180TieAndLowerTiltBound in 0.006334 seconds
+   Running test_shared_tracker/testIdealRateLimit
+   Done test_shared_tracker/testIdealRateLimit in 0.0042642 seconds
+  Tearing down test_shared_tracker
+  Done tearing down test_shared_tracker in 0.0001915 seconds
+ Done test_shared_tracker in 0.13012 seconds
+__________
+
+ Running test_shared_tracker_links
+  Setting up test_shared_tracker_links
+  Done setting up test_shared_tracker_links in 0.0001653 seconds
+   Running test_shared_tracker_links/testLatencyAndHold
+   Done test_shared_tracker_links/testLatencyAndHold in 0.051876 seconds
+   Running test_shared_tracker_links/testSharedPoseDistinctBoresights
+   Done test_shared_tracker_links/testSharedPoseDistinctBoresights in 0.013167 seconds
+   Running test_shared_tracker_links/testFiniteSlewVsIdeal
+   Done test_shared_tracker_links/testFiniteSlewVsIdeal in 0.021926 seconds
+   Running test_shared_tracker_links/testInvalidGeometryNeverProducesRF
+   Done test_shared_tracker_links/testInvalidGeometryNeverProducesRF in 0.026207 seconds
+   Running test_shared_tracker_links/testMissingLossRejected
+   Done test_shared_tracker_links/testMissingLossRejected in 0.010831 seconds
+   Running test_shared_tracker_links/testExactZenithAndKeyholeHold
+   Done test_shared_tracker_links/testExactZenithAndKeyholeHold in 0.0080374 seconds
+   Running test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep
+   Done test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep in 0.025064 seconds
+   Running test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal
+   Done test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal in 0.012031 seconds
+   Running test_shared_tracker_links/testReceiverThresholdOptionalMargin
+   Done test_shared_tracker_links/testReceiverThresholdOptionalMargin in 0.0055836 seconds
+   Running test_shared_tracker_links/testInvalidInputShapeAndTime
+   Done test_shared_tracker_links/testInvalidInputShapeAndTime in 0.0088877 seconds
+   Running test_shared_tracker_links/testZenithWithPhysicalTiltLimit
+   Done test_shared_tracker_links/testZenithWithPhysicalTiltLimit in 0.014545 seconds
+   Running test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints
+   Done test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints in 0.083578 seconds
+   Running test_shared_tracker_links/testKeyhole90ThresholdRejected
+   Done test_shared_tracker_links/testKeyhole90ThresholdRejected in 0.0037865 seconds
+  Tearing down test_shared_tracker_links
+  Done tearing down test_shared_tracker_links in 0.0002317 seconds
+ Done test_shared_tracker_links in 0.28592 seconds
+__________
+
+ Running test_cp_l1_002_overhead
+  Setting up test_cp_l1_002_overhead
+  Done setting up test_cp_l1_002_overhead in 0.0005413 seconds
+   Running test_cp_l1_002_overhead/testVerticalAtCrossing
+   Done test_cp_l1_002_overhead/testVerticalAtCrossing in 0.01386 seconds
+   Running test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss
+   Done test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss in 0.0064344 seconds
+   Running test_cp_l1_002_overhead/testInvalidTimeAndHeight
+   Done test_cp_l1_002_overhead/testInvalidTimeAndHeight in 0.014783 seconds
+   Running test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval
+   Done test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval in 0.083116 seconds
+   Running test_cp_l1_002_overhead/testDiagnosticRateLimit
+   Done test_cp_l1_002_overhead/testDiagnosticRateLimit in 0.042124 seconds
+  Tearing down test_cp_l1_002_overhead
+  Done tearing down test_cp_l1_002_overhead in 0.0005729 seconds
+ Done test_cp_l1_002_overhead in 0.16143 seconds
+__________
+
+ Running test_cp_l1_002_metric_envelope
+  Setting up test_cp_l1_002_metric_envelope
+  Done setting up test_cp_l1_002_metric_envelope in 8.2e-06 seconds
+   Running test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap
+   Done test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap in 0.028738 seconds
+   Running test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap
+   Done test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap in 0.014055 seconds
+   Running test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate
+   Done test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate in 0.016784 seconds
+   Running test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity
+   Done test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity in 0.0064498 seconds
+   Running test_cp_l1_002_metric_envelope/testInvalidStartUnwrap
+   Done test_cp_l1_002_metric_envelope/testInvalidStartUnwrap in 0.0042311 seconds
+   Running test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface
+   Done test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface in 0.040594 seconds
+  Tearing down test_cp_l1_002_metric_envelope
+  Done tearing down test_cp_l1_002_metric_envelope in 1.46e-05 seconds
+ Done test_cp_l1_002_metric_envelope in 0.11088 seconds
+__________
+
+                                         Name                                         Passed    Failed    Incomplete    Duration_s
+    ______________________________________________________________________________    ______    ______    __________    __________
+
+    "test_rf_baseline/test_p525RoundedReference"                                      true      false       false         0.29453 
+    "test_rf_baseline/testHighPrecisionP525IndependentReference"                      true      false       false        0.017155 
+    "test_rf_baseline/test_doubleDistanceAndFrequency"                                true      false       false        0.020943 
+    "test_rf_baseline/test_domainChecks"                                              true      false       false        0.075834 
+    "test_rf_baseline/test_handBudget"                                                true      false       false        0.040506 
+    "test_rf_baseline/test_unknownThreshold"                                          true      false       false       0.0074577 
+    "test_rf_baseline/test_signsAndRequiredLosses"                                    true      false       false         0.14304 
+    "test_geo_rf_slice/test_verticalOneKm"                                            true      false       false        0.054759 
+    "test_geo_rf_slice/test_twoIndependentCarriers"                                   true      false       false       0.0088135 
+    "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected"                        true      false       false        0.022442 
+    "test_shared_tracker/testWrap359To1"                                              true      false       false       0.0074792 
+    "test_shared_tracker/testSlewAndLimits"                                           true      false       false       0.0070835 
+    "test_shared_tracker/testZeroRateRejected"                                        true      false       false        0.025982 
+    "test_shared_tracker/testPatternBoresightAndHalfWidth"                            true      false       false         0.03809 
+    "test_shared_tracker/testPatternOffsetWrap"                                       true      false       false       0.0048656 
+    "test_shared_tracker/testPatternCapsAndInvalid"                                   true      false       false        0.014297 
+    "test_shared_tracker/testHighElevationThreeDimensionalPointing"                   true      false       false        0.015459 
+    "test_shared_tracker/testZenithGainIndependenceOfPan"                             true      false       false       0.0045399 
+    "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt"                          true      false       false       0.0015315 
+    "test_shared_tracker/testPan180TieAndLowerTiltBound"                              true      false       false        0.006334 
+    "test_shared_tracker/testIdealRateLimit"                                          true      false       false       0.0044557 
+    "test_shared_tracker_links/testLatencyAndHold"                                    true      false       false        0.052042 
+    "test_shared_tracker_links/testSharedPoseDistinctBoresights"                      true      false       false        0.013167 
+    "test_shared_tracker_links/testFiniteSlewVsIdeal"                                 true      false       false        0.021926 
+    "test_shared_tracker_links/testInvalidGeometryNeverProducesRF"                    true      false       false        0.026207 
+    "test_shared_tracker_links/testMissingLossRejected"                               true      false       false        0.010831 
+    "test_shared_tracker_links/testExactZenithAndKeyholeHold"                         true      false       false       0.0080374 
+    "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep"    true      false       false        0.025064 
+    "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal"               true      false       false        0.012031 
+    "test_shared_tracker_links/testReceiverThresholdOptionalMargin"                   true      false       false       0.0055836 
+    "test_shared_tracker_links/testInvalidInputShapeAndTime"                          true      false       false       0.0088877 
+    "test_shared_tracker_links/testZenithWithPhysicalTiltLimit"                       true      false       false        0.014545 
+    "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints"                true      false       false        0.083578 
+    "test_shared_tracker_links/testKeyhole90ThresholdRejected"                        true      false       false       0.0040182 
+    "test_cp_l1_002_overhead/testVerticalAtCrossing"                                  true      false       false        0.014401 
+    "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss"                              true      false       false       0.0064344 
+    "test_cp_l1_002_overhead/testInvalidTimeAndHeight"                                true      false       false        0.014783 
+    "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval"                      true      false       false        0.083116 
+    "test_cp_l1_002_overhead/testDiagnosticRateLimit"                                 true      false       false        0.042697 
+    "test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap"                 true      false       false        0.028746 
+    "test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap"                  true      false       false        0.014055 
+    "test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate"                    true      false       false        0.016784 
+    "test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity"                            true      false       false       0.0064498 
+    "test_cp_l1_002_metric_envelope/testInvalidStartUnwrap"                           true      false       false       0.0042311 
+    "test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface"           true      false       false        0.040609 
+
+TOTAL 45 PASS 45 FAIL 0 INCOMPLETE 0
+ASSUMED/UNVALIDATED 24-row phase and mechanical diagnostics (NOT policy ranking):
+    speed_m_s    miss_m    height_m    keyhole_deg    acqVideoP95_dB    overheadVideoP95_dB    overheadVideoCapFrac    overheadVideoAbove3dBFrac    overheadAngleP95_deg    panTravelEstimate_deg    panNetEstimate_deg    panHardStopEstimateViolated    cableBudgetEstimateViolated    maxLosRateDemand_deg_s    losAzRateUndefinedIntervalCount    losAzRateFullyObservable    halfTurnAmbiguousCount
+    _________    ______    ________    ___________    ______________    ___________________    ____________________    _________________________    ____________________    _____________________    __________________    ___________________________    ___________________________    ______________________    _______________________________    ________________________    ______________________
+
+       10           0        100            85              30                 8.4502                   0                         0.25                     16.757                     360                    -360                     true                           true                             0                           2                            false                        0           
+       10           0        100          89.9              30                 5.2965                   0                          0.2                     13.257                     360                    -360                     true                           true                             0                           2                            false                        0           
+       10           0        150            85              30                 4.1313                   0                        0.125                     11.734                     360                    -360                     true                           true                             0                           2                            false                        0           
+       10           0        150          89.9              30                 2.3717                   0                            0                     8.8825                     360                    -360                     true                           true                             0                           2                            false                        0           
+       10           5        100            85              30                 4.6007                   0                        0.225                     12.362                  349.13                 -2.9207                     false                          false                        113.1                           0                            true                         0           
+       10           5        100          89.9              30                0.40933                   0                            0                     3.6938                  349.13                 -2.9207                     false                          false                        113.1                           0                            true                         0           
+       10           5        150            85              30                 3.8581                   0                         0.15                     11.328                  349.13                 -2.9207                     false                          false                        113.1                           0                            true                         0           
+       10           5        150          89.9              30                0.18326                   0                            0                     2.4716                  349.13                 -2.9207                     false                          false                        113.1                           0                            true                         0           
+       10          20        100            85              30               0.085113                   0                            0                     1.6844                  318.22                 -11.535                     false                          false                       28.624                           0                            true                         0           
+       10          20        100          89.9              30               0.085113                   0                            0                     1.6844                  318.22                 -11.535                     false                          false                       28.624                           0                            true                         0           
+       10          20        150            85              30               0.038682                   0                            0                     1.1355                  318.22                 -11.535                     false                          false                       28.624                           0                            true                         0           
+       10          20        150          89.9              30               0.038682                   0                            0                     1.1355                  318.22                 -11.535                     false                          false                       28.624                           0                            true                         0           
+       15           0        100            85              30                 15.565                   0                          0.3                     22.644                     360                    -360                     true                           true                             0                           2                            false                        0           
+       15           0        100          89.9              30                 11.672                   0                          0.3                     19.638                     360                    -360                     true                           true                             0                           2                            false                        0           
+       15           0        150            85              30                 8.4502                   0                         0.25                     16.757                     360                    -360                     true                           true                             0                           2                            false                        0           
+       15           0        150          89.9              30                 5.2965                   0                          0.2                     13.257                     360                    -360                     true                           true                             0                           2                            false                        0           
+       15           5        100            85              30                 8.9034                   0                          0.3                     17.174                  352.75                 -1.9481                     false                          false                       166.99                           0                            true                         0           
+       15           5        100          89.9              30                 1.7911                   0                            0                     7.7262                  352.75                 -1.9481                     false                          false                       166.99                           0                            true                         0           
+       15           5        150            85              30                 6.9315                   0                         0.25                     15.159                  352.75                 -1.9481                     false                          false                       166.99                           0                            true                         0           
+       15           5        150          89.9              30                0.80646                   0                            0                     5.1846                  352.75                 -1.9481                     false                          false                       166.99                           0                            true                         0           
+       15          20        100            85              30                0.19119                   0                            0                     2.5244                  331.27                 -7.7478                     false                          false                       42.892                           0                            true                         0           
+       15          20        100          89.9              30                0.19119                   0                            0                     2.5244                  331.27                 -7.7478                     false                          false                       42.892                           0                            true                         0           
+       15          20        150            85              30                0.08697                   0                            0                     1.7026                  331.27                 -7.7478                     false                          false                       42.892                           0                            true                         0           
+       15          20        150          89.9              30                0.08697                   0                            0                     1.7026                  331.27                 -7.7478                     false                          false                       42.892                           0                            true                         0           
+
+Warning: pan travel is sampled shortest-path estimate; no actual unwrapped encoder or field mechanical constraints are measured.
+No policy selection: still only two keyhole thresholds of one unapproved pan-hold controller. CP-L1-002 remains OPEN.
