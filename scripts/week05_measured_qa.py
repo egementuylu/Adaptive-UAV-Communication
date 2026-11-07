@@ -1,0 +1,101 @@
+"""Read-only companion QA; existing canonical BINs only. No accepted masks/fitting.
+
+Run with --out NEW_DIRECTORY and the two canonical BIN paths. Exit 2 means
+scientific readiness BLOCKED, not parser execution success. Never sorts records.
+Requires numpy, pymavlink==2.4.50 and matplotlib (recorded in report).
+"""
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import math
+import platform
+import subprocess
+from pathlib import Path
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from week03_dataflash_qa import decode, EXPECTED_SHA256
+
+SIZES = {'00000030.BIN': 22515712, '00000143.BIN': 43298816}
+
+
+def clock(rows):
+    ts = [r['TimeUS'] for r in rows]
+    invalid = [i for i, t in enumerate(ts) if not isinstance(t, (int, float))
+               or not math.isfinite(t) or t < 0 or int(t) != t or t > 2**53]
+    if invalid:
+        return {'invalidIndices': invalid, 'alignmentEligible': False}
+    regress = [i for i in range(1, len(ts)) if ts[i] < ts[i-1]]
+    duplicate = [i for i in range(1, len(ts)) if ts[i] == ts[i-1]]
+    return {'count': len(ts), 'regressionIndices': regress,
+            'duplicateIndices': duplicate, 'alignmentEligible': len(ts) > 1 and not (regress or duplicate)}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('bins', type=Path, nargs=2)
+    args = p.parse_args()
+    if {f.name for f in args.bins} != set(SIZES):
+        p.error('Require exactly the canonical B0/B1 pair')
+    if args.out.exists():
+        p.error('Refuse existing output directory')
+    # All identity checks precede decoding and output creation.
+    for f in args.bins:
+        if f.stat().st_size != SIZES[f.name] or hashlib.sha256(f.read_bytes()).hexdigest().upper() != EXPECTED_SHA256[f.name]:
+            p.error('Canonical identity mismatch: ' + f.name)
+    args.out.mkdir(parents=True)
+    report = {'sourceSHA': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'python': platform.python_version(),
+              'versions': {n: importlib.metadata.version(n) for n in ['numpy', 'pymavlink', 'matplotlib']},
+              'status': 'BLOCKED', 'fittingAuthorized': False,
+              'indexConvention': 'zero-based per-type decoded index; off is record END',
+              'missingEvidence': ['accepted parser anomaly disposition', 'accepted time/segment policy',
+                  'exact modem/firmware and local/remote RAD semantics', 'antenna position/orientation/height datum',
+                  'RFD868x versus proposed RFD900x hardware', 'reviewed calibration/holdout split',
+                  'Student A/B and owner acceptance'], 'logs': []}
+    fig, axes = plt.subplots(2, 1, figsize=(10, 7), constrained_layout=True)
+    for ax, f in zip(axes, args.bins):
+        digest, rec, bad = decode(f)
+        clocks = {typ: clock(rows) for typ, rows in rec.items() if typ != 'MSG'}
+        # ARM sequences are declarations, not approved segment selections.
+        events = rec['ARM']
+        arm_issues = []
+        state = 0
+        for e in events:
+            if e['ArmState'] not in (0, 1) or e['ArmState'] == state:
+                arm_issues.append({'idx': e['idx'], 'reason': 'UNKNOWN_OR_REPEATED_STATE'})
+            state = e['ArmState']
+        rad, gps = rec['RAD'], rec['GPS']
+        alignment = {'status': 'BLOCKED', 'reason': 'RAD/GPS clock or instance ambiguity'}
+        if clocks['RAD']['alignmentEligible'] and clocks['GPS']['alignmentEligible'] and len({r['I'] for r in gps}) == 1:
+            import numpy as np
+            tr = np.array([r['TimeUS'] for r in rad], dtype=float)
+            tg = np.array([r['TimeUS'] for r in gps], dtype=float)
+            k = np.searchsorted(tg, tr, side='right') - 1
+            # No extrapolation past either end; no age cutoff invented here.
+            valid = (k >= 0) & (tr <= tg[-1])
+            age = (tr[valid] - tg[k[valid]]) / 1e6
+            alignment = {'status': 'DIAGNOSTIC_ONLY_REVIEW_PENDING', 'pairedCount': int(valid.sum()),
+                         'outsideGpsSupport': int((~valid).sum()), 'maxPrecedingGpsAge_s': float(age.max())}
+            ax.plot(tr[valid]/1e6, age, '.', ms=2)
+        ax.set(title=f'{f.name}: measured RAD to preceding GPS (no resampling)',
+               xlabel='TimeUS boot clock [s], per log', ylabel='GPS age [s]')
+        ax.grid(alpha=.3)
+        report['logs'].append({'file': f.name, 'sha256': digest, 'bytes': f.stat().st_size,
+            'clocks': clocks, 'badHeaderCount': len(bad),
+            'badHeaderSpan': [min(bad), max(bad)] if bad else None,
+            'armEvents': events, 'armIssues': arm_issues, 'openArmedEnd': state == 1,
+            'alignmentDiagnostic': alignment})
+        if hashlib.sha256(f.read_bytes()).hexdigest().upper() != digest:
+            raise RuntimeError('Raw identity changed during QA')
+    fig.suptitle('MEASURED_RAW / DERIVED QA only — readiness BLOCKED')
+    fig.savefig(args.out/'gps-age.png', dpi=160)
+    (args.out/'report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    print('BLOCKED: QA executed; no measurement acceptance or fitting authorization')
+    return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
