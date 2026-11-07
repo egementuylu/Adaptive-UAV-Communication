@@ -180,8 +180,8 @@ export function buildCatalog() {
     history,
     jobs,
     gaps: [
-      "No current frame-based RF video adapter or actual committed video frames. Legacy video experiments need separate dependency review.",
-      "Kalman, sensor fusion, LQE and adaptive video are extension slots, not implemented algorithms.",
+      "Synthetic JPEG frames are available in Run history. RF-coupled frame loss, live camera and SSIM are not implemented; original legacy scripts remain isolated.",
+      "Three.js replays recorded trajectories; no aerodynamic / 6DOF simulator. Kalman, fusion, LQE and adaptive video remain extension slots.",
       "Physical hard stops, cable twist, acceleration and controller policy remain unverified. CP-L1-002 OPEN.",
       "Library functions execute through callers/tests; validation scripts requiring a clean tree remain browse-only.",
     ],
