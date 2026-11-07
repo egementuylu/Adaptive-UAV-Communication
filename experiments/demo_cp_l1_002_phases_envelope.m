@@ -8,14 +8,7 @@ assert(strcmp(cfg.provenance,'ASSUMED'));
 assert(strcmp(v.provenance,'ASSUMED'));
 t=(0:cfg.scenario.outputPeriod_s:cfg.scenario.duration_s)';
 tc=(0:cfg.scenario.commandPeriod_s:cfg.scenario.duration_s)';
-rows=struct('speed_m_s',{},'miss_m',{},'height_m',{}, ...
-    'keyhole_deg',{},'acqVideoP95_dB',{}, ...
-    'overheadVideoP95_dB',{},'overheadVideoCapFrac',{}, ...
-    'overheadVideoAbove3dBFrac',{},'overheadAngleP95_deg',{}, ...
-    'panTravelEstimate_deg',{},'panNetEstimate_deg',{}, ...
-    'panHardStopEstimateViolated',{},'cableBudgetEstimateViolated',{}, ...
-    'maxLosRateDemand_deg_s',{},'losAzRateUndefinedIntervalCount',{}, ...
-    'losAzRateFullyObservable',{},'halfTurnAmbiguousCount',{});
+rows=struct([]);
 idx=0;
 for speed=reshape(cfg.scenario.eastSpeed_m_s,1,[])
     for miss=reshape(cfg.scenario.northMiss_m,1,[])
@@ -37,7 +30,7 @@ for speed=reshape(cfg.scenario.eastSpeed_m_s,1,[])
                     sim.tilt_deg,los.azimuth_deg, ...
                     los.horizontalRange_m,v.mechanicalEnvelope);
                 idx=idx+1;
-                rows(idx)=struct('speed_m_s',speed,'miss_m',miss, ...
+                row=struct('speed_m_s',speed,'miss_m',miss, ...
                     'height_m',h,'keyhole_deg',threshold, ...
                     'acqVideoP95_dB',phase.acquisition.video.timeWeightedP95_dB, ...
                     'overheadVideoP95_dB',phase.overhead.video.timeWeightedP95_dB, ...
@@ -52,8 +45,32 @@ for speed=reshape(cfg.scenario.eastSpeed_m_s,1,[])
                     'cableBudgetEstimateViolated',env.cableBudgetEstimateViolated, ...
                     'maxLosRateDemand_deg_s',env.maxFiniteLosRateDemand_deg_s, ...
                     'losAzRateUndefinedIntervalCount',env.losAzRateUndefinedIntervalCount, ...
-                    'losAzRateFullyObservable',env.losAzRateFullyObservable, ...
+                    'losSampledRateHeuristicPassed',env.losSampledRateHeuristicPassed, ...
                     'halfTurnAmbiguousCount',numel(env.halfTurnAmbiguousIntervals));
+                row.losUnderresolvedCount=numel(env.losUnderresolvedIntervals);
+                row.losHalfTurnAmbiguousCount=numel(env.losHalfTurnAmbiguousIntervals);
+                row.losNearOriginCount=numel(env.losNearOriginIntervals);
+                row.panAccelSampleViolated=env.panAccelSampleViolated;
+                row.tiltAccelSampleViolated=env.tiltAccelSampleViolated;
+                row.maxSampledPanAccel_deg_s2=env.maxAbsSampledPanAcceleration_deg_s2;
+                row.maxSampledTiltAccel_deg_s2=env.maxAbsSampledTiltAcceleration_deg_s2;
+                row.accelerationModel=string(env.accelerationModel);
+                row.panConstraintInterpretation=string(env.panConstraintInterpretation);
+                % Every phase and link has identical export coverage.
+                for phaseName={'acquisition','approach','overhead','exit'}
+                    for linkName={'video','telemetry'}
+                        q=phase.(phaseName{1}).(linkName{1});
+                        prefix=[phaseName{1},'_',linkName{1},'_'];
+                        row.([prefix,'P95_dB'])=q.timeWeightedP95_dB;
+                        row.([prefix,'capFrac'])=q.timeFractionAtCap;
+                        row.([prefix,'above3dBFrac'])=q.timeFractionPenaltyAboveThreshold;
+                    end
+                end
+                if idx==1
+                    rows=row;
+                else
+                    rows(idx)=row;
+                end
             end
         end
     end
@@ -99,5 +116,5 @@ plot(t(1:end-1),abs(env.sampledLosAzRateDemand_deg_s),'k-', ...
     t(1:end-1),abs(env.sampledPanRate_deg_s),'b-');
 yline(v.mechanicalEnvelope.panRate_deg_s,'--');
 ylabel('Rate [deg/s]');xlabel('Time [s]');grid on;
-legend('LOS azimuth demand','Estimated mount pan rate','Assumed limit');
+legend('Sampled LOS chord-average rate','Estimated mount pan rate','Assumed limit');
 

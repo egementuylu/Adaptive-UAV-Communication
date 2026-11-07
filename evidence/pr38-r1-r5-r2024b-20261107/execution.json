@@ -1,0 +1,12 @@
+{
+  "rawExpectedBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+  "rawBeforeBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+  "rawAfterBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+  "rawAttributes": "docs/weekly/evidence/week03/2026-11-03_parser-stderr.txt: text: unset\r\ndocs/weekly/evidence/week03/2026-11-03_parser-stderr.txt: eol: lf",
+  "sourceSHA": "ecdd92f2034ff234f18315fef56f01d31d51223a",
+  "matlabExitCode": 0,
+  "postGitExitCode": 0,
+  "preStatus": "",
+  "postStatus": "",
+  "completedUTC": "2026-11-07T11:55:23.4988521Z"
+}

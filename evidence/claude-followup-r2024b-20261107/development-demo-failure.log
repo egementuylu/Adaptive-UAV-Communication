@@ -1,0 +1,41 @@
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\review-n1-fixes
+Added 9 of 9 project folders to the path.
+Running test_rf_baseline
+.......
+Done test_rf_baseline
+__________
+
+Running test_shared_tracker
+.......... .
+Done test_shared_tracker
+__________
+
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+Running test_shared_tracker_links
+.......... ...
+Done test_shared_tracker_links
+__________
+
+Running test_cp_l1_002_overhead
+.....
+Done test_cp_l1_002_overhead
+__________
+
+Running test_cp_l1_002_metric_envelope
+.........
+Done test_cp_l1_002_metric_envelope
+__________
+
+{Subscripted assignment between dissimilar structures.
+
+Error in demo_cp_l1_002_phases_envelope (line 69)
+                rows(idx)=row;
+                ^^^^^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

@@ -1,9 +1,9 @@
 # CP-L1-002 phase metrics and mechanical envelope — technical contract
 
-Status: DRAFT / MATLAB NOT RUN / independent human review PENDING.
+Status: CHANGES REQUIRED by Claude / independent human review PENDING.
 Date: 2026-11-07. Basis: Issue #33 Claude independent audit, F-1/F-3/F-4/F-5/F-8.
-Main at 03ade18 has Windows MATLAB R2024b U9 39/39 test evidence.
-This branch HAS NOT been tested on MATLAB; prior results do not certify it.
+Historical source 355b1fb has Windows MATLAB R2024b U9 45/45 evidence.
+This follow-up changes source and needs new validation; see the PR evidence.
 
 ## Intent
 
@@ -67,7 +67,7 @@ pan-hold controller's settings — NOT two distinct candidate policies.
 tests/integration/test_cp_l1_002_metric_envelope.m adds SIX golden
 tests for irregular-grid window clipping, time-weighted metrics,
 cap fractions, expected unwrapped pan, 180deg ambiguity and phase
-integration. Actual MATLAB execution remains PENDING.
+integration. Historical execution passed 45/45 at 355b1fb; new tests need rerun.
 
 ### Run on MATLAB R2024b from repository root
 
@@ -83,7 +83,7 @@ integration. Actual MATLAB execution remains PENDING.
     run('experiments/demo_cp_l1_002_phases_envelope.m');
 
 Save true MATLAB version, commit, counts, output CSV and plots.
-No MATLAB runtime is accessible in this development session.
+Historical and current execution status must be read from commit-specific evidence.
 Do not claim tests passed or publish performance based on these drafts.
 
 ### Open blockers
@@ -97,3 +97,12 @@ Do not claim tests passed or publish performance based on these drafts.
 - Student A/B real human review and independent MATLAB verification
   required before any merge or model acceptance.
 
+
+## Review follow-up
+
+See [finding disposition and limits](../workflows/CP_L1_002_REVIEW_FOLLOWUP.md).
+Historical evidence does not certify changed source. Independent review remains pending.
+
+### PR38 resolution semantics and uncertainty
+
+See the follow-up R1–R5 section. Required ASSUMED radius and <=20deg interval controls produce losSampledRateHeuristicPassed, not full observability. Historical column names remain in historical evidence only. The 96-case sweep has an ASSUMED 0.2dB output-step convergence target; current variation exceeds it (NOT CONVERGED). Treat roughly +/-1.5dB P95 as an empirical caution scale for this sweep, not a CI or general uncertainty bound. No controller ranking or physical approval follows.

@@ -82,7 +82,7 @@ function testPhaseSeparationWithRealRFInterface(tc)
         los.azimuth_deg,los.horizontalRange_m,e);
     verifyEqual(tc,d.maxFiniteLosRateDemand_deg_s,0);
     verifyEqual(tc,d.losAzRateUndefinedIntervalCount,2);
-    verifyFalse(tc,d.losAzRateFullyObservable);
+    verifyFalse(tc,d.losSampledRateHeuristicPassed);
 end
 
 function r=envelope(start)
@@ -91,7 +91,8 @@ function r=envelope(start)
         'panRate_deg_s',60,'tiltRate_deg_s',30, ...
         'panAcceleration_deg_s2',100, ...
         'tiltAcceleration_deg_s2',100, ...
-        'panStartUnwrapped_deg',start,'allowedCableTwist_deg',50);
+        'panStartUnwrapped_deg',start,'allowedCableTwist_deg',50, ...
+        'losResolutionRadius_m',1,'losMaxInterval_deg',20);
 end
 
 function [tr,tele,video]=fixtures()
@@ -112,4 +113,97 @@ function [tr,tele,video]=fixtures()
     pattern.beamwidthEl_deg=20;
     pattern.maxAtten_dB=30;
     video=struct('rf',rf,'pattern',pattern);
+end
+
+function testOffGridZenithAndNearMiss(tc)
+    t=(0:0.1:20)';
+    for miss=[0,0.01,-0.01]
+        los=syntheticOverheadLos(t,10,miss,100,10.05);
+        e=envelope(0);e.losResolutionRadius_m=1;
+        r=analyzeSampledPanEnvelope(t,zeros(size(t)),zeros(size(t)), ...
+            los.azimuth_deg,los.horizontalRange_m,e);
+        verifyFalse(tc,r.losSampledRateHeuristicPassed);
+        verifyNotEmpty(tc,r.losNearOriginIntervals);
+        verifyFalse(tc,r.continuousLosRateObservable);
+        if miss==0
+            verifyEqual(tc,numel(r.losHalfTurnAmbiguousIntervals),1);
+            verifyEqual(tc,r.losAzRateUndefinedIntervalCount,0);
+        end
+    end
+end
+
+function testIrregularAccelerationAndInterpretation(tc)
+    r=analyzeSampledPanEnvelope([0;1;3],[0;10;50],[0;0;0], ...
+        [0;0;0],[100;100;100],envelope(0));
+    verifyEqual(tc,r.sampledPanAcceleration_deg_s2,20/3,'AbsTol',1e-12);
+    verifyEqual(tc,r.accelerationModel,'UNBOUNDED_IN_MODEL');
+    verifyEqual(tc,r.panConstraintInterpretation, ...
+        'DIRECTION_CONVENTION_DEPENDENT_ESTIMATE');
+end
+
+function testSampleVersusTimeWeightedP95(tc)
+    r=timeWindowPenaltyStats([0;0.2;0.4;10],[30;0;0;0], ...
+        zeros(4,1),0,10,30,3);
+    verifyEqual(tc,r.sampleP95_dB,30);
+    verifyEqual(tc,r.timeWeightedP95_dB,0);
+end
+
+function testFastCloseMissesFailHeuristic(tc)
+    t=(0:0.1:20)';
+    for vMiss=[30 15;1.01 1.5]
+        los=syntheticOverheadLos(t,vMiss(1),vMiss(2),100,10);
+        r=analyzeSampledPanEnvelope(t,zeros(size(t)),zeros(size(t)), ...
+            los.azimuth_deg,los.horizontalRange_m,envelope(0));
+        verifyFalse(tc,r.losSampledRateHeuristicPassed);
+        verifyNotEmpty(tc,r.losUnderresolvedIntervals);
+        verifyFalse(tc,r.continuousLosRateObservable);
+        analyticPeak=rad2deg(vMiss(1)/vMiss(2));
+        verifyLessThan(tc,r.maxFiniteLosRateDemand_deg_s/analyticPeak,0.8);
+    end
+end
+
+function testFiveMetreMissPassesHeuristic(tc)
+    t=(0:0.1:20)';
+    for crossing=[10 10.05]
+        los=syntheticOverheadLos(t,15,5,100,crossing);
+        r=analyzeSampledPanEnvelope(t,zeros(size(t)),zeros(size(t)), ...
+            los.azimuth_deg,los.horizontalRange_m,envelope(0));
+        verifyTrue(tc,r.losSampledRateHeuristicPassed);
+        verifyEmpty(tc,r.losUnderresolvedIntervals);
+        verifyFalse(tc,r.continuousLosRateObservable);
+        verifyGreaterThan(tc,r.maxFiniteLosRateDemand_deg_s/rad2deg(15/5),0.95);
+    end
+end
+
+function testWindowGuards(tc)
+    t=[0;1;2]; a=zeros(3,1);
+    verifyError(tc,@()timeWindowPenaltyStats(t,a,a,-1,2,30,3),'metrics:InvalidWindow');
+    verifyError(tc,@()timeWindowPenaltyStats(t,a,a,0,3,30,3),'metrics:InvalidWindow');
+    verifyError(tc,@()timeWindowPenaltyStats([0;2;1],a,a,0,1,30,3),'metrics:InvalidWindow');
+    verifyError(tc,@()timeWindowPenaltyStats(t,a,[0;181;0],0,2,30,3),'metrics:InvalidValues');
+end
+
+function testEnvelopeGuards(tc)
+    t=[0;1;2];a=zeros(3,1);h=100*ones(3,1);e=envelope(0);
+    verifyError(tc,@()analyzeSampledPanEnvelope(t,a,a,a,h, ...
+        rmfield(e,'losResolutionRadius_m')),'envelope:MissingField');
+    e.losResolutionRadius_m=-1;
+    verifyError(tc,@()analyzeSampledPanEnvelope(t,a,a,a,h,e),'envelope:InvalidSpec');
+    e=envelope(0);e.losMaxInterval_deg=90;
+    verifyError(tc,@()analyzeSampledPanEnvelope(t,a,a,a,h,e),'envelope:InvalidSpec');
+    e=envelope(0);e.panRate_deg_s=0;
+    verifyError(tc,@()analyzeSampledPanEnvelope(t,a,a,a,h,e),'envelope:InvalidSpec');
+    e=envelope(0);
+    verifyError(tc,@()analyzeSampledPanEnvelope(t,[0;NaN;0],a,a,h,e), ...
+        'MATLAB:validators:mustBeFinite');
+end
+
+function testPhaseGuards(tc)
+    verifyError(tc,@()phaseSeparatedOverheadMetrics(struct(),struct(), ...
+        struct(),struct(),struct()),'metrics:MissingPhaseField');
+    los=struct('time_s',[0;1;2],'crossingTime_s',1);
+    sim=struct('time_s',[0;1;2],'geometryValid',true(3,1));
+    spec=struct('acquisitionEnd_s',1,'overheadHalfWidth_s',0.5,'penaltyThreshold_dB',3);
+    verifyError(tc,@()phaseSeparatedOverheadMetrics(los,sim,struct(), ...
+        struct(),spec),'metrics:InvalidPhases');
 end
