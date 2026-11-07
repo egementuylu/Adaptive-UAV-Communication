@@ -41,6 +41,7 @@ const Scene = lazy(() => import("./Scene"));
 import type { State, Series, Sample, Module, Link as RFLink } from "./types";
 import TrackerPlot from "./TrackerPlot";
 import "./style.css";
+import VideoFrames from "./VideoFrames";
 const num = (n: number | null | undefined, d = 1) =>
   n == null ? "Unavailable" : n.toFixed(d);
 const source = (id: string) => `/api/source?path=${encodeURIComponent(id)}`;
@@ -1099,6 +1100,7 @@ function App() {
                     </small>
                     {r.error && <p className="warning">{r.error}</p>}
                   </div>
+                  <VideoFrames files={r.artifacts} />
                   <div className="artifacts">
                     {r.artifacts.map((a) =>
                       /\.(png|jpg|jpeg|pdf|fig|mat|slx)$/.test(a.name) ? (
