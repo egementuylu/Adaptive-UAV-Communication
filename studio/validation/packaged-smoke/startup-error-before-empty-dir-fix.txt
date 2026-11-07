@@ -1,0 +1,11 @@
+Error: ENOENT: no such file or directory, scandir 'C:\Users\Egemen\AppData\Local\Temp\3LmjwV9zLsZDWHXt91Cy6CReSBr\resources\workspace\simulink'
+    at Object.readdirSync (node:fs:1630:26)
+    at Object.readdirSync (node:internal/electron/js2c/node_init:3:23720)
+    at walk (file:///C:/Users/Egemen/AppData/Local/Temp/3LmjwV9zLsZDWHXt91Cy6CReSBr/resources/app.asar/server/catalog.mjs:18:6)
+    at file:///C:/Users/Egemen/AppData/Local/Temp/3LmjwV9zLsZDWHXt91Cy6CReSBr/resources/app.asar/server/catalog.mjs:88:21
+    at Array.flatMap (<anonymous>)
+    at buildCatalog (file:///C:/Users/Egemen/AppData/Local/Temp/3LmjwV9zLsZDWHXt91Cy6CReSBr/resources/app.asar/server/catalog.mjs:88:6)
+    at file:///C:/Users/Egemen/AppData/Local/Temp/3LmjwV9zLsZDWHXt91Cy6CReSBr/resources/app.asar/server/index.mjs:25:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async C:\Users\Egemen\AppData\Local\Temp\3LmjwV9zLsZDWHXt91Cy6CReSBr\resources\app.asar\electron\main.cjs:14:15

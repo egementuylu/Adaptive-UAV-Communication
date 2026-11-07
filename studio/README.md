@@ -1,3 +1,5 @@
+> Windows desktop revision: see [DESKTOP.md](DESKTOP.md) for the portable EXE, local launch, security, new JPEG frame playback and validation. The browser development instructions below are retained for contributors.
+
 # Adaptive UAV Digital Twin Studio (draft MVP)
 
 An actual local React / TypeScript / Three.js application connected to the existing MATLAB project. It renders exported flight samples, not a generated mockup or live hardware feed. This work was implemented with AI assistance at the owner's explicit request; scientific interpretation, human review and merge approval remain the project authors' responsibility.

@@ -1,0 +1,15 @@
+{
+  "packaged": true,
+  "origin": "http://127.0.0.1:54673",
+  "title": "Adaptive UAV | Digital Twin Studio",
+  "text": "ADAPTIVE UAV\nDIGITAL TWIN STUDIO\nENGINEERING WORKSPACE\n01\nFlight studio\nExperiment lab\nTest explorer\n9\nEvidence library\nRun history\nArchitecture\n\nMODULE OUTPUT TYPES\n\ntime-series\nscalar\ntable\nvideo\ntest-suite\nartifact\nsource\nCP-L1-002 · OPEN\n\nPhysical controller policy\nawaiting validation\n\nfeature/windows-desktop-studio\nWorkspace\nAdaptive UAV Communication\nFlight studio\nLocal workspace connected\nMVP / DRAFT\nSIMULATION & VERIFICATION PLATFORM\nFlight studio\n\nRecorded MATLAB trajectories · independent telemetry and video RF models\n\nRefresh\nSCENARIO\nZenith crossing · 0 m miss\nOffset pass · 20 m miss\nNear overhead · 5 m miss\nWGS84 shared tracker\nCOMPARE ATTENUATION\nNo comparison\nZenith crossing · 0 m miss\nOffset pass · 20 m miss\nWGS84 shared tracker\nASSUMED / SYNTHETIC\nRecorded MATLAB replay\nLOCAL ENU WORLD\n1 scene unit = 10 m\nOrbitTopStation\nN\nGCS / COMMON MOUNT\nUAV · ENU replay\nLOCAL ENU · ASSUMED\nGEOMETRY VALID\n━ Flight path\n┄ LOS\n━ Mount direction\nVectors\nE -100.0 m\nN 5.0 m\nU 100.0 m\nDrag to orbit · Scroll to zoom · Right drag to pan\n0.00 / 20.0 s\n0.25×\n0.5×\n1×\n2×\n4×\nACQUISITION\nACQUISITION · 0–4 s\nAPPROACH · 4–8 s\nOVERHEAD · 8–12 s\nEXIT · 12–20 s\nTRACKER & LINE OF SIGHT\nSLEW\nMount pan\n90.0°\nMount tilt\n0.0°\nLOS azimuth\n272.9°\nLOS elevation\n45.0°\nSlant range\n141.5 m\nCommand age\nNo command yet\nAngle time series · mount vs LOS [deg]\nRun-wide sampled mechanical estimate · pan Accel Sample Violated, tilt Accel Sample Violated\nCable twist unobservable · Acceleration unbounded in model · Policy OPEN\nInspect\nTELEMETRY LINK\n900 MHz\n25.00 dB\npointing attenuation\nattenuation_dB\nrxPower_dBm\npathLoss_dB\ngain_dBi\n0\n5\n10\n15\n20\n0\n14\n28\nReceived power\n-73.55 dBm\nFree-space loss\n74.55 dB\nReceive gain\n-19.00 dBi\nLink margin\nThreshold unknown\nVIDEO LINK\n5.735 GHz\n30.00 dB\npointing attenuation\nattenuation_dB\nrxPower_dBm\npathLoss_dB\ngain_dBi\n0\n5\n10\n15\n20\n0\n16\n32\nReceived power\n-88.63 dBm\nFree-space loss\n90.63 dB\nReceive gain\n-18.00 dBi\nLink margin\nThreshold unknown\nRF MODEL ONLY · No frame source\nPROVENANCE\nTested model source\n6d199291f992\nMATLAB\n24.2.0.3212159 (R2024b) Update 9\nExport\n2026-11-07T14:18:02Z\nOpen inputs & full export\nNEW MATLAB EXPORT\n\nChanges apply to the near-overhead scenario. Fixed manifest speed, altitude and timing.\n\nLateral miss  m\nRun & export\n142 repository entries indexed · 165a697b6876\nASSUMED models · CP-L1-002 OPEN · no physical actuation\n8",
+  "buttons": [
+    "Flight studio",
+    "Experiment lab",
+    "Test explorer\n9",
+    "Evidence library",
+    "Run history",
+    "Architecture"
+  ],
+  "node": "undefined"
+}

@@ -1,0 +1,10 @@
+{
+  "capture": "Electron capturePage, actual packaged app",
+  "moduleCount": 142,
+  "apiTests": "7/7 PASS",
+  "packaged": true,
+  "sourceSHA": "165a697b6876c300fef1b524c34bf64819d9af33",
+  "matlabAvailable": true,
+  "frameIndex": "4",
+  "rendererNode": "undefined"
+}
