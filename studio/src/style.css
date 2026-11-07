@@ -1,7 +1,7 @@
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #dbe5f2;
-  background: #080e18;
+  color: #e0e3da;
+  background: #191c1b;
   font-synthesis: none;
   font-size: 13px;
 }
@@ -31,9 +31,9 @@ a {
 button {
   cursor: pointer;
   color: #b3c3d8;
-  background: #142033;
-  border: 1px solid #26354a;
-  border-radius: 6px;
+  background: #30362f;
+  border: 1px solid #4b5349;
+  border-radius: 2px;
   padding: 8px 11px;
   display: inline-flex;
   align-items: center;
@@ -49,7 +49,7 @@ button:disabled {
   cursor: not-allowed;
 }
 a {
-  color: #8ac5ff;
+  color: #c2cbb2;
   text-decoration: none;
 }
 a:hover {
@@ -59,21 +59,21 @@ select,
 input[type="number"] {
   color: #d9e5f4;
   border: 1px solid #2b3a50;
-  background: #111d2e;
-  border-radius: 5px;
+  background: #262b27;
+  border-radius: 2px;
   padding: 7px 9px;
 }
 select {
   max-width: 310px;
 }
 input[type="range"] {
-  accent-color: #53ddbd;
+  accent-color: #acb48a;
   cursor: pointer;
   width: 100%;
   height: 4px;
 }
 input[type="checkbox"] {
-  accent-color: #53ddbd;
+  accent-color: #acb48a;
 }
 h1 {
   font-size: 27px;
@@ -86,7 +86,7 @@ h2 {
   font-weight: 550;
 }
 p {
-  color: #8497b0;
+  color: #afb7ab;
   line-height: 1.6;
   margin: 7px 0;
 }
@@ -99,7 +99,7 @@ small {
 }
 .sidebar {
   width: 225px;
-  background: #0c1421;
+  background: #202421;
   border-right: 1px solid #1d2a3b;
   position: fixed;
   inset: 0 auto 0 0;
@@ -130,9 +130,9 @@ small {
   display: grid;
   place-items: center;
   border: 1px solid #2b6a6b;
-  border-radius: 11px;
-  color: #70e1c5;
-  background: linear-gradient(135deg, #193a41, #142235);
+  border-radius: 2px;
+  color: #b8c19a;
+  background: #30362f;
 }
 .workspace-label {
   font-size: 8px;
@@ -159,7 +159,7 @@ nav button {
 nav button.active {
   background: #172b35;
   border-color: #254450;
-  color: #83e0cc;
+  color: #d3d9bd;
 }
 nav button span {
   margin-left: auto;
@@ -187,12 +187,12 @@ nav button span {
   height: 6px;
   display: inline-block;
   border-radius: 50%;
-  background: #65d6b5;
-  box-shadow: 0 0 8px #65d6b530;
+  background: #aab58b;
+  box-shadow: none;
   flex-shrink: 0;
 }
 .dot1 {
-  background: #a58bea;
+  background: #b6ad8c;
 }
 .dot2 {
   background: #6b9bc1;
@@ -243,7 +243,7 @@ header {
 }
 .pill {
   border: 1px solid #2b3b50;
-  border-radius: 4px;
+  border-radius: 2px;
   font-size: 9px;
   padding: 4px 7px;
   color: #9cabc0;
@@ -286,7 +286,7 @@ header {
 .scenario-bar {
   border: 1px solid #243246;
   background: #0e1827;
-  border-radius: 8px;
+  border-radius: 2px;
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -323,7 +323,7 @@ header {
 .panel {
   background: #0e1827;
   border: 1px solid #233146;
-  border-radius: 8px;
+  border-radius: 2px;
   overflow: hidden;
 }
 .panel-title {
@@ -409,7 +409,7 @@ header {
   background: #142638bb;
   border: 1px solid #365365;
   padding: 5px 8px;
-  border-radius: 4px;
+  border-radius: 2px;
   color: #adf3e4;
 }
 .scene-label.muted {
@@ -495,7 +495,7 @@ header {
   color: #eac17b;
   background: #342d2655;
   border: 1px solid #60503666;
-  border-radius: 4px;
+  border-radius: 2px;
   padding: 5px 8px;
   min-width: 83px;
   text-align: center;
@@ -761,7 +761,7 @@ footer > span {
   background: #091320;
   padding: 8px 9px;
   border: 1px solid #25374c;
-  border-radius: 5px;
+  border-radius: 2px;
   flex: 1;
   min-width: 0;
 }
@@ -825,7 +825,7 @@ footer > span {
   color: #607c9c;
   background: #15253a;
   padding: 8px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 .module-detail {
   padding: 22px;
@@ -840,7 +840,7 @@ footer > span {
   display: block;
   padding: 11px;
   overflow-wrap: anywhere;
-  border-radius: 5px;
+  border-radius: 2px;
 }
 .module-description {
   font-size: 11px;
@@ -860,7 +860,7 @@ footer > span {
   background: #3e302666;
   padding: 10px;
   line-height: 1.6;
-  border-radius: 5px;
+  border-radius: 2px;
   margin-top: 12px;
 }
 .actions {
@@ -958,7 +958,7 @@ footer > span {
 .pipeline > div {
   background: #142b38;
   border: 1px solid #315062;
-  border-radius: 8px;
+  border-radius: 2px;
   padding: 22px 18px;
   flex: 1;
   display: flex;
@@ -978,7 +978,7 @@ footer > span {
   gap: 12px;
   padding: 12px;
   background: #352e2022;
-  border-radius: 5px;
+  border-radius: 2px;
 }
 .gap svg {
   flex-shrink: 0;
@@ -992,7 +992,7 @@ footer > span {
   color: #f4b7ba;
   padding: 12px;
   border: 1px solid #78434a;
-  border-radius: 5px;
+  border-radius: 2px;
   margin-bottom: 15px;
   font-size: 11px;
 }
@@ -1016,10 +1016,10 @@ footer > span {
   height: 85vh;
   background: #101c2c;
   border: 1px solid #3a5068;
-  border-radius: 10px;
+  border-radius: 2px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 100px #0009;
+  box-shadow: none;
 }
 .artifact-modal .panel-title {
   font-size: 11px;
@@ -1069,7 +1069,7 @@ tr:nth-child(even) {
 }
 ::-webkit-scrollbar-thumb {
   background: #2d425b;
-  border-radius: 8px;
+  border-radius: 2px;
 }
 @media (min-width: 1650px) {
   .canvas {
@@ -1281,3 +1281,19 @@ tr:nth-child(even) {
 .tracker-plot p {
   font-size: 8px;
 }
+
+/* Compact engineering workstation: neutral surfaces, explicit labels and aligned units. */
+:root { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #e0e3da; background: #191c1b; }
+h1 { font-size: 21px; letter-spacing: 0; } h2 { font-size: 16px; }
+main { padding: 0 18px; } .sidebar { background: #202421; border-color: #434b40; }
+.panel { background: #232824; border-color: #434b40; border-radius: 2px; }
+.panel-title { background: #2b312b; color: #d5dbce; }
+.pill { border-radius: 2px; background: transparent; font-size: 10px; padding: 2px 4px; }
+.brand { font-size: 15px; padding-bottom: 18px; } .brand-mark { border-radius: 2px; }
+nav button { padding: 9px 10px; } nav button.active { background: #3a4334; color: #e1e6d5; border-color: #657257; }
+.metric strong, .rf-value, .scene-coords, .playback strong, td { font-variant-numeric: tabular-nums; }
+.rf.mint .rf-value, .rf.purple .rf-value { color: #d5ddc4; }
+.primary, .playback .play-button { background: #46533b; border-color: #7e8b6b; color: #f0f2e9; }
+.primary:hover { background: #566547; } button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid #d9bc70; }
+p, .metric > span, .module-row small { color: #b0b9a9; }
+.scene-badges { gap: 4px; } .page-title { margin-bottom: 12px; } .eyebrow { letter-spacing: 1px; }

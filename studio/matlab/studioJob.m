@@ -13,6 +13,8 @@ try
  switch id
   case 'export'
    studioExport(out,getenv('STUDIO_SOURCE_SHA'),str2double(getenv('STUDIO_MISS')));
+  case 'videoFrames'
+   studioVideoFrames(out);
   case 'tests'
    suite=matlab.unittest.TestSuite.fromFolder(fullfile(repo,'tests'),'IncludingSubfolders',true);
    r=run(suite);T=table(string({r.Name})',[r.Passed]',[r.Failed]',[r.Incomplete]',[r.Duration]','VariableNames',{'Name','Passed','Failed','Incomplete','Duration_s'});

@@ -1,0 +1,26 @@
+const { app, BrowserWindow, session, dialog } = require('electron');
+const path = require('node:path');
+const fs = require('node:fs');
+let shutdown = () => {};
+app.requestSingleInstanceLock() || app.quit();
+app.whenReady().then(async () => {
+  const workspace = app.isPackaged ? path.join(process.resourcesPath, 'workspace') : path.resolve(__dirname, '../..');
+  process.env.STUDIO_REPO = workspace;
+  process.env.STUDIO_RUNTIME = path.join(app.getPath('userData'), 'runs');
+  process.env.STUDIO_PORT = '0';
+  if (app.isPackaged) process.env.STUDIO_BUILD_SHA = fs.readFileSync(path.join(workspace, 'BUILD_SHA'), 'utf8').trim();
+  const api = await import('../server/index.mjs');
+  shutdown = api.shutdown;
+  await new Promise(resolve => api.server.listening ? resolve() : api.server.once('listening', resolve));
+  const origin = 'http://127.0.0.1:' + api.server.address().port;
+  session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
+  session.defaultSession.webRequest.onBeforeRequest((details, callback) => callback({cancel: !details.url.startsWith(origin + '/') && !details.url.startsWith('blob:' + origin + '/') && !details.url.startsWith('data:')}));
+  const win = new BrowserWindow({width:1600,height:1000,minWidth:1100,minHeight:720,backgroundColor:'#191c1b',autoHideMenuBar:true,show:false,webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});
+  win.webContents.setWindowOpenHandler(() => ({action:'deny'}));
+  win.webContents.on('will-navigate', (event, url) => { if (!url.startsWith(origin + '/')) event.preventDefault(); });
+  session.defaultSession.on('will-download', event => event.preventDefault());
+  win.once('ready-to-show', () => win.show());
+  await win.loadURL(origin);
+}).catch(error => { dialog.showErrorBox('Studio startup failed', error.message); app.quit(); });
+app.on('before-quit', () => shutdown());
+app.on('window-all-closed', () => app.quit());

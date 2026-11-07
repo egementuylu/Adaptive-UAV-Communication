@@ -3,13 +3,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { parse } from "csv-parse/sync";
-export const root = path.resolve(
+export const root = process.env.STUDIO_REPO || path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../..",
 );
 export const studio = path.join(root, "studio");
-export const sha = () =>
-  execFileSync("git", ["rev-parse", "HEAD"], {
+export const sha = () => process.env.STUDIO_BUILD_SHA ||
+  execFileSync("git", ["-c", "safe.directory=" + root, "rev-parse", "HEAD"], {
     cwd: root,
     encoding: "utf8",
   }).trim();
@@ -22,6 +22,7 @@ export function walk(dir) {
 }
 export const relative = (p) => path.relative(root, p).replaceAll("\\", "/");
 export const jobs = {
+  videoFrames: { label: "Synthetic video / JPEG round-trip (isolated)", kind: "video", timeout: 180000 },
   export: {
     label: "Export verified flight series",
     kind: "time-series",

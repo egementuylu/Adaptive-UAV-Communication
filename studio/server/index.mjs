@@ -15,9 +15,10 @@ import {
 } from "./catalog.mjs";
 import { seriesSchema, validateRequest } from "./contract.mjs";
 const app = express();
-const port = 4311;
+const port = Number(process.env.STUDIO_PORT || 4311);
+let stopActive = () => {};
 const token = crypto.randomBytes(32).toString("hex");
-const runtime = path.join(studio, "runtime");
+const runtime = process.env.STUDIO_RUNTIME || path.join(studio, "runtime");
 fs.mkdirSync(runtime, { recursive: true });
 const matlab = process.env.STUDIO_MATLAB || "E:\\matlab\\bin\\matlab.exe";
 let active = null;
@@ -53,7 +54,7 @@ function listRuns() {
 app.use((req, res, next) => {
   if (
     ![
-      "127.0.0.1:4311",
+      `127.0.0.1:${server.address().port}`,
       "localhost:4311",
       "127.0.0.1:5173",
       "localhost:5173",
@@ -61,11 +62,12 @@ app.use((req, res, next) => {
   )
     return res.sendStatus(403);
   res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'");
   res.setHeader("Cache-Control", "no-store");
   if (
     req.headers.origin &&
     ![
-      "http://127.0.0.1:4311",
+      `http://127.0.0.1:${server.address().port}`,
       "http://localhost:4311",
       "http://127.0.0.1:5173",
       "http://localhost:5173",
@@ -254,6 +256,7 @@ app.post("/api/jobs", (req, res) => {
       }
     } else child.kill("SIGKILL");
   };
+  stopActive = () => { record.status = "CANCELLED"; record.finishedAt = new Date().toISOString(); save(); kill(); };
   const timer = setTimeout(() => {
     record.status = "TIMED_OUT";
     kill();
@@ -271,6 +274,7 @@ app.post("/api/jobs", (req, res) => {
       record.status = code === 0 ? "SUCCEEDED" : "FAILED";
     save();
     active = null;
+    stopActive = () => {};
     catalog = buildCatalog();
   });
   res.status(202).json(record);
@@ -289,8 +293,12 @@ app.use((err, req, res, next) => {
   void next;
   res.status(400).json({ error: err.message });
 });
-app.listen(port, "127.0.0.1", () =>
-  console.log(
-    `Digital Twin Studio: http://127.0.0.1:${port} · MATLAB ${fs.existsSync(matlab) ? "available" : "unavailable"}`,
+export const server = app.listen(port, "127.0.0.1", () =>
+  server.address() && console.log(
+    `Digital Twin Studio: http://127.0.0.1:${server.address().port} · MATLAB ${fs.existsSync(matlab) ? "available" : "unavailable"}`,
   ),
 );
+
+export function shutdown() { stopActive(); server.close(); }
+process.on("SIGTERM", shutdown);
+process.on("SIGINT", shutdown);

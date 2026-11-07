@@ -238,6 +238,7 @@ function App() {
     [query, setQuery] = useState(""),
     [category, setCategory] = useState("all"),
     [module, setModule] = useState<Module | null>(null),
+    [media, setMedia] = useState<string | null>(null),
     [artifact, setArtifact] = useState<{ name: string; text: string } | null>(
       null,
     ),
@@ -1101,9 +1102,7 @@ function App() {
                   <div className="artifacts">
                     {r.artifacts.map((a) =>
                       /\.(png|jpg|jpeg|pdf|fig|mat|slx)$/.test(a.name) ? (
-                        <a key={a.name} href={a.url} target="_blank">
-                          {a.name} <ExternalLink size={12} />
-                        </a>
+                        <button key={a.name} onClick={() => setMedia(a.url)}>{a.name}</button>
                       ) : (
                         <button
                           key={a.name}
@@ -1128,6 +1127,7 @@ function App() {
           <span>ASSUMED models · CP-L1-002 OPEN · no physical actuation</span>
         </footer>
       </main>
+      {media && (<div className="modal-backdrop" onClick={() => setMedia(null)}><div className="artifact-modal" onClick={e => e.stopPropagation()}><button onClick={() => setMedia(null)}>Close image</button><img src={media} alt="Generated MATLAB artifact" style={{maxWidth:"100%",maxHeight:"80vh",objectFit:"contain"}} /></div></div>)}
       {artifact && (
         <div className="modal-backdrop" onClick={() => setArtifact(null)}>
           <section

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-const base = "http://127.0.0.1:4311";
+const base = process.env.STUDIO_TEST_URL || "http://127.0.0.1:4311";
 // Explicit integration opt-in: start Studio then STUDIO_API_TEST=1 npm test.
 test(
   "loopback API rejects cross-origin, missing token, traversal and command injection",

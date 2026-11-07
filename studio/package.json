@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "test": "node --test server/*.test.mjs",
     "inventory": "node server/catalog.mjs",
-    "start": "node server/index.mjs"
+    "start": "node server/index.mjs",
+    "desktop": "electron .",
+    "desktop:pack": "npm run build && node electron/prepare.mjs && electron-builder --win portable --publish never"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.6",
@@ -31,6 +33,8 @@
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.181.0",
     "@vitejs/plugin-react": "^5.1.0",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
     "eslint": "^9.39.0",
     "eslint-plugin-react-hooks": "^7.0.0",
     "prettier": "^3.9.10",
@@ -41,6 +45,36 @@
   "overrides": {
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
+    }
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "org.adaptiveuav.studio",
+    "productName": "Adaptive UAV Studio",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "server/**",
+      "dist/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "desktop-resources",
+        "to": "workspace"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Adaptive-UAV-Studio-${version}-Windows.exe"
     }
   }
 }
