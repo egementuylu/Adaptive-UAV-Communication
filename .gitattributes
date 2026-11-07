@@ -26,3 +26,6 @@
 
 # Preserve the historical uploaded configuration byte-for-byte (including line endings).
 data/raw/config_snapshots/competition/OrangeCubePlus.param -text whitespace=cr-at-eol
+
+# Historical parser stderr is immutable evidence; retain committed CRLF bytes.
+docs/weekly/evidence/week03/2026-11-03_parser-stderr.txt -text
