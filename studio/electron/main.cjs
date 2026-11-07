@@ -1,6 +1,7 @@
 const { app, BrowserWindow, session, dialog } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
+if (process.env.STUDIO_LIFECYCLE_OUTPUT) require('./lifecycle-check.cjs').install();
 let shutdown = () => {};
 const locked = app.requestSingleInstanceLock();
 if (!locked) app.quit();

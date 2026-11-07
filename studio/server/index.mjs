@@ -238,6 +238,8 @@ app.post("/api/jobs", (req, res) => {
       },
     },
   );
+  record.childPID = child.pid ?? null;
+  save();
   const log = fs.createWriteStream(path.join(out, "process.log"));
   let bytes = 0;
   const consume = (b) => {
@@ -257,9 +259,18 @@ app.post("/api/jobs", (req, res) => {
       }
     } else child.kill("SIGKILL");
   };
-  stopActive = () => { record.status = "CANCELLED"; record.finishedAt = new Date().toISOString(); save(); kill(); };
+  stopActive = () => {
+    if (record.status !== "RUNNING") return;
+    clearTimeout(timer);
+    record.status = "CANCELLED";
+    record.finishedAt = new Date().toISOString();
+    save();
+    kill();
+  };
   const timer = setTimeout(() => {
     record.status = "TIMED_OUT";
+    record.finishedAt = new Date().toISOString();
+    save();
     kill();
   }, jobs[request.id].timeout);
   child.on("error", (err) => {

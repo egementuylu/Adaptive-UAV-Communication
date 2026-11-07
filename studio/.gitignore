@@ -6,3 +6,6 @@ runtime/
 release/
 desktop-resources/
 release-final/
+
+validation/lifecycle/**/profile/
+release-lifecycle/
