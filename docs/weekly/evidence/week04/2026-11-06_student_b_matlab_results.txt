@@ -1,0 +1,81 @@
+Week 04 PR #24 MATLAB test evidence — Student B
+Executed by: Student B (hyceanfb) on Student B's machine, 2026-11-06.
+Branch/commit under test: PR #24 head feature/week04-ai-first-l0-slice @ e932b25.
+Commands (repository root, C:\Projects\adaptive_uav_communication):
+  version
+  startupProject
+  r1 = runtests('tests/unit/test_rf_baseline.m');      disp(r1)
+  r2 = runtests('tests/integration/test_geo_rf_slice.m'); disp(r2)
+  rg = runtests('tests/unit/test_geometry.m');          disp(rg)
+  run('experiments/demo_week04_l0.m')
+Output below is the MATLAB Command Window text as pasted by Student B (verbatim;
+the first line's "ans =" was truncated to "ns =" during copy).
+-------------------------------------------------------------------------------
+ns =
+
+    '24.2.0.3361896 (R2024b) Update 10'
+
+Project root: C:\Projects\adaptive_uav_communication
+Added 9 of 9 project folders to the path.
+Running test_rf_baseline
+......
+Done test_rf_baseline
+__________
+
+  1×6 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   6 Passed, 0 Failed, 0 Incomplete.
+   1.802 seconds testing time.
+
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+  1×3 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   3 Passed, 0 Failed, 0 Incomplete.
+   0.22853 seconds testing time.
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+  1×22 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   22 Passed, 0 Failed, 0 Incomplete.
+   0.7371 seconds testing time.
+
+SYNTHETIC: slant 1000.0 m, elev 90.0 deg, azimuth undefined
+900MHz L0: FSPL 91.533 dB, Prx -71.533 dBm
+5.735GHz L0: FSPL 107.618 dB, Prx -87.618 dBm
+Link margin unavailable until receiver thresholds are justified.
+-------------------------------------------------------------------------------
+Independent cross-check (Student B, Claude-assisted, 40-digit Decimal arithmetic,
+exact c = 299792458 m/s): FSPL(1 km, 900 MHz) = 91.532633410670 dB;
+FSPL(1 km, 5.735 GHz) = 107.618451666629 dB — agree with the demo output above.
