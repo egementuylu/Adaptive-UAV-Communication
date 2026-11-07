@@ -5,6 +5,41 @@ Based on Issue #33 independent Claude findings F-1/F-3/F-4/F-5/F-8.
 Review code in new PR, not an older cached branch. The code is a
 synthetic analytical diagnostic, not a validated controller.
 
+## Integration review update — 2026-11-07
+
+Status: REVIEW REQUESTED / NOT ACCEPTED. Claude's Issue #33 decision remains CHANGES REQUIRED until a new independent report; Student B human review and Week 4 human gate remain pending. This document does not execute Claude. The user must explicitly run the review using this branch/PR.
+
+### Immutable provenance
+
+- Checked main: `87e841c463585e0e16c7f04f282fcffa223b0fad` (PR34 merge).
+- Old correction/evidence head: `f2277b37063c725f0d3439bb63d75c806e051629`; merge base with main: `e8ce1462b72d360c0694c0c0d462a8f8afa73ea8`, ahead 4 / behind 1.
+- Clean integration commit: `ceb2c899c8d1eda83dd3fb4dfe29f256f471d661`, sole parent checked main. Its complete tree `09ed37371a4de3112d3a74ce9205ab5e6cd54e31` equals the old correction/evidence head tree.
+- PR35 three MATLAB files and all 25 PR36 evidence files reuse the exact original Git blob IDs, including binaries and SHA256SUMS.csv. No old merge commits are replayed. The additional change in this PR is this handoff only.
+- Tested source commit: `355b1fb196d8101cbaadb3920954de86ffdbed0d`. Complete tree comparison to integration differs only in evidence and this documentation. Thus executable source, configuration and tests are byte-identical; the recorded 45/45 result belongs to 355b1f, not a fresh execution of integration HEAD.
+- Evidence: [README](../../evidence/pr34-r2024b/README.md), corrected test-results.csv, console.log, 24-scenarios.csv, 192-phase-link-rows.csv, traces MAT, PNG/FIG, SHA256SUMS.csv. MATLAB R2024b Update 9, 24.2.0.3212159. Original and corrected runs each report 45 PASS / 0 FAIL / 0 INCOMPLETE. Harness failures are retained.
+- Evidence README's "No PR was merged" describes the capture session; PR34/35/36 were subsequently merged as described above. Neither PR35 nor PR36 was merged into main.
+
+### Required independent audit
+
+Review BOTH main's PR34 diagnostic changes against Issue #33 and this PR's three-file observability fix; reviewing only the small integration diff is insufficient to clear F1/F3.
+
+- F1: acquisition [0,4), approach [4,8), zenith [8,12), exit [12,20) now separate; clipped left-hold time weights, cap fraction and uncapped separation expose censoring. Acquisition video P95 remains 30 dB in every case; this is not fixed tracking performance or measured acquisition completion.
+- F3: pseudo-unwrapped shortest-path reconstruction estimates cable/hard-stop violations. It is not actual unwrapped controller state, encoder feedback, hard-stop enforcement or a cable-safe trajectory. Exact 180-degree ambiguity and hidden intersample turns remain relevant.
+- PR35: finite-only LOS azimuth-rate maximum remains 0 at exact zenith, but two undefined adjacent intervals and fullyObservable=false now prevent a false complete-observation interpretation. This exposes the singularity; it does not solve continuous 3D steering.
+- Independently recount 45 CSV results, 24 scenarios and 192 phase/link rows; inspect eight direct crossings, raw traces, log run boundaries and checksum coverage. Recompute SHA256 values on downloaded original bytes if possible; blob identity proves transfer equality, not independent validation of the original recorded hashes.
+- Run MATLAB independently if available; record exact reviewed/tested SHA and environment. Say NOT RUN otherwise. GitHub Python CI is not MATLAB evidence.
+- Return PASS / CHANGES REQUIRED / BLOCKED for research diagnostics separately from POLICY OPEN. Include file/line findings and execution evidence; do not infer Claude or human approval from this request.
+
+### Separate next work: policy design and test plan (not implementation acceptance)
+
+CP-L1-002 remains OPEN. Before implementing constrained independent A/C candidates, Student A/B must review pan/tilt ranges, cable budget, slip ring, rates, acceleration, backlash, encoder/calibration and watchdog requirements from real hardware. B (flip-over) is eligible only if verified tilt mechanics allow it.
+
+Pre-register identical trajectories with miss 0, +/-1, +/-5, +/-20 m, both directions and multiple headings; aligned/misaligned starts; off-grid crossing; output/command-step refinement; seeded GNSS noise/dropout/age cases; repeated passes to expose cable accumulation. Compare hold/no-hold baselines with independently implemented radius-keyhole A and predictive early-turn C. Model actual continuous unwrapped state, stops and acceleration before acceptance tests.
+
+Tests must assert command/rate/acceleration limits, cable and stop constraints, explicit infeasibility/failsafe response, deterministic seeds, mirror behaviour and numerical convergence. RF thresholds must come from reviewed link margins, not these synthetic gain assumptions. Report acquisition, approach, zenith and exit separately with uncertainty. Simulation success does not establish field safety; bench verification and human gate remain required. No measured antenna datasheet or actual motor envelope is supplied by these ASSUMED parameters.
+
+---
+
 ## Read first
 - docs/architecture/CP_L1_002_METRICS_ENVELOPE_CONTRACT.md
 - config/cp_l1_002_metrics_envelope_assumed.json
