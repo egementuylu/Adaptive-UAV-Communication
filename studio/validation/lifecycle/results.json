@@ -1,0 +1,18 @@
+[
+  {
+    "exitCode": 1,
+    "childPID": 44632,
+    "childStillRunning": false,
+    "mode": "timeout",
+    "status": "TIMED_OUT",
+    "listenerStillOpen": false
+  },
+  {
+    "exitCode": 1,
+    "childPID": 35560,
+    "childStillRunning": false,
+    "mode": "quit",
+    "status": "CANCELLED",
+    "listenerStillOpen": false
+  }
+]

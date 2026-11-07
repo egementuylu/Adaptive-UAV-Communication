@@ -53,3 +53,6 @@ The actual portable EXE (build source 66dc757) launched successfully and reporte
 An additional missing-MATLAB check preserved all four replay series and returned HTTP 503 for new jobs. Quit-with-active-MATLAB and forced-timeout behavior is implemented but still needs dedicated packaged fault-injection/manual verification; it is not counted as a completed test.
 
 Final delivery build: `165a697b6876c300fef1b524c34bf64819d9af33`. The final portable EXE was launched again after the history-layout cleanup. Packaged screenshots and playback probe were regenerated, and all **7/7 Node/API checks passed against this actual EXE's own ephemeral local server**. See packaged-smoke/verification.json and windows-artifact.json for source identity, checksum and probe results. No remote CI success or human/manual review is implied.
+
+Lifecycle follow-up: see validation/lifecycle/README.md. Development-shell tests with real MATLAB passed for cancellation and timeout; packaged diagnostic attempts did not pass and remain open. The release-final delivery EXE is unchanged.
+
