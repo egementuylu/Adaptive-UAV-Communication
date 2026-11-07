@@ -1,0 +1,27 @@
+name: Studio desktop
+on:
+  push:
+    paths: ['studio/**', '.github/workflows/studio-desktop.yml']
+  pull_request:
+    paths: ['studio/**', '.github/workflows/studio-desktop.yml']
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run desktop:pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-windows-studio
+          path: studio/release/*.exe

@@ -204,6 +204,7 @@ app.post("/api/jobs", (req, res) => {
     ...request,
     runId,
     sourceSHA: sha(),
+    sourceTreeState: process.env.STUDIO_BUILD_SHA ? "PACKAGED_BUILD" : (execFileSync("git", ["-c", "safe.directory=" + root, "status", "--porcelain", "--untracked-files=no"], {cwd: root, encoding: "utf8"}).trim() ? "MODIFIED_TRACKED_TREE_SEE_HASHES" : "CLEAN_TRACKED_TREE"),
     startedAt: new Date().toISOString(),
     status: "RUNNING",
     timeout_ms: jobs[request.id].timeout,

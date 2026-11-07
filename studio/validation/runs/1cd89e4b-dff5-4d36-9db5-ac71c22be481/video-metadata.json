@@ -1,0 +1,1 @@
+{"kind":"SYNTHETIC_JPEG_ROUND_TRIP","frames":45,"fps":15,"quality":70,"width":320,"height":180,"seed":42,"sourceSHA":"fdc8277ff1a83b6158400845bff535a0b641a14f","meanPsnr_dB":33.216299596584236,"jpegPayload_kbps":503.664,"rfCoupling":false,"frameLoss":"NOT_SIMULATED","ssim":"NOT_COMPUTED","scope":"Synthetic rectangle; JPEG payload estimate excludes transport/container overhead"}

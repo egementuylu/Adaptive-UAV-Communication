@@ -1297,3 +1297,8 @@ nav button { padding: 9px 10px; } nav button.active { background: #3a4334; color
 .primary:hover { background: #566547; } button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid #d9bc70; }
 p, .metric > span, .module-row small { color: #b0b9a9; }
 .scene-badges { gap: 4px; } .page-title { margin-bottom: 12px; } .eyebrow { letter-spacing: 1px; }
+
+.scenario-bar,.timeline { background: #252b25; } .canvas { background:#181e1b; }
+.brand small,.workspace-label,.sidebar-section p,.eyebrow,.field-label,.metric > span,.panel-title,.branch { font-size: 11px; letter-spacing: .5px; }
+nav button {font-size:13px;} .page-title p {font-size:13px;} .scene-label,.scene-coords,.scene-legend {font-size:11px;}
+.scene-help,.phase-track {font-size:10px;} .sidebar-section {padding:16px 12px;} .plugin {margin:10px 0;}
