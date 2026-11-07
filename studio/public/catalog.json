@@ -1,0 +1,3957 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA": "6d199291f992d90dfc95d1d10b6de7a485855da4",
+  "generatedAt": "2026-11-07T13:52:07.595Z",
+  "modules": [
+    {
+      "id": "src/antenna/assumedDirectionalGain.m",
+      "name": "assumedDirectionalGain",
+      "category": "function",
+      "bytes": 3317,
+      "signature": "function [gain_dBi,attenuation_dB,azError_deg,elError_deg, ...",
+      "description": "ASSUMEDDIRECTIONALGAIN Synthetic antenna-frame 3D angular attenuation.\n\n Coordinates: ENU [E,N,U], az clockwise North, el positive up [degrees].\n An antenna is rigidly attached to the pan/tilt mount. Offset angles\n azOffset_deg and elOffset_deg are defined in the MOUNT-LOCAL axes, not\n as global az/el additions. Thus the effective pointing direction is a\n unit vector even near zenith.",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/geometry/ecefDeltaToEnu.m",
+      "name": "ecefDeltaToEnu",
+      "category": "function",
+      "bytes": 4135,
+      "signature": "function [east_m, north_m, up_m] = ecefDeltaToEnu(deltaX_m, deltaY_m, deltaZ_m, gsLat_deg, gsLon_deg)",
+      "description": "ECEFDELTATOENU Rotate a relative ECEF vector into the local ENU frame.\n\n   [east_m, north_m, up_m] = ecefDeltaToEnu(deltaX_m, deltaY_m, deltaZ_m, gsLat_deg, gsLon_deg)\n\n   Purpose\n     Rotate a relative ECEF vector (e.g. UAV ECEF minus ground-station\n     ECEF) into the local East-North-Up frame tangent to the WGS84",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/geometry/enuToAzEl.m",
+      "name": "enuToAzEl",
+      "category": "function",
+      "bytes": 3503,
+      "signature": "function [azimuth_deg, elevation_deg, horizontalRange_m, slantRange_m] = enuToAzEl(east_m, north_m, up_m)",
+      "description": "ENUTOAZEL Line-of-sight azimuth, elevation and ranges from one ENU vector.\n\n   [azimuth_deg, elevation_deg, horizontalRange_m, slantRange_m] = ...\n       enuToAzEl(east_m, north_m, up_m)\n\n   Purpose\n     Convert the GCS->UAV vector, expressed in the local ENU frame of the",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/geometry/enuToNed.m",
+      "name": "enuToNed",
+      "category": "function",
+      "bytes": 2333,
+      "signature": "function [northNed_m, eastNed_m, downNed_m] = enuToNed(east_m, north_m, up_m)",
+      "description": "ENUTONED Convert one local ENU vector to the same vector expressed in NED.\n\n   [northNed_m, eastNed_m, downNed_m] = enuToNed(east_m, north_m, up_m)\n\n   Purpose\n     Explicit convention change between two local-level frames that share\n     the same origin (the GCS) and the same local tangent plane:",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/geometry/geodeticToAzEl.m",
+      "name": "geodeticToAzEl",
+      "category": "function",
+      "bytes": 3650,
+      "signature": "function [azimuth_deg, elevation_deg, horizontalRange_m, slantRange_m, enu_m] = ...",
+      "description": "GEODETICTOAZEL Line-of-sight geometry from a GCS to a UAV, both WGS84 geodetic.\n\n   [azimuth_deg, elevation_deg, horizontalRange_m, slantRange_m, enu_m] = ...\n       geodeticToAzEl(gcsLat_deg, gcsLon_deg, gcsH_m, uavLat_deg, uavLon_deg, uavH_m)\n\n   Purpose\n     Integration wrapper for the approved Week 2 chain. It only composes",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/geometry/wgs84GeodeticToEcef.m",
+      "name": "wgs84GeodeticToEcef",
+      "category": "function",
+      "bytes": 4396,
+      "signature": "function [x_m, y_m, z_m] = wgs84GeodeticToEcef(lat_deg, lon_deg, h_m)",
+      "description": "WGS84GEODETICTOECEF Convert one WGS84 geodetic point to ECEF coordinates.\n\n   [x_m, y_m, z_m] = wgs84GeodeticToEcef(lat_deg, lon_deg, h_m)\n\n   Purpose\n     Convert a single WGS84 geodetic position (latitude, longitude,\n     ellipsoidal height) into Earth-Centered, Earth-Fixed (ECEF)",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/rf/freeSpaceLinkBudget.m",
+      "name": "freeSpaceLinkBudget",
+      "category": "function",
+      "bytes": 2555,
+      "signature": "function budget = freeSpaceLinkBudget(p)",
+      "description": "FREESPACELINKBUDGET Pure component accounting, ideal line-of-sight only.\n   Required scalar real finite double fields:\n     distance_m [m]; frequency_Hz [Hz]; txPower_dBm [conducted dBm];\n     txFeedLoss_dB [dB >=0]; txGain_dBi [dBi]; rxGain_dBi [dBi];\n     rxFeedLoss_dB [dB >=0]; otherLoss_dB [dB >=0].\n   Optional: receiverThreshold_dBm [dBm] for exact receiver mode.\n   If omitted: marginAvailable=false; margin_dB=NaN (NOT zero).",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/rf/freeSpacePathLoss.m",
+      "name": "freeSpacePathLoss",
+      "category": "function",
+      "bytes": 632,
+      "signature": "function loss_dB = freeSpacePathLoss(distance_m, frequency_Hz)",
+      "description": "FREESPACEPATHLOSS Ideal isotropic free-space loss (P.525-5 Annex 2.3).\n   distance_m [m], frequency_Hz [Hz], returned loss_dB [dB].\n   L = 20 log10(4*pi*d*f/c); c=299792458 m/s (exact SI).\n   Analytical only: NOT measured, calibrated or a near-field model.",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/rf/geodeticRfBaseline.m",
+      "name": "geodeticRfBaseline",
+      "category": "function",
+      "bytes": 1627,
+      "signature": "function report = geodeticRfBaseline(gcs,uav,rfSpec)",
+      "description": "GEODETICRFBASELINE Week 2 WGS84 geometry -> ideal RF link budget.\n   gcs/uav: structs with latitude_deg, longitude_deg, heightEllipsoid_m.\n   The heights are WGS84 ellipsoidal, NOT MSL / unverified MAVLink alt.\n   rfSpec: freeSpaceLinkBudget fields excluding distance_m; always\n   derived as GCS->UAV slantRange_m (straight-line chord).\n   Pure instantaneous, synthetic L0 model; no data interpolation,\n   position age, tracker, antenna pattern or propagation calibration.",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/tracker/advanceCommonTracker.m",
+      "name": "advanceCommonTracker",
+      "category": "function",
+      "bytes": 2329,
+      "signature": "function next = advanceCommonTracker(state,target,spec,dt_s)",
+      "description": "ADVANCECOMMONTRACKER ASSUMED cyclic pan/tilt with rate limits [deg/s].\n Inf rate is a mathematical ideal actuator for limiting-case tests, NOT\n a real motor. Pan has NO cable-wrap or hard-stop model.",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/tracker/analyzeSampledPanEnvelope.m",
+      "name": "analyzeSampledPanEnvelope",
+      "category": "function",
+      "bytes": 8625,
+      "signature": "function out = analyzeSampledPanEnvelope(t_s, pan_deg, tilt_deg, ...",
+      "description": "ANALYZESAMPLEDPANENVELOPE Reconstruct limited sampled mechanical diagnostics.\n\n Periodic pan samples alone DO NOT uniquely identify cable winding.\n Shortest-wrap increments give a MINIMUM-ROTATION ESTIMATE, not a\n measured unwrapped actuator state. Displacements at exactly +/-180deg\n are ambiguous. So are any unknown intersample revolutions.\n Physical mechanical acceptance requires an absolute/unwrapped encoder",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/tracker/overheadDiagnosticMetrics.m",
+      "name": "overheadDiagnosticMetrics",
+      "category": "function",
+      "bytes": 2808,
+      "signature": "function result = overheadDiagnosticMetrics(los, sim, trackerSpec, penaltyThreshold_dB)",
+      "description": "OVERHEADDIAGNOSTICMETRICS Descriptive synthetic diagnostics ONLY.\n  Deliberately NOT a performance ranking, paper result, or field\n  qualification: CP-L1-002 overflight pointing policy is UNRESOLVED.\n  Computes sample P50/P95, time fraction above penalty threshold,\n  time in observed keyhole, and sampled slew checks independently\n  for telemetry and video. Left-hold integration of regular/unregular\n  time steps; never equate to packet-error or link availability.",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/tracker/phaseSeparatedOverheadMetrics.m",
+      "name": "phaseSeparatedOverheadMetrics",
+      "category": "function",
+      "bytes": 2896,
+      "signature": "function phases = phaseSeparatedOverheadMetrics(los, sim, ...",
+      "description": "PHASESEPARATEDOVERHEADMETRICS Split acquisition/approach/overhead/exit.\n This is a diagnostic on unapproved synthetic pan-hold, NOT a policy\n ranking or evidence that an actual physical mount can perform motion.\n All required phase boundaries and antenna cap parameters explicit.\n A zero-length phase is rejected, never hidden as a NaN average.\n\n phaseSpec.acquisitionEnd_s = end initial target acquisition",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/tracker/simulateCommonTrackerLinks.m",
+      "name": "simulateCommonTrackerLinks",
+      "category": "function",
+      "bytes": 10273,
+      "signature": "function out = simulateCommonTrackerLinks(t_s,losAz_deg,losEl_deg, ...",
+      "description": "SIMULATECOMMONTRACKERLINKS Event-driven synthetic common-mount RF model.\n t_s [s], losAz_deg, losEl_deg [deg], range_m [m]: Nx1 output grid.\n All are explicit COLUMN double vectors and time strictly increases.\n Optionally, supply a separate command stream in trackerSpec:\n   commandTime_s, commandAz_deg, commandEl_deg (all Mx1 doubles).\n If omitted, the output grid LOS samples also serve as input commands.\n Command arrivals are timestamped by commandTime_s + commandLatency_s.",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/tracker/syntheticOverheadLos.m",
+      "name": "syntheticOverheadLos",
+      "category": "function",
+      "bytes": 1884,
+      "signature": "function los = syntheticOverheadLos(t_s, vEast_m_s, missNorth_m, ...",
+      "description": "SYNTHETICOVERHEADLOS Deterministic ideal ENU overflight experiment.\n  East(t) = velocity*(t-crossingTime), North = signed lateral miss,\n  Up = constant altitude above a level *local* ENU origin.\n  NOT WGS84 flight data, wind/terrain/ellipsoid, or measured navigation.\n  Every input parameter is ASSUMED; velocity must be positive.\n  Returns same-column scalar Week 2 ENU geometry at each sample.\n  At miss=0 and t=crossingTime, azimuth is NaN and elevation +90.",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "src/tracker/timeWindowPenaltyStats.m",
+      "name": "timeWindowPenaltyStats",
+      "category": "function",
+      "bytes": 3489,
+      "signature": "function out = timeWindowPenaltyStats(t_s, attenuation_dB, ...",
+      "description": "TIMEWINDOWPENALTYSTATS Synthetic left-hold RF pointing diagnostics.\n All time series are Nx1 double columns, t strictly increasing [s].\n Valid on [start_s,end_s) by overlap of [t(k),t(k+1)) intervals.\n The last sample has zero time support and is not included in the\n percentile sample set. Off-grid window boundaries are CLIPPED exactly.\n\n \"sampleP95_dB\" uses MATLAB prctile on LEFT-ENDPOINT samples; it is",
+      "job": null,
+      "visualization": "source",
+      "status": "LIBRARY_VIA_CALLERS",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "experiments/demo_cp_l1_002_overhead.m",
+      "name": "demo_cp_l1_002_overhead",
+      "category": "experiment",
+      "bytes": 3755,
+      "signature": null,
+      "description": "DEMO_CP_L1_002_OVERHEAD - research diagnostics only, NOT approved policy.\n From repository root:\n   startupProject\n   run('experiments/demo_cp_l1_002_overhead.m')\n Results are ASSUMED, uncalibrated RF, and never field evidence.\n Show diagnostic plotting for a central illustrative case, without\n inferring physical antenna tracking performance.",
+      "job": "demo_cp_l1_002_overhead",
+      "visualization": "table",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "experiments/demo_cp_l1_002_phases_envelope.m",
+      "name": "demo_cp_l1_002_phases_envelope",
+      "category": "experiment",
+      "bytes": 6553,
+      "signature": null,
+      "description": "DEMO_CP_L1_002_PHASES_ENVELOPE - ASSUMED, NOT physical acceptance.\n From repository root:\n startupProject\n run('experiments/demo_cp_l1_002_phases_envelope.m')\n One graphical example: initial acquisition versus zenith window.",
+      "job": "demo_cp_l1_002_phases_envelope",
+      "visualization": "table",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "experiments/demo_cp_l1_002_resolution_sensitivity.m",
+      "name": "demo_cp_l1_002_resolution_sensitivity",
+      "category": "experiment",
+      "bytes": 3050,
+      "signature": null,
+      "description": "Diagnostic sensitivity only; no controller selection or physical acceptance.\n Empirical factor spans for this sweep only; not confidence intervals.\n 0.2dB output-step convergence target is ASSUMED and predeclared here.",
+      "job": "demo_cp_l1_002_resolution_sensitivity",
+      "visualization": "table",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "experiments/demo_shared_tracker_l1.m",
+      "name": "demo_shared_tracker_l1",
+      "category": "experiment",
+      "bytes": 4321,
+      "signature": null,
+      "description": "DEMO_SHARED_TRACKER_L1 - Entirely SYNTHETIC / ASSUMED\n Run from repo root after startupProject. No hardware specification is\n validated by this demo; it does NOT use the historical RFD868x logs.\n R-04: source-command timestamps are INDEPENDENT from plot/output times.\n 5Hz is a synthetic manifest assumption; it is not a measured GPS\n sampling rate or verified MAVLink delivery frequency for this UAV.\n R-02: do NOT report comparative pointing quality for trajectories",
+      "job": "demo_shared_tracker_l1",
+      "visualization": "time-series",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "experiments/demo_week04_l0.m",
+      "name": "demo_week04_l0",
+      "category": "experiment",
+      "bytes": 1066,
+      "signature": null,
+      "description": "DEMO_WEEK04_L0 — synthetic test scenario, never field-measured performance.\n MATLAB from repo root:\n startupProject\n run('experiments/demo_week04_l0.m')\n All parameters ASSUMED. Gains and losses set zero only in ideal L0 demo.",
+      "job": "demo_week04_l0",
+      "visualization": "scalar",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "experiments/EXPERIMENT_LOG_TEMPLATE.csv",
+      "name": "EXPERIMENT_LOG_TEMPLATE",
+      "category": "experiment",
+      "bytes": 111,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "experiments/runRefinedConvergence.m",
+      "name": "runRefinedConvergence",
+      "category": "experiment",
+      "bytes": 4292,
+      "signature": "function [metrics,deltas,manifest]=runRefinedConvergence(outDir)",
+      "description": "Separate S1 profile. Command stream, latency and RF do not vary with dt.",
+      "job": "runRefinedConvergence",
+      "visualization": "table",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "tests/integration/test_cp_l1_002_metric_envelope.m",
+      "name": "test_cp_l1_002_metric_envelope",
+      "category": "test",
+      "bytes": 8818,
+      "signature": "function tests=test_cp_l1_002_metric_envelope",
+      "description": "TEST_CP_L1_002_METRIC_ENVELOPE Golden values, no actual hardware model.",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "testClippedIrregularWindowAndCap",
+        "testNeverAcceptsWrongShapeOrCap",
+        "testUnwrappedAndCableEstimate",
+        "testHalfTurnAmbiguity",
+        "testInvalidStartUnwrap",
+        "testPhaseSeparationWithRealRFInterface",
+        "testOffGridZenithAndNearMiss",
+        "testIrregularAccelerationAndInterpretation",
+        "testSampleVersusTimeWeightedP95",
+        "testFastCloseMissesFailHeuristic",
+        "testFiveMetreMissPassesHeuristic",
+        "testWindowGuards",
+        "testEnvelopeGuards",
+        "testPhaseGuards"
+      ]
+    },
+    {
+      "id": "tests/integration/test_cp_l1_002_overhead.m",
+      "name": "test_cp_l1_002_overhead",
+      "category": "test",
+      "bytes": 3547,
+      "signature": "function tests = test_cp_l1_002_overhead",
+      "description": "TEST_CP_L1_002_OVERHEAD Synthetic overhead LOS and diagnostic invariants.\n  startupProject\n  r = runtests('tests/integration/test_cp_l1_002_overhead.m');\n  assertSuccess(r);",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "testVerticalAtCrossing",
+        "testFiveAndTwentyMetreMiss",
+        "testInvalidTimeAndHeight",
+        "testTwoLinkDiagnosticAndNoApproval",
+        "testDiagnosticRateLimit"
+      ]
+    },
+    {
+      "id": "tests/integration/test_geo_rf_slice.m",
+      "name": "test_geo_rf_slice",
+      "category": "test",
+      "bytes": 1683,
+      "signature": "function tests = test_geo_rf_slice",
+      "description": "TEST_GEO_RF_SLICE Synthetic WGS84->LOS->RF end-to-end examples.\n   startupProject; r=runtests('tests/integration/test_geo_rf_slice.m');\n   assertSuccess(r)\n 900MHz and 5.735GHz are separate synthetic channel scenarios.\n ALL values ASSUMED; zero gains/losses ONLY for isotropic L0 test.",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "test_verticalOneKm",
+        "test_twoIndependentCarriers",
+        "test_rangeOverrideAndZeroRangeRejected"
+      ]
+    },
+    {
+      "id": "tests/integration/test_refined_convergence.m",
+      "name": "test_refined_convergence",
+      "category": "test",
+      "bytes": 1264,
+      "signature": "function tests=test_refined_convergence",
+      "description": "Same off-grid command arrivals, signed miss and physical inputs.",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "testIndependentOutputGrid",
+        "testPredeclaredContract"
+      ]
+    },
+    {
+      "id": "tests/integration/test_shared_tracker_links.m",
+      "name": "test_shared_tracker_links",
+      "category": "test",
+      "bytes": 8980,
+      "signature": "function tests=test_shared_tracker_links",
+      "description": "TEST_SHARED_TRACKER_LINKS Deterministic synthetic dual-link tests.",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "testLatencyAndHold",
+        "testSharedPoseDistinctBoresights",
+        "testFiniteSlewVsIdeal",
+        "testInvalidGeometryNeverProducesRF",
+        "testMissingLossRejected",
+        "testExactZenithAndKeyholeHold",
+        "testIndependentArrivalTimesDoNotDependOnOutputStep",
+        "testZeroLatencyInfiniteRateMatchesIdeal",
+        "testReceiverThresholdOptionalMargin",
+        "testInvalidInputShapeAndTime",
+        "testZenithWithPhysicalTiltLimit",
+        "testFiniteRateBetweenArrivalGridPoints",
+        "testKeyhole90ThresholdRejected"
+      ]
+    },
+    {
+      "id": "tests/unit/test_geometry.m",
+      "name": "test_geometry",
+      "category": "test",
+      "bytes": 19501,
+      "signature": "function tests = test_geometry",
+      "description": "TEST_GEOMETRY Week 2 unit tests for pure 3D UAV-GCS geometry.\n   Scope (WEEK02_PLAN.md): WGS84 geodetic -> ECEF -> local ENU/NED ->\n   azimuth / elevation / range. No RF, antenna, tracker, prediction,\n   Kalman, LQE or video logic.\n\n   Run from the repository root:\n       startupProject",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "test_enuToNed_orderAndSign",
+        "test_enuToAzEl_cardinalDirections",
+        "test_enuToAzEl_horizontalDiagonals",
+        "test_enuToAzEl_3dDiagonal",
+        "test_enuToAzEl_verticalUp",
+        "test_enuToAzEl_verticalDown",
+        "test_enuToAzEl_zeroRange",
+        "test_enuToAzEl_azimuthWrapStaysBelow360",
+        "test_wgs84GeodeticToEcef_referencePoint",
+        "test_ecefDeltaToEnu_referenceOrientation",
+        "test_wgs84GeodeticToEcef_equatorPrimeMeridian",
+        "test_wgs84GeodeticToEcef_equator90East",
+        "test_wgs84GeodeticToEcef_northPole",
+        "test_wgs84GeodeticToEcef_ellipsoidalHeight",
+        "test_ecefDeltaToEnu_axisOrientationAtOrigin",
+        "test_geodeticToAzEl_coincidentPoints",
+        "test_geodeticToAzEl_verticalAtEquator",
+        "test_geodeticToAzEl_equatorQuarterChord",
+        "test_geodeticToAzEl_equatorToNorthPole",
+        "test_studentAFunctions_rejectInvalidInput",
+        "test_studentBFunctions_rejectInvalidInput",
+        "test_geodeticToAzEl_rejectsInvalidInput"
+      ]
+    },
+    {
+      "id": "tests/unit/test_rf_baseline.m",
+      "name": "test_rf_baseline",
+      "category": "test",
+      "bytes": 3060,
+      "signature": "function tests = test_rf_baseline",
+      "description": "TEST_RF_BASELINE Independent synthetic Week 4 RF accounting references.\n   startupProject; r=runtests('tests/unit/test_rf_baseline.m'); assertSuccess(r)\n   All numerical scenario inputs ASSUMED. No equipment measurements.\n P.525 practical formula: 32.4+20log10(1000)+20log10(1)=92.4dB.\n Exact-c SI implementation differs ~0.048dB due to rounded constant.\n Hand-rule: 20*log10(2) ~6.0206 dB.\n ASSUMED: 1 km/1 GHz/+20 dBm, TX 2dB feed and 6dBi gain,",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "test_p525RoundedReference",
+        "testHighPrecisionP525IndependentReference",
+        "test_doubleDistanceAndFrequency",
+        "test_domainChecks",
+        "test_handBudget",
+        "test_unknownThreshold",
+        "test_signsAndRequiredLosses"
+      ]
+    },
+    {
+      "id": "tests/unit/test_shared_tracker.m",
+      "name": "test_shared_tracker",
+      "category": "test",
+      "bytes": 4151,
+      "signature": "function tests=test_shared_tracker",
+      "description": "TEST_SHARED_TRACKER Synthetic actuator and pattern checks (ASSUMED).",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "testWrap359To1",
+        "testSlewAndLimits",
+        "testZeroRateRejected",
+        "testPatternBoresightAndHalfWidth",
+        "testPatternOffsetWrap",
+        "testPatternCapsAndInvalid",
+        "testHighElevationThreeDimensionalPointing",
+        "testZenithGainIndependenceOfPan",
+        "testRigidbodyMountOffsetAtHighTilt",
+        "testPan180TieAndLowerTiltBound",
+        "testIdealRateLimit"
+      ]
+    },
+    {
+      "id": "tests/unit/test_units.m",
+      "name": "test_units",
+      "category": "test",
+      "bytes": 6194,
+      "signature": "function tests = test_units",
+      "description": "TEST_UNITS Week 1 unit tests for RF unit conversions.\n   Scope (PROJECT_DECISIONS.md D-011): power ratio <-> dB, mW <-> dBm and\n   input-domain checks only. No EIRP, antenna-gain or link-budget code.\n\n   Run from the repository root:\n       startupProject\n       results = runtests('tests/unit/test_units.m'); assertSuccess(results)",
+      "job": "tests",
+      "visualization": "test-suite",
+      "status": "RUNNABLE",
+      "dependencies": null,
+      "testNames": [
+        "test_mW2dBm_referencePoints",
+        "test_dBm2mW_referencePoints",
+        "test_ratio2dB_referencePoints",
+        "test_dB2ratio_referencePoints",
+        "test_ratio2dB_unityAndReciprocal",
+        "test_mW_dBm_roundTrip",
+        "test_belowOnemW_givesNegativedBm",
+        "test_rejectsNonPositiveInput"
+      ]
+    },
+    {
+      "id": "config/cp_l1_002_metrics_envelope_assumed.json",
+      "name": "cp_l1_002_metrics_envelope_assumed",
+      "category": "config",
+      "bytes": 1352,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "config/cp_l1_002_refined.json",
+      "name": "cp_l1_002_refined",
+      "category": "config",
+      "bytes": 833,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "config/cp_l1_002_synthetic_overhead.json",
+      "name": "cp_l1_002_synthetic_overhead",
+      "category": "config",
+      "bytes": 2005,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "config/README.md",
+      "name": "README",
+      "category": "config",
+      "bytes": 209,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "config/week04_l0_synthetic_cases.json",
+      "name": "week04_l0_synthetic_cases",
+      "category": "config",
+      "bytes": 1238,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "config/week04_scenario_provenance.json",
+      "name": "week04_scenario_provenance",
+      "category": "config",
+      "bytes": 1800,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "config/week04_tracker_synthetic_case.json",
+      "name": "week04_tracker_synthetic_case",
+      "category": "config",
+      "bytes": 2427,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "scripts/bootstrap_git.ps1",
+      "name": "bootstrap_git",
+      "category": "support",
+      "bytes": 515,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "scripts/inspect_week03_inventory.py",
+      "name": "inspect_week03_inventory",
+      "category": "support",
+      "bytes": 2167,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "scripts/invoke_cp_l1_002_refined_validation.ps1",
+      "name": "invoke_cp_l1_002_refined_validation",
+      "category": "support",
+      "bytes": 2323,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "scripts/invoke_cp_l1_002_review_validation.ps1",
+      "name": "invoke_cp_l1_002_review_validation",
+      "category": "support",
+      "bytes": 2320,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "scripts/run_cp_l1_002_refined_validation.m",
+      "name": "run_cp_l1_002_refined_validation",
+      "category": "support",
+      "bytes": 2491,
+      "signature": "function run_cp_l1_002_refined_validation(outDir)",
+      "description": "Run from checkout root. New evidence directory only; errors propagate.",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "scripts/run_cp_l1_002_review_validation.m",
+      "name": "run_cp_l1_002_review_validation",
+      "category": "support",
+      "bytes": 2364,
+      "signature": "function run_cp_l1_002_review_validation(outDir)",
+      "description": "Run from checkout root. New evidence directory only; errors propagate.",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "scripts/week04_l0_reference_checker.py",
+      "name": "week04_l0_reference_checker",
+      "category": "support",
+      "bytes": 4265,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/.gitattributes",
+      "name": ".gitattributes",
+      "category": "evidence",
+      "bytes": 8,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/24-scenarios.csv",
+      "name": "24-scenarios",
+      "category": "evidence",
+      "bytes": 9683,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/96-sensitivity.csv",
+      "name": "96-sensitivity",
+      "category": "evidence",
+      "bytes": 10281,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/development-demo-failure.log",
+      "name": "development-demo-failure",
+      "category": "evidence",
+      "bytes": 905,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/development-runner-failure.log",
+      "name": "development-runner-failure",
+      "category": "evidence",
+      "bytes": 292,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/matlab.log",
+      "name": "matlab",
+      "category": "evidence",
+      "bytes": 58379,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/README.md",
+      "name": "README",
+      "category": "evidence",
+      "bytes": 3641,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/SHA256SUMS.csv",
+      "name": "SHA256SUMS",
+      "category": "evidence",
+      "bytes": 562,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/test-results.csv",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 2899,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/.gitattributes",
+      "name": ".gitattributes",
+      "category": "evidence",
+      "bytes": 9,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/192-phase-link-rows.csv",
+      "name": "192-phase-link-rows",
+      "category": "evidence",
+      "bytes": 14950,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/24-scenarios.csv",
+      "name": "24-scenarios",
+      "category": "evidence",
+      "bytes": 2865,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/all-scenario-traces.mat",
+      "name": "all-scenario-traces",
+      "category": "evidence",
+      "bytes": 625241,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/collect_phases.m",
+      "name": "collect_phases",
+      "category": "evidence",
+      "bytes": 1736,
+      "signature": null,
+      "description": "Supplemental diagnostics for all phases/links; no physical acceptance.",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/console.log",
+      "name": "console",
+      "category": "evidence",
+      "bytes": 36107,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/demo-1.fig",
+      "name": "demo-1",
+      "category": "evidence",
+      "bytes": 24432,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/demo-1.png",
+      "name": "demo-1",
+      "category": "evidence",
+      "bytes": 76436,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/demo-2.fig",
+      "name": "demo-2",
+      "category": "evidence",
+      "bytes": 23879,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/demo-2.png",
+      "name": "demo-2",
+      "category": "evidence",
+      "bytes": 43442,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/fixed-first-console.log",
+      "name": "fixed-first-console",
+      "category": "evidence",
+      "bytes": 36654,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/matlab-full.log",
+      "name": "matlab-full",
+      "category": "evidence",
+      "bytes": 72761,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/24-scenarios.csv",
+      "name": "24-scenarios",
+      "category": "evidence",
+      "bytes": 2712,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/console.log",
+      "name": "console",
+      "category": "evidence",
+      "bytes": 23612,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/demo-1.fig",
+      "name": "demo-1",
+      "category": "evidence",
+      "bytes": 23881,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/demo-1.png",
+      "name": "demo-1",
+      "category": "evidence",
+      "bytes": 43442,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/harness-first-attempt.log",
+      "name": "harness-first-attempt",
+      "category": "evidence",
+      "bytes": 766,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/matlab-full.log",
+      "name": "matlab-full",
+      "category": "evidence",
+      "bytes": 24378,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/test-results.csv",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 3140,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/test-results.mat",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 4193,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/README.md",
+      "name": "README",
+      "category": "evidence",
+      "bytes": 5653,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/SHA256SUMS.csv",
+      "name": "SHA256SUMS",
+      "category": "evidence",
+      "bytes": 2333,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/test-results.csv",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 3139,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/test-results.mat",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 4190,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr34-r2024b/verify_pr34.m",
+      "name": "verify_pr34",
+      "category": "evidence",
+      "bytes": 2620,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/.gitattributes",
+      "name": ".gitattributes",
+      "category": "evidence",
+      "bytes": 8,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/24-scenarios.csv",
+      "name": "24-scenarios",
+      "category": "evidence",
+      "bytes": 9688,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/96-sensitivity.csv",
+      "name": "96-sensitivity",
+      "category": "evidence",
+      "bytes": 10288,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/execution.json",
+      "name": "execution",
+      "category": "evidence",
+      "bytes": 561,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/matlab.log",
+      "name": "matlab",
+      "category": "evidence",
+      "bytes": 59693,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/README.md",
+      "name": "README",
+      "category": "evidence",
+      "bytes": 4519,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/sensitivity-assessment.csv",
+      "name": "sensitivity-assessment",
+      "category": "evidence",
+      "bytes": 218,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/SHA256SUMS.csv",
+      "name": "SHA256SUMS",
+      "category": "evidence",
+      "bytes": 769,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/test-results.csv",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 3207,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/.gitattributes",
+      "name": ".gitattributes",
+      "category": "evidence",
+      "bytes": 30,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/24-scenarios.csv",
+      "name": "24-scenarios",
+      "category": "evidence",
+      "bytes": 9688,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/96-sensitivity.csv",
+      "name": "96-sensitivity",
+      "category": "evidence",
+      "bytes": 10288,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/convergence-exceptions.csv",
+      "name": "convergence-exceptions",
+      "category": "evidence",
+      "bytes": 473,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/convergence.fig",
+      "name": "convergence",
+      "category": "evidence",
+      "bytes": 18769,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/convergence.png",
+      "name": "convergence",
+      "category": "evidence",
+      "bytes": 40562,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/development-attempts/restricted-startup-execution.json",
+      "name": "restricted-startup-execution",
+      "category": "evidence",
+      "bytes": 561,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/development-attempts/struct-initialization-execution.json",
+      "name": "struct-initialization-execution",
+      "category": "evidence",
+      "bytes": 561,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/development-attempts/struct-initialization-matlab.log",
+      "name": "struct-initialization-matlab",
+      "category": "evidence",
+      "bytes": 59649,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/execution.json",
+      "name": "execution",
+      "category": "evidence",
+      "bytes": 561,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/launcher.log",
+      "name": "launcher",
+      "category": "evidence",
+      "bytes": 60706,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/matlab.log",
+      "name": "matlab",
+      "category": "evidence",
+      "bytes": 60706,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/README.md",
+      "name": "README",
+      "category": "evidence",
+      "bytes": 5639,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/refined-base24-finest.csv",
+      "name": "refined-base24-finest",
+      "category": "evidence",
+      "bytes": 31567,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/refined-manifest.json",
+      "name": "refined-manifest",
+      "category": "evidence",
+      "bytes": 4535,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/refined-metrics.csv",
+      "name": "refined-metrics",
+      "category": "evidence",
+      "bytes": 98021,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/sensitivity-assessment.csv",
+      "name": "sensitivity-assessment",
+      "category": "evidence",
+      "bytes": 218,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/SHA256SUMS.csv",
+      "name": "SHA256SUMS",
+      "category": "evidence",
+      "bytes": 1807,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/successive-deltas.csv",
+      "name": "successive-deltas",
+      "category": "evidence",
+      "bytes": 116152,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/test-results.csv",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 3321,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/.gitattributes",
+      "name": ".gitattributes",
+      "category": "evidence",
+      "bytes": 64,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/demo-1.fig",
+      "name": "demo-1",
+      "category": "evidence",
+      "bytes": 30531,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/demo-1.png",
+      "name": "demo-1",
+      "category": "evidence",
+      "bytes": 78701,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/demo-diagnostics.csv",
+      "name": "demo-diagnostics",
+      "category": "evidence",
+      "bytes": 1072,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/demo-workspace.mat",
+      "name": "demo-workspace",
+      "category": "evidence",
+      "bytes": 15153,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/matlab-diary.txt",
+      "name": "matlab-diary",
+      "category": "evidence",
+      "bytes": 15671,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/README.md",
+      "name": "README",
+      "category": "evidence",
+      "bytes": 4077,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/runEvidence.m",
+      "name": "runEvidence",
+      "category": "evidence",
+      "bytes": 1827,
+      "signature": "function runEvidence",
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/SHA256SUMS.txt",
+      "name": "SHA256SUMS",
+      "category": "evidence",
+      "bytes": 1144,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/stderr-user.txt",
+      "name": "stderr-user",
+      "category": "evidence",
+      "bytes": 0,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/stderr.txt",
+      "name": "stderr",
+      "category": "evidence",
+      "bytes": 0,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/stdout-user.txt",
+      "name": "stdout-user",
+      "category": "evidence",
+      "bytes": 15863,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/stdout.txt",
+      "name": "stdout",
+      "category": "evidence",
+      "bytes": 0,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/test-results.csv",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 2717,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/test-results.mat",
+      "name": "test-results",
+      "category": "evidence",
+      "bytes": 4002,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/week03/2026-11-03_inventory.json",
+      "name": "2026-11-03_inventory",
+      "category": "evidence",
+      "bytes": 10630,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/week03/2026-11-03_parser-stderr.txt",
+      "name": "2026-11-03_parser-stderr",
+      "category": "evidence",
+      "bytes": 50402,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/week04/2026-11-06_l1_demo.png",
+      "name": "2026-11-06_l1_demo",
+      "category": "evidence",
+      "bytes": 44734,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/week04/2026-11-06_matlab_r2024b.log",
+      "name": "2026-11-06_matlab_r2024b",
+      "category": "evidence",
+      "bytes": 7481,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/week04/2026-11-06_matlab_r2024b_initial.log",
+      "name": "2026-11-06_matlab_r2024b_initial",
+      "category": "evidence",
+      "bytes": 7476,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "docs/weekly/evidence/week04/run_week04_matlab.m",
+      "name": "run_week04_matlab",
+      "category": "evidence",
+      "bytes": 2239,
+      "signature": "function run_week04_matlab",
+      "description": "",
+      "job": null,
+      "visualization": "artifact",
+      "status": "BROWSE_ONLY",
+      "dependencies": null,
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/create_bright_video.m",
+      "name": "create_bright_video",
+      "category": "legacy",
+      "bytes": 5649,
+      "signature": "function create_bright_video()",
+      "description": "Parlak Test Videosu Oluştur\n Siyah ekran sorununu çözmek için yüksek kontrast video",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/LICENSE",
+      "name": "LICENSE",
+      "category": "legacy",
+      "bytes": 1090,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/models/video_compression/step1_video_reader.slx",
+      "name": "step1_video_reader",
+      "category": "legacy",
+      "bytes": 73373,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/models/video_compression/step2_compression_simulation.slx",
+      "name": "step2_compression_simulation",
+      "category": "legacy",
+      "bytes": 109603,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/README.md",
+      "name": "README",
+      "category": "legacy",
+      "bytes": 166,
+      "signature": null,
+      "description": "",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/scripts/initialization/create_compression_model.m",
+      "name": "create_compression_model",
+      "category": "legacy",
+      "bytes": 12097,
+      "signature": null,
+      "description": "Video Compression Model - Otomatik Oluşturma (DÜZELTME)\n Tüm blokları ve bağlantıları otomatik olarak oluşturur\n Model Parametreleri\n Tam yol\n Eski Modeli Temizle\n Yeni Model Oluştur\n Blok Pozisyonları (Düzenli görünüm için)",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/scripts/initialization/create_step1_model.m",
+      "name": "create_step1_model",
+      "category": "legacy",
+      "bytes": 4711,
+      "signature": null,
+      "description": "Step 1 Model Oluştur - Video Reader (Düzeltilmiş Versiyon)\n Model parametreleri\n Modelin tam yolu\n Eğer model zaten varsa kapat\n Eğer model dosyası varsa sil (temiz başlangıç için)",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/scripts/initialization/create_test_video.m",
+      "name": "create_test_video",
+      "category": "legacy",
+      "bytes": 3747,
+      "signature": null,
+      "description": "Test Videosu Oluştur - Güvenli Versiyon\n Drone simülasyonu için basit test videosu\n 1. Klasör kontrolü ve oluşturma\n 2. Video parametreleri\n 3. Video writer oluştur\n 4. Frame'leri oluştur\n 5. Video dosyasını kapat",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/scripts/initialization/init_parameters.m",
+      "name": "init_parameters",
+      "category": "legacy",
+      "bytes": 2018,
+      "signature": null,
+      "description": "Drone Video Bandwidth Optimization - Initialization Parameters\n Kullanım: run('scripts/initialization/init_parameters.m')\n Video Parametreleri\n H.264 Encoder Parametreleri\n Network Parametreleri\n Kalite Parametreleri\n Simülasyon Parametreleri",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone-video-bandwidth-optimization-main/scripts/init_parameters.m",
+      "name": "init_parameters",
+      "category": "legacy",
+      "bytes": 3344,
+      "signature": null,
+      "description": "Drone Video Bandwidth Optimization - Initialization Parameters\n Bu script tüm simülasyon parametrelerini yükler\n Kullanım: run('scripts/initialization/init_parameters.m')\n Video Parametreleri\n H.264 Encoder Parametreleri\n Network (Ağ) Parametreleri\n Kalite Metrikleri ve Hedefler",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone_matlab_project/gen_drone_video.m",
+      "name": "gen_drone_video",
+      "category": "legacy",
+      "bytes": 1647,
+      "signature": null,
+      "description": "=========================================\n SENTETİK DRONE VİDEOSU ÜRETİMİ (KOLAY VERSİYON)\n Egemen Tüylü - 2025 TÜBİTAK 2209-A Projesi\n =========================================\n Ana klasör (bu dosyanın bulunduğu yer)\n Gerekli klasörleri oluştur\n Çıktı dosya yolu",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    },
+    {
+      "id": "legacy/tubitak_video_optimization/drone_matlab_project/src/compression_experiment.m",
+      "name": "compression_experiment",
+      "category": "legacy",
+      "bytes": 5671,
+      "signature": null,
+      "description": "compression_experiment.m\n JPEG kalite vs frame boyutu, PSNR, SSIM ölçümü\n Kaynak video: data/test_video.mp4\n Çalıştırmadan önce Current Folder'ı proje köküne ayarlayın.\n ---------------- CONFIG ----------------\n ----------------------------------------\n Read all frames into memory (küçük video için uygun)",
+      "job": null,
+      "visualization": "unadapted",
+      "status": "LEGACY_DEPENDENCIES_UNVERIFIED",
+      "dependencies": "External video inputs / toolboxes / hard-coded paths; isolated from approved runner",
+      "testNames": []
+    }
+  ],
+  "history": [
+    {
+      "id": "evidence/claude-followup-r2024b-20261107/test-results.csv",
+      "sourceSHA": null,
+      "metadata": {},
+      "passed": 48,
+      "failed": 0,
+      "rows": [
+        {
+          "Name": "test_rf_baseline/test_p525RoundedReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/testHighPrecisionP525IndependentReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_doubleDistanceAndFrequency",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_domainChecks",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_handBudget",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_unknownThreshold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_signsAndRequiredLosses",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testWrap359To1",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testSlewAndLimits",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testZeroRateRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternBoresightAndHalfWidth",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternOffsetWrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternCapsAndInvalid",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testHighElevationThreeDimensionalPointing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testZenithGainIndependenceOfPan",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPan180TieAndLowerTiltBound",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testIdealRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_verticalOneKm",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_twoIndependentCarriers",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testLatencyAndHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testSharedPoseDistinctBoresights",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteSlewVsIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidGeometryNeverProducesRF",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testMissingLossRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testExactZenithAndKeyholeHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testReceiverThresholdOptionalMargin",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidInputShapeAndTime",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZenithWithPhysicalTiltLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testKeyhole90ThresholdRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testVerticalAtCrossing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testInvalidTimeAndHeight",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testDiagnosticRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testInvalidStartUnwrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testOffGridZenithAndNearMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testIrregularAccelerationAndInterpretation",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testSampleVersusTimeWeightedP95",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        }
+      ],
+      "provenance": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    {
+      "id": "evidence/pr34-r2024b/original/test-results.csv",
+      "sourceSHA": null,
+      "metadata": {},
+      "passed": 45,
+      "failed": 0,
+      "rows": [
+        {
+          "Name": "test_rf_baseline/test_p525RoundedReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.6791553"
+        },
+        {
+          "Name": "test_rf_baseline/testHighPrecisionP525IndependentReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0176445"
+        },
+        {
+          "Name": "test_rf_baseline/test_doubleDistanceAndFrequency",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0226951"
+        },
+        {
+          "Name": "test_rf_baseline/test_domainChecks",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.165524"
+        },
+        {
+          "Name": "test_rf_baseline/test_handBudget",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0451965"
+        },
+        {
+          "Name": "test_rf_baseline/test_unknownThreshold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0087261"
+        },
+        {
+          "Name": "test_rf_baseline/test_signsAndRequiredLosses",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.3577988"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_verticalOneKm",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.1476937"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_twoIndependentCarriers",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0087505"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0183656"
+        },
+        {
+          "Name": "test_shared_tracker/testWrap359To1",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0083746"
+        },
+        {
+          "Name": "test_shared_tracker/testSlewAndLimits",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0087729"
+        },
+        {
+          "Name": "test_shared_tracker/testZeroRateRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0294861"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternBoresightAndHalfWidth",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0553052"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternOffsetWrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0049243"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternCapsAndInvalid",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0146167"
+        },
+        {
+          "Name": "test_shared_tracker/testHighElevationThreeDimensionalPointing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0151514"
+        },
+        {
+          "Name": "test_shared_tracker/testZenithGainIndependenceOfPan",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0043644"
+        },
+        {
+          "Name": "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0014253"
+        },
+        {
+          "Name": "test_shared_tracker/testPan180TieAndLowerTiltBound",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0064967"
+        },
+        {
+          "Name": "test_shared_tracker/testIdealRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0094789"
+        },
+        {
+          "Name": "test_shared_tracker_links/testLatencyAndHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0614554"
+        },
+        {
+          "Name": "test_shared_tracker_links/testSharedPoseDistinctBoresights",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0141483"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteSlewVsIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0209832"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidGeometryNeverProducesRF",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0285985"
+        },
+        {
+          "Name": "test_shared_tracker_links/testMissingLossRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0108649"
+        },
+        {
+          "Name": "test_shared_tracker_links/testExactZenithAndKeyholeHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0087305"
+        },
+        {
+          "Name": "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0273183"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0134449"
+        },
+        {
+          "Name": "test_shared_tracker_links/testReceiverThresholdOptionalMargin",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0048653"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidInputShapeAndTime",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.009066"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZenithWithPhysicalTiltLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0149634"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0868359"
+        },
+        {
+          "Name": "test_shared_tracker_links/testKeyhole90ThresholdRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0041854"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testVerticalAtCrossing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0195242"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0080922"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testInvalidTimeAndHeight",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0144697"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.1244457"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testDiagnosticRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0453032"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0533403"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0155849"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0233687"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0070936"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testInvalidStartUnwrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0049544"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0395836"
+        }
+      ],
+      "provenance": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    {
+      "id": "evidence/pr34-r2024b/test-results.csv",
+      "sourceSHA": null,
+      "metadata": {},
+      "passed": 45,
+      "failed": 0,
+      "rows": [
+        {
+          "Name": "test_rf_baseline/test_p525RoundedReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.2945329"
+        },
+        {
+          "Name": "test_rf_baseline/testHighPrecisionP525IndependentReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0171553"
+        },
+        {
+          "Name": "test_rf_baseline/test_doubleDistanceAndFrequency",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0209434"
+        },
+        {
+          "Name": "test_rf_baseline/test_domainChecks",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0758339"
+        },
+        {
+          "Name": "test_rf_baseline/test_handBudget",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0405058"
+        },
+        {
+          "Name": "test_rf_baseline/test_unknownThreshold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0074577"
+        },
+        {
+          "Name": "test_rf_baseline/test_signsAndRequiredLosses",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.1430351"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_verticalOneKm",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.054759"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_twoIndependentCarriers",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0088135"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0224425"
+        },
+        {
+          "Name": "test_shared_tracker/testWrap359To1",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0074792"
+        },
+        {
+          "Name": "test_shared_tracker/testSlewAndLimits",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0070835"
+        },
+        {
+          "Name": "test_shared_tracker/testZeroRateRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0259824"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternBoresightAndHalfWidth",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0380896"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternOffsetWrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0048656"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternCapsAndInvalid",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0142974"
+        },
+        {
+          "Name": "test_shared_tracker/testHighElevationThreeDimensionalPointing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0154587"
+        },
+        {
+          "Name": "test_shared_tracker/testZenithGainIndependenceOfPan",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0045399"
+        },
+        {
+          "Name": "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0015315"
+        },
+        {
+          "Name": "test_shared_tracker/testPan180TieAndLowerTiltBound",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.006334"
+        },
+        {
+          "Name": "test_shared_tracker/testIdealRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0044557"
+        },
+        {
+          "Name": "test_shared_tracker_links/testLatencyAndHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0520417"
+        },
+        {
+          "Name": "test_shared_tracker_links/testSharedPoseDistinctBoresights",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0131674"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteSlewVsIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0219259"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidGeometryNeverProducesRF",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0262072"
+        },
+        {
+          "Name": "test_shared_tracker_links/testMissingLossRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0108315"
+        },
+        {
+          "Name": "test_shared_tracker_links/testExactZenithAndKeyholeHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0080374"
+        },
+        {
+          "Name": "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0250641"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0120307"
+        },
+        {
+          "Name": "test_shared_tracker_links/testReceiverThresholdOptionalMargin",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0055836"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidInputShapeAndTime",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0088877"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZenithWithPhysicalTiltLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0145453"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0835782"
+        },
+        {
+          "Name": "test_shared_tracker_links/testKeyhole90ThresholdRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0040182"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testVerticalAtCrossing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0144011"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0064344"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testInvalidTimeAndHeight",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0147828"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0831155"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testDiagnosticRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0426973"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.028746"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0140553"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0167837"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0064498"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testInvalidStartUnwrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0042311"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration_s": "0.0406091"
+        }
+      ],
+      "provenance": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    {
+      "id": "evidence/pr38-r1-r5-r2024b-20261107/test-results.csv",
+      "sourceSHA": "ecdd92f2034ff234f18315fef56f01d31d51223a",
+      "metadata": {
+        "rawExpectedBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+        "rawBeforeBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+        "rawAfterBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+        "rawAttributes": "docs/weekly/evidence/week03/2026-11-03_parser-stderr.txt: text: unset\r\ndocs/weekly/evidence/week03/2026-11-03_parser-stderr.txt: eol: lf",
+        "sourceSHA": "ecdd92f2034ff234f18315fef56f01d31d51223a",
+        "matlabExitCode": 0,
+        "postGitExitCode": 0,
+        "preStatus": "",
+        "postStatus": "",
+        "completedUTC": "2026-11-07T11:55:23.4988521Z"
+      },
+      "passed": 53,
+      "failed": 0,
+      "rows": [
+        {
+          "Name": "test_rf_baseline/test_p525RoundedReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/testHighPrecisionP525IndependentReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_doubleDistanceAndFrequency",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_domainChecks",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_handBudget",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_unknownThreshold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_signsAndRequiredLosses",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testWrap359To1",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testSlewAndLimits",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testZeroRateRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternBoresightAndHalfWidth",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternOffsetWrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternCapsAndInvalid",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testHighElevationThreeDimensionalPointing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testZenithGainIndependenceOfPan",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPan180TieAndLowerTiltBound",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testIdealRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_verticalOneKm",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_twoIndependentCarriers",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testLatencyAndHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testSharedPoseDistinctBoresights",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteSlewVsIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidGeometryNeverProducesRF",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testMissingLossRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testExactZenithAndKeyholeHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testReceiverThresholdOptionalMargin",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidInputShapeAndTime",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZenithWithPhysicalTiltLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testKeyhole90ThresholdRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testVerticalAtCrossing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testInvalidTimeAndHeight",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testDiagnosticRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testInvalidStartUnwrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testOffGridZenithAndNearMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testIrregularAccelerationAndInterpretation",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testSampleVersusTimeWeightedP95",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testFastCloseMissesFailHeuristic",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testFiveMetreMissPassesHeuristic",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testWindowGuards",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testEnvelopeGuards",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testPhaseGuards",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        }
+      ],
+      "provenance": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    {
+      "id": "evidence/s1-refined-r2024b-20261107/test-results.csv",
+      "sourceSHA": "e8cb89a5ffe4729b25f98ddf705b1806546ce358",
+      "metadata": {
+        "rawExpectedBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+        "rawBeforeBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+        "rawAfterBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+        "rawAttributes": "docs/weekly/evidence/week03/2026-11-03_parser-stderr.txt: text: unset\r\ndocs/weekly/evidence/week03/2026-11-03_parser-stderr.txt: eol: lf",
+        "sourceSHA": "e8cb89a5ffe4729b25f98ddf705b1806546ce358",
+        "matlabExitCode": 0,
+        "postGitExitCode": 0,
+        "preStatus": "",
+        "postStatus": "",
+        "completedUTC": "2026-11-07T12:32:41.8606300Z"
+      },
+      "passed": 55,
+      "failed": 0,
+      "rows": [
+        {
+          "Name": "test_rf_baseline/test_p525RoundedReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/testHighPrecisionP525IndependentReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_doubleDistanceAndFrequency",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_domainChecks",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_handBudget",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_unknownThreshold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_rf_baseline/test_signsAndRequiredLosses",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testWrap359To1",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testSlewAndLimits",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testZeroRateRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternBoresightAndHalfWidth",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternOffsetWrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPatternCapsAndInvalid",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testHighElevationThreeDimensionalPointing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testZenithGainIndependenceOfPan",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testPan180TieAndLowerTiltBound",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker/testIdealRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_verticalOneKm",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_twoIndependentCarriers",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testLatencyAndHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testSharedPoseDistinctBoresights",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteSlewVsIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidGeometryNeverProducesRF",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testMissingLossRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testExactZenithAndKeyholeHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testReceiverThresholdOptionalMargin",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidInputShapeAndTime",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testZenithWithPhysicalTiltLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_shared_tracker_links/testKeyhole90ThresholdRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testVerticalAtCrossing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testInvalidTimeAndHeight",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testDiagnosticRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testInvalidStartUnwrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testOffGridZenithAndNearMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testIrregularAccelerationAndInterpretation",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testSampleVersusTimeWeightedP95",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testFastCloseMissesFailHeuristic",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testFiveMetreMissPassesHeuristic",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testWindowGuards",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testEnvelopeGuards",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_cp_l1_002_metric_envelope/testPhaseGuards",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_refined_convergence/testIndependentOutputGrid",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        },
+        {
+          "Name": "test_refined_convergence/testPredeclaredContract",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0"
+        }
+      ],
+      "provenance": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    {
+      "id": "docs/weekly/evidence/cp-l1-002-2026-11-07/test-results.csv",
+      "sourceSHA": null,
+      "metadata": {},
+      "passed": 39,
+      "failed": 0,
+      "rows": [
+        {
+          "Name": "test_rf_baseline/test_p525RoundedReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "1.0680861",
+          "Details": ""
+        },
+        {
+          "Name": "test_rf_baseline/testHighPrecisionP525IndependentReference",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0372176",
+          "Details": ""
+        },
+        {
+          "Name": "test_rf_baseline/test_doubleDistanceAndFrequency",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0492267",
+          "Details": ""
+        },
+        {
+          "Name": "test_rf_baseline/test_domainChecks",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.2708362",
+          "Details": ""
+        },
+        {
+          "Name": "test_rf_baseline/test_handBudget",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0650753",
+          "Details": ""
+        },
+        {
+          "Name": "test_rf_baseline/test_unknownThreshold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.011337",
+          "Details": ""
+        },
+        {
+          "Name": "test_rf_baseline/test_signsAndRequiredLosses",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.4266672",
+          "Details": ""
+        },
+        {
+          "Name": "test_geo_rf_slice/test_verticalOneKm",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.2013064",
+          "Details": ""
+        },
+        {
+          "Name": "test_geo_rf_slice/test_twoIndependentCarriers",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0180153",
+          "Details": ""
+        },
+        {
+          "Name": "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0390458",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testWrap359To1",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0123035",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testSlewAndLimits",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0141233",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testZeroRateRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0414628",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testPatternBoresightAndHalfWidth",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0797085",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testPatternOffsetWrap",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0082478",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testPatternCapsAndInvalid",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0227055",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testHighElevationThreeDimensionalPointing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0248223",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testZenithGainIndependenceOfPan",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0067424",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0020812",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testPan180TieAndLowerTiltBound",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0111932",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker/testIdealRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.006569",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testLatencyAndHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0861546",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testSharedPoseDistinctBoresights",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0214914",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteSlewVsIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0365033",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidGeometryNeverProducesRF",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0441299",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testMissingLossRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.018349",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testExactZenithAndKeyholeHold",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0134819",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0480992",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0235233",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testReceiverThresholdOptionalMargin",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0071174",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testInvalidInputShapeAndTime",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0138199",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testZenithWithPhysicalTiltLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0225781",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.1983284",
+          "Details": ""
+        },
+        {
+          "Name": "test_shared_tracker_links/testKeyhole90ThresholdRejected",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0057862",
+          "Details": ""
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testVerticalAtCrossing",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0293121",
+          "Details": ""
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0151918",
+          "Details": ""
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testInvalidTimeAndHeight",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.0265126",
+          "Details": ""
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.2813474",
+          "Details": ""
+        },
+        {
+          "Name": "test_cp_l1_002_overhead/testDiagnosticRateLimit",
+          "Passed": "1",
+          "Failed": "0",
+          "Incomplete": "0",
+          "Duration": "0.1179388",
+          "Details": ""
+        }
+      ],
+      "provenance": "HISTORICAL_REPOSITORY_EVIDENCE"
+    }
+  ],
+  "jobs": {
+    "export": {
+      "label": "Export verified flight series",
+      "kind": "time-series",
+      "timeout": 180000
+    },
+    "tests": {
+      "label": "All MATLAB unit / integration tests",
+      "kind": "test-suite",
+      "timeout": 480000
+    },
+    "demo_week04_l0": {
+      "label": "L0 two-link RF baseline",
+      "kind": "scalar",
+      "timeout": 180000
+    },
+    "demo_shared_tracker_l1": {
+      "label": "WGS84 shared tracker",
+      "kind": "time-series",
+      "timeout": 180000
+    },
+    "demo_cp_l1_002_overhead": {
+      "label": "Overhead diagnostics · 24 cases",
+      "kind": "table",
+      "timeout": 240000
+    },
+    "demo_cp_l1_002_phases_envelope": {
+      "label": "Phase / mechanical envelope",
+      "kind": "table",
+      "timeout": 300000
+    },
+    "demo_cp_l1_002_resolution_sensitivity": {
+      "label": "Resolution sensitivity · 96 cases",
+      "kind": "table",
+      "timeout": 480000
+    },
+    "runRefinedConvergence": {
+      "label": "S1 refined convergence",
+      "kind": "table",
+      "timeout": 600000
+    }
+  },
+  "gaps": [
+    "No current frame-based RF video adapter or actual committed video frames. Legacy video experiments need separate dependency review.",
+    "Kalman, sensor fusion, LQE and adaptive video are extension slots, not implemented algorithms.",
+    "Physical hard stops, cable twist, acceleration and controller policy remain unverified. CP-L1-002 OPEN.",
+    "Library functions execute through callers/tests; validation scripts requiring a clean tree remain browse-only."
+  ]
+}

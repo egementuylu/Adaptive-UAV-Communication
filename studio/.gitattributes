@@ -1,0 +1,9 @@
+# Generated scientific exports and original process logs retain exact bytes.
+public/data/** -text whitespace=cr-at-eol
+validation/** -text whitespace=cr-at-eol
+validation/**/*.log -diff
+validation/export/error.txt -diff
+# Stable source checkout bytes for reproducible adapter hashes.
+matlab/*.m text eol=lf
+src/** text eol=lf
+server/** text eol=lf

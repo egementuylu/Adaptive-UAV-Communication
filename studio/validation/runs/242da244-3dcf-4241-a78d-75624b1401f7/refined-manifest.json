@@ -1,0 +1,148 @@
+{
+  "profile": "CP-L1-002-S1-refined-v1",
+  "provenance": "ASSUMED_SYNTHETIC",
+  "baseConfig": "config/cp_l1_002_synthetic_overhead.json",
+  "phaseConfig": "config/cp_l1_002_metrics_envelope_assumed.json",
+  "outputSteps_s": [
+    0.02,
+    0.01,
+    0.005
+  ],
+  "p95Tolerance_dB": 0.2,
+  "fractionTolerance": 0.005,
+  "separationTolerance_deg": 0.2,
+  "fractionRationale": "0.5 percentage point absolute time fraction; 20ms in the shortest 4s base phase, twice the finest coarse interval.",
+  "angleRationale": "0.2 degree absolute 3D separation P95; 1 percent of the narrowest assumed 20 degree beamwidth, independent of capped dB.",
+  "sensitivityCrossing_s": [
+    10,
+    10.053
+  ],
+  "sensitivityMiss_m": [
+    -0.01,
+    0,
+    0.01,
+    5
+  ],
+  "decision": "Every case/link/phase must pass all four metrics on 0.01 to 0.005s. No policy or physical safety acceptance.",
+  "baseConfigSnapshot": {
+    "schema_version": 1,
+    "project": "Adaptive-UAV-Communication",
+    "experiment": "CP-L1-002 synthetic overhead keyhole diagnostics",
+    "provenance": "ASSUMED",
+    "field_measurement": false,
+    "goal": "Assess limitations of an existing pan-hold threshold, not approve a control policy",
+    "scenario": {
+      "duration_s": 20,
+      "crossingTime_s": 10,
+      "outputPeriod_s": 0.1,
+      "commandPeriod_s": 0.2,
+      "eastSpeed_m_s": [
+        10,
+        15
+      ],
+      "northMiss_m": [
+        0,
+        5,
+        20
+      ],
+      "heightUp_m": [
+        100,
+        150
+      ],
+      "localFrame": "ENU ground-station local tangent; ideal straight line"
+    },
+    "tracker": {
+      "mode": "SLEW",
+      "initialPan_deg": 90,
+      "initialTilt_deg": 0,
+      "panRate_deg_s": 60,
+      "tiltRate_deg_s": 30,
+      "tiltMin_deg": 0,
+      "tiltMax_deg": 90,
+      "commandLatency_s": 0.1,
+      "keyholeElevation_deg": 85
+    },
+    "comparisonThresholds_deg": [
+      85,
+      89.9
+    ],
+    "telemetry": {
+      "rf": {
+        "frequency_Hz": 9.0E+8,
+        "txPower_dBm": 20,
+        "txFeedLoss_dB": 0,
+        "txGain_dBi": 0,
+        "rxFeedLoss_dB": 0,
+        "otherLoss_dB": 0
+      },
+      "pattern": {
+        "peakGain_dBi": 6,
+        "beamwidthAz_deg": 60,
+        "beamwidthEl_deg": 60,
+        "maxAtten_dB": 25,
+        "azOffset_deg": 0,
+        "elOffset_deg": 0
+      }
+    },
+    "video": {
+      "rf": {
+        "frequency_Hz": 5.735E+9,
+        "txPower_dBm": 20,
+        "txFeedLoss_dB": 0,
+        "txGain_dBi": 0,
+        "rxFeedLoss_dB": 0,
+        "otherLoss_dB": 0
+      },
+      "pattern": {
+        "peakGain_dBi": 12,
+        "beamwidthAz_deg": 20,
+        "beamwidthEl_deg": 20,
+        "maxAtten_dB": 30,
+        "azOffset_deg": 0,
+        "elOffset_deg": 0
+      }
+    },
+    "penaltyThreshold_dB": 3,
+    "hardware_registry": "UNVERIFIED; synthetic values deliberately distinct from P-014 and P-017; do not use for antenna sizing",
+    "physical_hard_stops": "NOT MODELLED",
+    "cable_wrap": "NOT MODELLED",
+    "command_freshness_watchdog": "NOT MODELLED",
+    "human_approval": "PENDING"
+  },
+  "phaseConfigSnapshot": {
+    "schema_version": 1,
+    "provenance": "ASSUMED",
+    "baselineScenario": "config/cp_l1_002_synthetic_overhead.json",
+    "notes": "Diagnostic-only mechanical envelope. Nothing verified about real tracker hard stops, wire twists, acceleration or position sensor.",
+    "phaseSpec": {
+      "acquisitionEnd_s": 4,
+      "overheadHalfWidth_s": 2,
+      "penaltyThreshold_dB": 3
+    },
+    "mechanicalEnvelope": {
+      "panMin_deg": -180,
+      "panMax_deg": 180,
+      "tiltMin_deg": 0,
+      "tiltMax_deg": 90,
+      "panRate_deg_s": 60,
+      "tiltRate_deg_s": 30,
+      "panAcceleration_deg_s2": 120,
+      "tiltAcceleration_deg_s2": 120,
+      "panStartUnwrapped_deg": 90,
+      "allowedCableTwist_deg": 180,
+      "losResolutionRadius_m": 1,
+      "losMaxInterval_deg": 20
+    },
+    "policy": "PAN_HOLD_OLD_UNAPPROVED",
+    "physicalAssessment": "NOT_PERFORMED",
+    "reconstruction": "SHORTEST_WRAPPED_DIFFERENCE_FROM_WRAPPED_SAMPLES; NOT TRUE_UNWRAPPED_ENCODER",
+    "scenarios": [
+      "0m zenith",
+      "5m miss",
+      "20m miss"
+    ],
+    "sensitivity": "Test output/command step and latency before any selection; static 4-second acquisition window is a SYNTHETIC illustrative split.",
+    "losResolutionNotes": "ASSUMED required 1m linear-EN exclusion radius and 20deg maximum interval change (or tighter). Heuristic pass is not continuous peak-rate observability. Missing controls are errors."
+  },
+  "pass": true
+}

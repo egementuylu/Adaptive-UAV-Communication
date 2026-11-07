@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string"
+    },
+    "sourceSHA": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "matlabVersion": {
+      "type": "string"
+    },
+    "algorithmVersion": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "string",
+      "const": "ASSUMED"
+    },
+    "frame": {
+      "type": "string",
+      "enum": [
+        "WGS84_ECEF_ENU",
+        "ASSUMED_LOCAL_ENU_STRAIGHT_LINE"
+      ]
+    },
+    "videoStatus": {
+      "type": "string",
+      "const": "RF_MODEL_ONLY_NO_FRAMES"
+    },
+    "controllerPolicy": {
+      "type": "string"
+    },
+    "inputConfig": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "mechanics": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "phaseSpec": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "mechanicalEnvelope": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "samples": {
+      "minItems": 3,
+      "maxItems": 100000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "time_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "enu_m": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "wgs84_deg_m": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "ecef_m": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "losAz_deg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "losEl_deg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "range_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "pan_deg": {
+            "type": "number"
+          },
+          "tilt_deg": {
+            "type": "number"
+          },
+          "keyhole": {
+            "type": "boolean"
+          },
+          "geometryValid": {
+            "type": "boolean"
+          },
+          "commandAge_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "phase": {
+            "type": "string"
+          },
+          "telemetry": {
+            "type": "object",
+            "properties": {
+              "attenuation_dB": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "pathLoss_dB": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rxPower_dBm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gain_dBi": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "margin_dB": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "attenuation_dB",
+              "pathLoss_dB",
+              "rxPower_dBm",
+              "gain_dBi",
+              "margin_dB"
+            ],
+            "additionalProperties": false
+          },
+          "video": {
+            "type": "object",
+            "properties": {
+              "attenuation_dB": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "pathLoss_dB": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rxPower_dBm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gain_dBi": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "margin_dB": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "attenuation_dB",
+              "pathLoss_dB",
+              "rxPower_dBm",
+              "gain_dBi",
+              "margin_dB"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "time_s",
+          "enu_m",
+          "losAz_deg",
+          "losEl_deg",
+          "range_m",
+          "pan_deg",
+          "tilt_deg",
+          "keyhole",
+          "geometryValid",
+          "commandAge_s",
+          "phase",
+          "telemetry",
+          "video"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "sourceSHA",
+    "matlabVersion",
+    "algorithmVersion",
+    "generatedAt",
+    "provenance",
+    "frame",
+    "videoStatus",
+    "controllerPolicy",
+    "inputConfig",
+    "mechanics",
+    "phaseSpec",
+    "mechanicalEnvelope",
+    "samples"
+  ],
+  "additionalProperties": false
+}

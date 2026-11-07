@@ -1,0 +1,7 @@
+SYNTHETIC N=41, commands=101, valid=41, keyhole=0
+telemetry FULL: P50=0.077 dB P95=8.255 dB >3.0 dB=9.76%
+telemetry POST(t>=4.0s): P50=0.042 dB P95=0.164 dB >3.0 dB=0.00%
+telemetry IDEAL: P50=0.000 dB (offsets may be nonzero)
+video FULL: P50=1.368 dB P95=30.000 dB >3.0 dB=34.15%
+video POST(t>=4.0s): P50=1.242 dB P95=4.376 dB >3.0 dB=27.27%
+video IDEAL: P50=0.870 dB (offsets may be nonzero)

@@ -1,0 +1,8 @@
+Subscripted assignment between dissimilar structures.
+
+Error in studioExport (line 37)
+  samples(k)=r;
+  ^^^^^^^^^^
+Error in studioJob (line 10)
+   studioExport(out,getenv('STUDIO_SOURCE_SHA'),str2double(getenv('STUDIO_MISS')));
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
