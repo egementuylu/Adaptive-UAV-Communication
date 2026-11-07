@@ -9,7 +9,7 @@ are reviewer-reported activities, not new executions by Codex.
 | Finding | Disposition |
 |---|---|
 | W-1 stale status headers | Dated supersession notices added to research, plan and implementation. Historical checkpoints preserved. |
-| W-2 named owner gate | Prepared in WEEK04_REVIEW.md; actual owner confirmation pending. No human explanation or signature fabricated. |
+| W-2 named owner gate | Resolved: Egemen explicitly accepted the prepared explanation and closed Week4 in the project chat on 2026-11-07; verbatim confirmation in WEEK04_REVIEW.md. No Student B signature or independently authored explanation claimed. |
 | W-3 Student B wording | S1 human review deferred to Week5; Week4 uses owner gate. |
 | S1-a non-monotonic refinements | Both-pair empirical scale and limitation recorded below. No convergence-as-error-bound claim. Optional finer runs not required by PASS and not claimed executed. |
 | S1-b grid quantum | Documented below. |
