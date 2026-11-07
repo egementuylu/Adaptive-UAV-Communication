@@ -1,0 +1,15 @@
+{
+  "profile": "CP-L1-002-S1-refined-v1",
+  "provenance": "ASSUMED_SYNTHETIC",
+  "baseConfig": "config/cp_l1_002_synthetic_overhead.json",
+  "phaseConfig": "config/cp_l1_002_metrics_envelope_assumed.json",
+  "outputSteps_s": [0.02, 0.01, 0.005],
+  "p95Tolerance_dB": 0.2,
+  "fractionTolerance": 0.005,
+  "separationTolerance_deg": 0.2,
+  "fractionRationale": "0.5 percentage point absolute time fraction; 20ms in the shortest 4s base phase, twice the finest coarse interval.",
+  "angleRationale": "0.2 degree absolute 3D separation P95; 1 percent of the narrowest assumed 20 degree beamwidth, independent of capped dB.",
+  "sensitivityCrossing_s": [10, 10.053],
+  "sensitivityMiss_m": [-0.01, 0, 0.01, 5],
+  "decision": "Every case/link/phase must pass all four metrics on 0.01 to 0.005s. No policy or physical safety acceptance."
+}
