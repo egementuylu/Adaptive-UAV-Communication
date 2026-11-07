@@ -354,6 +354,7 @@ function App() {
             { name: "Experiment lab", icon: FlaskConical },
             { name: "Test explorer", icon: TestTube2 },
             { name: "Evidence library", icon: FolderOpen },
+            { name: "Run history", icon: Clock },
             { name: "Architecture", icon: Layers },
           ].map(({ name, icon: Icon }) => (
             <button
@@ -402,7 +403,7 @@ function App() {
             awaiting validation
           </p>
           <div className="branch">
-            <GitBranch size={13} /> feature/digital-twin-studio-mvp
+            <GitBranch size={13} /> feature/windows-desktop-studio
           </div>
         </div>
       </aside>
@@ -429,7 +430,7 @@ function App() {
             <h1>{tab}</h1>
             <p>
               {tab === "Flight studio"
-                ? "One timeline. Two links. A traceable view of the model."
+                ? "Recorded MATLAB trajectories · independent telemetry and video RF models"
                 : "Discover, run and inspect the project’s actual engineering work."}
             </p>
           </div>
@@ -1071,13 +1072,14 @@ function App() {
             </p>
           </div>
         )}
-        {state && (
+        {state && tab === "Run history" && (
           <section className="panel jobs">
             <div className="panel-title">
               <span>
                 <Clock size={15} /> EXECUTION & ARTIFACT HISTORY
               </span>
               <span>{state.runs.length} local jobs</span>
+              <button disabled={!!state.active || !state.matlabAvailable} onClick={() => void run("videoFrames")}>Generate synthetic JPEG frames</button>
             </div>
             {state.runs.length === 0 ? (
               <p>

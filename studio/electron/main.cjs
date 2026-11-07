@@ -33,9 +33,17 @@ if (locked) app.whenReady().then(async () => {
     const probe = await win.webContents.executeJavaScript('({title:document.title,text:document.body.innerText,buttons:[...document.querySelectorAll("nav button")].map(b=>b.innerText),node:typeof require})');
     fs.writeFileSync(path.join(out,'desktop-smoke.json'),JSON.stringify({packaged:app.isPackaged,origin,...probe},null,2));
     fs.writeFileSync(path.join(out,'flight.png'),(await win.webContents.capturePage()).toPNG());
-    await win.webContents.executeJavaScript('[...document.querySelectorAll("nav button")].find(b=>/Evidence library/i.test(b.innerText))?.click()');
+    await win.webContents.executeJavaScript('[...document.querySelectorAll("nav button")].find(b=>/Run history/i.test(b.innerText))?.click()');
     await new Promise(resolve=>setTimeout(resolve,1500));
     fs.writeFileSync(path.join(out,'history.png'),(await win.webContents.capturePage()).toPNG());
+    await win.webContents.executeJavaScript('[...document.querySelectorAll("button")].find(b=>b.innerText==="Play frames")?.click()');
+    await new Promise(resolve=>setTimeout(resolve,300));
+    const framePlayback=await win.webContents.executeJavaScript('document.querySelector("input[aria-label=\"Synthetic video frame\"]")?.value');
+    await win.webContents.executeJavaScript('[...document.querySelectorAll("button")].find(b=>b.innerText==="Pause frames")?.click()');
+    fs.writeFileSync(path.join(out,'playback.json'),JSON.stringify({framePlayback},null,2));
+    await win.webContents.executeJavaScript('[...document.querySelectorAll("nav button")].find(b=>/Test explorer/i.test(b.innerText))?.click()');
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    fs.writeFileSync(path.join(out,'tests.png'),(await win.webContents.capturePage()).toPNG());
   }
 }).catch(error => { console.error(error); if(process.env.STUDIO_SMOKE_OUTPUT){fs.mkdirSync(process.env.STUDIO_SMOKE_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.STUDIO_SMOKE_OUTPUT,'startup-error.txt'),error.stack || error.message);} dialog.showErrorBox('Studio startup failed', error.message); app.quit(); });
 app.on('before-quit', () => shutdown());
