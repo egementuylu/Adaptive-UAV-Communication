@@ -12,7 +12,7 @@
     "inventory": "node server/catalog.mjs",
     "start": "node server/index.mjs",
     "desktop": "electron .",
-    "desktop:pack": "npm run build && node electron/prepare.mjs && electron-builder --win portable --publish never"
+    "desktop:pack": "npm run build && node electron/prepare.mjs && electron-builder --win portable --publish never && node electron/verify-package.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.6",
