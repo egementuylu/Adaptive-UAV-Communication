@@ -1,6 +1,16 @@
 const { app, BrowserWindow, session, dialog } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
+if (app.isPackaged) {
+  const configPath = path.join(path.dirname(process.execPath), 'studio.config.json');
+  if (fs.existsSync(configPath)) {
+    const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    if (typeof config.dataDirectory !== 'string' || !path.isAbsolute(config.dataDirectory)) throw Error('dataDirectory must be an absolute local path');
+    fs.mkdirSync(config.dataDirectory, {recursive:true});
+    app.setPath('userData', config.dataDirectory);
+    app.setPath('sessionData', config.dataDirectory);
+  }
+}
 if (process.env.STUDIO_LIFECYCLE_OUTPUT) require('./lifecycle-check.cjs').install();
 let shutdown = () => {};
 const locked = app.requestSingleInstanceLock();
