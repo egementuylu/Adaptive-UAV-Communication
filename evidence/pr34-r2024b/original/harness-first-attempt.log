@@ -1,0 +1,24 @@
+Tested SHA: e8ce1462b72d360c0694c0c0d462a8f8afa73ea8
+   07-Nov-2026 10:52:40
+
+24.2.0.3212159 (R2024b) Update 9
+  1x113 struct array with fields:
+
+    Name
+    Version
+    Release
+    Date
+
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\pr34-clean-test
+Added 9 of 9 project folders to the path.
+{Error using horzcat
+The following error occurred converting from matlab.unittest.Test to matlab.unittest.TestSuite:
+Cannot access method 'TestSuite' in class 'matlab.unittest.TestSuite'.
+
+Error in verify_pr34 (line 11)
+for i=1:numel(files),suite=[suite testsuite(files{i})];end
+                            ^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

@@ -1,0 +1,256 @@
+Tested SHA: e8ce1462b72d360c0694c0c0d462a8f8afa73ea8
+   07-Nov-2026 10:52:40
+
+24.2.0.3212159 (R2024b) Update 9
+  1x113 struct array with fields:
+
+    Name
+    Version
+    Release
+    Date
+
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\pr34-clean-test
+Added 9 of 9 project folders to the path.
+{Error using horzcat
+The following error occurred converting from matlab.unittest.Test to matlab.unittest.TestSuite:
+Cannot access method 'TestSuite' in class 'matlab.unittest.TestSuite'.
+
+Error in verify_pr34 (line 11)
+for i=1:numel(files),suite=[suite testsuite(files{i})];end
+                            ^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+Tested SHA: e8ce1462b72d360c0694c0c0d462a8f8afa73ea8
+   07-Nov-2026 10:53:15
+
+24.2.0.3212159 (R2024b) Update 9
+  1x113 struct array with fields:
+
+    Name
+    Version
+    Release
+    Date
+
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\pr34-clean-test
+Added 9 of 9 project folders to the path.
+ Running test_rf_baseline
+  Setting up test_rf_baseline
+  Done setting up test_rf_baseline in 0.000814 seconds
+   Running test_rf_baseline/test_p525RoundedReference
+   Done test_rf_baseline/test_p525RoundedReference in 0.67834 seconds
+   Running test_rf_baseline/testHighPrecisionP525IndependentReference
+   Done test_rf_baseline/testHighPrecisionP525IndependentReference in 0.017645 seconds
+   Running test_rf_baseline/test_doubleDistanceAndFrequency
+   Done test_rf_baseline/test_doubleDistanceAndFrequency in 0.022695 seconds
+   Running test_rf_baseline/test_domainChecks
+   Done test_rf_baseline/test_domainChecks in 0.16552 seconds
+   Running test_rf_baseline/test_handBudget
+   Done test_rf_baseline/test_handBudget in 0.045197 seconds
+   Running test_rf_baseline/test_unknownThreshold
+   Done test_rf_baseline/test_unknownThreshold in 0.0087261 seconds
+   Running test_rf_baseline/test_signsAndRequiredLosses
+   Done test_rf_baseline/test_signsAndRequiredLosses in 0.3575 seconds
+  Tearing down test_rf_baseline
+  Done tearing down test_rf_baseline in 0.0002959 seconds
+ Done test_rf_baseline in 1.2967 seconds
+__________
+
+ Running test_geo_rf_slice
+  Setting up test_geo_rf_slice
+  Done setting up test_geo_rf_slice in 0.0002219 seconds
+   Running test_geo_rf_slice/test_verticalOneKm
+   Done test_geo_rf_slice/test_verticalOneKm in 0.14747 seconds
+   Running test_geo_rf_slice/test_twoIndependentCarriers
+   Done test_geo_rf_slice/test_twoIndependentCarriers in 0.0087505 seconds
+   Running test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected
+   Done test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected in 0.018216 seconds
+  Tearing down test_geo_rf_slice
+  Done tearing down test_geo_rf_slice in 0.0001498 seconds
+ Done test_geo_rf_slice in 0.17481 seconds
+__________
+
+ Running test_shared_tracker
+  Setting up test_shared_tracker
+  Done setting up test_shared_tracker in 0.0001891 seconds
+   Running test_shared_tracker/testWrap359To1
+   Done test_shared_tracker/testWrap359To1 in 0.0081855 seconds
+   Running test_shared_tracker/testSlewAndLimits
+   Done test_shared_tracker/testSlewAndLimits in 0.0087729 seconds
+   Running test_shared_tracker/testZeroRateRejected
+   Done test_shared_tracker/testZeroRateRejected in 0.029486 seconds
+   Running test_shared_tracker/testPatternBoresightAndHalfWidth
+   Done test_shared_tracker/testPatternBoresightAndHalfWidth in 0.055305 seconds
+   Running test_shared_tracker/testPatternOffsetWrap
+   Done test_shared_tracker/testPatternOffsetWrap in 0.0049243 seconds
+   Running test_shared_tracker/testPatternCapsAndInvalid
+   Done test_shared_tracker/testPatternCapsAndInvalid in 0.014617 seconds
+   Running test_shared_tracker/testHighElevationThreeDimensionalPointing
+   Done test_shared_tracker/testHighElevationThreeDimensionalPointing in 0.015151 seconds
+   Running test_shared_tracker/testZenithGainIndependenceOfPan
+   Done test_shared_tracker/testZenithGainIndependenceOfPan in 0.0043644 seconds
+   Running test_shared_tracker/testRigidbodyMountOffsetAtHighTilt
+   Done test_shared_tracker/testRigidbodyMountOffsetAtHighTilt in 0.0014253 seconds
+   Running test_shared_tracker/testPan180TieAndLowerTiltBound
+   Done test_shared_tracker/testPan180TieAndLowerTiltBound in 0.0064967 seconds
+   Running test_shared_tracker/testIdealRateLimit
+   Done test_shared_tracker/testIdealRateLimit in 0.0092592 seconds
+  Tearing down test_shared_tracker
+  Done tearing down test_shared_tracker in 0.0002197 seconds
+ Done test_shared_tracker in 0.1584 seconds
+__________
+
+ Running test_shared_tracker_links
+  Setting up test_shared_tracker_links
+  Done setting up test_shared_tracker_links in 0.0001826 seconds
+   Running test_shared_tracker_links/testLatencyAndHold
+   Done test_shared_tracker_links/testLatencyAndHold in 0.061273 seconds
+   Running test_shared_tracker_links/testSharedPoseDistinctBoresights
+   Done test_shared_tracker_links/testSharedPoseDistinctBoresights in 0.014148 seconds
+   Running test_shared_tracker_links/testFiniteSlewVsIdeal
+   Done test_shared_tracker_links/testFiniteSlewVsIdeal in 0.020983 seconds
+   Running test_shared_tracker_links/testInvalidGeometryNeverProducesRF
+   Done test_shared_tracker_links/testInvalidGeometryNeverProducesRF in 0.028598 seconds
+   Running test_shared_tracker_links/testMissingLossRejected
+   Done test_shared_tracker_links/testMissingLossRejected in 0.010865 seconds
+   Running test_shared_tracker_links/testExactZenithAndKeyholeHold
+   Done test_shared_tracker_links/testExactZenithAndKeyholeHold in 0.0087305 seconds
+   Running test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep
+   Done test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep in 0.027318 seconds
+   Running test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal
+   Done test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal in 0.013445 seconds
+   Running test_shared_tracker_links/testReceiverThresholdOptionalMargin
+   Done test_shared_tracker_links/testReceiverThresholdOptionalMargin in 0.0048653 seconds
+   Running test_shared_tracker_links/testInvalidInputShapeAndTime
+   Done test_shared_tracker_links/testInvalidInputShapeAndTime in 0.009066 seconds
+   Running test_shared_tracker_links/testZenithWithPhysicalTiltLimit
+   Done test_shared_tracker_links/testZenithWithPhysicalTiltLimit in 0.014963 seconds
+   Running test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints
+   Done test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints in 0.086836 seconds
+   Running test_shared_tracker_links/testKeyhole90ThresholdRejected
+   Done test_shared_tracker_links/testKeyhole90ThresholdRejected in 0.0039744 seconds
+  Tearing down test_shared_tracker_links
+  Done tearing down test_shared_tracker_links in 0.000211 seconds
+ Done test_shared_tracker_links in 0.30546 seconds
+__________
+
+ Running test_cp_l1_002_overhead
+  Setting up test_cp_l1_002_overhead
+  Done setting up test_cp_l1_002_overhead in 0.0005781 seconds
+   Running test_cp_l1_002_overhead/testVerticalAtCrossing
+   Done test_cp_l1_002_overhead/testVerticalAtCrossing in 0.018946 seconds
+   Running test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss
+   Done test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss in 0.0080922 seconds
+   Running test_cp_l1_002_overhead/testInvalidTimeAndHeight
+   Done test_cp_l1_002_overhead/testInvalidTimeAndHeight in 0.01447 seconds
+   Running test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval
+   Done test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval in 0.12445 seconds
+   Running test_cp_l1_002_overhead/testDiagnosticRateLimit
+   Done test_cp_l1_002_overhead/testDiagnosticRateLimit in 0.044606 seconds
+  Tearing down test_cp_l1_002_overhead
+  Done tearing down test_cp_l1_002_overhead in 0.0006975 seconds
+ Done test_cp_l1_002_overhead in 0.21183 seconds
+__________
+
+ Running test_cp_l1_002_metric_envelope
+  Setting up test_cp_l1_002_metric_envelope
+  Done setting up test_cp_l1_002_metric_envelope in 9.3e-06 seconds
+   Running test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap
+   Done test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap in 0.053331 seconds
+   Running test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap
+   Done test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap in 0.015585 seconds
+   Running test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate
+   Done test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate in 0.023369 seconds
+   Running test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity
+   Done test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity in 0.0070936 seconds
+   Running test_cp_l1_002_metric_envelope/testInvalidStartUnwrap
+   Done test_cp_l1_002_metric_envelope/testInvalidStartUnwrap in 0.0049544 seconds
+   Running test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface
+   Done test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface in 0.039572 seconds
+  Tearing down test_cp_l1_002_metric_envelope
+  Done tearing down test_cp_l1_002_metric_envelope in 1.18e-05 seconds
+ Done test_cp_l1_002_metric_envelope in 0.14393 seconds
+__________
+
+                                         Name                                         Passed    Failed    Incomplete    Duration_s
+    ______________________________________________________________________________    ______    ______    __________    __________
+
+    "test_rf_baseline/test_p525RoundedReference"                                      true      false       false         0.67916 
+    "test_rf_baseline/testHighPrecisionP525IndependentReference"                      true      false       false        0.017645 
+    "test_rf_baseline/test_doubleDistanceAndFrequency"                                true      false       false        0.022695 
+    "test_rf_baseline/test_domainChecks"                                              true      false       false         0.16552 
+    "test_rf_baseline/test_handBudget"                                                true      false       false        0.045197 
+    "test_rf_baseline/test_unknownThreshold"                                          true      false       false       0.0087261 
+    "test_rf_baseline/test_signsAndRequiredLosses"                                    true      false       false          0.3578 
+    "test_geo_rf_slice/test_verticalOneKm"                                            true      false       false         0.14769 
+    "test_geo_rf_slice/test_twoIndependentCarriers"                                   true      false       false       0.0087505 
+    "test_geo_rf_slice/test_rangeOverrideAndZeroRangeRejected"                        true      false       false        0.018366 
+    "test_shared_tracker/testWrap359To1"                                              true      false       false       0.0083746 
+    "test_shared_tracker/testSlewAndLimits"                                           true      false       false       0.0087729 
+    "test_shared_tracker/testZeroRateRejected"                                        true      false       false        0.029486 
+    "test_shared_tracker/testPatternBoresightAndHalfWidth"                            true      false       false        0.055305 
+    "test_shared_tracker/testPatternOffsetWrap"                                       true      false       false       0.0049243 
+    "test_shared_tracker/testPatternCapsAndInvalid"                                   true      false       false        0.014617 
+    "test_shared_tracker/testHighElevationThreeDimensionalPointing"                   true      false       false        0.015151 
+    "test_shared_tracker/testZenithGainIndependenceOfPan"                             true      false       false       0.0043644 
+    "test_shared_tracker/testRigidbodyMountOffsetAtHighTilt"                          true      false       false       0.0014253 
+    "test_shared_tracker/testPan180TieAndLowerTiltBound"                              true      false       false       0.0064967 
+    "test_shared_tracker/testIdealRateLimit"                                          true      false       false       0.0094789 
+    "test_shared_tracker_links/testLatencyAndHold"                                    true      false       false        0.061455 
+    "test_shared_tracker_links/testSharedPoseDistinctBoresights"                      true      false       false        0.014148 
+    "test_shared_tracker_links/testFiniteSlewVsIdeal"                                 true      false       false        0.020983 
+    "test_shared_tracker_links/testInvalidGeometryNeverProducesRF"                    true      false       false        0.028598 
+    "test_shared_tracker_links/testMissingLossRejected"                               true      false       false        0.010865 
+    "test_shared_tracker_links/testExactZenithAndKeyholeHold"                         true      false       false       0.0087305 
+    "test_shared_tracker_links/testIndependentArrivalTimesDoNotDependOnOutputStep"    true      false       false        0.027318 
+    "test_shared_tracker_links/testZeroLatencyInfiniteRateMatchesIdeal"               true      false       false        0.013445 
+    "test_shared_tracker_links/testReceiverThresholdOptionalMargin"                   true      false       false       0.0048653 
+    "test_shared_tracker_links/testInvalidInputShapeAndTime"                          true      false       false        0.009066 
+    "test_shared_tracker_links/testZenithWithPhysicalTiltLimit"                       true      false       false        0.014963 
+    "test_shared_tracker_links/testFiniteRateBetweenArrivalGridPoints"                true      false       false        0.086836 
+    "test_shared_tracker_links/testKeyhole90ThresholdRejected"                        true      false       false       0.0041854 
+    "test_cp_l1_002_overhead/testVerticalAtCrossing"                                  true      false       false        0.019524 
+    "test_cp_l1_002_overhead/testFiveAndTwentyMetreMiss"                              true      false       false       0.0080922 
+    "test_cp_l1_002_overhead/testInvalidTimeAndHeight"                                true      false       false         0.01447 
+    "test_cp_l1_002_overhead/testTwoLinkDiagnosticAndNoApproval"                      true      false       false         0.12445 
+    "test_cp_l1_002_overhead/testDiagnosticRateLimit"                                 true      false       false        0.045303 
+    "test_cp_l1_002_metric_envelope/testClippedIrregularWindowAndCap"                 true      false       false         0.05334 
+    "test_cp_l1_002_metric_envelope/testNeverAcceptsWrongShapeOrCap"                  true      false       false        0.015585 
+    "test_cp_l1_002_metric_envelope/testUnwrappedAndCableEstimate"                    true      false       false        0.023369 
+    "test_cp_l1_002_metric_envelope/testHalfTurnAmbiguity"                            true      false       false       0.0070936 
+    "test_cp_l1_002_metric_envelope/testInvalidStartUnwrap"                           true      false       false       0.0049544 
+    "test_cp_l1_002_metric_envelope/testPhaseSeparationWithRealRFInterface"           true      false       false        0.039584 
+
+TOTAL 45 PASS 45 FAIL 0 INCOMPLETE 0
+ASSUMED/UNVALIDATED 24-row phase and mechanical diagnostics (NOT policy ranking):
+    speed_m_s    miss_m    height_m    keyhole_deg    acqVideoP95_dB    overheadVideoP95_dB    overheadVideoCapFrac    overheadVideoAbove3dBFrac    overheadAngleP95_deg    panTravelEstimate_deg    panNetEstimate_deg    panHardStopEstimateViolated    cableBudgetEstimateViolated    maxLosRateDemand_deg_s    halfTurnAmbiguousCount
+    _________    ______    ________    ___________    ______________    ___________________    ____________________    _________________________    ____________________    _____________________    __________________    ___________________________    ___________________________    ______________________    ______________________
+
+       10           0        100            85              30                 8.4502                   0                         0.25                     16.757                     360                    -360                     true                           true                             0                      0           
+       10           0        100          89.9              30                 5.2965                   0                          0.2                     13.257                     360                    -360                     true                           true                             0                      0           
+       10           0        150            85              30                 4.1313                   0                        0.125                     11.734                     360                    -360                     true                           true                             0                      0           
+       10           0        150          89.9              30                 2.3717                   0                            0                     8.8825                     360                    -360                     true                           true                             0                      0           
+       10           5        100            85              30                 4.6007                   0                        0.225                     12.362                  349.13                 -2.9207                     false                          false                        113.1                      0           
+       10           5        100          89.9              30                0.40933                   0                            0                     3.6938                  349.13                 -2.9207                     false                          false                        113.1                      0           
+       10           5        150            85              30                 3.8581                   0                         0.15                     11.328                  349.13                 -2.9207                     false                          false                        113.1                      0           
+       10           5        150          89.9              30                0.18326                   0                            0                     2.4716                  349.13                 -2.9207                     false                          false                        113.1                      0           
+       10          20        100            85              30               0.085113                   0                            0                     1.6844                  318.22                 -11.535                     false                          false                       28.624                      0           
+       10          20        100          89.9              30               0.085113                   0                            0                     1.6844                  318.22                 -11.535                     false                          false                       28.624                      0           
+       10          20        150            85              30               0.038682                   0                            0                     1.1355                  318.22                 -11.535                     false                          false                       28.624                      0           
+       10          20        150          89.9              30               0.038682                   0                            0                     1.1355                  318.22                 -11.535                     false                          false                       28.624                      0           
+       15           0        100            85              30                 15.565                   0                          0.3                     22.644                     360                    -360                     true                           true                             0                      0           
+       15           0        100          89.9              30                 11.672                   0                          0.3                     19.638                     360                    -360                     true                           true                             0                      0           
+       15           0        150            85              30                 8.4502                   0                         0.25                     16.757                     360                    -360                     true                           true                             0                      0           
+       15           0        150          89.9              30                 5.2965                   0                          0.2                     13.257                     360                    -360                     true                           true                             0                      0           
+       15           5        100            85              30                 8.9034                   0                          0.3                     17.174                  352.75                 -1.9481                     false                          false                       166.99                      0           
+       15           5        100          89.9              30                 1.7911                   0                            0                     7.7262                  352.75                 -1.9481                     false                          false                       166.99                      0           
+       15           5        150            85              30                 6.9315                   0                         0.25                     15.159                  352.75                 -1.9481                     false                          false                       166.99                      0           
+       15           5        150          89.9              30                0.80646                   0                            0                     5.1846                  352.75                 -1.9481                     false                          false                       166.99                      0           
+       15          20        100            85              30                0.19119                   0                            0                     2.5244                  331.27                 -7.7478                     false                          false                       42.892                      0           
+       15          20        100          89.9              30                0.19119                   0                            0                     2.5244                  331.27                 -7.7478                     false                          false                       42.892                      0           
+       15          20        150            85              30                0.08697                   0                            0                     1.7026                  331.27                 -7.7478                     false                          false                       42.892                      0           
+       15          20        150          89.9              30                0.08697                   0                            0                     1.7026                  331.27                 -7.7478                     false                          false                       42.892                      0           
+
+Warning: pan travel is sampled shortest-path estimate; no actual unwrapped encoder or field mechanical constraints are measured.
+No policy selection: still only two keyhole thresholds of one unapproved pan-hold controller. CP-L1-002 remains OPEN.
