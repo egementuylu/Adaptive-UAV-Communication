@@ -23,8 +23,13 @@ SIZES = {'00000030.BIN': 22515712, '00000143.BIN': 43298816}
 
 def segments(events, end):
     issues, spans, start, state = [], [], None, None
-    if events and not clock(events)['alignmentEligible']:
+    if not events:
+        return [], [{'reason': 'NO_ARM_EVENTS'}], False
+    audit = clock(events)
+    if audit.get('invalidIndices') or (len(events) >= 2 and not audit['alignmentEligible']):
         return [], [{'reason': 'INVALID_ARM_CLOCK'}], False
+    if len(events) == 1:
+        issues.append({'reason': 'SINGLE_ARM_EVENT'})
     for e in events:
         s, t = e['ArmState'], e['TimeUS']
         if s not in (0, 1) or s == state:

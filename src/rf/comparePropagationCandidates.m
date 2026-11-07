@@ -31,11 +31,25 @@ function result = comparePropagationCandidates(s, candidate)
         error('propagation:Link','Unknown link identity; RC is excluded.');
     end
     % IDs identify the two legacy link roles, NOT an enforced channel value.
-    % Frequency is always the explicit scenario input; no RF band is inferred.
+    % Frequency remains the explicit scenario input. Configured role envelopes
+    % catch accidental telemetry/video swaps; they are NOT licensed bands or
+    % verified hardware operating limits.
     if ~isequal(s.frequency_provenance,'ASSUMED')
         error('propagation:FrequencyProvenance','Synthetic channel must explicitly be ASSUMED.');
     end
     f=s.frequency_Hz;
+    bands=jsondecode(fileread(fullfile(fileparts(mfilename('fullpath')), ...
+        '..','..','config','link_role_bands.json')));
+    band=bands.roles.(s.linkId);
+    if ~isequal(bands.schemaVersion,1) || ~strcmp(band.provenance,'ASSUMED') || ...
+            isempty(band.sourceRef) || numel(band.frequencyRange_Hz)~=2 || ...
+            any(~isfinite(band.frequencyRange_Hz)) || band.frequencyRange_Hz(1)<=0 || ...
+            band.frequencyRange_Hz(1)>=band.frequencyRange_Hz(2)
+        error('propagation:RoleBandConfig','Explicit valid ASSUMED role envelope required.');
+    end
+    if f<band.frequencyRange_Hz(1) || f>band.frequencyRange_Hz(2)
+        error('propagation:LinkFrequency','Configured frequency conflicts with the link role envelope.');
+    end
     d=s.distance_m(:);
     if any(d<abs(s.txHeight_m-s.rxHeight_m))
         error('propagation:Geometry','Slant range cannot be below the vertical separation.');

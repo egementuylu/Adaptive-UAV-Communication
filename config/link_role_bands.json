@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scope": "SOFTWARE_ROLE_SWAP_GUARD_ONLY_NOT_HARDWARE_OR_REGULATORY_APPROVAL",
+  "roles": {
+    "telemetry900": {
+      "frequencyRange_Hz": [860000000, 930000000],
+      "provenance": "ASSUMED",
+      "sourceRef": "docs/reviews/REVIEW2_DISPOSITION.md#y-c3-role-envelopes"
+    },
+    "video5735": {
+      "frequencyRange_Hz": [5150000000, 5875000000],
+      "provenance": "ASSUMED",
+      "sourceRef": "docs/reviews/REVIEW2_DISPOSITION.md#y-c3-role-envelopes"
+    }
+  }
+}
