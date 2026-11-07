@@ -9,6 +9,11 @@ $sha=(& git -c "safe.directory=$checkout" rev-parse HEAD | Out-String).Trim()
 if($LASTEXITCODE -ne 0 -or $sha -ne $ExpectedSha){throw 'Unexpected source SHA'}
 $before=(& git -c "safe.directory=$checkout" status --porcelain --untracked-files=all | Out-String).Trim()
 if($LASTEXITCODE -ne 0 -or $before){throw 'Dirty checkout before MATLAB'}
+$rawPath='docs/weekly/evidence/week03/2026-11-03_parser-stderr.txt'
+$rawExpected=(& git rev-parse ("HEAD:"+$rawPath) | Out-String).Trim()
+$rawBefore=(& git hash-object --no-filters -- $rawPath | Out-String).Trim()
+if($rawBefore -ne $rawExpected){throw 'Raw evidence bytes differ from committed blob'}
+$rawAttributes=(& git check-attr -a -- $rawPath | Out-String).Trim()
 $outAbsolute=[IO.Path]::GetFullPath($OutputDirectory)
 if(Test-Path -LiteralPath $outAbsolute){throw 'Refuse existing evidence directory'}
 $escaped=$outAbsolute.Replace("'","''")
@@ -18,8 +23,9 @@ $matlabExit=$LASTEXITCODE
 $after=(& git -c "safe.directory=$checkout" status --porcelain --untracked-files=all | Out-String).Trim()
 $gitExit=$LASTEXITCODE
 if(-not(Test-Path -LiteralPath $outAbsolute)){New-Item -ItemType Directory -Path $outAbsolute | Out-Null}
-$proof=[ordered]@{sourceSHA=$sha;matlabExitCode=$matlabExit;postGitExitCode=$gitExit;preStatus=$before;postStatus=$after;completedUTC=[DateTime]::UtcNow.ToString('o')}
+$rawAfter=(& git hash-object --no-filters -- $rawPath | Out-String).Trim()
+$proof=[ordered]@{rawExpectedBlob=$rawExpected;rawBeforeBlob=$rawBefore;rawAfterBlob=$rawAfter;rawAttributes=$rawAttributes;sourceSHA=$sha;matlabExitCode=$matlabExit;postGitExitCode=$gitExit;preStatus=$before;postStatus=$after;completedUTC=[DateTime]::UtcNow.ToString('o')}
 $proof | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $outAbsolute 'execution.json') -Encoding utf8
 Write-Output ("MATLAB_PROCESS_EXIT_CODE="+$matlabExit)
-if($after -or $gitExit -ne 0){throw 'Checkout changed or git status failed after MATLAB'}
+if($after -or $gitExit -ne 0 -or $rawAfter -ne $rawExpected){throw 'Checkout changed or git status failed after MATLAB'}
 exit $matlabExit
