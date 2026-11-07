@@ -1,0 +1,77 @@
+26.1.0.3346908 (R2026a) Update 5
+Release: 2026a
+Architecture: PCWIN64
+TESTED_SHA=534f886bad70f11e35c411b07542312073a9e3e3
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\next-science-main
+Added 9 of 9 project folders to the path.
+Running test_cp_l1_002_metric_envelope
+.......... ....
+Done test_cp_l1_002_metric_envelope
+__________
+
+Running test_cp_l1_002_overhead
+.....
+Done test_cp_l1_002_overhead
+__________
+
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+Running test_refined_convergence
+..
+Done test_refined_convergence
+__________
+
+Running test_shared_tracker_links
+.......... ...
+Done test_shared_tracker_links
+__________
+
+Running test_week05_comparison_experiment
+.
+Done test_week05_comparison_experiment
+__________
+
+Running test_week05_manifest
+.
+Done test_week05_manifest
+__________
+
+Running test_data_readiness
+.......
+Done test_data_readiness
+__________
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+Running test_measurement_clock
+.....
+Done test_measurement_clock
+__________
+
+Running test_propagation_candidates
+.........
+Done test_propagation_candidates
+__________
+
+Running test_rf_baseline
+.......
+Done test_rf_baseline
+__________
+
+Running test_shared_tracker
+.......... .
+Done test_shared_tracker
+__________
+
+Running test_units
+........
+Done test_units
+__________
+
+COMPLETE: 108 PASS, no failed/incomplete. Week5 PENDING; CP-L1-002 OPEN.
