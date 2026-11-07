@@ -1,0 +1,15 @@
+{
+  "sourceSHA": "bf564d3e7c040bca13b1fc922590e72f94290e34",
+  "matlabRelease": "R2024b Update9",
+  "matlabVersion": "24.2.0.3212159",
+  "architecture": "PCWIN64",
+  "processExitCode": 0,
+  "passed": 103,
+  "failed": 0,
+  "incomplete": 0,
+  "preStatus": "",
+  "postStatus": "",
+  "demoStatus": "BLOCKED",
+  "fittingAuthorized": false,
+  "reviewer": "Codex execution; independent Claude/StudentB review pending"
+}

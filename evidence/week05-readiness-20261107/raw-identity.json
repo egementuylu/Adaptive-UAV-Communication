@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "parserRerun": false,
+  "scope": "RAW_IDENTITY_ONLY",
+  "rawFilesModified": false,
+  "date": "2026-11-07",
+  "records": [
+    {
+      "file": "00000030.BIN",
+      "bytes": 22515712,
+      "expectedSHA256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+      "match": true,
+      "actualSHA256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB"
+    },
+    {
+      "file": "00000143.BIN",
+      "bytes": 43298816,
+      "expectedSHA256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+      "match": true,
+      "actualSHA256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE"
+    }
+  ],
+  "performedBy": "Codex"
+}
