@@ -1104,7 +1104,7 @@ function App() {
                   </div>
                   <VideoFrames files={r.artifacts} />
                   <div className="artifacts">
-                    {r.artifacts.map((a) =>
+                    {r.artifacts.filter((a) => !/^frame-[0-9]{3}\.jpg$/.test(a.name)).map((a) =>
                       /\.(png|jpg|jpeg|pdf|fig|mat|slx)$/.test(a.name) ? (
                         <button key={a.name} onClick={() => setMedia(a.url)}>{a.name}</button>
                       ) : (
