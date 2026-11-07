@@ -102,3 +102,7 @@ Do not claim tests passed or publish performance based on these drafts.
 
 See [finding disposition and limits](../workflows/CP_L1_002_REVIEW_FOLLOWUP.md).
 Historical evidence does not certify changed source. Independent review remains pending.
+
+### PR38 resolution semantics and uncertainty
+
+See the follow-up R1–R5 section. Required ASSUMED radius and <=20deg interval controls produce losSampledRateHeuristicPassed, not full observability. Historical column names remain in historical evidence only. The 96-case sweep has an ASSUMED 0.2dB output-step convergence target; current variation exceeds it (NOT CONVERGED). Treat roughly +/-1.5dB P95 as an empirical caution scale for this sweep, not a CI or general uncertainty bound. No controller ranking or physical approval follows.

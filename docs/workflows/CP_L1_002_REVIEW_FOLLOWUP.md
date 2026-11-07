@@ -32,3 +32,13 @@ experiments/demo_cp_l1_002_phases_envelope.m and
 experiments/demo_cp_l1_002_resolution_sensitivity.m.
 Use scripts/run_cp_l1_002_review_validation.m to export results into a NEW directory.
 Never overwrite historical evidence. No hardware or motor operation is authorized.
+
+## PR38 re-review R1–R5 follow-up
+
+Source replaces losAzRateFullyObservable with losSampledRateHeuristicPassed throughout active code/tests/exports. This is an intentional diagnostic schema change; historical CSVs keep their old columns. Required config controls are losResolutionRadius_m and losMaxInterval_deg; the latter must be in (0,20]. Missing/negative/invalid controls fail explicitly.
+
+Fast-close counterexamples (30m/s, 1.01m; 15m/s, 1.5m) fail the interval heuristic. A 15m/s, 5m miss passes on/off grid. Passing never establishes continuous peak rate; continuousLosRateObservable stays false. The 20deg threshold is ASSUMED. For the one-sided straight-line chord its rate/peak ratio is atan(x)/x with x=v*dt/miss, giving about 0.96 at 20deg; this is not a general trajectory bound.
+
+The 96-case sweep gives factor-specific P95 spans. The ASSUMED output-step convergence target is 0.2dB for both overhead and exit. The measured overhead span (~1.38dB in prior evidence) exceeds it: NOT CONVERGED. About +/-1.5dB is an empirical caution band for these specific trajectories/factors, not a confidence interval or a universal error bound. Do not rank differences below this scale; even larger differences require convergence and policy review. Other speeds/heights/thresholds remain unassessed.
+
+The runner now rejects dirty source, logs post-run status and fails if it changed. The PowerShell wrapper records actual process exit code and pre/post status in execution.json after MATLAB returns; source evidence must include that file. New checksum coverage includes README and .gitattributes; checksum list excludes only itself. Original evidence remains immutable. N2's controller/twist optimization stays deferred, F2/F7/F10 OPEN and policy/human gates unchanged.

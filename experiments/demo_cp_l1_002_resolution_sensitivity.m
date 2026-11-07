@@ -23,7 +23,7 @@ for dt=[0.1 0.05 0.02]
          'latency_s',latency,'crossing_s',crossing,'miss_m',miss, ...
          'overheadVideoP95_dB',p.overhead.video.timeWeightedP95_dB, ...
          'exitVideoP95_dB',p.exit.video.timeWeightedP95_dB, ...
-         'losResolved',e.losAzRateFullyObservable, ...
+         'losHeuristicPassed',e.losSampledRateHeuristicPassed, ...
          'sampledLosMax_deg_s',e.maxFiniteLosRateDemand_deg_s, ...
          'panNetEstimate_deg',e.netPanTravelEstimate_deg, ...
          'stopEstimate',e.panHardStopEstimateViolated, ...
@@ -38,3 +38,24 @@ end
 sensitivityTable=struct2table(rows);
 disp('ASSUMED sensitivity sweep: 96 cases; not peak rates or physical acceleration.');
 disp(sensitivityTable);
+
+% Empirical factor spans for this sweep only; not confidence intervals.
+% 0.2dB output-step convergence target is ASSUMED and predeclared here.
+factors={'dt_s','commandDt_s','latency_s','crossing_s'};
+keys={'dt_s','commandDt_s','latency_s','crossing_s','miss_m'};
+factorName=strings(4,1);overheadSpan=zeros(4,1);exitSpan=zeros(4,1);
+for j=1:numel(factors)
+    groupKeys=setdiff(keys,factors(j),'stable');
+    group=findgroups(sensitivityTable(:,groupKeys));
+    overheadSpan(j)=max(splitapply(@(x)max(x)-min(x), ...
+        sensitivityTable.overheadVideoP95_dB,group));
+    exitSpan(j)=max(splitapply(@(x)max(x)-min(x), ...
+        sensitivityTable.exitVideoP95_dB,group));
+    factorName(j)=string(factors{j});
+end
+sensitivityAssessmentTable=table(factorName,overheadSpan,exitSpan);
+outputStepConvergenceTarget_dB=0.2;
+outputStepConverged=all([overheadSpan(1),exitSpan(1)]<=outputStepConvergenceTarget_dB);
+fprintf('ASSUMED output-step target 0.2dB: converged=%d (0 = NOT CONVERGED).\n',outputStepConverged);
+disp(sensitivityAssessmentTable);
+disp('Empirical P95 caution band about +/-1.5dB for this sweep only; not a CI/global bound.');
