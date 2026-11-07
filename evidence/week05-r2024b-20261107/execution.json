@@ -1,0 +1,20 @@
+{
+  "sourceSHA": "82d2383d4b1d7e63e2359c19ad77455265aa8cc6",
+  "sourceTree": "b85d336aed946c3551aa70f2cfdb2be74b19c6ba",
+  "matlabRelease": "R2024b Update 9",
+  "matlabVersion": "24.2.0.3212159",
+  "architecture": "PCWIN64",
+  "matlabExitCode": 0,
+  "passed": 94,
+  "failed": 0,
+  "incomplete": 0,
+  "preStatus": "",
+  "postStatus": "",
+  "rawExpectedBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+  "rawPostBlob": "04e3fe0d7f3e3abd0944e879f40f959560bf3191",
+  "localAttributeException": "Historical stderr -text in .git/info/attributes only; bytes match committed blob",
+  "scope": "SYNTHETIC SOFTWARE ONLY",
+  "studentB": "PENDING",
+  "week5Gate": "ACTIVE/PENDING",
+  "cpL1002": "OPEN"
+}

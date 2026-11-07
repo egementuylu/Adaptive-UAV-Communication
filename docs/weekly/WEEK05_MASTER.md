@@ -7,3 +7,5 @@ scenario/provenance manifest, reference tests and clean-checkout MATLAB runner.
 No model selection/freeze, calibration, Student B approval or hardware claim.
 Raw BIN availability/hash checked read-only; Week3 QA carry-forward remains open.
 Evidence and exact tested SHA will be linked after actual execution.
+
+Actual MATLAB: [94/94 PASS evidence](../../evidence/week05-r2024b-20261107/README.md), clean tested SHA 82d2383d4b1d7e63e2359c19ad77455265aa8cc6, R2024b Update 9, exit 0. Week5 gate and Student B review remain PENDING.
