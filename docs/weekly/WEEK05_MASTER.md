@@ -16,3 +16,5 @@ Added an evidence-declaration readiness audit, not a fitting implementation. Raw
 BIN identities rechecked read-only; record/time/decoding/review prerequisites and
 cross-hardware calibration remain blocked. See WEEK05_DATA_READINESS.md for the
 current blockers and independent Claude/Student B handoff. No gate closure.
+
+Readiness increment actual validation: [103/103 MATLAB PASS plus BLOCKED demo](../../evidence/week05-readiness-20261107/README.md), source bf564d3e7c040bca13b1fc922590e72f94290e34, R2024b Update9, exit0. No fitting authorization or week closure.
