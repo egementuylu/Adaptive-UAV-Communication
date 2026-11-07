@@ -113,3 +113,36 @@ function [tr,tele,video]=fixtures()
     pattern.maxAtten_dB=30;
     video=struct('rf',rf,'pattern',pattern);
 end
+
+function testOffGridZenithAndNearMiss(tc)
+    t=(0:0.1:20)';
+    for miss=[0,0.01,-0.01]
+        los=syntheticOverheadLos(t,10,miss,100,10.05);
+        e=envelope(0);e.losResolutionRadius_m=1;
+        r=analyzeSampledPanEnvelope(t,zeros(size(t)),zeros(size(t)), ...
+            los.azimuth_deg,los.horizontalRange_m,e);
+        verifyFalse(tc,r.losAzRateFullyObservable);
+        verifyNotEmpty(tc,r.losNearOriginIntervals);
+        verifyFalse(tc,r.continuousLosRateObservable);
+        if miss==0
+            verifyEqual(tc,numel(r.losHalfTurnAmbiguousIntervals),1);
+            verifyEqual(tc,r.losAzRateUndefinedIntervalCount,0);
+        end
+    end
+end
+
+function testIrregularAccelerationAndInterpretation(tc)
+    r=analyzeSampledPanEnvelope([0;1;3],[0;10;50],[0;0;0], ...
+        [0;0;0],[100;100;100],envelope(0));
+    verifyEqual(tc,r.sampledPanAcceleration_deg_s2,20/3,'AbsTol',1e-12);
+    verifyEqual(tc,r.accelerationModel,'UNBOUNDED_IN_MODEL');
+    verifyEqual(tc,r.panConstraintInterpretation, ...
+        'DIRECTION_CONVENTION_DEPENDENT_ESTIMATE');
+end
+
+function testSampleVersusTimeWeightedP95(tc)
+    r=timeWindowPenaltyStats([0;0.2;0.4;10],[30;0;0;0], ...
+        zeros(4,1),0,10,30,3);
+    verifyEqual(tc,r.sampleP95_dB,30);
+    verifyEqual(tc,r.timeWeightedP95_dB,0);
+end

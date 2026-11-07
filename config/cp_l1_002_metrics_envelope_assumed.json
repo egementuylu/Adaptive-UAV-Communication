@@ -18,7 +18,8 @@
     "panAcceleration_deg_s2": 120,
     "tiltAcceleration_deg_s2": 120,
     "panStartUnwrapped_deg": 90,
-    "allowedCableTwist_deg": 180
+    "allowedCableTwist_deg": 180,
+    "losResolutionRadius_m": 1
   },
   "policy": "PAN_HOLD_OLD_UNAPPROVED",
   "physicalAssessment": "NOT_PERFORMED",
@@ -28,5 +29,6 @@
     "5m miss",
     "20m miss"
   ],
-  "sensitivity": "Test output/command step and latency before any selection; static 4-second acquisition window is a SYNTHETIC illustrative split."
+  "sensitivity": "Test output/command step and latency before any selection; static 4-second acquisition window is a SYNTHETIC illustrative split.",
+  "losResolutionNotes": "ASSUMED 1m linear-EN segment exclusion radius and >=90deg interval heuristic. Does not prove continuous observability or bound true peak rate."
 }

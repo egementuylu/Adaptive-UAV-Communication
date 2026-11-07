@@ -1,6 +1,6 @@
 # CP-L1-002 — Exploratory overflight diagnostics, first implementation
 
-**Status:** REVIEW CANDIDATE / unmerged; MATLAB execution PENDING.
+**Status:** merged research baseline; CP-L1-002 POLICY OPEN / human review pending.
 **Provenance:** ASSUMED local-ENU trajectories; no RFD868x/RFD900x
 flight evidence, ground hardware acceptance or measured antenna patterns.
 
@@ -10,7 +10,7 @@ An **isolated** overhead-crossing experiment. It does **not** edit the
 previously verified 34 MATLAB test cases or the main tracker model:
 
 1. syntheticOverheadLos — straight-line local ENU crossing geometry
-   (East = speed*(t-tCross), North = signed miss, Up = fixed elevation).
+   (East = speed*(t-tCross), North = signed miss, Up = fixed height above the local ENU origin).
    It uses the Week 2 verified enuToAzEl scalar function.
 2. overheadDiagnosticMetrics — sample P50/P95 antenna pointing loss,
    time fraction above 3dB, keyhole sample count/time, maximum sampled
@@ -90,3 +90,8 @@ merely because source files exist.
 - Real MATLAB regression results plus Student A/B cross-review.
 - Keep current Week 4 signoff separate from overhead research work.
 
+
+## Review follow-up
+
+See [finding disposition and limits](../workflows/CP_L1_002_REVIEW_FOLLOWUP.md).
+Historical evidence does not certify changed source. Independent review remains pending.
