@@ -20,6 +20,28 @@ from week03_dataflash_qa import decode, EXPECTED_SHA256
 SIZES = {'00000030.BIN': 22515712, '00000143.BIN': 43298816}
 
 
+def segments(events, end):
+    issues, spans, start, state = [], [], None, None
+    if events and not clock(events)['alignmentEligible']:
+        return [], [{'reason': 'INVALID_ARM_CLOCK'}], False
+    for e in events:
+        s, t = e['ArmState'], e['TimeUS']
+        if s not in (0, 1) or s == state:
+            issues.append({'idx': e['idx'], 'reason': 'UNKNOWN_OR_REPEATED_STATE'})
+        if s == 1 and start is None:
+            start = t
+        elif s == 0 and start is not None:
+            spans.append({'startUS': start, 'endUS': t, 'endKind': 'CLOSED_ARM'})
+            start = None
+        state = s
+    if start is not None:
+        if end < start:
+            issues.append({'reason': 'LAST_RAD_PRECEDES_ARM'})
+        else:
+            spans.append({'startUS': start, 'endUS': end, 'endKind': 'OPEN_END_LAST_RAD'})
+    return spans, issues, start is not None
+
+
 def clock(rows):
     ts = [r['TimeUS'] for r in rows]
     invalid = [i for i, t in enumerate(ts) if not isinstance(t, (int, float))
@@ -61,13 +83,8 @@ def main():
         clocks = {typ: clock(rows) for typ, rows in rec.items() if typ != 'MSG'}
         # ARM sequences are declarations, not approved segment selections.
         events = rec['ARM']
-        arm_issues = []
-        state = 0
-        for e in events:
-            if e['ArmState'] not in (0, 1) or e['ArmState'] == state:
-                arm_issues.append({'idx': e['idx'], 'reason': 'UNKNOWN_OR_REPEATED_STATE'})
-            state = e['ArmState']
         rad, gps = rec['RAD'], rec['GPS']
+        spans, arm_issues, open_end = segments(events, rad[-1]['TimeUS'] if rad else -1)
         alignment = {'status': 'BLOCKED', 'reason': 'RAD/GPS clock or instance ambiguity'}
         if clocks['RAD']['alignmentEligible'] and clocks['GPS']['alignmentEligible'] and len({r['I'] for r in gps}) == 1:
             import numpy as np
@@ -86,7 +103,9 @@ def main():
         report['logs'].append({'file': f.name, 'sha256': digest, 'bytes': f.stat().st_size,
             'clocks': clocks, 'badHeaderCount': len(bad),
             'badHeaderSpan': [min(bad), max(bad)] if bad else None,
-            'armEvents': events, 'armIssues': arm_issues, 'openArmedEnd': state == 1,
+            'armEvents': events, 'armIssues': arm_issues, 'openArmedEnd': open_end,
+            'candidateSegmentsNotAccepted': spans,
+            'rxErrorsDecreaseIndices': [i for i in range(1, len(rad)) if rad[i]['RxErrors'] < rad[i-1]['RxErrors']],
             'alignmentDiagnostic': alignment})
         if hashlib.sha256(f.read_bytes()).hexdigest().upper() != digest:
             raise RuntimeError('Raw identity changed during QA')
