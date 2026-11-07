@@ -1,5 +1,7 @@
 # Week 04 — RF link budget and uncertainty
 
+Current status (2026-11-07): superseded by [WEEK04_REVIEW.md](WEEK04_REVIEW.md). Statements below are historical checkpoints; actual MATLAB evidence and the latest gate status are in that review.
+
 Status: ACTIVE / RESEARCH as of 2026-11-03, following the user-directed Week 3 closure. Model approval remains pending.
 
 ## Goal

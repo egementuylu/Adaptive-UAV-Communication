@@ -65,3 +65,20 @@ S2 (named/documented 20deg cap), S3 (minor test gaps) and S4 (repository-level r
 ### Human decision still required
 
 Student B must record their actual review of code, tests, assumptions and unresolved numerical limits at an exact SHA; owners decide merge after that review. No one is marked as having reviewed without their report. Real mechanical envelope review precedes any actuator/policy acceptance, and simulation success cannot authorize hardware operation.
+
+### S1 executed — 2026-11-07, draft PR39
+
+[Draft PR39](https://github.com/egementuylu/Adaptive-UAV-Communication/pull/39)
+adds a separate refined profile; the old 0.1s profile/evidence remains unchanged.
+Tested SHA e8cb89a5ffe4729b25f98ddf705b1806546ce358: real MATLAB R2024b
+Update9, 55/55 PASS, exit0, clean pre/post status. For 24 base cases plus eight
+signed/off-grid cases, every link/phase passes all four predeclared finest-pair
+criteria (0.01 -> 0.005s): 0.2dB P95, 0.005 time fractions, 0.2deg 3D separation
+P95. Zero exceptions; max P95 delta0.01620141dB. The 0.02 -> 0.01 pair also passes.
+See ../../evidence/s1-refined-r2024b-20261107/README.md for exact evidence and
+scope, and S1_STUDENT_B_REVIEW.md for pending actual human review. This closes
+the requested S1 numerical experiment for the specified synthetic cases only;
+it does not close model uncertainty, physical policy, or Student A/B gates.
+No independent Claude review of PR39 has yet been claimed. Issue33 was updated
+with the new review handoff. Mechanical provenance and independent A/C design
+fixtures are documented separately with unknown hardware values and no motors.

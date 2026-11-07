@@ -1,0 +1,11 @@
+{
+  "purpose": "Week4 provenance audit; not executable hardware budget inputs",
+  "scenarios": [
+    {"id":"historical-868", "role":"historical telemetry family", "frequency_Hz":null,"frequency_status":"UNKNOWN exact channel; 868MHz family only", "tx_settings_registry":["P-007","P-008"],"tx_setting_provenance":"USER_RECORDED; not measured conducted output", "antenna_gain_dBi":null,"feed_loss_dB":null,"receiver_threshold_dBm":null,"budget_status":"UNAVAILABLE; no raw RSSI conversion or calibration"},
+    {"id":"proposed-900", "role":"proposed telemetry hardware family", "frequency_Hz":null,"frequency_status":"UNKNOWN exact operating channel", "antenna_registry":["P-015","P-018"],"antenna_note":"Candidate 6dBi specification is rated 902-928MHz; do not apply unchanged at nominal900 or historical868", "feed_loss_dB":null,"receiver_threshold_dBm":null,"budget_status":"UNAVAILABLE; synthetic900MHz fixture is separate"},
+    {"id":"historical-video", "role":"historical video channel", "frequency_Hz":5735000000,"frequency_provenance":"USER_RECORDED P-011", "bandwidth_Hz":10000000,"bandwidth_provenance":"USER_RECORDED P-012", "ground_tx_setting_registry":"P-013; not UAV Bullet uplink output", "ground_gain_registry":"P-014; selected variant/direction unverified", "uav_tx_power_dBm":null,"uav_gain_dBi":null,"feed_loss_dB":null,"receiver_threshold_dBm":null,"budget_status":"UNAVAILABLE hardware budget; separate ASSUMED synthetic fixture"}
+  ],
+  "synthetic_fixtures":"week04_l0_synthetic_cases.json; explicitly ASSUMED, not hardware defaults",
+  "uncertainty":"Unknown bounds/distributions remain unavailable. Engineering intervals are not confidence intervals. No independence assumption for shared gains/losses.",
+  "rc_2_4GHz":"Independent safety RC link; outside RF capacity model"
+}

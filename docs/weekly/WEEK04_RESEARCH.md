@@ -1,5 +1,7 @@
 # Week 04 — RF link-budget research
 
+Current status (2026-11-07): superseded by [WEEK04_REVIEW.md](WEEK04_REVIEW.md). Statements below are historical checkpoints; actual MATLAB evidence and the latest gate status are in that review.
+
 Status: ACTIVE / RESEARCH. Opened 2026-11-03 by the user's Week 3 transition decision.
 Human model review: pending. No model freeze or MATLAB formula implementation is claimed.
 
