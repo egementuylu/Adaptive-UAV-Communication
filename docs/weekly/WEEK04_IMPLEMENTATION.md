@@ -1,5 +1,7 @@
 # Week 04 — Conditional implementation task sheet
 
+Current status (2026-11-07): superseded by [WEEK04_REVIEW.md](WEEK04_REVIEW.md). Statements below are historical checkpoints; actual MATLAB evidence and the latest gate status are in that review.
+
 Status: **AI-FIRST L0 PROTOTYPE** (feature branch); MATLAB execution and
 human model review PENDING. Week 3 user-directed transition remains preserved.
 

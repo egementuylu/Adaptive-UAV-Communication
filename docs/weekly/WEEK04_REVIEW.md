@@ -5,8 +5,10 @@ Week4 completion/review preparation. Student B receives fresh work in Week5.
 This explicitly replaces the requirement to wait for Student B's Week4 signoff;
 it does not fabricate either student's understanding or signature.
 
-Status: TECHNICAL PACKAGE COMPLETE; independent Claude final review PENDING.
-Week4 closure is conditional on that review and any necessary corrections.
+Status: TECHNICAL PASS per owner-supplied independent Claude report; named owner
+gate confirmation PENDING. Review at 0d2274144d4b41a715c1c55818833a26f20339ba:
+[report](../reviews/PR39_WEEK4_S1_CLAUDE_20261107.md),
+[finding disposition](../reviews/PR39_REVIEW_DISPOSITION.md).
 No merge, model freeze, hardware approval or academic understanding signoff.
 
 ## Exit criteria disposition
@@ -46,8 +48,32 @@ labels; this package does not silently count exploratory L1 as later-week comple
 
 ## Claude request
 
+The request below is historical; the attached independent report returned PASS
+for the technical scope. W-1/W-3 and numerical documentation notes are addressed.
+W-2 requires an actual owner confirmation of the prepared entry below.
+
 Audit PR39 plus this closure matrix independently; check provenance applicability,
 actual evidence/SHA, equations/signs/unknowns, separate scenario identities and
 S1 convergence decisions. Return PASS / CHANGES REQUIRED / BLOCKED for Week4
 synthetic analytical scope, with exact reviewed head, file/line findings and
 executed-vs-read statement. CP-L1-002 POLICY OPEN is a separate decision.
+
+## Prepared owner gate entry — NOT YET CONFIRMED
+
+Owner: Egemen (project owner / Student A). Date: 2026-11-07.
+Reviewed technical package: 0d2274144d4b41a715c1c55818833a26f20339ba;
+MATLAB-tested source e8cb89a5ffe4729b25f98ddf705b1806546ce358.
+Proposed decision: CLOSE Week4 / PASS for synthetic analytical software only;
+carry forward the explicitly listed physical, data QA and hardware-input gaps.
+Student B Week4 work reassigned by owner; actual S1 human review deferred to Week5.
+
+Prepared explanation for owner to accept or correct: EIRP is transmitter
+conducted power minus transmit feed loss plus transmit antenna gain. Received
+power subtracts path and receiver/other losses and adds receiver antenna gain.
+Margin is received power minus the mode-specific receiver threshold; an unknown
+threshold means unavailable margin. The synthetic cases and numerical PASS do
+not establish measured equipment performance or physical pointing safety.
+
+This text is AI-prepared, not a claim of the owner's own words or demonstrated
+understanding. Record the owner's actual acceptance/correction before marking
+the week CLOSED. No PR merge or hardware operation is authorized by this entry.

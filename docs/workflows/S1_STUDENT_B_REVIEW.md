@@ -27,7 +27,8 @@ This author-prepared checklist does not count as a Student B review.
 - [ ] Record findings by file/line with reproduction and PASS / CHANGES REQUIRED
       / BLOCKED for diagnostics only, exact reviewed SHA, real name and date.
 - [ ] Separately leave POLICY OPEN until actual mechanical envelope and independent
-      controllers are validated. Week4 Student A and B gates require actual people.
+      controllers are validated. Student B S1 human review is deferred to Week5;
+      Week4 uses the owner-named gate in WEEK04_REVIEW.md.
 
 ## Unresolved technical risks
 
@@ -42,3 +43,4 @@ INDEPENDENT_CONTROLLERS_PLAN.md and MECHANICAL_PROVENANCE_TEMPLATE.md.
 No Claude execution/review is claimed for this S1 PR. The prior PR38 diagnostic
 AI PASS does not approve this new source. Owner decides merge after reviews;
 this package author neither merges nor substitutes for a human signoff.
+
