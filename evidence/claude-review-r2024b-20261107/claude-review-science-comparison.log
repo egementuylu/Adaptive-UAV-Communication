@@ -1,0 +1,24 @@
+Project root: C:\Users\Egemen\.codex\.chatgpt-projects\g-p-6ac158406f0c81919c329842bf5b50d3\priority2-science
+Added 9 of 9 project folders to the path.
+        linkId        candidateIndex        model         distance_m    pathLoss_dB    deltaFromFSPL_dB             status             exponent    d0_m    frequency_Hz    frequency_provenance    input_provenance    output_provenance
+    ______________    ______________    ______________    __________    ___________    ________________    ________________________    ________    ____    ____________    ____________________    ________________    _________________
+
+    "telemetry900"          1           "fspl"                100         71.533               0           "SYNTHETIC_UNCALIBRATED"      NaN       NaN          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "telemetry900"          1           "fspl"               1000         91.533               0           "SYNTHETIC_UNCALIBRATED"      NaN       NaN          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "telemetry900"          1           "fspl"              10000         111.53               0           "SYNTHETIC_UNCALIBRATED"      NaN       NaN          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "telemetry900"          2           "log-distance"        100         71.533               0           "SYNTHETIC_UNCALIBRATED"        2       100          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "telemetry900"          2           "log-distance"       1000         91.533               0           "SYNTHETIC_UNCALIBRATED"        2       100          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "telemetry900"          2           "log-distance"      10000         111.53               0           "SYNTHETIC_UNCALIBRATED"        2       100          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "telemetry900"          3           "log-distance"        100         71.533               0           "SYNTHETIC_UNCALIBRATED"        3       100          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "telemetry900"          3           "log-distance"       1000         101.53              10           "SYNTHETIC_UNCALIBRATED"        3       100          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "telemetry900"          3           "log-distance"      10000         131.53              20           "SYNTHETIC_UNCALIBRATED"        3       100          9e+08           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             1           "fspl"                100         87.618               0           "SYNTHETIC_UNCALIBRATED"      NaN       NaN      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             1           "fspl"               1000         107.62               0           "SYNTHETIC_UNCALIBRATED"      NaN       NaN      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             1           "fspl"              10000         127.62               0           "SYNTHETIC_UNCALIBRATED"      NaN       NaN      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             2           "log-distance"        100         87.618               0           "SYNTHETIC_UNCALIBRATED"        2       100      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             2           "log-distance"       1000         107.62               0           "SYNTHETIC_UNCALIBRATED"        2       100      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             2           "log-distance"      10000         127.62               0           "SYNTHETIC_UNCALIBRATED"        2       100      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             3           "log-distance"        100         87.618               0           "SYNTHETIC_UNCALIBRATED"        3       100      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             3           "log-distance"       1000         117.62              10           "SYNTHETIC_UNCALIBRATED"        3       100      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+    "video5735"             3           "log-distance"      10000         147.62              20           "SYNTHETIC_UNCALIBRATED"        3       100      5.735e+09           "ASSUMED"             "ASSUMED"            "DERIVED"    
+
