@@ -62,3 +62,29 @@ end
 function tf=throws(fn)
     try,fn();tf=false;catch,tf=true;end
 end
+function testSwappedRoleFrequenciesRejected(tc)
+    s=fixture();s.frequency_Hz=5735e6;
+    verifyError(tc,@()comparePropagationCandidates(s,struct('model','fspl')),'propagation:LinkFrequency');
+    s.linkId='video5735';s.frequency_Hz=900e6;
+    verifyError(tc,@()comparePropagationCandidates(s,struct('model','fspl')),'propagation:LinkFrequency');
+end
+function testConfiguredRoleBoundaries(tc)
+    s=fixture();
+    for f=[860e6 930e6]
+        s.frequency_Hz=f;r=comparePropagationCandidates(s,struct('model','fspl'));
+        verifyEqual(tc,r.scenario.frequency_Hz,f);
+    end
+    for f=[860e6-1 930e6+1]
+        s.frequency_Hz=f;
+        verifyError(tc,@()comparePropagationCandidates(s,struct('model','fspl')),'propagation:LinkFrequency');
+    end
+    s.linkId='video5735';
+    for f=[5150e6 5875e6]
+        s.frequency_Hz=f;r=comparePropagationCandidates(s,struct('model','fspl'));
+        verifyEqual(tc,r.scenario.frequency_Hz,f);
+    end
+    for f=[5150e6-1 5875e6+1]
+        s.frequency_Hz=f;
+        verifyError(tc,@()comparePropagationCandidates(s,struct('model','fspl')),'propagation:LinkFrequency');
+    end
+end

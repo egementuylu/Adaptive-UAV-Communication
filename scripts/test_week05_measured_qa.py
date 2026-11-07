@@ -29,10 +29,25 @@ class ClockTests(unittest.TestCase):
         self.assertEqual(issues[0]['reason'], 'INVALID_ARM_CLOCK')
 
     def test_open_end_before_start(self):
-        # Single event cannot establish clock order; remains blocked.
-        spans, issues, _ = segments([{'TimeUS': 2, 'ArmState': 1, 'idx': 0}], 1)
+        spans, issues, _ = segments([{'TimeUS': 0, 'ArmState': 0, 'idx': 0},
+                                   {'TimeUS': 2, 'ArmState': 1, 'idx': 1}], 1)
         self.assertEqual(spans, [])
-        self.assertTrue(issues)
+        self.assertEqual(issues, [{'reason': 'LAST_RAD_PRECEDES_ARM'}])
+
+    def test_single_arm_is_candidate_not_invalid_clock(self):
+        spans, issues, opened = segments([{'TimeUS': 2, 'ArmState': 1, 'idx': 0}], 10)
+        self.assertEqual(spans, [{'startUS': 2, 'endUS': 10, 'endKind': 'OPEN_END_LAST_RAD'}])
+        self.assertEqual(issues, [{'reason': 'SINGLE_ARM_EVENT'}])
+        self.assertTrue(opened)
+
+    def test_empty_arm_is_explicit(self):
+        self.assertEqual(segments([], 10), ([], [{'reason': 'NO_ARM_EVENTS'}], False))
+
+    def test_invalid_single_clock_rejected(self):
+        for t in [float('nan'), -1, .5]:
+            spans, issues, _ = segments([{'TimeUS': t, 'ArmState': 1, 'idx': 0}], 10)
+            self.assertEqual(spans, [])
+            self.assertEqual(issues, [{'reason': 'INVALID_ARM_CLOCK'}])
 
 
 if __name__ == '__main__':
