@@ -1,0 +1,9 @@
+# Week05 engineering log
+
+2026-11-07: Started by explicit owner instruction from Week4 CLOSED / PASS
+(synthetic analytical scope). No prior Week05 records existed at audited main.
+Added primary-source screening, synthetic FSPL/log-distance comparison, explicit
+scenario/provenance manifest, reference tests and clean-checkout MATLAB runner.
+No model selection/freeze, calibration, Student B approval or hardware claim.
+Raw BIN availability/hash checked read-only; Week3 QA carry-forward remains open.
+Evidence and exact tested SHA will be linked after actual execution.
