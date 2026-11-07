@@ -3,7 +3,7 @@ function [metrics,deltas,manifest]=runRefinedConvergence(outDir)
 cfg=jsondecode(fileread('config/cp_l1_002_synthetic_overhead.json'));
 v=jsondecode(fileread('config/cp_l1_002_metrics_envelope_assumed.json'));
 manifest=jsondecode(fileread('config/cp_l1_002_refined.json'));
-cases=struct([]); k=0;
+cases=repmat(makeCase(0,'',0,0,0,0,0),1,0); k=0;
 for speed=cfg.scenario.eastSpeed_m_s'
  for miss=cfg.scenario.northMiss_m'
   for h=cfg.scenario.heightUp_m'
@@ -38,7 +38,7 @@ for c=cases
     r.P95_dB=q.timeWeightedP95_dB;r.capFraction=q.timeFractionAtCap;
     r.above3dBFraction=q.timeFractionPenaltyAboveThreshold;
     r.separationP95_deg=q.timeWeightedSeparationP95_deg;
-    n=n+1;rows(n)=r;
+    n=n+1;if n==1,rows=r;else,rows(n)=r;end
    end
   end
  end
@@ -59,7 +59,7 @@ for i=1:height(metrics)
   r.(['signedDelta_' key])=delta;r.(['absDelta_' key])=abs(delta);
   r.(['pass_' key])=abs(delta)<=tol(f);r.pass=r.pass && abs(delta)<=tol(f);
  end
- n=n+1;dr(n)=r;
+ n=n+1;if n==1,dr=r;else,dr(n)=r;end
 end
 deltas=struct2table(dr);
 if nargin>0
@@ -81,3 +81,4 @@ function c=makeCase(id,group,speed,miss,h,threshold,crossing)
 c=struct('caseId',id,'caseGroup',string(group),'speed_m_s',speed,'miss_m',miss, ...
  'height_m',h,'keyhole_deg',threshold,'crossing_s',crossing);
 end
+
