@@ -231,3 +231,32 @@ criteria. This checkpoint records the evidence available for each:
 **Week 4 exit gate remains OPEN.** CP-L1-002 overhead/keyhole strategy
 validation remains open as separate L1 work.
 
+## 2026-11-07 — CP-L1-002 sampled metrics/envelope exploratory PR
+
+Following Claude's Issue #33 independent code audit (**CHANGES REQUIRED**),
+a NEW UNMERGED branch adds windowed/sample-vs-time-weighted phase metrics,
+explicit synthetic cap censoring statistics, an uncapped 3D angular
+separation diagnostic, and a sampled estimate of accumulated pan rotation,
+hard-stop/cable winding risk, velocity/acceleration and LOS-rate demand.
+
+The same 24 synthetic 900MHz telemetry / 5.735GHz video scenarios
+are used for diagnostic continuity; 2.4GHz RC remains out of model.
+The 85/89.9deg threshold variations DO NOT represent distinct controllers.
+
+All mechanical limits, acceleration, initial unwrapped pan and cable
+budget are ASSUMED; no physical hardware values or real unwrapped
+encoder measurements were supplied. The shortest-path reconstruction
+cannot prove actual cable winding, and sampling cannot certify
+continuous-time actuator dynamics. It is expressly NOT an actuator
+command generator or field-safety check.
+
+New MATLAB source, six function-based regression test cases,
+phase/envelope manifest, a 24-row demo and independent Claude handoff
+are included. This branch's MATLAB execution is **NOT RUN**; the
+prior real R2024b 39/39 PASS remains applicable only to the historical
+main source commit 03ade18, not these new files.
+
+New code review/verification and Student A/B human signoff: PENDING.
+CP-L1-002 physical strategy: OPEN. Week 4 research exit gate remains
+OPEN pending human process review; neither state is advanced by this
+draft implementation.
