@@ -4,6 +4,17 @@ Status: EXECUTED READ-ONLY QA, 2026-11-06. AI-assisted (Claude) under the
 2026-11-06 AI-first workflow; owner Student B. Human cross-review by Student A: **pending**.
 This record does not change the Week 3 status and approves no calibration.
 
+Relation to Week 5: this is Student B's input to [WEEK05_PLAN.md](WEEK05_PLAN.md)
+item 3 (B0 parser/ATT/BAT timestamp damage, B1 suspect final RAD) and to the open
+items listed in [WEEK03_RESEARCH.md](WEEK03_RESEARCH.md) (indices/offsets and neighbours,
+GPS fix/accuracy, altitude datum, time-alignment policy). It proposes dispositions;
+it does not resolve or close them without review.
+
+History: first submitted in PR #27 (2026-11-06). #27 was merged into
+`feature/week04-ai-first-l0-slice` 48 s after that branch's own PR #24 had been
+merged, so the content never reached `main`. Re-submitted unchanged except for the
+2026-11-07 correction in Finding 1 below.
+
 ## Evidence
 - Script: [`scripts/week03_dataflash_qa.py`](../../scripts/week03_dataflash_qa.py)
   (verifies SHA-256 first; decodes with pymavlink; never writes to raw logs).
@@ -21,13 +32,19 @@ This record does not change the Week 3 status and approves no calibration.
 | Item | Result |
 |---|---|
 | Bad-header bytes | 1680, span [9586197, 9600508] (equals the earlier 1680-byte skip total) |
-| RAD records inside span | **0**; bracketing RAD #362 (904.793 s) → #363 (905.693 s), Δt 0.900 s, within normal B0 RAD spacing (max 1.041 s) |
+| RAD records **decoded** inside span | **0**; bracketing RAD #362 (904.793 s) → #363 (905.693 s), Δt 0.900 s, within the observed B0-S3 RAD spacing (median 0.379 s, max 1.041 s). Records lost inside the 1680 skipped bytes **cannot be excluded**; from the median spacing, 1–2 RAD records may be missing (DERIVED estimate, not observed) |
 | Records with corrupt TimeUS | **3 only**: ATT #4525 (off 9586618), ATT #4531 (off 9599804), BAT #1810 (off 9599711) — these explain all ATT/BAT TimeUS regressions and implausible maxima |
 | GPS/POS inside span | decode with continuous Lat/Lng/Alt/Spd and monotonic time (manual neighbour inspection, 904.5–906.5 s) |
 
 Proposed policy (for Student A review): flag the 3 records `PARSE_ANOMALY_WINDOW`
-in a QA companion; keep all raw records. RAD/GPS-based analysis of B0-S3 is not
-affected by this anomaly. No byte repair, sorting or deletion.
+in a QA companion and flag the RAD interval 904.793–905.693 s as
+`PARSE_ANOMALY_GAP` (possible lost records); keep all raw records. The effect on
+B0-S3 RAD/GPS analysis is bounded to that single ≤0.9 s interval, not zero.
+No byte repair, sorting, interpolation or deletion.
+
+Correction (2026-11-07): the PR #27 version stated that RAD/GPS analysis was
+"not affected". That overstated the evidence: absence of decoded RAD records in
+the span does not prove that no RAD record was lost in the skipped bytes.
 
 ## Finding 2 — segments, counters, suspect samples
 - B0 armed segments: 438.610–448.710 s (RAD 20), 774.410–783.210 s (RAD 18),
