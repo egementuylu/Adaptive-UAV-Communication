@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "video-policy-v0",
+  "purpose": "Fixed vs adaptive bitrate comparison on a capacity time series. SIMULATED; all policy values ASSUMED until justified.",
+  "status": "DRAFT_STUDENT_B_BRANCH",
+  "fixedBitrate_Mbps": {"value": 3.0, "provenance": "USER_RECORDED", "source": "P-003 competition encoder target (video_bitrate=3000000); configured target, never measured on air"},
+  "adaptive": {
+    "alpha": {"value": 0.7, "provenance": "ASSUMED", "source": "Nihai PDF: R_video,target = alpha * R_available, 0<alpha<1; value not given there"},
+    "maxBitrate_Mbps": {"value": 3.0, "provenance": "ASSUMED", "source": "Capped at the fixed baseline so adaptive never sends more than the competition setting"},
+    "minBitrate_Mbps": {"value": 0.5, "provenance": "ASSUMED", "source": "Lowest encoder setting considered; verify against Jetson encoder later"},
+    "upRate_Mbps_per_s": {"value": 0.5, "provenance": "ASSUMED", "source": "Slow increase (fast decrease / slow recovery)"},
+    "estimatorDelay_s": {"value": 0.5, "provenance": "ASSUMED", "source": "Policy sees capacity this late; models measurement/report delay"}
+  },
+  "queue": {
+    "bufferLimit_Mbit": {"value": 1.5, "provenance": "ASSUMED", "source": "Sender/radio buffer; 0.5 s of video at 3 Mbps; excess is dropped"}
+  }
+}

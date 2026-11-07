@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "video-5g-link-v0",
+  "purpose": "UAV Bullet AC -> ground LiteBeam 5AC Gen2 video uplink capacity for synthetic Studio flights. SIMULATED / DATASHEET-BASED. Not a measured link.",
+  "status": "DRAFT_STUDENT_B_BRANCH",
+  "direction": "UAV (Bullet AC TX) -> ground (LiteBeam RX); video only on this link (USER_RECORDED, Berke 2026-11-07)",
+  "frequency_Hz": {"value": 5735000000, "provenance": "USER_RECORDED", "source": "P-011 / SRC-010"},
+  "channelWidth_Hz": {"value": 10000000, "provenance": "USER_RECORDED", "source": "P-012 / SRC-010"},
+  "mcsTable": {
+    "provenance_txPower": "DATASHEET (SRC-012, B-DB-AC, avg TX, tolerance +/-2 dB)",
+    "provenance_rxSensitivity": "DATASHEET (SRC-013, LBE-5AC-Gen2, tolerance +/-2 dB)",
+    "provenance_phyRate": "TO_BE_VERIFIED: DERIVED from IEEE 802.11ac VHT 20 MHz, 1 spatial stream, 800 ns GI rates halved for 10 MHz. airMAX ac is proprietary; applicability unverified. MCS9 at 20 MHz/1SS is not a valid 802.11ac rate; its value here is extrapolated from the 8/9 code-rate ratio.",
+    "txPowerSetting": "Set to maximum in airOS (USER_RECORDED recollection, Berke 2026-11-07); exact value not recorded",
+    "label":          ["BPSK 1/2", "QPSK 1/2", "QPSK 3/4", "16QAM 1/2", "16QAM 3/4", "64QAM 2/3", "64QAM 3/4", "64QAM 5/6", "256QAM 3/4", "256QAM 5/6"],
+    "txPower_dBm":    [22, 22, 22, 22, 22, 22, 21, 20, 18, 18],
+    "rxSensitivity_dBm": [-96, -95, -92, -90, -86, -83, -77, -74, -69, -65],
+    "phyRate_Mbps":   [3.25, 6.5, 9.75, 13, 19.5, 26, 29.25, 32.5, 39, 43.33]
+  },
+  "txGain_dBi": {"value": 2.6, "provenance": "DATASHEET (reseller listing; manufacturer datasheet TO_BE_VERIFIED)", "source": "Foxeer Lollipop V4 Plus 5.8 GHz RP-SMA, USER_RECORDED as mounted (Berke 2026-11-07); rated band 5.5-6.0 GHz, circular polarization"},
+  "txFeedLoss_dB": {"value": 0.5, "provenance": "ASSUMED", "source": "N-type to RP-SMA adapter; real insertion loss unknown; sweep in sensitivity analysis"},
+  "polarizationLoss_dB": {"value": 3.0, "provenance": "ASSUMED", "source": "Ideal circular-to-linear mismatch; LiteBeam polarization not confirmed in SRC-013 text (TO_BE_VERIFIED)"},
+  "rxGain_dBi": {"value": 23, "provenance": "USER_RECORDED", "source": "P-014 / SRC-010, consistent with SRC-013"},
+  "rxFeedLoss_dB": {"value": 0, "provenance": "DATASHEET", "source": "LiteBeam antenna is integrated with the radio (SRC-013); no external cable"},
+  "rateSelectionMargin_dB": {"value": 0, "provenance": "ASSUMED", "source": "Extra margin above datasheet sensitivity before an MCS is considered usable"},
+  "macEfficiency": {"value": 0.6, "provenance": "ASSUMED", "source": "Usable IP throughput / PHY rate for airMAX ac; not measured; sweep in sensitivity analysis"},
+  "pointingLossSource": "Studio series sample.video.attenuation_dB (ASSUMED synthetic pattern, simulateCommonTrackerLinks)",
+  "pathLossModel": "IDEAL_FREE_SPACE (freeSpacePathLoss); replace with Week 5 channel model when frozen"
+}
