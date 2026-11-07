@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "datasetKind": "MEASURED_RAW",
+  "datasetRadioFamily": "RFD868x",
+  "targetRadioFamily": "RFD900x",
+  "rawIdentities": [
+    {"file":"00000030.BIN","bytes":22515712,"sha256":"8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB"},
+    {"file":"00000143.BIN","bytes":43298816,"sha256":"367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE"}
+  ],
+  "checks": {
+    "rawIdentity":{"status":"VERIFIED","evidenceRef":"docs/weekly/WEEK05_DATA_READINESS.md#local-raw-identity-check"},
+    "recordLevelQa":{"status":"PENDING","evidenceRef":"docs/weekly/WEEK03_QA_STUDENT_B.md#finding-1--b0-parser-anomaly-scope-established"},
+    "timeAlignment":{"status":"PENDING","evidenceRef":"docs/weekly/WEEK03_QA_STUDENT_B.md#time-alignment-requirements-proposed-for-review"},
+    "radioDecoding":{"status":"PENDING","evidenceRef":"docs/weekly/WEEK03_QA_STUDENT_B.md#not-done--still-open"},
+    "antennaGeometry":{"status":"PENDING","evidenceRef":"docs/weekly/WEEK03_QA_STUDENT_B.md"},
+    "linkConfiguration":{"status":"PENDING","evidenceRef":"docs/weekly/WEEK05_RESEARCH.md"},
+    "calibrationHoldout":{"status":"PENDING","evidenceRef":"docs/weekly/WEEK05_PLAN.md"},
+    "independentReview":{"status":"PENDING","evidenceRef":"docs/weekly/WEEK05_REVIEW.md"}
+  },
+  "notes":"QA reports are available, but proposed record masks/time alignment are not accepted policies. Identity verification alone does not establish measurement eligibility. No fitting authorization."
+}

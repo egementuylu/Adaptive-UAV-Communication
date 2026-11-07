@@ -82,7 +82,9 @@ cannot support claims at 3–4 km.
    ≈60 ms over each segment → fit a per-segment linear map, not a constant offset.
 3. **RAD ↔ position:** RAD is irregular (median Δt 0.379 s B0, 0.500 s B1; max 1.545 s);
    GPS is 5 Hz. Zero-order hold gives GPS age up to 0.22 s; at the measured max speed
-   (43–47 m/s) that is ≈10 m position error (DERIVED). Proposal: linear interpolation of
+   (B0 43.08 m/s, B1 36.62 m/s in the attached output), the conservative
+   0.22 s × 43.08 m/s envelope is ≈9.5 m (DERIVED, not a paired-sample maximum).
+   Proposal: linear interpolation of
    position to RAD timestamps, labelled DERIVED, **plus** an explicit `position_age` column;
    no interpolation of RAD fields.
 4. **Segments:** use ARM-defined armed intervals; mark B0 open end; exclude short segments
