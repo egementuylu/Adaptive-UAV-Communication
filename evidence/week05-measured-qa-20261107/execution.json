@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED",
+  "qaExitCode": 2,
+  "pythonUnitTests": "5 PASS",
+  "matlabExitCode": 0,
+  "sourceSHA": "2acfa2d6e892d1bc491c8a0a1c86fb7c276633cd",
+  "matlabTests": "108 PASS, 0 failed, 0 incomplete",
+  "fittingAuthorized": false,
+  "rawModified": false
+}

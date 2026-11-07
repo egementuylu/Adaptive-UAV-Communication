@@ -1,0 +1,244 @@
+{
+  "sourceSHA": "2acfa2d6e892d1bc491c8a0a1c86fb7c276633cd",
+  "python": "3.11.1",
+  "versions": {
+    "numpy": "2.3.5",
+    "pymavlink": "2.4.50",
+    "matplotlib": "3.10.7"
+  },
+  "status": "BLOCKED",
+  "fittingAuthorized": false,
+  "indexConvention": "zero-based per-type decoded index; off is record END",
+  "missingEvidence": [
+    "accepted parser anomaly disposition",
+    "accepted time/segment policy",
+    "exact modem/firmware and local/remote RAD semantics",
+    "antenna position/orientation/height datum",
+    "RFD868x versus proposed RFD900x hardware",
+    "reviewed calibration/holdout split",
+    "Student A/B and owner acceptance"
+  ],
+  "logs": [
+    {
+      "file": "00000030.BIN",
+      "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+      "bytes": 22515712,
+      "clocks": {
+        "RAD": {
+          "count": 856,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ARM": {
+          "count": 6,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "GPS": {
+          "count": 2125,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "GPA": {
+          "count": 2125,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "POS": {
+          "count": 10629,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ATT": {
+          "invalidIndices": [
+            4525,
+            4531
+          ],
+          "alignmentEligible": false
+        },
+        "BAT": {
+          "invalidIndices": [
+            1810
+          ],
+          "alignmentEligible": false
+        },
+        "ORGN": {
+          "count": 22,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        }
+      },
+      "badHeaderCount": 1680,
+      "badHeaderSpan": [
+        9586197,
+        9600508
+      ],
+      "armEvents": [
+        {
+          "TimeUS": 269109605,
+          "ArmState": 0,
+          "idx": 0,
+          "off": 640813
+        },
+        {
+          "TimeUS": 438609798,
+          "ArmState": 1,
+          "idx": 1,
+          "off": 1341116
+        },
+        {
+          "TimeUS": 448709583,
+          "ArmState": 0,
+          "idx": 2,
+          "off": 1908983
+        },
+        {
+          "TimeUS": 774410485,
+          "ArmState": 1,
+          "idx": 3,
+          "off": 2610670
+        },
+        {
+          "TimeUS": 783209907,
+          "ArmState": 0,
+          "idx": 4,
+          "off": 3113821
+        },
+        {
+          "TimeUS": 793709961,
+          "ArmState": 1,
+          "idx": 5,
+          "off": 3603312
+        }
+      ],
+      "armIssues": [],
+      "openArmedEnd": true,
+      "candidateSegmentsNotAccepted": [
+        {
+          "startUS": 438609798,
+          "endUS": 448709583,
+          "endKind": "CLOSED_ARM"
+        },
+        {
+          "startUS": 774410485,
+          "endUS": 783209907,
+          "endKind": "CLOSED_ARM"
+        },
+        {
+          "startUS": 793709961,
+          "endUS": 1148769580,
+          "endKind": "OPEN_END_LAST_RAD"
+        }
+      ],
+      "rxErrorsDecreaseIndices": [],
+      "alignmentDiagnostic": {
+        "status": "DIAGNOSTIC_ONLY_REVIEW_PENDING",
+        "pairedCount": 856,
+        "outsideGpsSupport": 0,
+        "maxPrecedingGpsAge_s": 0.219569
+      }
+    },
+    {
+      "file": "00000143.BIN",
+      "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+      "bytes": 43298816,
+      "clocks": {
+        "RAD": {
+          "count": 1620,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ARM": {
+          "count": 3,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "GPS": {
+          "count": 4057,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "GPA": {
+          "count": 4057,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "POS": {
+          "count": 20278,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ATT": {
+          "count": 20279,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "BAT": {
+          "count": 8110,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ORGN": {
+          "count": 20,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        }
+      },
+      "badHeaderCount": 0,
+      "badHeaderSpan": null,
+      "armEvents": [
+        {
+          "TimeUS": 849673730,
+          "ArmState": 0,
+          "idx": 0,
+          "off": 501491
+        },
+        {
+          "TimeUS": 1119375557,
+          "ArmState": 1,
+          "idx": 1,
+          "off": 1292951
+        },
+        {
+          "TimeUS": 1892974558,
+          "ArmState": 0,
+          "idx": 2,
+          "off": 42537581
+        }
+      ],
+      "armIssues": [],
+      "openArmedEnd": false,
+      "candidateSegmentsNotAccepted": [
+        {
+          "startUS": 1119375557,
+          "endUS": 1892974558,
+          "endKind": "CLOSED_ARM"
+        }
+      ],
+      "rxErrorsDecreaseIndices": [
+        1591,
+        1592
+      ],
+      "alignmentDiagnostic": {
+        "status": "DIAGNOSTIC_ONLY_REVIEW_PENDING",
+        "pairedCount": 1620,
+        "outsideGpsSupport": 0,
+        "maxPrecedingGpsAge_s": 254.720159
+      }
+    }
+  ]
+}

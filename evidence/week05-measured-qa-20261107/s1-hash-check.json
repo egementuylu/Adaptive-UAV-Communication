@@ -1,0 +1,134 @@
+[
+  {
+    "sha256": "f06202a408fef9b9ea69bb6b1cb8160dbb0378c5bb67a444d510d231813824c8",
+    "matches": true,
+    "path": ".gitattributes",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "4ed336655254246ef4fe6ed4421c73addc3ca9c6271f3f91e2d56c3dd239190c",
+    "matches": true,
+    "path": "24-scenarios.csv",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "0798f07bf2fcbcac96ecfe462b66c3c58a21b7fb908b05f9359bb17f702d6234",
+    "matches": true,
+    "path": "96-sensitivity.csv",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "12397a1e3e63a1a83486d8063904cb324195fada03603c3a1dede35969de43f1",
+    "matches": true,
+    "path": "convergence-exceptions.csv",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "304cb60a8fcfbd1dab19885cd7391dddec8326323588ac979643362ee7b5d2c7",
+    "matches": true,
+    "path": "convergence.fig",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "d6c86f7708b0ad3f710cfd7997b0da67948a11906438431ba478523785570c3d",
+    "matches": true,
+    "path": "convergence.png",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "a1b017acbd82e763b642096f83c030ccf68229ce2f13000016a67629c9ade47b",
+    "matches": true,
+    "path": "development-attempts/restricted-startup-execution.json",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "618446948a18e07d3cce9191847484a0ea24e3a86d810f9b16542cdc9e865aca",
+    "matches": true,
+    "path": "development-attempts/struct-initialization-execution.json",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "64917f738eab772cf2c35ca939394b503a6ccdfe28c4edb8611be71d722707fc",
+    "matches": true,
+    "path": "development-attempts/struct-initialization-matlab.log",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "bcef1eee664e9646d0d1855d341a5db954277294b24b66173699bf430ae5727e",
+    "matches": true,
+    "path": "execution.json",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "c5d7a0670ddbcc78968d69c777ac4eb4f3f99b2beb67fcf9bd4bc58185ba0fd4",
+    "matches": true,
+    "path": "launcher.log",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "c5d7a0670ddbcc78968d69c777ac4eb4f3f99b2beb67fcf9bd4bc58185ba0fd4",
+    "matches": true,
+    "path": "matlab.log",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "a667a3d73e3c2d8af354c07aa30b8e6dafee1e0a4ce22f92b4f21ac7331894f4",
+    "matches": true,
+    "path": "README.md",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "5a4a0475e2d3f701cfa354dd00b62c5642c155e34e94a3bd4dcfb7a2083e4329",
+    "matches": true,
+    "path": "refined-base24-finest.csv",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "72e983ad08e398c1d332604cf5bfacb331593f0f29e71059986b790f660d25e2",
+    "matches": true,
+    "path": "refined-manifest.json",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "0bb6b952720375713791b759c315594edc9646ae1d343e1d4aa1699f15fa240d",
+    "matches": true,
+    "path": "refined-metrics.csv",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "c90ca0fcc18933221b6a06e97015d70c45caccd4901ec036637941fa29a712da",
+    "matches": true,
+    "path": "sensitivity-assessment.csv",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "9d8eddb1ab7d3f0288146d1f7780c4765f91e62881e354d10dbd6d9af71c0548",
+    "matches": true,
+    "path": "successive-deltas.csv",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "5bdd66e57d12ca2bab222a0b78d03940d8206afaf1fb7fb46e31e583643a55fa",
+    "matches": true,
+    "path": "test-results.csv",
+    "directory": "evidence/s1-refined-r2024b-20261107"
+  },
+  {
+    "sha256": "47410c05696a48f7688d8e280d10d6502ffc27318d34e48b3db7a09f1f3dc45f",
+    "matches": true,
+    "path": "execution.json",
+    "directory": "evidence/s1-studentB-rerun-20261107"
+  },
+  {
+    "sha256": "fc8571ba348be3bcc213369e406c8010c68ff286fad9d784fd672a7675181c32",
+    "matches": true,
+    "path": "matlab.log",
+    "directory": "evidence/s1-studentB-rerun-20261107"
+  },
+  {
+    "sha256": "5bdd66e57d12ca2bab222a0b78d03940d8206afaf1fb7fb46e31e583643a55fa",
+    "matches": true,
+    "path": "test-results.csv",
+    "directory": "evidence/s1-studentB-rerun-20261107"
+  }
+]
