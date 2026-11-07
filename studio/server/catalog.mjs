@@ -14,6 +14,7 @@ export const sha = () => process.env.STUDIO_BUILD_SHA ||
     encoding: "utf8",
   }).trim();
 export function walk(dir) {
+  if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir, { withFileTypes: true })
     .flatMap((e) =>
