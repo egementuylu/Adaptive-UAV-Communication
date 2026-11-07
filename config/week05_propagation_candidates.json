@@ -9,14 +9,57 @@
   "receiverThresholdStatus": "UNKNOWN",
   "rc2400": "EXCLUDED",
   "scenarios": [
-    {"linkId":"telemetry900","frequency_Hz":900000000,"distance_m":[100,1000,10000],"txHeight_m":50,"rxHeight_m":2,"environment":"ideal-unobstructed","los":true,"provenance":"ASSUMED"},
-    {"linkId":"video5735","frequency_Hz":5735000000,"distance_m":[100,1000,10000],"txHeight_m":50,"rxHeight_m":2,"environment":"ideal-unobstructed","los":true,"provenance":"ASSUMED"}
+    {
+      "linkId": "telemetry900",
+      "frequency_Hz": 900000000,
+      "distance_m": [
+        100,
+        1000,
+        10000
+      ],
+      "txHeight_m": 50,
+      "rxHeight_m": 2,
+      "environment": "ideal-unobstructed",
+      "los": true,
+      "provenance": "ASSUMED",
+      "frequency_provenance": "ASSUMED"
+    },
+    {
+      "linkId": "video5735",
+      "frequency_Hz": 5735000000,
+      "distance_m": [
+        100,
+        1000,
+        10000
+      ],
+      "txHeight_m": 50,
+      "rxHeight_m": 2,
+      "environment": "ideal-unobstructed",
+      "los": true,
+      "provenance": "ASSUMED",
+      "frequency_provenance": "ASSUMED"
+    }
   ],
   "candidates": [
-    {"model":"fspl"},
-    {"model":"log-distance","referenceDistance_m":100,"exponent":2},
-    {"model":"log-distance","referenceDistance_m":100,"exponent":3}
+    {
+      "model": "fspl"
+    },
+    {
+      "model": "log-distance",
+      "referenceDistance_m": 100,
+      "exponent": 2
+    },
+    {
+      "model": "log-distance",
+      "referenceDistance_m": 100,
+      "exponent": 3
+    }
   ],
-  "deferred": ["two-ray","P.528-5","P.452-18","P.1812-8"],
+  "deferred": [
+    "two-ray",
+    "P.528-5",
+    "P.452-18",
+    "P.1812-8"
+  ],
   "notes": "All scenario numbers including heights, ranges and exponents are synthetic assumptions, not hardware specifications. Frequencies label separate proposed/reference links. No prediction ranking or fitted accuracy."
 }

@@ -13,7 +13,7 @@ function result = comparePropagationCandidates(s, candidate)
         candidate (1,1) struct
     end
     required={'linkId','frequency_Hz','distance_m','txHeight_m', ...
-        'rxHeight_m','environment','los','provenance'};
+        'rxHeight_m','environment','los','provenance','frequency_provenance'};
     if ~all(isfield(s,required)) || ~isfield(candidate,'model')
         error('propagation:MissingInput','Explicit scenario and model required.');
     end
@@ -27,13 +27,15 @@ function result = comparePropagationCandidates(s, candidate)
     if ~isequal(s.environment,'ideal-unobstructed') || ~isequal(s.los,true)
         error('propagation:Applicability','This increment requires explicit ideal unobstructed LOS.');
     end
-    if isequal(s.linkId,'telemetry900'), f=900e6;
-    elseif isequal(s.linkId,'video5735'), f=5735e6;
-    else, error('propagation:Link','Only separate 900MHz telemetry and 5.735GHz video fixtures.');
+    if ~any(strcmp(s.linkId,{'telemetry900','video5735'}))
+        error('propagation:Link','Unknown link identity; RC is excluded.');
     end
-    if s.frequency_Hz~=f
-        error('propagation:LinkFrequency','Frequency must match the synthetic link identity.');
+    % IDs identify the two legacy link roles, NOT an enforced channel value.
+    % Frequency is always the explicit scenario input; no RF band is inferred.
+    if ~isequal(s.frequency_provenance,'ASSUMED')
+        error('propagation:FrequencyProvenance','Synthetic channel must explicitly be ASSUMED.');
     end
+    f=s.frequency_Hz;
     d=s.distance_m(:);
     if any(d<abs(s.txHeight_m-s.rxHeight_m))
         error('propagation:Geometry','Slant range cannot be below the vertical separation.');

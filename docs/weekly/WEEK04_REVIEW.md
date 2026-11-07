@@ -18,7 +18,7 @@ No merge, model freeze, hardware approval or academic understanding signoff.
 | 2 Separate scenario manifests | config/week04_scenario_provenance.json explicitly separates historical868, proposed900 and video5735. Unknown hardware values remain null; executable ideal900/5735 fixtures remain separately ASSUMED. No shared link capacity pool. |
 | 3 Deterministic interfaces | freeSpacePathLoss/freeSpaceLinkBudget/geodeticRfBaseline and 10 L0 MATLAB tests within the55-test run. Missing components reject; absent threshold gives NaN margin and false availability. |
 | 4 Independent references | Existing wavelength-ratio Python oracle, rounded P.525 reference tolerance0.06dB, scaling/sign and WGS84 regression fixtures. No new Python execution claimed in this review. Actual MATLAB run includes those RF tests. |
-| 5 Real executed MATLAB | Tested e8cb89a5ffe4729b25f98ddf705b1806546ce358, R2024b Update9,55PASS,exit0, clean pre/post; evidence/s1-refined-r2024b-20261107. Earlier Week4 L0/L1 demo evidence retained under weekly/evidence/week04. Source/config/experiments/scripts/tests at that SHA remain unchanged except new documentary provenance manifest. |
+| 5 Real executed MATLAB | Tested e8cb89a5ffe4729b25f98ddf705b1806546ce358, R2024b Update9,55 targeted tests (7 files),exit0, clean pre/post; evidence/s1-refined-r2024b-20261107. Earlier Week4 L0/L1 demo evidence retained under weekly/evidence/week04. Source/config/experiments/scripts/tests at that SHA remain unchanged except new documentary provenance manifest. |
 | 6 Uncertainty and limits | No calibrated RF budget/margin, guessed hardware losses, measured pattern, lawful EIRP assertion or uncertainty distribution. P.525 is ideal unobstructed free space. Hardware uncertainty can dominate numerical output-step error. |
 | 7 Staffing / gate decision | Owner explicitly reassigns Week4 Student B work to owner+Codex; no Student B signoff required for this operational week transition. Actual student learning/cross-review is unperformed and remains required before academic/external claims. Independent Claude PASS recorded; owner Egemen confirmed closure on 2026-11-07. |
 
@@ -82,3 +82,16 @@ This resolves W-2 and closes the operational Week4 gate. Student B did not sign
 Week4; the deferred S1 human review remains a Week5 task. No PR merge or hardware
 operation is authorized. CP-L1-002 POLICY OPEN; hardware/data QA carry-forward
 items above remain unresolved. Closing the week does not close Issue33 or PR39.
+
+
+## CO-1 correction — independent Claude AI review 2026-11-07
+
+The 55/55 run above is a targeted seven-file subset, NOT the full suite. It
+excludes 22 geometry and 8 unit-conversion tests. The Week4 full-discovery suite
+contains 85 tests. Studio archived run383604fa-b462-46ee-9e69-c267946d507d reports
+85/85 at science6d199291f992d90dfc95d1d10b6de7a485855da4:
+https://github.com/egementuylu/Adaptive-UAV-Studio/blob/main/studio/validation/runs/383604fa-b462-46ee-9e69-c267946d507d/test-results.csv
+That archive was read by the reviewer, not rerun (MATLAB NOT RUN by reviewer).
+New Week5 full-discovery evidence is separately labeled with its own source and
+release; no old log, count or tested SHA is rewritten. Week4 closure retains its
+owner-directed synthetic scope; independent student understanding is not inferred.
