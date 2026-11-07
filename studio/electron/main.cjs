@@ -38,7 +38,7 @@ if (locked) app.whenReady().then(async () => {
     fs.writeFileSync(path.join(out,'history.png'),(await win.webContents.capturePage()).toPNG());
     await win.webContents.executeJavaScript('[...document.querySelectorAll("button")].find(b=>b.innerText==="Play frames")?.click()');
     await new Promise(resolve=>setTimeout(resolve,300));
-    const framePlayback=await win.webContents.executeJavaScript('document.querySelector("input[aria-label=\"Synthetic video frame\"]")?.value');
+    const framePlayback=await win.webContents.executeJavaScript('document.querySelector("input[type=range]")?.value');
     await win.webContents.executeJavaScript('[...document.querySelectorAll("button")].find(b=>b.innerText==="Pause frames")?.click()');
     fs.writeFileSync(path.join(out,'playback.json'),JSON.stringify({framePlayback},null,2));
     await win.webContents.executeJavaScript('[...document.querySelectorAll("nav button")].find(b=>/Test explorer/i.test(b.innerText))?.click()');
