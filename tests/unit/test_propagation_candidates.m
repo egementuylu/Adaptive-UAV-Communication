@@ -31,8 +31,8 @@ end
 function testLinkAndGeometryReject(tc)
     s=fixture();s.linkId='rc2400';
     verifyError(tc,@()comparePropagationCandidates(s,struct('model','fspl')),'propagation:Link');
-    s=fixture();s.frequency_Hz=5735e6;
-    verifyError(tc,@()comparePropagationCandidates(s,struct('model','fspl')),'propagation:LinkFrequency');
+    s=fixture();s.frequency_provenance='MEASURED';
+    verifyError(tc,@()comparePropagationCandidates(s,struct('model','fspl')),'propagation:FrequencyProvenance');
     s=fixture();s.distance_m=1;
     verifyError(tc,@()comparePropagationCandidates(s,struct('model','fspl')),'propagation:Geometry');
 end
@@ -48,8 +48,16 @@ function testDomainReject(tc)
     end
 end
 function s=fixture()
-    s=struct('linkId','telemetry900','frequency_Hz',900e6,'distance_m',[100 1000], ...
+    s=struct('linkId','telemetry900','frequency_Hz',900e6,'frequency_provenance','ASSUMED','distance_m',[100 1000], ...
         'txHeight_m',50,'rxHeight_m',2,'environment','ideal-unobstructed','los',true,'provenance','ASSUMED');
+end
+function testConfiguredChannelUsedWithoutOverride(tc)
+    s=fixture();s.frequency_Hz=915e6;
+    r=comparePropagationCandidates(s,struct('model','fspl'));
+    verifyEqual(tc,r.pathLoss_dB(2),91.676205102910,'AbsTol',1e-8);
+    s.frequency_Hz=902e6;a=comparePropagationCandidates(s,struct('model','fspl'));
+    s.frequency_Hz=928e6;b=comparePropagationCandidates(s,struct('model','fspl'));
+    verifyGreaterThan(tc,b.pathLoss_dB,a.pathLoss_dB);
 end
 function tf=throws(fn)
     try,fn();tf=false;catch,tf=true;end
