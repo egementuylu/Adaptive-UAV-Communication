@@ -2,6 +2,15 @@
 
 Week5 ACTIVE/PENDING. CP-L1-002 POLICY OPEN. Measured fitting BLOCKED.
 This is an executed structural audit, not measurement acceptance or calibration.
+Update after Claude review: see `docs/reviews/PR55_CLAUDE_DISPOSITION.md` and
+`evidence/week05-raw-boundaries-review-fixes-20261108/manifest.json` for R1-R7
+fixes, the user-supplied Student A/B acknowledgment and new source SHA/results.
+The sections below preserve the original execution/review state at 8fc4da6.
+Current Python validation is 53/53; official MATLAB regression is 110/110 on
+`b0ba95ac32e0665278198bf7cff0dce984dfbb54`. MATLAB does not run the Python tool.
+Current raw B0/B1 --summary outputs are directly reproducible with the CLI;
+their bytes and logs are hashed in the new manifest. Original evidence remains
+historical. Current-head independent review is pending after code changes.
 Original repositories and raw files were read only; no raw bytes or executables
 are included. Raw file paths are deliberately omitted from versioned evidence.
 

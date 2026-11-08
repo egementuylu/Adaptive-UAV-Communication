@@ -1,0 +1,984 @@
+{
+  "expectedBytes": 22515712,
+  "expectedSHA256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "rawVerification": "PASS",
+  "status": "STRUCTURAL_ONLY",
+  "counts": {
+    "FMT": 190,
+    "FMTU": 217,
+    "MSG": 99,
+    "AUXF": 7,
+    "RCIN": 10636,
+    "RCI2": 10637,
+    "IMU": 63774,
+    "ATT": 10630,
+    "PIDR": 10628,
+    "PIDP": 10628,
+    "XKF4": 31885,
+    "XKF1": 31885,
+    "XKF2": 31886,
+    "XKF3": 31887,
+    "XKF5": 10628,
+    "XKFS": 31886,
+    "XKQ": 31886,
+    "XKV1": 819,
+    "XKV2": 819,
+    "XKT": 255,
+    "AHR2": 10629,
+    "POS": 10629,
+    "CTUN": 10629,
+    "NTUN": 10629,
+    "RCOU": 10629,
+    "RCO2": 10629,
+    "AETR": 10629,
+    "VIBE": 31886,
+    "PARM": 1373,
+    "DCM": 4252,
+    "EAHR": 4252,
+    "GPS": 2125,
+    "GPA": 2125,
+    "MAG": 12750,
+    "ARSP": 4250,
+    "BARO": 8500,
+    "POWR": 4249,
+    "MCU": 4249,
+    "BAT": 4250,
+    "AOA": 4249,
+    "STAT": 2125,
+    "DSF": 418,
+    "HEAT": 424,
+    "TERR": 423,
+    "UART": 1700,
+    "MAV": 1254,
+    "RAD": 856,
+    "UNIT": 37,
+    "MULT": 15,
+    "VER": 1,
+    "CMD": 9,
+    "MODE": 9,
+    "ORGN": 22,
+    "FILE": 2784,
+    "STAK": 4207,
+    "IOMC": 415,
+    "CANS": 424,
+    "CAND": 1,
+    "TSYN": 40,
+    "MAVC": 83,
+    "PM": 85,
+    "XKY0": 18370,
+    "XKY1": 18371,
+    "ARM": 6,
+    "EV": 6,
+    "MISE": 30,
+    "TEC2": 2304,
+    "TEC3": 150,
+    "TECS": 2304,
+    "DSTL": 1
+  },
+  "unverifiedSpans": [
+    [
+      9586197,
+      9586420
+    ],
+    [
+      9586474,
+      9586582
+    ],
+    [
+      9586618,
+      9586980
+    ],
+    [
+      9587022,
+      9587083
+    ],
+    [
+      9587155,
+      9587215
+    ],
+    [
+      9599492,
+      9599670
+    ],
+    [
+      9599711,
+      9599768
+    ],
+    [
+      9599804,
+      9599952
+    ],
+    [
+      9599970,
+      9600208
+    ],
+    [
+      9600264,
+      9600509
+    ],
+    [
+      22515706,
+      22515712
+    ]
+  ],
+  "rejectedFormats": [],
+  "formatWarnings": [],
+  "primaryTypeIds": {
+    "FMTU": 118,
+    "MSG": 59,
+    "AUXF": 248,
+    "RCIN": 60,
+    "RCI2": 61,
+    "IMU": 163,
+    "ATT": 72,
+    "PIDR": 105,
+    "PIDP": 106,
+    "XKF4": 47,
+    "XKF1": 44,
+    "XKF2": 45,
+    "XKF3": 46,
+    "XKF5": 48,
+    "XKFS": 51,
+    "XKQ": 52,
+    "XKV1": 55,
+    "XKV2": 56,
+    "XKT": 53,
+    "AHR2": 70,
+    "POS": 74,
+    "CTUN": 0,
+    "NTUN": 1,
+    "RCOU": 62,
+    "RCO2": 207,
+    "AETR": 9,
+    "VIBE": 166,
+    "UNIT": 119,
+    "MULT": 120,
+    "PARM": 32,
+    "GPS": 94,
+    "GPA": 95,
+    "UBX1": 99,
+    "UBX2": 100,
+    "GRAW": 96,
+    "GRXH": 97,
+    "GRXS": 98,
+    "SBPH": 101,
+    "SBRH": 102,
+    "SBRM": 103,
+    "SBRE": 104,
+    "RCO3": 208,
+    "RSSI": 63,
+    "BARO": 64,
+    "BARD": 65,
+    "CANF": 66,
+    "CAFD": 67,
+    "PL": 196,
+    "POWR": 68,
+    "MCU": 69,
+    "CMD": 93,
+    "MISE": 92,
+    "MAVC": 78,
+    "RAD": 79,
+    "CAM": 81,
+    "TRIG": 82,
+    "MNT": 83,
+    "ARSP": 114,
+    "BAT": 88,
+    "BCL": 89,
+    "MAG": 113,
+    "MODE": 122,
+    "RFND": 116,
+    "DMS": 117,
+    "BCN": 174,
+    "PRX": 175,
+    "PRXR": 176,
+    "PM": 179,
+    "SRTL": 178,
+    "OABR": 170,
+    "OADJ": 171,
+    "SA": 172,
+    "OAVG": 173,
+    "SIM": 77,
+    "TERR": 84,
+    "ESC": 86,
+    "EDT2": 87,
+    "CSRV": 85,
+    "PIDY": 107,
+    "PIDA": 108,
+    "PIDS": 109,
+    "PIDN": 110,
+    "PIDE": 111,
+    "DSTL": 112,
+    "ACC": 161,
+    "GYR": 162,
+    "ISBH": 164,
+    "ISBD": 165,
+    "RFRH": 129,
+    "RFRF": 130,
+    "RFRN": 138,
+    "REV2": 131,
+    "RSO2": 132,
+    "RWA2": 133,
+    "REV3": 134,
+    "RSO3": 135,
+    "RWA3": 136,
+    "REY3": 137,
+    "RISH": 139,
+    "RISI": 140,
+    "RASH": 148,
+    "RASI": 149,
+    "RBRH": 141,
+    "RBRI": 142,
+    "RRNH": 143,
+    "RRNI": 144,
+    "RGPH": 145,
+    "RGPI": 146,
+    "RGPJ": 147,
+    "RMGH": 153,
+    "RMGI": 154,
+    "RBCH": 150,
+    "RBCI": 151,
+    "RVOH": 152,
+    "ROFH": 155,
+    "REPH": 156,
+    "RSLL": 157,
+    "REVH": 158,
+    "RWOH": 159,
+    "RBOH": 160,
+    "XKF0": 43,
+    "XKFD": 49,
+    "XKFM": 50,
+    "XKTV": 54,
+    "XKY0": 57,
+    "XKY1": 58,
+    "NKY0": 41,
+    "NKY1": 42,
+    "AOA": 71,
+    "ORGN": 73,
+    "ATSC": 76,
+    "VSTB": 204,
+    "MON": 90,
+    "WDOG": 91,
+    "UART": 210,
+    "RPM": 115,
+    "FNCE": 209,
+    "DSF": 177,
+    "RALY": 121,
+    "MAV": 183,
+    "VISO": 167,
+    "VISP": 168,
+    "VISV": 169,
+    "OF": 180,
+    "WENC": 182,
+    "ADSB": 185,
+    "EV": 181,
+    "ARM": 186,
+    "ERR": 184,
+    "WINC": 187,
+    "PSCN": 188,
+    "PSCE": 189,
+    "PSCD": 190,
+    "PSON": 191,
+    "PSOE": 192,
+    "PSOD": 193,
+    "PSOT": 194,
+    "RATE": 75,
+    "ANG": 195,
+    "STAK": 201,
+    "FILE": 202,
+    "AISR": 197,
+    "AIS1": 198,
+    "AIS4": 199,
+    "AIS5": 200,
+    "SCR": 203,
+    "VER": 206,
+    "MOTB": 205,
+    "ATRP": 80,
+    "STAT": 2,
+    "QTUN": 3,
+    "PIQR": 4,
+    "PIQP": 5,
+    "PIQY": 6,
+    "PIQA": 7,
+    "TSIT": 11,
+    "TILT": 12,
+    "PIDG": 8,
+    "OFG": 10,
+    "DCM": 250,
+    "EAHR": 249,
+    "HEAT": 252,
+    "IOMC": 254,
+    "CANS": 253,
+    "CAND": 247,
+    "TSYN": 251,
+    "TEC2": 246,
+    "TEC3": 245,
+    "TECS": 244
+  },
+  "lastStructuralEnd": 22515706,
+  "lastStructuralRecord": {
+    "type": "XKFS",
+    "typeId": 51,
+    "idx": 31885,
+    "start": 22515686,
+    "end": 22515706,
+    "recoveryTainted": true
+  },
+  "crcStatus": "NOT_AVAILABLE_IN_THIS_DIAGNOSTIC",
+  "lastRAD": {
+    "type": "RAD",
+    "typeId": 79,
+    "idx": 855,
+    "start": 22486165,
+    "end": 22486185,
+    "recoveryTainted": true,
+    "TimeUS": 1148769580,
+    "TimeUSExact": "1148769580"
+  },
+  "lastRADToPhysicalEOFBytes": 29527,
+  "armEvents": [
+    {
+      "type": "ARM",
+      "typeId": 186,
+      "idx": 0,
+      "start": 640795,
+      "end": 640813,
+      "recoveryTainted": false,
+      "TimeUS": 269109605,
+      "TimeUSExact": "269109605",
+      "ArmState": 0
+    },
+    {
+      "type": "ARM",
+      "typeId": 186,
+      "idx": 1,
+      "start": 1341098,
+      "end": 1341116,
+      "recoveryTainted": false,
+      "TimeUS": 438609798,
+      "TimeUSExact": "438609798",
+      "ArmState": 1
+    },
+    {
+      "type": "ARM",
+      "typeId": 186,
+      "idx": 2,
+      "start": 1908965,
+      "end": 1908983,
+      "recoveryTainted": false,
+      "TimeUS": 448709583,
+      "TimeUSExact": "448709583",
+      "ArmState": 0
+    },
+    {
+      "type": "ARM",
+      "typeId": 186,
+      "idx": 3,
+      "start": 2610652,
+      "end": 2610670,
+      "recoveryTainted": false,
+      "TimeUS": 774410485,
+      "TimeUSExact": "774410485",
+      "ArmState": 1
+    },
+    {
+      "type": "ARM",
+      "typeId": 186,
+      "idx": 4,
+      "start": 3113803,
+      "end": 3113821,
+      "recoveryTainted": false,
+      "TimeUS": 783209907,
+      "TimeUSExact": "783209907",
+      "ArmState": 0
+    },
+    {
+      "type": "ARM",
+      "typeId": 186,
+      "idx": 5,
+      "start": 3603294,
+      "end": 3603312,
+      "recoveryTainted": false,
+      "TimeUS": 793709961,
+      "TimeUSExact": "793709961",
+      "ArmState": 1
+    }
+  ],
+  "clockAnomalies": [
+    {
+      "previous": {
+        "type": "RAD",
+        "typeId": 79,
+        "idx": 49,
+        "start": 1322087,
+        "end": 1322107,
+        "recoveryTainted": false,
+        "TimeUS": 283729238,
+        "TimeUSExact": "283729238"
+      },
+      "reference": {
+        "type": "RAD",
+        "typeId": 79,
+        "idx": 49,
+        "start": 1322087,
+        "end": 1322107,
+        "recoveryTainted": false,
+        "TimeUS": 283729238,
+        "TimeUSExact": "283729238"
+      },
+      "current": {
+        "type": "RAD",
+        "typeId": 79,
+        "idx": 50,
+        "start": 1349376,
+        "end": 1349396,
+        "recoveryTainted": false,
+        "TimeUS": 438789764,
+        "TimeUSExact": "438789764"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "RAD",
+        "typeId": 79,
+        "idx": 99,
+        "start": 2605281,
+        "end": 2605301,
+        "recoveryTainted": false,
+        "TimeUS": 463649224,
+        "TimeUSExact": "463649224"
+      },
+      "reference": {
+        "type": "RAD",
+        "typeId": 79,
+        "idx": 99,
+        "start": 2605281,
+        "end": 2605301,
+        "recoveryTainted": false,
+        "TimeUS": 463649224,
+        "TimeUSExact": "463649224"
+      },
+      "current": {
+        "type": "RAD",
+        "typeId": 79,
+        "idx": 100,
+        "start": 2626212,
+        "end": 2626232,
+        "recoveryTainted": false,
+        "TimeUS": 774709400,
+        "TimeUSExact": "774709400"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "ARM",
+        "typeId": 186,
+        "idx": 0,
+        "start": 640795,
+        "end": 640813,
+        "recoveryTainted": false,
+        "TimeUS": 269109605,
+        "TimeUSExact": "269109605",
+        "ArmState": 0
+      },
+      "reference": {
+        "type": "ARM",
+        "typeId": 186,
+        "idx": 0,
+        "start": 640795,
+        "end": 640813,
+        "recoveryTainted": false,
+        "TimeUS": 269109605,
+        "TimeUSExact": "269109605",
+        "ArmState": 0
+      },
+      "current": {
+        "type": "ARM",
+        "typeId": 186,
+        "idx": 1,
+        "start": 1341098,
+        "end": 1341116,
+        "recoveryTainted": false,
+        "TimeUS": 438609798,
+        "TimeUSExact": "438609798",
+        "ArmState": 1
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "ARM",
+        "typeId": 186,
+        "idx": 2,
+        "start": 1908965,
+        "end": 1908983,
+        "recoveryTainted": false,
+        "TimeUS": 448709583,
+        "TimeUSExact": "448709583",
+        "ArmState": 0
+      },
+      "reference": {
+        "type": "ARM",
+        "typeId": 186,
+        "idx": 2,
+        "start": 1908965,
+        "end": 1908983,
+        "recoveryTainted": false,
+        "TimeUS": 448709583,
+        "TimeUSExact": "448709583",
+        "ArmState": 0
+      },
+      "current": {
+        "type": "ARM",
+        "typeId": 186,
+        "idx": 3,
+        "start": 2610652,
+        "end": 2610670,
+        "recoveryTainted": false,
+        "TimeUS": 774410485,
+        "TimeUSExact": "774410485",
+        "ArmState": 1
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 629,
+        "start": 1338709,
+        "end": 1338745,
+        "recoveryTainted": false,
+        "TimeUS": 284090868,
+        "TimeUSExact": "284090868"
+      },
+      "reference": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 629,
+        "start": 1338709,
+        "end": 1338745,
+        "recoveryTainted": false,
+        "TimeUS": 284090868,
+        "TimeUSExact": "284090868"
+      },
+      "current": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 630,
+        "start": 1341633,
+        "end": 1341669,
+        "recoveryTainted": false,
+        "TimeUS": 438649301,
+        "TimeUSExact": "438649301"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 1256,
+        "start": 2607056,
+        "end": 2607092,
+        "recoveryTainted": false,
+        "TimeUS": 463689795,
+        "TimeUSExact": "463689795"
+      },
+      "reference": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 1256,
+        "start": 2607056,
+        "end": 2607092,
+        "recoveryTainted": false,
+        "TimeUS": 463689795,
+        "TimeUSExact": "463689795"
+      },
+      "current": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 1257,
+        "start": 2611595,
+        "end": 2611631,
+        "recoveryTainted": false,
+        "TimeUS": 774449283,
+        "TimeUSExact": "774449283"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4524,
+        "start": 9584697,
+        "end": 9584733,
+        "recoveryTainted": false,
+        "TimeUS": 905129380,
+        "TimeUSExact": "905129380"
+      },
+      "reference": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4524,
+        "start": 9584697,
+        "end": 9584733,
+        "recoveryTainted": false,
+        "TimeUS": 905129380,
+        "TimeUSExact": "905129380"
+      },
+      "current": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4525,
+        "start": 9586582,
+        "end": 9586618,
+        "recoveryTainted": true,
+        "TimeUS": 74309463476259667,
+        "TimeUSExact": "74309463476259667"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE",
+        "EXCEEDS_EXACT_JSON_INTEGER"
+      ]
+    },
+    {
+      "previous": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4525,
+        "start": 9586582,
+        "end": 9586618,
+        "recoveryTainted": true,
+        "TimeUS": 74309463476259667,
+        "TimeUSExact": "74309463476259667"
+      },
+      "reference": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4524,
+        "start": 9584697,
+        "end": 9584733,
+        "recoveryTainted": false,
+        "TimeUS": 905129380,
+        "TimeUSExact": "905129380"
+      },
+      "current": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4526,
+        "start": 9589088,
+        "end": 9589124,
+        "recoveryTainted": true,
+        "TimeUS": 905209636,
+        "TimeUSExact": "905209636"
+      },
+      "reasons": [
+        "REGRESSION"
+      ]
+    },
+    {
+      "previous": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4530,
+        "start": 9597286,
+        "end": 9597322,
+        "recoveryTainted": true,
+        "TimeUS": 905369614,
+        "TimeUSExact": "905369614"
+      },
+      "reference": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4524,
+        "start": 9584697,
+        "end": 9584733,
+        "recoveryTainted": false,
+        "TimeUS": 905129380,
+        "TimeUSExact": "905129380"
+      },
+      "current": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4531,
+        "start": 9599768,
+        "end": 9599804,
+        "recoveryTainted": true,
+        "TimeUS": 1730508707469948121,
+        "TimeUSExact": "1730508707469948121"
+      },
+      "reasons": [
+        "EXCEEDS_EXACT_JSON_INTEGER"
+      ]
+    },
+    {
+      "previous": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4531,
+        "start": 9599768,
+        "end": 9599804,
+        "recoveryTainted": true,
+        "TimeUS": 1730508707469948121,
+        "TimeUSExact": "1730508707469948121"
+      },
+      "reference": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4524,
+        "start": 9584697,
+        "end": 9584733,
+        "recoveryTainted": false,
+        "TimeUS": 905129380,
+        "TimeUSExact": "905129380"
+      },
+      "current": {
+        "type": "ATT",
+        "typeId": 72,
+        "idx": 4532,
+        "start": 9601786,
+        "end": 9601822,
+        "recoveryTainted": true,
+        "TimeUS": 905450220,
+        "TimeUSExact": "905450220"
+      },
+      "reasons": [
+        "REGRESSION"
+      ]
+    },
+    {
+      "previous": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 250,
+        "start": 1335244,
+        "end": 1335285,
+        "recoveryTainted": false,
+        "TimeUS": 284009436,
+        "TimeUSExact": "284009436"
+      },
+      "reference": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 250,
+        "start": 1335244,
+        "end": 1335285,
+        "recoveryTainted": false,
+        "TimeUS": 284009436,
+        "TimeUSExact": "284009436"
+      },
+      "current": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 251,
+        "start": 1345753,
+        "end": 1345794,
+        "recoveryTainted": false,
+        "TimeUS": 438709479,
+        "TimeUSExact": "438709479"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 500,
+        "start": 2603451,
+        "end": 2603492,
+        "recoveryTainted": false,
+        "TimeUS": 463609371,
+        "TimeUSExact": "463609371"
+      },
+      "reference": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 500,
+        "start": 2603451,
+        "end": 2603492,
+        "recoveryTainted": false,
+        "TimeUS": 463609371,
+        "TimeUSExact": "463609371"
+      },
+      "current": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 501,
+        "start": 2615682,
+        "end": 2615723,
+        "recoveryTainted": false,
+        "TimeUS": 774509360,
+        "TimeUSExact": "774509360"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 1809,
+        "start": 9595089,
+        "end": 9595130,
+        "recoveryTainted": true,
+        "TimeUS": 905309632,
+        "TimeUSExact": "905309632"
+      },
+      "reference": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 1807,
+        "start": 9584475,
+        "end": 9584516,
+        "recoveryTainted": false,
+        "TimeUS": 905109557,
+        "TimeUSExact": "905109557"
+      },
+      "current": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 1810,
+        "start": 9599670,
+        "end": 9599711,
+        "recoveryTainted": true,
+        "TimeUS": 18155411512718463,
+        "TimeUSExact": "18155411512718463"
+      },
+      "reasons": [
+        "EXCEEDS_EXACT_JSON_INTEGER"
+      ]
+    },
+    {
+      "previous": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 1810,
+        "start": 9599670,
+        "end": 9599711,
+        "recoveryTainted": true,
+        "TimeUS": 18155411512718463,
+        "TimeUSExact": "18155411512718463"
+      },
+      "reference": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 1807,
+        "start": 9584475,
+        "end": 9584516,
+        "recoveryTainted": false,
+        "TimeUS": 905109557,
+        "TimeUSExact": "905109557"
+      },
+      "current": {
+        "type": "BAT",
+        "typeId": 88,
+        "idx": 1811,
+        "start": 9606129,
+        "end": 9606170,
+        "recoveryTainted": true,
+        "TimeUS": 905509504,
+        "TimeUSExact": "905509504"
+      },
+      "reasons": [
+        "REGRESSION"
+      ]
+    },
+    {
+      "previous": {
+        "type": "MSG",
+        "typeId": 59,
+        "idx": 11,
+        "start": 640825,
+        "end": 640900,
+        "recoveryTainted": false,
+        "TimeUS": 269109622,
+        "TimeUSExact": "269109622"
+      },
+      "reference": {
+        "type": "MSG",
+        "typeId": 59,
+        "idx": 11,
+        "start": 640825,
+        "end": 640900,
+        "recoveryTainted": false,
+        "TimeUS": 269109622,
+        "TimeUSExact": "269109622"
+      },
+      "current": {
+        "type": "MSG",
+        "typeId": 59,
+        "idx": 12,
+        "start": 1341128,
+        "end": 1341203,
+        "recoveryTainted": false,
+        "TimeUS": 438610050,
+        "TimeUSExact": "438610050"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    },
+    {
+      "previous": {
+        "type": "MSG",
+        "typeId": 59,
+        "idx": 13,
+        "start": 1908995,
+        "end": 1909070,
+        "recoveryTainted": false,
+        "TimeUS": 448709600,
+        "TimeUSExact": "448709600"
+      },
+      "reference": {
+        "type": "MSG",
+        "typeId": 59,
+        "idx": 13,
+        "start": 1908995,
+        "end": 1909070,
+        "recoveryTainted": false,
+        "TimeUS": 448709600,
+        "TimeUSExact": "448709600"
+      },
+      "current": {
+        "type": "MSG",
+        "typeId": 59,
+        "idx": 14,
+        "start": 2610682,
+        "end": 2610757,
+        "recoveryTainted": false,
+        "TimeUS": 774410752,
+        "TimeUSExact": "774410752"
+      },
+      "reasons": [
+        "FORWARD_FROM_UNTAINTED_REFERENCE"
+      ]
+    }
+  ],
+  "clockRule": {
+    "provenance": "ASSUMED",
+    "forwardJumpUS": 60000000,
+    "absoluteExactIntegerLimit": 9007199254740991,
+    "reference": "previous untainted same-type TimeUS; no last-RAD reference"
+  }
+}

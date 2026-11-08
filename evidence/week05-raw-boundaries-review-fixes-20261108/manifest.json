@@ -1,0 +1,42 @@
+{
+  "testedSourceSHA": "b0ba95ac32e0665278198bf7cff0dce984dfbb54",
+  "pythonVersion": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "pythonTests": {
+    "passed": 53,
+    "failed": 0
+  },
+  "matlabScope": "Official MATLAB R2026a U5 regression only; does not execute Python diagnostic",
+  "claudeReport": {
+    "reviewedSHA": "8fc4da6d8456d0c2fed568fc7348ffad552550e8",
+    "sha256": "063DA32096AC7A61E2C80EF57C3D2916D90CC26FE5E40566EF720507DC583D86",
+    "newHeadReview": "PENDING"
+  },
+  "studentAcknowledgment": "USER_RECORDED_APPROVAL_RECEIVED; see docs/reviews/PR55_CLAUDE_DISPOSITION.md",
+  "currentHeadIndependentReview": "PENDING",
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "fittingAuthorized": false,
+  "files": {
+    "python-tests.log": {
+      "sha256": "0e7bb12e34b999d204d6a8726fcb44046f93b04cf8b507d27318394c69975ec4",
+      "bytes": 6727
+    },
+    "B0-summary.json": {
+      "sha256": "e20fead5c9ee378900d335b2b885eae9ad717ae3f3a6626819a77920755bb49e",
+      "bytes": 21395
+    },
+    "B1-summary.json": {
+      "sha256": "e71d0fe847cc5e053a0e46e7b80cbd9a9bfdfe2c7a75ee31ccaeb5dac5acc8e4",
+      "bytes": 12466
+    },
+    "matlab.log": {
+      "sha256": "059a52b4f839d0ac6e4a0c85380917ee57e93dff0ae3a30db336ae3b8dddf7b6",
+      "bytes": 1460
+    },
+    "test-results.csv": {
+      "sha256": "e11c25f2f1e84b55298d7ce1904d0d2f5c3e374943f53e8a03553dc5f2e0c708",
+      "bytes": 6571
+    }
+  },
+  "B0Reproduce": "python scripts/week05_raw_boundaries.py --identity B0 --summary --raw <private-original-path>",
+  "B1Reproduce": "python scripts/week05_raw_boundaries.py --identity B1 --summary --raw <private-original-path>"
+}
