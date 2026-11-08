@@ -51,9 +51,10 @@ proven RFD868x behaviour: **TO_BE_VERIFIED**.
 * **Which end is "local".** With A1 and the SiK design K1, RSSI/Noise are the
   measurements of the radio attached to the autopilot (air modem) and
   RemRSSI/RemNoise those of the ground modem. For B0 that is air SiK 3.57 and
-  ground SiK 3.56 (owner, SRC-026). Status **SUPPORTED, TO_BE_VERIFIED** until
-  the owner confirms which device is on SERIAL1, SERIAL5 and USB during flight
-  and RFD confirms its firmware fills the fields like SiK.
+  ground SiK 3.56 (owner, SRC-026). The owner confirms the air modem is on
+  SERIAL1 (P-049). Status stays **SUPPORTED, TO_BE_VERIFIED**: SERIAL5/USB use
+  is unknown, and no RFD statement confirms that its firmware fills the fields
+  like SiK.
 * **TxBuf direction.** ArduPilot's executed code (A3) and MAVLink (S-b) agree:
   free space in percent; the ArduPilot log doc string (A4) disagrees. The logs
   stay in 86–100, never in the slow-down zone. Status: **free % at the
@@ -70,10 +71,12 @@ proven RFD868x behaviour: **TO_BE_VERIFIED**.
 
 ## 4. Open questions for the owner / Student B
 
-1. What is connected to SERIAL5 (MAVLink1) and is USB (SERIAL0) connected in
-   flight? Which port carries the RFD868x (SERIAL1 assumed so far)?
+1. Which port carries the RFD868x: **SERIAL1** (owner, 2026-11-08, P-049).
+   Still open: what is connected to SERIAL5 (MAVLink1), and is USB (SERIAL0)
+   connected in flight?
 2. RFD statement (manual, support, or `ATI7`/`RTI7` output) on how RFD SiK
-   3.5x fills RADIO_STATUS rssi/noise/txbuf with "RSSI in dBm" off.
+   3.5x fills RADIO_STATUS rssi/noise/txbuf with "RSSI in dBm" off: **none
+   available** (owner). Stays open.
 3. Student B: re-read A1–A4 at the two hashes and K1/K2, record the reviewed SHA.
 
 ## Validation

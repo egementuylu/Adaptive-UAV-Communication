@@ -72,4 +72,8 @@ the exact log builds and open SiK read; RAD TimeUS = receive time, TxBuf = free 
 at the ArduPilot level, one counter source, local = air modem SUPPORTED /
 TO_BE_VERIFIED, RAD near-pairs (not independent samples). radioDecoding PENDING.
 See [source audit](WEEK05_RADIO_STATUS_SOURCE_AUDIT.md). Python 109/109
-(AI-executed); MATLAB NOT RUN.
+(AI-executed); MATLAB NOT RUN. Owner answers 2026-11-08 recorded as
+USER_RECORDED P-049…P-052: air modem on SERIAL1; ground antennas about 1 m above
+ground, stock small straight RFD868x antennas, pointed toward the aircraft (both
+flights). Ground position, antenna model/gain and orientation still missing;
+antennaGeometry stays PENDING.
