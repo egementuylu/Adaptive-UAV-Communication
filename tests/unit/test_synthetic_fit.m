@@ -34,8 +34,23 @@ end
 function testDegenerateAndInvalidRejected(tc)
     [s,a]=fixture(); s.distance_m(2)=s.distance_m(1); a.distance_m=s.distance_m;
     verifyError(tc,@()fitSyntheticCloseIn(s,a,10),'fit:Identifiability');
-    [s,a]=fixture(); verifyError(tc,@()fitSyntheticCloseIn(s,a,30),'fit:Distance');
+    [s,a]=fixture(); verifyError(tc,@()fitSyntheticCloseIn(s,a,300),'fit:Distance');
     a.linkId='video5735'; verifyError(tc,@()fitSyntheticCloseIn(s,a,10),'fit:Scenario');
+end
+function testBadNumericInputs(tc)
+    [s,a]=fixture(); s.distance_m(1)=0; a.distance_m=s.distance_m;
+    verifyTrue(tc,rejected(@()fitSyntheticCloseIn(s,a,10)));
+    [s,a]=fixture(); a.frequency_Hz=0;
+    verifyTrue(tc,rejected(@()fitSyntheticCloseIn(s,a,10)));
+    [s,a]=fixture(); s.observed_dB(1)=NaN;
+    verifyTrue(tc,rejected(@()fitSyntheticCloseIn(s,a,10)));
+    [s,a]=fixture(); s.sampleId(3)=s.sampleId(1);
+    verifyError(tc,@()fitSyntheticCloseIn(s,a,10),'holdout:DuplicateSample');
+    [s,a]=fixture(); s.observed_dB(:)=0;
+    verifyError(tc,@()fitSyntheticCloseIn(s,a,10),'fit:Exponent');
+end
+function tf=rejected(fn)
+    try, fn(); tf=false; catch, tf=true; end
 end
 function testIndependentSlopeOracle(tc)
     [s,a]=fixture(); b=freeSpacePathLoss(10,a.frequency_Hz);
