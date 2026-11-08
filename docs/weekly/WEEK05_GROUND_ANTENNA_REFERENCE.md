@@ -40,7 +40,7 @@ in the tests: 1e-5° of latitude at 41° = 1.1105 m; 1e-5° of longitude = 0.841
 "South" is taken as true south (ASSUMED). Points closer than 20 m to the antenna
 are left out of the azimuth statistics (ASSUMED reporting threshold).
 
-## Results (`evidence/week05-ground-antenna-reference-20261108/`)
+## Results (`evidence/week05-ground-antenna-reference-20261108/`; after decision A: `evidence/week05-ground-antenna-reference-r2-20261108/`)
 
 | | B0 clean | B1 competition |
 | --- | --- | --- |
