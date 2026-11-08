@@ -4,7 +4,7 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from week05_recovery_corroboration import BLOCK_BYTES, audit, corroborate
+from week05_recovery_corroboration import BLOCK_BYTES, audit, corroborate, identity
 
 HEAD = b'\xa3\x95'
 SCHEMAS = {  # tid: (name, encoding, columns) using ArduPilot field layouts
@@ -148,6 +148,13 @@ class CorroborationTests(unittest.TestCase):
             self.assertTrue(r['pr56BoundaryAgreement']['chainsEqual'])
             self.assertEqual(r['rawVerification'], 'PASS')
             self.assertFalse(r['fittingAuthorized'])
+
+    def test_secondary_identity_comes_from_registry_not_readiness(self):
+        size, digest = identity('S1')
+        self.assertEqual((size, digest), (27664384, 'BD9D43A1EBC6EDA96D38F71D7D21C36DE01FE5E2269C3666B7070359D4594B5A'))
+        import json
+        config = json.loads((Path(__file__).resolve().parents[1] / 'config/week05_data_readiness.json').read_text())
+        self.assertNotIn('00000141.BIN', [r['file'] for r in config['rawIdentities']])
 
 
 if __name__ == '__main__':
