@@ -1,0 +1,63 @@
+{
+  "rows": 856,
+  "roles": {
+    "CALIBRATION": 406,
+    "EXCLUDED": 176,
+    "GUARD": 102,
+    "HOLDOUT": 172
+  },
+  "rolesWithoutPostRecovery": {
+    "CALIBRATION": 179,
+    "EXCLUDED": 164,
+    "GUARD": 20,
+    "HOLDOUT": 0
+  },
+  "exclusionReasons": {
+    "CLOSE_RANGE": 172,
+    "NOT_FLYING": 160,
+    "RIGHT_CENSORED_FINAL_SECONDS": 4
+  },
+  "blocks": {
+    "0": {
+      "role": "CALIBRATION",
+      "rows": 107,
+      "guard": 10
+    },
+    "1": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "2": {
+      "role": "HOLDOUT",
+      "rows": 100,
+      "guard": 21
+    },
+    "3": {
+      "role": "CALIBRATION",
+      "rows": 97,
+      "guard": 20
+    },
+    "4": {
+      "role": "CALIBRATION",
+      "rows": 102,
+      "guard": 21
+    },
+    "5": {
+      "role": "HOLDOUT",
+      "rows": 72,
+      "guard": 10
+    }
+  },
+  "label": "B0",
+  "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+  "policyId": "week05-measurement-policy-v1",
+  "takeoffS": 804.409903,
+  "landingS": null,
+  "lastStatS": 1149.209922,
+  "rowCsvSha256": "a06111d6040f85910307a4aade90ec8891f96a1a327a86006f956ef6aa5684fa",
+  "rowCsvContainsCoordinates": false,
+  "fittingAuthorized": false,
+  "eligibility": "NOT_APPROVED",
+  "provenance": "MEASURED records; DERIVED selection; policy OWNER_DECISION + ASSUMED values"
+}
