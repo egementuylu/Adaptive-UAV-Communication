@@ -66,3 +66,10 @@ USER_RECORDED P-035…P-048 (B0: ground SiK 3.56, air 3.57, TX 10, 867.5–868.0
 conflicts flagged. radioDecoding, linkConfiguration and antennaGeometry stay
 PENDING; Student B cross-check PENDING. See
 [field configuration](../data/RFD868X_FIELD_CONFIGURATION.md).
+
+2026-11-08 RADIO_STATUS source audit (Claude AI, draft PR): ArduPilot code at
+the exact log builds and open SiK read; RAD TimeUS = receive time, TxBuf = free %
+at the ArduPilot level, one counter source, local = air modem SUPPORTED /
+TO_BE_VERIFIED, RAD near-pairs (not independent samples). radioDecoding PENDING.
+See [source audit](WEEK05_RADIO_STATUS_SOURCE_AUDIT.md). Python 109/109
+(AI-executed); MATLAB NOT RUN.
