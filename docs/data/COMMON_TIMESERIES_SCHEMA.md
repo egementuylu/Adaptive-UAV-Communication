@@ -92,3 +92,13 @@ This mapping documents user-console observations, not an implemented importer or
 Keep decoded radio fields unavailable until an exact modem/firmware conversion is source-verified. Packet loss, latency, jitter, goodput and LQE remain unavailable from these observations. No Fixed distribution or interval feature was established here.
 
 Record dataset identity/hash, historical RFD868x configuration, autopilot and modem firmware separately, segment identifier, original record index/byte offset, time basis, evidence channel and QA flags in companion metadata. Proposed flags are `PARSE_ANOMALY_WINDOW` and `SUSPECT_RADIO_STATUS`; they are not new measured radio fields. Preserve raw values and any inclusion decision separately.
+
+## Proposed v0.1 RAD export (not active)
+
+`scripts/week05_normalized_export.py` implements a **proposed** v0.1 row format
+for RAD records (one row per RAD, preceding GPS attached, raw radio values,
+decoded values unavailable, reset-aware counter deltas, QA flags,
+`eligibility=NOT_EVALUATED`). See
+[WEEK05_NORMALIZED_EXPORT.md](../weekly/WEEK05_NORMALIZED_EXPORT.md). It becomes
+active only after Student A/B review and an owner decision; until then this
+section is a proposal and the provisional mapping above remains the reference.

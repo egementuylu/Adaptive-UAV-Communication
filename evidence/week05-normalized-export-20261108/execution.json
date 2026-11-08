@@ -1,0 +1,26 @@
+{
+  "executor": "Claude (AI); not Student A/B review",
+  "testedSourceSHA": "bccf6c19ca2dec8f3b336e2981cf957c3f120bb1",
+  "baseSHA": "ce384f4",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "rawInput": "read-only copies; B0/B1 canonical identity PASS; S1 SRC-019 identity PASS (owner decision 2026-11-08, diagnostics only)",
+  "commands": [
+    "python3 -m unittest discover -s scripts -p \"test_week05*.py\" -v",
+    "python3 scripts/week05_normalized_export.py --identity B0|B1|S1 --raw <read-only copy> --out <directory outside repository>"
+  ],
+  "results": {
+    "pythonTests": "100/100 OK (91 + 9 new); 6/6 targeted mutants killed",
+    "exports": "B0 856, B1 1620, S1 995 rows; exit 0",
+    "crossCheck": "GPS pairing equals committed week05-measured-qa pymavlink pairing: B0 856/856, B1 1620/1620, 0 mismatches",
+    "gitStatusBeforeAndAfter": "clean (CSV files written outside the repository)"
+  },
+  "csvFiles": "not committed (coordinates); SHA-256 and byte counts recorded in each summary",
+  "notRun": [
+    "MATLAB: NOT RUN"
+  ],
+  "schemaStatus": "PROPOSED_NOT_ACTIVE",
+  "eligibility": "NOT_EVALUATED",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false
+}

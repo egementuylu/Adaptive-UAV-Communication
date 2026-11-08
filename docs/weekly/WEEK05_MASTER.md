@@ -43,3 +43,10 @@ the RFD868x firmware in use; counters run from radio start (B1 "suspect final
 RAD" follows an RxErrors reset 1501->1); Fixed is always 0. See
 [radio decoding evidence](WEEK05_RADIO_DECODING_EVIDENCE.md). radioDecoding
 stays PENDING; no conversion approved. Python 91/91 (AI-executed); MATLAB NOT RUN.
+
+2026-11-08 normalized export (Claude AI, draft PR): proposed schema v0.1 RAD
+export with raw radio values, preceding-GPS pairing (equal to the committed
+pymavlink pairing), reset-aware counter deltas and QA flags; CSVs local only
+(coordinates), hashes committed. Schema PROPOSED_NOT_ACTIVE; eligibility
+NOT_EVALUATED. See [normalized export](WEEK05_NORMALIZED_EXPORT.md). Python
+100/100 (AI-executed); MATLAB NOT RUN.
