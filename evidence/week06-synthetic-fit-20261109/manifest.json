@@ -1,11 +1,12 @@
 {
-  "execution.json": "1a5c46d819ba15ca66cc487cd2c494f3d2ede2ecdd725ae84f696216176cfb3e",
+  "execution.json": "59383f6b5613c7944122196ec6f54115f11dcaaff2ab4d271a377bd238690ec2",
   "final-matlab.log": "3988a4518fed979a5cdeb822d0e34dbdc1aa5c2072f63b4583c3f30adf534779",
-  "initial-matlab.log": "bafad4de3ddc523733d04508deb6d422aab68b8ba32b084a06988167c3bf8ec5",
+  "initial-matlab.log": "a71cecb8f3c7f46d5eaad8f325b4fb84a0f190d9d44282d16cc7ece7581a9075",
   "matlab-results.csv": "89e1db541a16310e589c13d8e10017338cb4986d5b96b1886c8004cb4eb9c71e",
-  "python.log": "58bd87cb50cd7a9ad930e848870099c88b54a292bde273a554618052c4fc5853",
+  "python.log": "9eefe4ab02d18fdd099b53a5788692e0433249c84176a355d6cb3f8feb84b456",
   "sourceGitBlobs": {
     "src/rf/fitSyntheticCloseIn.m": "63dea63f9734d3582a942a518cbddcc0fdbabc82dbe5f0b44233a34fef7e17bb",
     "tests/unit/test_synthetic_fit.m": "4b8e5f1641e359b1e2aed9788ad62d5fe2a04913dbcd4ef5bf729cdc91300ec0"
-  }
+  },
+  ".gitattributes": "2b4a36b3152af89c2af116c71c13e3d20ee2acb0c8cbc4b468d8e2d388727ae0"
 }

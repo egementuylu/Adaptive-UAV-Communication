@@ -8,7 +8,7 @@
     "addpath('scripts'); run_week06_validation('NEW_EXTERNAL_OUTPUT')",
     "python -B -m unittest discover -s scripts -p 'test_*.py' -v"
   ],
-  "logTransformation": "UTF-8 decode; replace local workspace root with <WORKSPACE>; original SHA256 below",
+  "logTransformation": "UTF-8 decode; replace local workspace root with <WORKSPACE>; original SHA256 below; normalize LF and strip trailing whitespace",
   "originalLogSHA256": {
     "initial-matlab.log": "0a8c4eab6a3825f04eee2f67acb1468abcf75052e27f305d849bdc697e54fe89",
     "final-matlab.log": "b08b6796348a4830ef963bef9dad6fc309eaf50ab807b1a5fa62a879e0c7815b",

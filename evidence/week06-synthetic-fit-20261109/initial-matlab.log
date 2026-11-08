@@ -78,13 +78,13 @@ Verification failed in test_synthetic_fit/testDegenerateAndInvalidRejected.
     ---------------------
     verifyError failed.
     --> The function did not throw any exception.
-        
+
         Expected Exception:
             'fit:Distance'
-    
+
     Evaluated Function:
       function_handle with value:
-    
+
         @()fitSyntheticCloseIn(s,a,30)
     ------------------
     Stack Information:
