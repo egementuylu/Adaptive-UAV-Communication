@@ -34,3 +34,25 @@ No Studio change/compatibility execution in this increment. A pin update needs
 its own reviewed PR and actual compatibility evidence; Week5 closure alone is
 insufficient. No original E: checkout, raw BIN, Claude output or historical
 evidence directory was changed. New execution evidence will be recorded below.
+
+## Actual execution and final review handoff
+
+Tested clean source `e410b9bc96472320dc1d930c30aee65c90f97052`:
+MATLAB R2026a U5 (26.1.0.3346908), PCWIN64, **119/119 PASS**, zero failed or
+incomplete, exit 0; checkout clean before and after. Nine new tests. Restricted
+startup initially failed before any tests; normal-access retry succeeded.
+Python 3.11.1, numpy 2.3.5, matplotlib 3.10.7, pymavlink 2.4.50: **140/140 PASS**,
+zero failures/skips. Python does not execute the new MATLAB module.
+Evidence: `evidence/week06-synthetic-validation-20261109/`, exact commands,
+individual results, scrubbed logs, declared transformations and SHA-256 manifest.
+Week5 archive manifest verified against 17/17 committed Git blobs; no changes in
+scientific code/config/tests/workflows between its tested source and closure.
+Live milestone list and existing Week6/Week06 PR search were empty at audit.
+
+Subsequent commit adds documentation/evidence only. No new raw rerun, physical
+measurement, measured fit, Studio GUI/compatibility run or student review claimed.
+Keep draft; resolve the live final head for the independent reviewer using
+WEEK06_REVIEW_TEMPLATE. Current-head independent review and distinct owner
+pre-merge decision remain PENDING. Next implementation is W6-3 synthetic
+calibration-only fitting after model/contract review; measured fitting stays
+blocked by the explicitly carried prerequisites.

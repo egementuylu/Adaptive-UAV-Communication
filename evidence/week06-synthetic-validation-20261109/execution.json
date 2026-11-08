@@ -1,0 +1,69 @@
+{
+  "executor": "Codex AI, not Student A/B review",
+  "date": "2026-11-09 Europe/Istanbul",
+  "baseMainSHA": "342ab5f8f7f4f058ad9476261d9e728fee75c03d",
+  "testedSourceSHA": "e410b9bc96472320dc1d930c30aee65c90f97052",
+  "cleanCheckoutBeforeAfter": true,
+  "matlab": {
+    "version": "26.1.0.3346908 R2026a Update 5",
+    "architecture": "PCWIN64",
+    "passed": 119,
+    "failed": 0,
+    "incomplete": 0,
+    "exitCode": 0,
+    "newTests": 9,
+    "command": "addpath('scripts'); run_week06_validation('ABSOLUTE_NEW_EXTERNAL_DIRECTORY')",
+    "startupRetry": "Restricted-access startup failed before tests: File system inconsistency. Same clean source normal-access retry ran successfully."
+  },
+  "python": {
+    "version": "3.11.1",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.7",
+    "pymavlink": "2.4.50",
+    "tests": 140,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python -B -m unittest discover -s scripts -p 'test_*.py' -v",
+    "scope": "existing synthetic regression; does not execute MATLAB"
+  },
+  "week5Audit": {
+    "status": "CLOSED / OWNER-DIRECTED, synthetic software and data QA only",
+    "archiveManifestVerifiedGitBlobs": 17,
+    "testedSourceSHA": "754ba6e5a67a7b1ba32b64656739ad942626ab94",
+    "scientificCodeConfigTestsWorkflowsUnchangedThroughClosure": true,
+    "pr68CiRun": 42527357302,
+    "pr68CiConclusion": "success",
+    "pr67_68_69ReviewCounts": [
+      0,
+      0,
+      0
+    ],
+    "milestonesFound": 0,
+    "preexistingWeek06PrsFound": 0
+  },
+  "studio": {
+    "mainSHA": "5ad2b49c5a4192c4b91a78abddd9b5e5a117196e",
+    "manifestAndGitlinkSHA": "c88e9bdf9388c41ae7ea85e6e300aec92225f668",
+    "modified": false
+  },
+  "transformations": {
+    "matlab.scrubbed.log": {
+      "method": "replace local checkout/workspace/user paths; UTF-8 LF serialization",
+      "originalSHA256": "bb9f1eefe86099d372a356a61134d221c6b8fd8b968be11724a9271a2a59a9d5"
+    },
+    "python-tests.scrubbed.log": {
+      "method": "replace local checkout/workspace/user paths; UTF-8 LF serialization",
+      "originalSHA256": "6d24d04e6f6213302aa52eec4791dcb7423e5abdcda4d146f37c91fb70587c32"
+    }
+  },
+  "notRun": [
+    "new raw BIN reproduction (prior Week5 evidence audited only)",
+    "Student A/B independent current-head review",
+    "Studio GUI or compatibility suite",
+    "measured model fitting",
+    "hardware execution"
+  ],
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "week6": "ACTIVE/PENDING"
+}
