@@ -69,3 +69,14 @@ evidence/week06-experiment-20261109 for design, evidence and limitations.
 Subsequent changes are records/evidence only. This implements the software
 part of exit gate 3; student cross-review and owner disposition remain PENDING.
 No new scientific acceptance, measured fitting or Studio pin update.
+
+## 2026-11-09 — independent implementation audit and completion packet
+
+Python standard-library arithmetic verified all 120 archived synthetic samples
+and 24 metrics without calling MATLAB. Actual source
+4ee5336f025ec616524f7181f450d18641418854: Python 145/145 PASS, MATLAB R2026a
+U5 129/129 PASS (zero failed/incomplete), clean checkout, exit 0. Evidence in
+evidence/week06-export-audit-20261109; subsequent records/evidence only.
+WEEK06_COMPLETION_PACKET maps all five original gates to evidence and the
+remaining human/scientific decisions. Same AI author, not independent student
+approval. Week6 remains ACTIVE/PENDING; measured calibration BLOCKED.
