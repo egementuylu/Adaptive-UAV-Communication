@@ -1,0 +1,30 @@
+{
+  "testedExecutionSHA": "614b6b6f6f8554fbcd80c0456d948a9f014cbf1c",
+  "pythonTests": 29,
+  "matlabTests": 110,
+  "matlabExitCode": 0,
+  "diagnosticExitCode": 2,
+  "matlabNewTests": 0,
+  "fittingAuthorized": false,
+  "rawReadThisRun": false,
+  "originalExternalSHA256": {
+    "matlab-launch-final.log": "ef0468af236304252cb44e2dbce5c865c7170df1fc61da482b62fda657618aa6",
+    "matlab-launch-retry.log": "c79648021fd77d74736f9b9b191b0b8f9485d51476aa5fbef22a99e49ad688c1",
+    "matlab-launch.log": "818cceefb1610cbb44fa18c830f9ed776d34dd838889a1f24c04c80f687cefc4",
+    "python-preflight-final.log": "9bf2ff6021587cf5f4ebe139185a729ed997852100c39b821050e3abbf315788",
+    "python-tests-final.log": "68958c77675345342ccbd4264c654c6b86f7ba59d57d1ab89c4f99163f7e1b09",
+    "python-tests.log": "e072ea1be34ba3ecc623b444560f856157d2c5211aa7f94d63783ad2c598fd45",
+    "computation/detail.json": "fb921f2660b1843fb1b3131310f5cce2a2b9cfeb0b0a54163844fe5ff1549536",
+    "computation/summary.json": "3f5ffd531a8d9b92319909d4c4d5af445f140ace48086af1118eec27f5fdaac4",
+    "final-computation/detail.json": "f0d5fa293a08cf0e926ca47ee430cc18fabc47c1c43bd811a11c08eb8d9f0bfc",
+    "final-computation/summary.json": "3268845c997934afe5f984b38ad653dc778cfbe8f16290260224eaa84a8f0d50",
+    "matlab/matlab.log": "16964c18c61c338087d28cd62da49a7ad0cea31a31dc0d3c4a15039b013dd8a0",
+    "matlab/test-results.csv": "e11c25f2f1e84b55298d7ce1904d0d2f5c3e374943f53e8a03553dc5f2e0c708",
+    "matlab-final/matlab.log": "21b44717f0f812718286b79263e7b598d68a612f095e2c93ceed159d9ebf9674",
+    "matlab-final/test-results.csv": "e11c25f2f1e84b55298d7ce1904d0d2f5c3e374943f53e8a03553dc5f2e0c708"
+  },
+  "historicalParserBlobs": {
+    "scripts/week05_measured_qa.py": "2106cc1d56c1f0c0eeabfa0d1cc5228710eeb3ad",
+    "scripts/week03_dataflash_qa.py": "3c5430622406aebdf6f75884c1e2a16f474cdfce"
+  }
+}
