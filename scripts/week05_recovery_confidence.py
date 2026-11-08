@@ -103,6 +103,7 @@ def inspect(data):
         # Only a small explicit byte window; no message strings or raw paths.
         a, b = max(0,last['start']-32), min(len(data),last['end']+64)
         neighbors = dict(start=a, end=b, hex=data[a:b].hex())
+    arm = [r for r in rows if r['type']=='ARM']
     return dict(endpointStatus='BOUNDS_UNVERIFIED', approvedMask=False,
                 fittingAuthorized=False, approvedMeasurements=0,
                 crcStatus='NO_PER_RECORD_CRC_PROOF', counts=dict(counts),
@@ -113,12 +114,13 @@ def inspect(data):
                 candidateCount=candidates, rejectedMarkerCount=rejected,
                 selectedRecords=rows, lastRAD=last, lastRADByteWindow=neighbors,
                 lastRADNeighborBoundaries=last_neighbors,
-                armEvents=[r for r in rows if r['type']=='ARM'],
+                armEvents=arm,
                 clockAnomalies=[r for r in rows if r['clockFlags']],
                 physicalEOF=len(data), lastCandidateEnd=pos,
                 eof=dict(classification='EOF_UNVERIFIED', start=pos,
                          bytes=len(data)-pos, hex=data[pos:pos+64].hex()),
-                openARMStatus='UNRESOLVED_NO_ENDPOINT_ACCEPTANCE')
+                openARMStatus=('UNRESOLVED_NO_ENDPOINT_ACCEPTANCE' if not arm or arm[-1].get('ArmState') != 0
+                               else 'LAST_CANDIDATE_DISARM_NO_MEASUREMENT_ACCEPTANCE'))
 
 
 def audit(path, label):
