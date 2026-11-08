@@ -47,8 +47,8 @@
       "sha256": "3fae31f4628dd3ebe099474939464c3ec19f70d2a0e003bd0697729dac7f2970"
     },
     "evidence/week05-recovery-confidence-20261108/python-tests.log": {
-      "bytes": 8200,
-      "sha256": "e30da9938efc913d5f342a9e801adaa690369a95bc4f9443c42d8bca8a4e3999"
+      "bytes": 8130,
+      "sha256": "9be9692d92d0375a9e5fe7b7b9f194e539fb057ef687e7ec9e9d8d1c55c3a328"
     },
     "evidence/week05-recovery-confidence-20261108/test-results.csv": {
       "bytes": 6460,
