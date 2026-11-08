@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "policyId": "week05-measurement-policy-v1",
+  "status": "OWNER_DECIDED_2026-11-09 / STUDENT_A_B_REVIEW_PENDING",
+  "decisionRecord": "docs/reviews/OWNER_DECISION_20261109_MEASUREMENT_POLICY.md",
+  "scope": "Historical RFD868x canonical flights B0 (00000030.BIN) and B1 (00000143.BIN) only; never RFD900x.",
+  "fittingAuthorized": false,
+  "rssi": {
+    "use": "RELATIVE_RAW_ONLY",
+    "dbmConversion": "NOT_ALLOWED",
+    "crossFlightComparison": "NOT_ALLOWED",
+    "provenance": "OWNER_DECISION"
+  },
+  "selection": {
+    "flyingOnly": true,
+    "flyingWindow": "first STAT isFlying 0->1 to the next 1->0, or the end of the recording",
+    "requireGpsSupport": true,
+    "minRangeM": 20.0,
+    "minRangeProvenance": "OWNER_DECISION (standard package); value proposed by Claude (AI)",
+    "excludeFlags": ["SUSPECT_RADIO_STATUS", "SHORT_CHAIN_ISLAND"],
+    "excludeFinalSecondsIfRightCensored": 2.0,
+    "rangeGeometry": "home (owner decision A) + owner-estimated south offset P-053/P-054 (ASSUMED)"
+  },
+  "recovery": {
+    "includeCorroboratedPostRecovery": true,
+    "includeUncorroboratedPostRecovery": false,
+    "requireSensitivityWithoutPostRecovery": true,
+    "taintCleared": false
+  },
+  "partition": {
+    "method": "WITHIN_FLIGHT_CONTIGUOUS_TIME_BLOCKS",
+    "methodProvenance": "OWNER_DECISION",
+    "origin": "take-off time (first isFlying 0->1)",
+    "blockS": 60.0,
+    "guardS": 5.0,
+    "cycle": ["CALIBRATION", "CALIBRATION", "HOLDOUT"],
+    "valuesProvenance": "ASSUMED; proposed by Claude (AI); Student B review PENDING",
+    "rowRandomSplit": false
+  }
+}
