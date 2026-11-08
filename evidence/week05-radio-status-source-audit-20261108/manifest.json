@@ -1,0 +1,33 @@
+{
+  "testedSourceSHA": "9f50bf77ee1d338b8f1b89966ea3213530bfd670",
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "B0-radio-status-context.json": {
+      "bytes": 1326,
+      "sha256": "8090d66aeaead9b88e4887c3af569aefde16940f51a1abf8cc556cbb718cc9e8"
+    },
+    "B1-radio-status-context.json": {
+      "bytes": 1329,
+      "sha256": "9b7597afc3e553ac117beb58e4a19b554ad491e2aa2e598dbfbca61cb11f1c79"
+    },
+    "README.md": {
+      "bytes": 389,
+      "sha256": "17b07739d4f431e4add60a9965a03aca8fe9c808041eaf97ef22db67372e87a2"
+    },
+    "S1-radio-status-context.json": {
+      "bytes": 1328,
+      "sha256": "d3241df645e0f71a4a46ce35473c90048af382702a3876daf7ca0dacaad7697f"
+    },
+    "execution.json": {
+      "bytes": 1407,
+      "sha256": "e6776182d93e2a213ca60dfe73665eb4f77f30fd61c319b5c25dd506fdcec7cc"
+    },
+    "python-tests.log": {
+      "bytes": 14512,
+      "sha256": "d9bc3d778f8198408ee75409c8dda7ab2bf9aa68292dda5bbe7e143000d0185f"
+    }
+  }
+}
