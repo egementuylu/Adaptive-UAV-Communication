@@ -1,0 +1,26 @@
+{
+  "testedSourceSHA": "b8d045c51a2f9c34060e03ada78b49397e71d1a9",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "architecture": "PCWIN64",
+  "matlabPassed": 110,
+  "matlabFailed": 0,
+  "matlabIncomplete": 0,
+  "matlabExitCode": 0,
+  "newMatlabTests": 0,
+  "python": "3.11.1",
+  "pythonPassed": 22,
+  "newPythonTests": 14,
+  "pythonExitCode": 0,
+  "diagnosticExitCode": 2,
+  "rawBinsReadThisRun": false,
+  "readiness": "BLOCKED",
+  "week5": "ACTIVE/PENDING",
+  "CP-L1-002": "POLICY OPEN",
+  "independentReviews": "PENDING",
+  "humanOwnerDecision": "OPEN",
+  "originalExternalLogSHA256": {
+    "matlab-final/matlab.log": "2b8e3420d46348db943b1a310424f4469c4e674f386a9c21793f1528f21fb164",
+    "python-tests-final.log": "e94e3167d60e69d0b5bedb39d2f9bb961a2d856076ef59d3424013c9b2270e8d"
+  },
+  "logScrubbing": "Paths replaced in committed copies only; original logs retained externally."
+}

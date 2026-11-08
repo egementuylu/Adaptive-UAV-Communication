@@ -1,0 +1,76 @@
+{
+  "sourceSHA": "b8d045c51a2f9c34060e03ada78b49397e71d1a9",
+  "python": "3.11.1",
+  "inputEvidenceSHA256": {
+    "report.json": "8f85c7e995ed164acdc1c8514878d8cf95cce88950a275067acf09f0276bb44b",
+    "00000030-gps-age.csv": "6e5da4311e14b5a67860c7dd0a7c9894b825b3d9fbe2a4aa342628e2eb307be8",
+    "00000143-gps-age.csv": "06e4ab9c264363e6bad5fa332ad8a5644408dd79f4ba27a4a797860563b0f058"
+  },
+  "readinessManifestSHA256": "15b864b81de82995c425a9397342213378696fb6d6ebce5ba762728615f4240a",
+  "inputParserSourceSHA": "2acfa2d6e892d1bc491c8a0a1c86fb7c276633cd",
+  "datasetKind": "DERIVED_QA_FROM_COMMITTED_MEASURED_PARSER_OUTPUT",
+  "status": "BLOCKED",
+  "fittingAuthorized": false,
+  "hardware": {
+    "dataset": "RFD868x",
+    "target": "RFD900x",
+    "crossHardwareCalibrationAuthorized": false
+  },
+  "approvalBlockers": [
+    "time synchronization semantics and clock-map validation",
+    "parser anomaly disposition",
+    "segment and GPS-age policy acceptance",
+    "modem/firmware and RAD local/remote field semantics",
+    "antenna geometry/orientation/height datum",
+    "reviewed calibration/holdout",
+    "cross-hardware calibration evidence",
+    "independent review and owner decision"
+  ],
+  "logs": [
+    {
+      "status": "BLOCKED",
+      "fittingAuthorized": false,
+      "ruleStatus": "UNAPPROVED_CONFIGURABLE_DIAGNOSTIC",
+      "maxGpsAge_s": 0.25,
+      "intervalConvention": "[startUS,endUS)",
+      "structuralErrors": [],
+      "candidateCount": 38,
+      "approvedCount": 0,
+      "file": "00000030.BIN",
+      "rawIdentityFromPriorReport": {
+        "file": "00000030.BIN",
+        "bytes": 22515712,
+        "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB"
+      },
+      "rawIdentityReverifiedThisRun": false,
+      "pairCount": 856,
+      "rejectionReasonCounts": {
+        "OUTSIDE_CANDIDATE_ARM": 102,
+        "OPEN_ARM_END_UNAPPROVED": 716
+      }
+    },
+    {
+      "status": "BLOCKED",
+      "fittingAuthorized": false,
+      "ruleStatus": "UNAPPROVED_CONFIGURABLE_DIAGNOSTIC",
+      "maxGpsAge_s": 0.25,
+      "intervalConvention": "[startUS,endUS)",
+      "structuralErrors": [],
+      "candidateCount": 1546,
+      "approvedCount": 0,
+      "file": "00000143.BIN",
+      "rawIdentityFromPriorReport": {
+        "file": "00000143.BIN",
+        "bytes": 43298816,
+        "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE"
+      },
+      "rawIdentityReverifiedThisRun": false,
+      "pairCount": 1620,
+      "rejectionReasonCounts": {
+        "OUTSIDE_CANDIDATE_ARM": 73,
+        "GPS_STALE_DIAGNOSTIC_RULE": 1
+      }
+    }
+  ],
+  "detailedDiagnosticSHA256": "9258779eb67fcd8f5392869abad3830d5ca05456d4be007556f2ff6e8a964ca4"
+}
