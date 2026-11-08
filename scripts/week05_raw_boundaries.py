@@ -22,6 +22,8 @@ EXPECTED = canonical_identities()
 # ASSUMED diagnostic thresholds, never measurement eligibility policies.
 FORWARD_JUMP_US = 60_000_000
 MAX_EXACT_JSON_INTEGER = 2**53-1
+# ASSUMED: regularly logged while logging is active; ARM/MSG are event-driven and sparse.
+PERIODIC_TYPES = ('RAD', 'ATT', 'BAT')
 SIZES = dict(zip('bBhHiIqQfdnNZcCeELMa', [1,1,2,2,4,4,8,8,4,8,4,16,64,2,2,4,4,4,1,64]))
 
 
@@ -123,9 +125,15 @@ def audit(path, identity, expected=None):
     result['lastRADToPhysicalEOFBytes'] = size-rad[-1]['end'] if rad else None
     result['armEvents'] = [r for r in result['selectedRecords'] if r['type'] == 'ARM']
     result['clockAnomalies'] = []
+    result['loggingPauseCandidates'] = []
     result['clockRule'] = dict(provenance='ASSUMED', forwardJumpUS=FORWARD_JUMP_US,
                               absoluteExactIntegerLimit=MAX_EXACT_JSON_INTEGER,
-                              reference='previous untainted same-type TimeUS; no last-RAD reference')
+                              forwardRuleTypes=list(PERIODIC_TYPES),
+                              reference='previous same-type TimeUS (tainted or not); no last-RAD reference',
+                              pauseRule='untainted forward jump spanning an untainted ARM-on is a logging-pause '
+                                        'candidate (LOG_DISARMED=0 behaviour), not a clock anomaly')
+    arm_on = [r['TimeUS'] for r in result['armEvents']
+              if r.get('ArmState') == 1 and not r['recoveryTainted'] and 'TimeUS' in r]
     for name in ('RAD', 'ARM', 'ATT', 'BAT', 'MSG'):
         rows = [r for r in result['selectedRecords'] if r['type'] == name and 'TimeUS' in r]
         prev, trusted = None, None
@@ -133,8 +141,14 @@ def audit(path, identity, expected=None):
             reasons = []
             if prev and row['TimeUS'] < prev['TimeUS']:
                 reasons.append('REGRESSION')
-            if prev and prev is trusted and row['TimeUS'] > trusted['TimeUS']+FORWARD_JUMP_US:
-                reasons.append('FORWARD_FROM_UNTAINTED_REFERENCE')
+            if prev and name in PERIODIC_TYPES and row['TimeUS'] > prev['TimeUS']+FORWARD_JUMP_US:
+                clean = not prev['recoveryTainted'] and not row['recoveryTainted']
+                arms = [t for t in arm_on if prev['TimeUS'] < t <= row['TimeUS']]
+                if clean and prev is trusted and arms and row['TimeUS'] <= MAX_EXACT_JSON_INTEGER:
+                    result['loggingPauseCandidates'].append(dict(previous=prev, current=row, armOnTimeUS=arms))
+                else:
+                    reasons.append('FORWARD_FROM_UNTAINTED_REFERENCE' if prev is trusted
+                                   else 'FORWARD_FROM_TAINTED_OR_ANOMALOUS_REFERENCE')
             if row['TimeUS'] > MAX_EXACT_JSON_INTEGER:
                 reasons.append('EXCEEDS_EXACT_JSON_INTEGER')
             if reasons:

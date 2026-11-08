@@ -38,6 +38,7 @@ def inspect(data):
     candidates, rejected = 0, 0
     schema_sources, recent, last_neighbors = {}, collections.deque(maxlen=2), []
     following = 0
+    prefix_tail = collections.deque(maxlen=8)
     for offset in markers:
         if offset < pos:
             continue  # marker inside a selected payload is not a boundary
@@ -78,6 +79,8 @@ def inspect(data):
         elif following:
             last_neighbors.append(boundary); following -= 1
         recent.append(boundary)
+        if state == 'PRE_RECOVERY':
+            prefix_tail.append(boundary)
         if name in SELECT:
             row = dict(start=offset, end=offset+length, typeId=tid, type=name,
                        length=length, idx=counts[name]-1, classification=state,
@@ -102,8 +105,26 @@ def inspect(data):
     if last:
         # Only a small explicit byte window; no message strings or raw paths.
         a, b = max(0,last['start']-32), min(len(data),last['end']+64)
-        neighbors = dict(start=a, end=b, hex=data[a:b].hex())
+        # Redact bytes outside known neighbour boundaries and bytes of
+        # position-bearing records (columns Lat/Lng); boundaries stay reported.
+        keep = bytearray(b-a)
+        for n in last_neighbors:
+            if not {'Lat','Lng'} & set(schemas[n['typeId']][3]):
+                for k in range(max(a,n['start']), min(b,n['end'])): keep[k-a] = 1
+        neighbors = dict(start=a, end=b, redaction='OUTSIDE_NEIGHBOURS_OR_LAT_LNG_AS_xx',
+                         hex=''.join(f'{data[k]:02x}' if keep[k-a] else 'xx' for k in range(a,b)))
     arm = [r for r in rows if r['type']=='ARM']
+    tail_flags = []
+    for item in prefix_tail:
+        length, name, enc, cols = schemas[item['typeId']]
+        field = item['start']+3
+        for code, column in zip(enc, cols):
+            if column == 'TimeUS' and code == 'Q':
+                value = struct.unpack_from('<Q', data, field)[0]
+                if value > 2**53-1:
+                    tail_flags.append(dict(item, TimeUSExact=str(value),
+                                           flag='PRE_RECOVERY_RECORD_CLOCK_EXCEEDS_EXACT_INTEGER'))
+            field += WIDTH[code]
     return dict(endpointStatus='BOUNDS_UNVERIFIED', approvedMask=False,
                 fittingAuthorized=False, approvedMeasurements=0,
                 crcStatus='NO_PER_RECORD_CRC_PROOF', counts=dict(counts),
@@ -119,7 +140,10 @@ def inspect(data):
                 physicalEOF=len(data), lastCandidateEnd=pos,
                 eof=dict(classification='EOF_UNVERIFIED', start=pos,
                          bytes=len(data)-pos, hex=data[pos:pos+64].hex()),
+                prefixTailClockFlags=tail_flags,
                 openARMStatus=('UNRESOLVED_NO_ENDPOINT_ACCEPTANCE' if not arm or arm[-1].get('ArmState') != 0
+                               else 'LAST_CANDIDATE_DISARM_POST_RECOVERY_UNVERIFIED'
+                               if arm[-1]['classification'] != 'PRE_RECOVERY'
                                else 'LAST_CANDIDATE_DISARM_NO_MEASUREMENT_ACCEPTANCE'))
 
 

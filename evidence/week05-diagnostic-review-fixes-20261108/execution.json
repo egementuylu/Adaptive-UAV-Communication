@@ -1,0 +1,38 @@
+{
+  "executor": "Claude (AI); not Student A/B review",
+  "testedSourceSHA": "120fb15ba148e75382e0383e1192c8c55541cc6d",
+  "baseSHA": "b4429dd269b28322df531d6c13e7a6320c31f570",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "rawInput": "read-only canonical copies (B0/B1 size+SHA256 PASS); raw bytes not committed",
+  "commands": [
+    "python3 -m unittest discover -s scripts -p \"test_week05*.py\" -v",
+    "python3 scripts/week05_raw_boundaries.py --identity B0|B1 --raw <copy> --summary",
+    "python3 scripts/week05_recovery_confidence.py --identity B0|B1 --raw <copy>"
+  ],
+  "results": {
+    "pythonTests": "82/82 OK (73 existing + 9 new; 7 new fail on previous code)",
+    "B0": {
+      "clockAnomalies": 6,
+      "loggingPauseCandidates": 6,
+      "prefixTailClockFlags": [
+        "VIBE@9586169 TimeUS 1152930318784867975"
+      ],
+      "crossParse": "15742/0/0"
+    },
+    "B1": {
+      "clockAnomalies": 0,
+      "loggingPauseCandidates": 3,
+      "prefixTailClockFlags": [],
+      "crossParse": "30012/0/0"
+    }
+  },
+  "previousEvidence": "PR55/PR56 evidence directories are historical and unchanged; outputs here use the corrected rules",
+  "notRun": [
+    "MATLAB: NOT RUN"
+  ],
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "taintCleared": false,
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0
+}

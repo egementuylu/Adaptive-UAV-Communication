@@ -119,7 +119,7 @@ def main():
     report_path = args.evidence / 'report.json'
     provenance = {report_path.name: sha256(report_path)}
     report = json.loads(report_path.read_text(encoding='utf-8'))
-    manifest_path = Path('config/week05_data_readiness.json')
+    manifest_path = Path(__file__).resolve().parents[1] / 'config/week05_data_readiness.json'
     manifest_digest = sha256(manifest_path)
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     canonical = {r['file']: r for r in manifest['rawIdentities']}

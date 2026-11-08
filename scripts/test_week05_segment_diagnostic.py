@@ -130,7 +130,7 @@ class SegmentDiagnosticTests(unittest.TestCase):
             self.assertEqual(marker.read_text(encoding='utf-8'), 'unchanged')
 
     def test_cli_rejects_noncanonical_and_duplicate_populations(self):
-        identity = json.loads(Path('config/week05_data_readiness.json').read_text())['rawIdentities'][0]
+        identity = json.loads((Path(__file__).resolve().parents[1] / 'config/week05_data_readiness.json').read_text())['rawIdentities'][0]
         for logs in ([{'file': 'UNKNOWN.BIN'}], [identity, identity]):
             with tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
