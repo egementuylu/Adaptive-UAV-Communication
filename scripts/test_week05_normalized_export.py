@@ -30,8 +30,8 @@ def rad(t, rxe=10, rem=150, fixed=0):
     return rec(79, 'QBBBBBHH', t, 150, rem, 100, 50, 40, rxe, fixed)
 
 
-def gps(t, inst=0, lat=409661695):
-    return rec(94, GPS_ENC, t, inst, 3, 1000, 2300, 20, 47, lat, 293400905, 6939, 0.0, 0.0, 0.0, 0.0, 0)
+def gps(t, inst=0, lat=101234567):  # synthetic coordinates (not a real site)
+    return rec(94, GPS_ENC, t, inst, 3, 1000, 2300, 20, 47, lat, 207654321, 6939, 0.0, 0.0, 0.0, 0.0, 0)
 
 
 def arm(t, state):
@@ -61,11 +61,11 @@ class NormalizedExportTests(unittest.TestCase):
         self.assertEqual(rows[2]['gps_timeus_exact'], '20')  # equal time pairs, no lookahead
         self.assertIn('OUTSIDE_GPS_SUPPORT', rows[3]['flags'])  # after last GPS: no extrapolation
         self.assertEqual((rows[1]['lat_raw'], rows[1]['lat_deg'], rows[1]['alt_m'], rows[1]['gps_hdop']),
-                         (409661695, 40.9661695, 69.39, 0.47))
+                         (101234567, 10.1234567, 69.39, 0.47))
 
     def test_missing_fmtu_leaves_scaled_values_unavailable(self):
         row = self.rows([gps(1), rad(2), gps(3)], fmtu=False)[0]
-        self.assertEqual((row['lat_raw'], row['lat_deg']), (409661695, ''))
+        self.assertEqual((row['lat_raw'], row['lat_deg']), (101234567, ''))
 
     def test_counter_segments_and_reset_aware_deltas(self):
         rows = self.rows([gps(1), rad(2, rxe=10), rad(3, rxe=15), rad(4, rxe=2), rad(5, rxe=4)])
