@@ -1,7 +1,13 @@
 """SYNTHETIC fixtures only; no flight measurement or calibration evidence."""
 import copy
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
 import unittest
-from week05_segment_diagnostic import diagnose, exact_uint
+from unittest.mock import patch
+from week05_segment_diagnostic import diagnose, exact_uint, main
 
 
 def fixture():
@@ -63,6 +69,20 @@ class SegmentDiagnosticTests(unittest.TestCase):
             rows, log = fixture()
             rows[0][key] = value
             self.assertEqual(diagnose(rows, log, 2)['candidateCount'], 0)
+        for key in ('gps_end_offset', 'gps_TimeUS'):
+            rows, log = fixture()
+            rows[1]['gps_idx'] = '1'
+            rows[1][key] = rows[0][key]
+            self.assertEqual(diagnose(rows, log, 2)['candidateCount'], 0)
+
+    def test_malformed_span_fails_closed(self):
+        for value in (None, float('nan'), True, '1.5'):
+            rows, log = fixture()
+            log['candidateSegmentsNotAccepted'][0]['endUS'] = value
+            self.assertEqual(diagnose(rows, log, 2)['candidateCount'], 0)
+        rows, log = fixture()
+        log['candidateSegmentsNotAccepted'] = [None]
+        self.assertEqual(diagnose(rows, log, 2)['candidateCount'], 0)
 
     def test_invalid_span_and_overlap(self):
         for end in (0, 1000000):
@@ -95,6 +115,32 @@ class SegmentDiagnosticTests(unittest.TestCase):
         for value in (2**53+1, True, None, '-1', 'NaN', '1.0'):
             with self.assertRaises(ValueError):
                 exact_uint(value)
+
+    def test_cli_refuses_existing_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / 'existing'
+            out.mkdir()
+            marker = out / 'marker'
+            marker.write_text('unchanged', encoding='utf-8')
+            with patch('sys.argv', ['diagnostic', '--evidence', folder,
+                                   '--max-gps-age-s', '.25', '--out', str(out)]), \
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                main()
+            self.assertEqual(exc.exception.code, 2)
+            self.assertEqual(marker.read_text(encoding='utf-8'), 'unchanged')
+
+    def test_cli_rejects_noncanonical_and_duplicate_populations(self):
+        identity = json.loads(Path('config/week05_data_readiness.json').read_text())['rawIdentities'][0]
+        for logs in ([{'file': 'UNKNOWN.BIN'}], [identity, identity]):
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                (root / 'report.json').write_text(json.dumps({'logs': logs}), encoding='utf-8')
+                with patch('sys.argv', ['diagnostic', '--evidence', folder,
+                                       '--max-gps-age-s', '.25', '--out', str(root / 'new')]), \
+                        contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                    main()
+                self.assertEqual(exc.exception.code, 2)
+                self.assertFalse((root / 'new').exists())
 
 
 if __name__ == '__main__':

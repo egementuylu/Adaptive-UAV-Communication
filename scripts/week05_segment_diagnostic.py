@@ -51,7 +51,7 @@ def diagnose(rows, log, max_gps_age_s):
                 raise ValueError('unknown segment kind')
             spans.append((start, end, span['endKind']))
             previous_end = end
-        except (KeyError, ValueError):
+        except (KeyError, TypeError, ValueError):
             errors.append('INVALID_SEGMENTS')
     previous = None
     for row_number, row in enumerate(rows):
@@ -73,6 +73,9 @@ def diagnose(rows, log, max_gps_age_s):
                 if r['gps_idx'] == previous['gps_idx'] and any(
                         r[k] != previous[k] for k in ('gps_end_offset', 'gps_TimeUS')):
                     raise ValueError('GPS identity changed')
+                if r['gps_idx'] > previous['gps_idx'] and any(
+                        r[k] <= previous[k] for k in ('gps_end_offset', 'gps_TimeUS')):
+                    raise ValueError('distinct GPS record has ambiguous clock/offset')
             previous = r
             parsed.append((r, age))
         except (KeyError, TypeError, ValueError, OverflowError):
