@@ -1,0 +1,33 @@
+{
+  "testedSourceSHA": "120fb15ba148e75382e0383e1192c8c55541cc6d",
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "B0-raw-boundaries.json": {
+      "bytes": 15845,
+      "sha256": "b889fd68c25aeb6641ce8f5d1e6601cfd06130417db881866a92bf227c948b7b"
+    },
+    "B0-recovery-confidence.json": {
+      "bytes": 54455,
+      "sha256": "6b07a01d6a5a05e7cc527167e6bc9640b4323c2932771e0bf234e28aa2a5c295"
+    },
+    "B1-raw-boundaries.json": {
+      "bytes": 8040,
+      "sha256": "fdce9bbfdd644a7f74e9a0c4307953db80cb7ce4d4d3b284b47558a66e1a84a3"
+    },
+    "B1-recovery-confidence.json": {
+      "bytes": 49084,
+      "sha256": "0a3462c77f85ca2d5c19e0c35e6ba376bacbd633af62027b107e7b3861e928d8"
+    },
+    "execution.json": {
+      "bytes": 1361,
+      "sha256": "9ef98a5a280d128c3ce2ecf3ed4f5e2c6139dbfa4e0b319592d15bb036c34bcc"
+    },
+    "python-tests.log": {
+      "bytes": 10844,
+      "sha256": "253a24bc881338afae7c68bcf86e8689584844edc427af479a247820a28d1e5d"
+    }
+  }
+}
