@@ -1,0 +1,24 @@
+{
+  "testedSourceSHA": "2b273f40a1ab895e97c6a5195d9c1460cb3aae7b",
+  "executor": "Codex AI; no Student A/B approval",
+  "matlab": "R2026a Update 5 PCWIN64; 126 PASS, zero failed/incomplete, exit 0",
+  "python": "140 PASS, exit 0; does not execute MATLAB",
+  "initialRun": "one failed test expectation, corrected; initial log retained",
+  "commands": [
+    "addpath('scripts'); run_week06_validation('NEW_EXTERNAL_OUTPUT')",
+    "python -B -m unittest discover -s scripts -p 'test_*.py' -v"
+  ],
+  "logTransformation": "UTF-8 decode; replace local workspace root with <WORKSPACE>; original SHA256 below; normalize LF and strip trailing whitespace",
+  "originalLogSHA256": {
+    "initial-matlab.log": "0a8c4eab6a3825f04eee2f67acb1468abcf75052e27f305d849bdc697e54fe89",
+    "final-matlab.log": "b08b6796348a4830ef963bef9dad6fc309eaf50ab807b1a5fa62a879e0c7815b",
+    "python.log": "58bd87cb50cd7a9ad930e848870099c88b54a292bde273a554618052c4fc5853"
+  },
+  "notRun": [
+    "Student A/B review",
+    "Studio GUI/compatibility",
+    "raw BIN rerun",
+    "hardware",
+    "measured fitting"
+  ]
+}

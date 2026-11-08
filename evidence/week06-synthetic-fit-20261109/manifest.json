@@ -1,0 +1,12 @@
+{
+  "execution.json": "972686c06e5e40a777598fd54a350c2d83ea0d6ca5ba1e16104bafb315779210",
+  "final-matlab.log": "3988a4518fed979a5cdeb822d0e34dbdc1aa5c2072f63b4583c3f30adf534779",
+  "initial-matlab.log": "a71cecb8f3c7f46d5eaad8f325b4fb84a0f190d9d44282d16cc7ece7581a9075",
+  "matlab-results.csv": "ee431560bd76326f66576d9a9abf1a8fc01368ed82acd6042bf1002325ccb48b",
+  "python.log": "9eefe4ab02d18fdd099b53a5788692e0433249c84176a355d6cb3f8feb84b456",
+  "sourceGitBlobs": {
+    "src/rf/fitSyntheticCloseIn.m": "63dea63f9734d3582a942a518cbddcc0fdbabc82dbe5f0b44233a34fef7e17bb",
+    "tests/unit/test_synthetic_fit.m": "4b8e5f1641e359b1e2aed9788ad62d5fe2a04913dbcd4ef5bf729cdc91300ec0"
+  },
+  ".gitattributes": "2b4a36b3152af89c2af116c71c13e3d20ee2acb0c8cbc4b468d8e2d388727ae0"
+}
