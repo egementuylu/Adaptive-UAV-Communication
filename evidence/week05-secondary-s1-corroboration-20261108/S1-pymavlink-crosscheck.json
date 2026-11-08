@@ -1,0 +1,23 @@
+{
+  "identity": "S1",
+  "sha256": "BD9D43A1EBC6EDA96D38F71D7D21C36DE01FE5E2269C3666B7070359D4594B5A",
+  "comparedFields": [
+    "arm",
+    "droppedMax",
+    "dsfResidualHistogram",
+    "dsfSpanningResidual",
+    "ev",
+    "finalStat",
+    "gnssFixes",
+    "gnssOffsetRangeUS",
+    "gnssStepsAboveReport",
+    "statTransitions"
+  ],
+  "differences": {},
+  "agreement": "ALL_COMPARED_FIELDS_EQUAL",
+  "independence": "SEPARATE_FIELD_DECODER; SHARED_RESYNC_IDEA; NOT_HUMAN_REVIEW",
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "taintCleared": false,
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0
+}

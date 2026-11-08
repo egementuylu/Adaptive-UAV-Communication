@@ -1,0 +1,219 @@
+{
+  "provenance": "DERIVED; structural/temporal corroboration only; AI-authored diagnostic",
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "taintCleared": false,
+  "approvedMask": false,
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "assumedParameters": {
+    "shortIslandRecords": 10,
+    "blockBytes": 512,
+    "gnssStepReportUS": 50000,
+    "rateWindowS": 6
+  },
+  "chains": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 27664367,
+      "records": 663664,
+      "classification": "PRE_RECOVERY"
+    }
+  ],
+  "gaps": [
+    [
+      27664367,
+      27664384
+    ]
+  ],
+  "envelope": null,
+  "islands": [],
+  "blocks": [],
+  "lowCoverageBlocks": [],
+  "islandsInsideLowCoverageBlocks": null,
+  "byteAccounting": "NO_ENVELOPE",
+  "dsf": {
+    "records": 507,
+    "residualHistogram": {
+      "0": 505,
+      "44927": 1
+    },
+    "exceptions": [
+      {
+        "fromTimeUS": "947447518",
+        "toTimeUS": "1043288065",
+        "fromOffset": 904596,
+        "toOffset": 1001567,
+        "residualBytes": 44927
+      }
+    ],
+    "intervalSpanningEnvelope": null,
+    "droppedMax": 0,
+    "relation": "residual=(offset2-offset1)-DSF2.Bytes-len(DSF2); empirical, not firmware-documented"
+  },
+  "gnssClock": {
+    "status": "REPORTED",
+    "fixes": 2588,
+    "offsetReference": "first fix",
+    "regions": {
+      "PRE": {
+        "fixes": 2588,
+        "minUS": -60009,
+        "maxUS": 440,
+        "medianUS": -35711.0
+      }
+    },
+    "driftPPM": -37.05044120112563,
+    "residualMaxAbsUS": 32963.32004605153,
+    "stepsAboveReport": [],
+    "stepReportThresholdUS": 50000,
+    "acrossEnvelope": null
+  },
+  "rates": null,
+  "arm": {
+    "armEvents": [
+      {
+        "TimeUSExact": "933308512",
+        "ArmState": 0,
+        "offset": 93277,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "1042408324",
+        "ArmState": 1,
+        "offset": 949556,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "1529107252",
+        "ArmState": 0,
+        "offset": 26894226,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      }
+    ],
+    "evIds": [
+      {
+        "TimeUSExact": "933308517",
+        "Id": 11
+      },
+      {
+        "TimeUSExact": "1042408330",
+        "Id": 10
+      },
+      {
+        "TimeUSExact": "1529107257",
+        "Id": 11
+      }
+    ],
+    "statTransitions": [
+      {
+        "TimeUSExact": "933407171",
+        "Armed": 0
+      },
+      {
+        "TimeUSExact": "1042607850",
+        "Armed": 1
+      },
+      {
+        "TimeUSExact": "1529208154",
+        "Armed": 0
+      }
+    ],
+    "disarmEvidenceAfterLastArmOn": {
+      "arm": true,
+      "ev": true,
+      "stat": true
+    },
+    "finalStat": {
+      "TimeUSExact": "1544007710",
+      "Armed": 0,
+      "isFlying": 0,
+      "Stage": 3,
+      "Crash": 0
+    },
+    "recordingEnd": "NOT_CLASSIFIED",
+    "tolerancesUS": {
+      "ev": 10000,
+      "stat": 500000
+    }
+  },
+  "context": {
+    "loggingParameters": {
+      "LOG_BITMASK": 65535.0,
+      "LOG_BACKEND_TYPE": 1.0,
+      "LOG_DISARMED": 0.0
+    },
+    "prefixTail": [
+      {
+        "type": "STAK",
+        "start": 27664064,
+        "end": 27664097,
+        "TimeUSExact": "1544021897"
+      },
+      {
+        "type": "IMU",
+        "start": 27664097,
+        "end": 27664151,
+        "TimeUSExact": "1544026832"
+      },
+      {
+        "type": "IMU",
+        "start": 27664151,
+        "end": 27664205,
+        "TimeUSExact": "1544026832"
+      },
+      {
+        "type": "IMU",
+        "start": 27664205,
+        "end": 27664259,
+        "TimeUSExact": "1544026832"
+      },
+      {
+        "type": "IMU",
+        "start": 27664259,
+        "end": 27664313,
+        "TimeUSExact": "1544046828"
+      },
+      {
+        "type": "IMU",
+        "start": 27664313,
+        "end": 27664367,
+        "TimeUSExact": "1544046828"
+      }
+    ],
+    "radIntervalMedianUS": 722345.0,
+    "lastRADTimeUSExact": "1528607176",
+    "lastRADClassification": "PRE_RECOVERY",
+    "lastChainEnd": 27664367,
+    "messagesNearEnvelope": [],
+    "lastMessages": [
+      {
+        "TimeUSExact": "1531408471",
+        "Message": "PreArm: Gyros inconsistent"
+      },
+      {
+        "TimeUSExact": "1536235888",
+        "Message": "ELRS: Link rate 50Hz, Telemetry rate 65423Hz"
+      },
+      {
+        "TimeUSExact": "1539007109",
+        "Message": "AFS State: DATA_LINK_LOSS"
+      }
+    ],
+    "lastModeNum": 5
+  },
+  "pr56BoundaryAgreement": {
+    "chainsEqual": true,
+    "independence": "SAME_RESYNC_RULE_IMPLEMENTATION_CHECK_ONLY"
+  },
+  "identity": "S1",
+  "rawVerification": "PASS",
+  "bytes": 27664384,
+  "sha256": "BD9D43A1EBC6EDA96D38F71D7D21C36DE01FE5E2269C3666B7070359D4594B5A"
+}
