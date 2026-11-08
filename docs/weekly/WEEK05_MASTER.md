@@ -77,3 +77,13 @@ USER_RECORDED P-049…P-052: air modem on SERIAL1; ground antennas about 1 m abo
 ground, stock small straight RFD868x antennas, pointed toward the aircraft (both
 flights). Ground position, antenna model/gain and orientation still missing;
 antennaGeometry stays PENDING.
+
+2026-11-08 ground-antenna reference (Claude AI, draft PR): owner states the
+antennas stood 1 m (B0) / 10 m (B1) south of take-off, no lat/lon (P-053/P-054).
+Four log readings of the take-off point agree within 0.12 m in B1 but spread
+1.77 m in B0 (aircraft moved before isFlying), so B0 carries about ±2 m
+horizontal uncertainty. Ignoring the B1 offset would change azimuth by up to 23°
+near the antenna. Owner choice of reference (home / GPS at arm) and true vs
+magnetic south pending. No coordinates committed. See
+[ground-antenna reference](WEEK05_GROUND_ANTENNA_REFERENCE.md). Python 113/113
+(AI-executed); MATLAB NOT RUN.

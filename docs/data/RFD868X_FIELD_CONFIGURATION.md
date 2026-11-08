@@ -116,9 +116,10 @@ Notes and limits:
 
 ## Still missing
 
-* Ground antenna position (lat/lon, or distance and bearing from the take-off
-  point) for each flight. Needed for `antennaGeometry`; height alone is not
-  enough.
+* Ground antenna position: owner gave "1 m south of take-off" (B0) and "10 m
+  south of take-off" (B1), no lat/lon (P-053/P-054). Which log record is the
+  take-off point, and true vs magnetic south, are open; see
+  [ground-antenna reference](../weekly/WEEK05_GROUND_ANTENNA_REFERENCE.md).
 * Exact ground antenna model/gain and orientation; aircraft antennas.
 * What was on SERIAL5 (MAVLink1) and whether USB was connected in flight.
 * B1 settings other than power, band and firmware (screenshot or ATI/ATI5
