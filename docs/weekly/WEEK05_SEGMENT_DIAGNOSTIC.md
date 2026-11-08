@@ -106,3 +106,7 @@ exact current PR head (reported in the draft PR body), reviewer identity, scope,
 environment, unresolved findings and links to real reports. Any new executable
 commit invalidates prior exact-head review. Green tests are not human approval.
 This handoff assigns no invented reviewer signoffs and does not freeze policy.
+
+## Acceptance ordering from third review
+
+Resolve the open final ARM interval policy before choosing the GPS-age cutoff. See docs/reviews/REVIEW3_DISPOSITION.md for required sensitivity evidence and pending owner/reviewer decisions. Existing exclusion and approvedMask=false remain unchanged; no new mask acceptance is declared.
