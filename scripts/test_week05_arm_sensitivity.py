@@ -39,7 +39,7 @@ class ArmSensitivityTests(unittest.TestCase):
         self.assertIsNone(t['policyB_hypotheticalCount'])
 
     def test_malformed_or_incomplete_last_rad(self):
-        for key,value in [('rad_TimeUS','NaN'), ('rad_end_offset','1001'), ('rad_idx','4')]:
+        for key,value in [('rad_TimeUS','NaN'), ('rad_end_offset','1001'), ('rad_idx','4'), ('rad_idx','NaN')]:
             rows, log = opened()
             rows[-1][key] = value
             self.assertIsNone(sensitivity(rows, log, [1])['thresholds'][0]['policyB_hypotheticalCount'])

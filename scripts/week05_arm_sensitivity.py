@@ -14,6 +14,13 @@ import subprocess
 from week05_segment_diagnostic import diagnose, exact_uint, sha256
 
 
+def optional_uint(value):
+    try:
+        return exact_uint(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def sensitivity(rows, log, ages):
     results = []
     for age in ages:
@@ -64,10 +71,13 @@ def sensitivity(rows, log, ages):
             'radEndOffsetsWithinBadHeaderEnvelope_inputRows': window_rows,
             'radGapsBracketingBadHeaderEnvelope_laterInputRows': crossing_gaps,
             'gpsEndOffsetsWithinBadHeaderEnvelope_inputRows': gps_window_rows,
-            'rxErrorsDecrease_inputRows': [i for i,r in enumerate(rows) if int(r['rad_idx']) in log.get('rxErrorsDecreaseIndices', [])],
+            'rxErrorsDecrease_inputRows': [i for i,r in enumerate(rows) if optional_uint(r.get('rad_idx')) in log.get('rxErrorsDecreaseIndices', [])],
             'rows': base['rows']})
     return {'file': log['file'], 'pairCount': len(rows), 'intervalsNotAccepted': [
-        {**s, 'duration_s': (s['endUS']-s['startUS'])/1e6} for s in log['candidateSegmentsNotAccepted']],
+        {**s, 'duration_s': (s['endUS']-s['startUS'])/1e6}
+        if isinstance(s, dict) and optional_uint(s.get('startUS')) is not None
+        and optional_uint(s.get('endUS')) is not None else {'invalidSpan': s}
+        for s in log['candidateSegmentsNotAccepted']],
         'lastExportedPair': rows[-1] if rows else None,
         'badHeaderCount': log.get('badHeaderCount'), 'badHeaderSpan': log.get('badHeaderSpan'),
         'clockAuditFromPriorParser': log['clocks'], 'thresholds': results}
