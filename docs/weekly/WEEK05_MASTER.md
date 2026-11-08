@@ -66,3 +66,35 @@ USER_RECORDED P-035…P-048 (B0: ground SiK 3.56, air 3.57, TX 10, 867.5–868.0
 conflicts flagged. radioDecoding, linkConfiguration and antennaGeometry stay
 PENDING; Student B cross-check PENDING. See
 [field configuration](../data/RFD868X_FIELD_CONFIGURATION.md).
+
+2026-11-08 RADIO_STATUS source audit (Claude AI, draft PR): ArduPilot code at
+the exact log builds and open SiK read; RAD TimeUS = receive time, TxBuf = free %
+at the ArduPilot level, one counter source, local = air modem SUPPORTED /
+TO_BE_VERIFIED, RAD near-pairs (not independent samples). radioDecoding PENDING.
+See [source audit](WEEK05_RADIO_STATUS_SOURCE_AUDIT.md). Python 109/109
+(AI-executed); MATLAB NOT RUN. Owner answers 2026-11-08 recorded as
+USER_RECORDED P-049…P-052: air modem on SERIAL1; ground antennas about 1 m above
+ground, stock small straight RFD868x antennas, pointed toward the aircraft (both
+flights). Ground position, antenna model/gain and orientation still missing;
+antennaGeometry stays PENDING.
+
+2026-11-08 ground-antenna reference (Claude AI, draft PR): owner states the
+antennas stood 1 m (B0) / 10 m (B1) south of take-off, no lat/lon (P-053/P-054).
+Four log readings of the take-off point agree within 0.12 m in B1 but spread
+1.77 m in B0 (aircraft moved before isFlying), so B0 carries about ±2 m
+horizontal uncertainty. Ignoring the B1 offset would change azimuth by up to 23°
+near the antenna. Owner decision 23:29: reference A (`home`). Offsets and height
+are owner estimates from memory, so P-050/P-053/P-054 are ASSUMED; true vs
+magnetic south unknown. Azimuth bound atan(offset/r): B1 ≤ 1° beyond the median
+range, 5.7° at 100 m. No coordinates committed. See
+[ground-antenna reference](WEEK05_GROUND_ANTENNA_REFERENCE.md). Python 114/114
+(AI-executed); MATLAB NOT RUN.
+
+2026-11-08 elevation reference (Claude AI, owner-delegated choice, draft PR):
+height reference `POS.RelHomeAlt` (EKF height above home) selected by Claude
+after the owner delegated the choice; GPS and BARO variants kept for comparison.
+B1 BARO agrees closely (median +0.2 m) while GPS height drifts +5…+14 m;
+elevations B0 median 14.4° / max 47.9°, B1 median 6.3° / max 26.5°. B0's last
+second shows an unexplained height split (UNKNOWN). See
+[elevation reference](WEEK05_ELEVATION_REFERENCE.md). Python 118/118
+(AI-executed); MATLAB NOT RUN.

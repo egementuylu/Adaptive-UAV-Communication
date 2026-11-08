@@ -1,0 +1,27 @@
+{
+  "executor": "Claude (AI); not Student A/B review",
+  "testedSourceSHA": "9a9c64db0fd1d68f34a0a056a2af44a6a2346b27",
+  "baseSHA": "5f5081e",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "bytecodeCache": "disabled",
+  "rawInput": "read-only copies; B0/B1 canonical identity PASS",
+  "choice": "height reference posRelHome selected by Claude (AI) after owner delegation 2026-11-08 23:52",
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p \"test_*.py\" -v",
+    "python3 scripts/week05_elevation_reference.py --identity B0|B1 --raw <read-only copy>"
+  ],
+  "results": {
+    "pythonTests": "118/118 OK (114 + 4 new); 11/11 targeted mutants killed",
+    "B0": "elevation median 14.39 / max 47.93 deg; final-second height split UNKNOWN",
+    "B1": "elevation median 6.32 / max 26.49 deg; GPS height bias median +8.6 m vs EKF"
+  },
+  "coordinatesCommitted": false,
+  "antennaGeometry": "PENDING",
+  "notRun": [
+    "MATLAB: NOT RUN",
+    "Student A/B review: NOT DONE"
+  ],
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false
+}

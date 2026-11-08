@@ -1,0 +1,75 @@
+{
+  "candidateOffsetsFromHomeM": {
+    "home": {
+      "eastM": 0.0,
+      "northM": 0.0,
+      "horizontalM": 0.0
+    },
+    "gpsArm": {
+      "eastM": -0.19360986137575475,
+      "northM": 0.27763313468828826,
+      "horizontalM": 0.3384744242904982
+    },
+    "posArm": {
+      "eastM": 0.0,
+      "northM": 0.0,
+      "horizontalM": 0.0
+    },
+    "gpsFly": {
+      "eastM": -0.5808295838282033,
+      "northM": 1.6769041328544332,
+      "horizontalM": 1.7746465778386191
+    }
+  },
+  "spreadBetweenCandidatesM": 1.7746465778386191,
+  "statedSouthOffsetM": 1.0,
+  "pointsAfterTakeoff": 1724,
+  "pointsUsed": 1695,
+  "minRangeM": 20.0,
+  "rangeFromHomeAntennaM": {
+    "min": 3.5098136314435995,
+    "median": 178.1857280395205,
+    "max": 430.3514010138448
+  },
+  "versusHomeAntenna": {
+    "gpsArm": {
+      "maxAzimuthDiffDeg": 0.8796433322938242,
+      "maxRangeDiffM": 0.3384736600920917
+    },
+    "posArm": {
+      "maxAzimuthDiffDeg": 0.0,
+      "maxRangeDiffM": 0.0
+    },
+    "gpsFly": {
+      "maxAzimuthDiffDeg": 4.325345405282377,
+      "maxRangeDiffM": 1.7746446939421574
+    },
+    "homeNoOffset": {
+      "maxAzimuthDiffDeg": 2.06729534018487,
+      "maxRangeDiffM": 0.9999997046275269
+    }
+  },
+  "armS": 793.709961,
+  "takeoffS": 804.409903,
+  "candidateTimesS": {
+    "home": 793.710383,
+    "gpsArm": 793.789642,
+    "posArm": 793.729757,
+    "gpsFly": 804.369499
+  },
+  "candidateClassification": {
+    "home": "PRE_RECOVERY",
+    "gpsArm": "PRE_RECOVERY",
+    "posArm": "PRE_RECOVERY",
+    "gpsFly": "PRE_RECOVERY"
+  },
+  "provenance": "MEASURED records; DERIVED relative geometry; AI-authored diagnostic",
+  "coordinatesExported": false,
+  "chosenReference": "NOT_DECIDED",
+  "antennaGeometry": "PENDING",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "label": "B0",
+  "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+  "offsetSource": "P-053"
+}

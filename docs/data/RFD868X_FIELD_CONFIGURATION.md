@@ -83,14 +83,47 @@ automatic power control during the flights is TO_BE_VERIFIED.
    used as an established RSSI→dBm calibration. Its measurement conditions were
    not re-derived (SRC-005 note).
 
+## Installation (owner answers, 2026-11-08 23:19)
+
+Verbatim: "uçakta serial1e bağlı." / "iki uçuşta da yerden 1 metre yukarda olup
+uçağa doğru yöneltilmiştir ve rfd868x içinden çıkan küçük düz antenler
+kullanılmıştır." / RFD RSSI statement or ATI7 output: "yok".
+
+| Item | Value (both flights) | Class | Registry |
+| --- | --- | --- | --- |
+| Air modem autopilot port | SERIAL1 | USER_RECORDED | P-049 |
+| Ground antenna height | about 1 m above ground | ASSUMED (owner estimate from memory, 23:29) | P-050 |
+| Ground antenna type | small straight antennas supplied with the RFD868x | USER_RECORDED | P-051 |
+| Ground antenna pointing | "pointed toward the aircraft" | USER_RECORDED | P-052 |
+
+Notes and limits:
+
+* **Antenna model and gain are not established.** RFD's datasheet (SRC-006
+  section 8.3, p. 25) lists a straight 2 dBi quarter-wave monopole and a 3 dBi
+  half-wave dipole among its antennas. It does not say which one ships with the
+  modem. Which antenna was used, and therefore its gain, is TO_BE_VERIFIED. The
+  datasheet also says the monopole needs "a suitably sized ground plane" for its
+  rated performance, so the rated gain need not hold as installed.
+* "Pointed toward the aircraft" does not say whether the antennas were fixed or
+  moved by hand, or whether they were vertical, horizontal or 90° apart (the
+  modem ran in diversity mode "Ant1&2"). These details are TO_BE_VERIFIED.
+* Aircraft-side antennas (type, mounting, orientation) were not stated.
+* RFD RSSI scale statement: none available (owner). `rssiToDbm` stays
+  NOT_ESTABLISHED.
+* A height of about 1 m is low compared with typical first-Fresnel-zone radii
+  at 868 MHz over hundreds of metres. Whether ground reflection must be modelled
+  is a question for the gate 1 human review. It is not decided here.
+
 ## Still missing
 
-* Ground antenna position (lat/lon or relative to a mapped point), height above
-  ground, antenna model and orientation for each flight. Needed for
-  `antennaGeometry`.
+* Ground antenna position: owner gave "1 m south of take-off" (B0) and "10 m
+  south of take-off" (B1), no lat/lon (P-053/P-054). Which log record is the
+  take-off point, and true vs magnetic south, are open; see
+  [ground-antenna reference](../weekly/WEEK05_GROUND_ANTENNA_REFERENCE.md).
+* Exact ground antenna model/gain and orientation; aircraft antennas.
+* What was on SERIAL5 (MAVLink1) and whether USB was connected in flight.
 * B1 settings other than power, band and firmware (screenshot or ATI/ATI5
   output if still available).
-* An RFD statement of the RSSI scale for SiK 3.5x without "RSSI in dBm".
 * Student B cross-check of SRC-026 against P-035…P-048.
 
 Status unchanged: readiness `linkConfiguration`, `radioDecoding` and

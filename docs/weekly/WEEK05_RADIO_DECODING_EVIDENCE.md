@@ -84,6 +84,14 @@ SiK 3.57. TARGET_RSSI and the B1 register settings are still missing. The team
 KTR table (SRC-005) uses the Si1000 formula, which is not established for this
 modem/firmware. Items 2–4 stay open; radioDecoding stays PENDING.
 
+Update 2026-11-08 (item 3): [RADIO_STATUS source audit](WEEK05_RADIO_STATUS_SOURCE_AUDIT.md)
+read the exact ArduPilot builds (SRC-027) and open SiK (SRC-028). RAD TimeUS is
+the autopilot receive time; ArduPilot treats TxBuf as free space in percent
+(its log doc string says otherwise: conflict flagged); RAD fields are consistent
+with one counter source; "local = air modem" is SUPPORTED but TO_BE_VERIFIED
+(three MAVLink ports exist; RFD firmware source not available). RAD rows come in
+near-pairs and repeat remote fields, so they are not independent samples.
+
 ## Validation
 
 Source `1b8aaae`, Python 3.13.18: 91/91 OK (85 + 6 new). MATLAB **NOT RUN**.

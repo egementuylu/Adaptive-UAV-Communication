@@ -1,0 +1,67 @@
+{
+  "provenance": "MEASURED log fields; DERIVED statistics; AI-authored diagnostic",
+  "firmwareMessages": [
+    "ArduPlane V4.7.0-dev (bade6273)",
+    "ChibiOS: c6d0293e"
+  ],
+  "serialProtocols": {
+    "SERIAL0_PROTOCOL": [
+      2
+    ],
+    "SERIAL1_PROTOCOL": [
+      2
+    ],
+    "SERIAL2_PROTOCOL": [
+      23
+    ],
+    "SERIAL3_PROTOCOL": [
+      5
+    ],
+    "SERIAL4_PROTOCOL": [
+      5
+    ],
+    "SERIAL5_PROTOCOL": [
+      1
+    ],
+    "SERIAL6_PROTOCOL": [
+      22
+    ]
+  },
+  "mavlinkPorts": [
+    "SERIAL0_PROTOCOL",
+    "SERIAL1_PROTOCOL",
+    "SERIAL5_PROTOCOL"
+  ],
+  "radRecords": 1620,
+  "radPostRecovery": 0,
+  "decoding": "NOT_PERFORMED",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "txbuf": {
+    "min": 92,
+    "median": 97.0,
+    "max": 100,
+    "below50": 0,
+    "below20": 0,
+    "atLeast90": 1620
+  },
+  "interArrivalS": {
+    "median": 0.499983,
+    "min": 0.040428,
+    "max": 255.000024
+  },
+  "nearPairs": {
+    "thresholdUS": 100000,
+    "count": 4,
+    "countersEqual": 4,
+    "remoteFieldsEqual": 3,
+    "allFieldsEqual": 0
+  },
+  "consecutiveRemoteFieldsEqual": 485,
+  "consecutivePairs": 1619,
+  "counterDecreases": 2,
+  "identity": "B1",
+  "rawVerification": "PASS",
+  "bytes": 43298816,
+  "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE"
+}
