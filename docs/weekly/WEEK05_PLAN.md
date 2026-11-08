@@ -1,7 +1,11 @@
 # Week05 — propagation selection and data QA
 
-Status: ACTIVE / PENDING. Week4 remains CLOSED / PASS for synthetic analytical
-software only. CP-L1-002 physical controller policy remains OPEN.
+Status: CLOSED / OWNER-DIRECTED (2026-11-09), synthetic software and data-QA
+milestone only, with mandatory carry-forward. See
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK05_CLOSURE.md).
+Week4 remains CLOSED / PASS for synthetic analytical software only.
+CP-L1-002 physical controller policy remains OPEN; model freeze and measured
+fitting remain blocked by their outstanding prerequisites.
 No previous Week05 records were present at base 6d199291f992d90dfc95d1d10b6de7a485855da4.
 
 Scope: source/applicability matrix, separate telemetry900 and video5735 scenarios,
@@ -15,7 +19,9 @@ independent reference and holdout-test proposal; report exact reviewed SHA.
 Code/research was AI-prepared by Codex at the owner's request. Student B approval
 has NOT been supplied. See WEEK05_REVIEW.md for the pending checklist.
 
-Exit gates (all required before closure/model freeze):
+Original exit gates (retained). The owner-directed operational closure carries
+the outstanding items forward; they remain required before model freeze or
+measured fitting. No blanket PASS of these gates is asserted:
 1. Named human review of model scope, environment, geometry, LOS/Fresnel clearance,
    heights and versioned primary sources; explain mathematical limits.
 2. Review synthetic implementation and actual clean-SHA MATLAB tests.

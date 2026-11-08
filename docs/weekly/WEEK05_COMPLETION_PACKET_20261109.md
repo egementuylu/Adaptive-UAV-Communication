@@ -1,6 +1,11 @@
 # Week 5 completion packet — 9 November 2026
 
-Status: READY FOR HUMAN REVIEW, not CLOSED. Prepared by Codex (AI).
+Current operational status: CLOSED / OWNER-DIRECTED, bounded synthetic/data-QA
+scope with mandatory carry-forward. See
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK05_CLOSURE.md).
+The preparation and unfilled review records below are historical; the decision
+supersedes operational closure PENDING only, not the outstanding human reviews,
+model freeze, measured acceptance or fitting restrictions. Prepared by Codex (AI).
 Reviewed and executed source: `754ba6e5a67a7b1ba32b64656739ad942626ab94`.
 The owner requested continuation and selected preparation of the scope below.
 This is permission to prepare a proposal, not a human scientific review, model

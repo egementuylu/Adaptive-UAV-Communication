@@ -1,5 +1,16 @@
 # Week05 engineering log
 
+2026-11-09: **CLOSED / OWNER-DIRECTED** for synthetic software and data QA,
+with explicit carry-forward of the unperformed human reviews and unresolved
+measurement/model-freeze prerequisites. Owner Egemen supplied the closure
+decision after the completion packet. Actual clean-source MATLAB 110/110 PASS,
+Python 140/140 PASS and read-only raw reproduction are archived from tested
+`754ba6e5a67a7b1ba32b64656739ad942626ab94`; packet merged via PR68 at `0291260`.
+See [owner decision](../reviews/OWNER_DECISION_20261109_WEEK05_CLOSURE.md).
+B0 diagnostic only, B1 blocks candidates only, fitting BLOCKED, accepted
+measurements 0, CP-L1-002 OPEN, Studio pin unchanged. Historical entries below
+retain the status at the time of each execution; no evidence is relabelled.
+
 2026-11-07: Started by explicit owner instruction from Week4 CLOSED / PASS
 (synthetic analytical scope). No prior Week05 records existed at audited main.
 Added primary-source screening, synthetic FSPL/log-distance comparison, explicit

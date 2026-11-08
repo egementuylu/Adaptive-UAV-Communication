@@ -1,5 +1,14 @@
 # Week 5 gate status — 9 November 2026
 
+Current operational status: **CLOSED / OWNER-DIRECTED**, synthetic software
+and data-QA milestone only. See
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK05_CLOSURE.md) for explicit
+carry-forward of gates 1–6. The earlier table below records outstanding
+scientific prerequisites; it is not converted to PASS. A/B review is pending,
+model freeze is pending, fitting is BLOCKED and CP-L1-002 is OPEN.
+
+## Pre-closure status map (historical; prerequisites remain open)
+
 Prepared by Claude (AI) for the owner and Student A/B. This is a status map, not
 a gate decision. Week 5 stays **ACTIVE / PENDING**. CP-L1-002 POLICY stays OPEN.
 Approved measurements: 0. `fittingAuthorized`: false. The Studio pin is unchanged.
