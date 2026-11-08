@@ -1,4 +1,4 @@
-"""Read-only normalized RAD export, schema v0.1 PROPOSED; never approval.
+"""Read-only normalized RAD export, schema v0.1 ACTIVE (owner 2026-11-08); never approval.
 
 Purpose: one row per decoded RAD record, mapped to docs/data/COMMON_TIMESERIES_SCHEMA.md,
 with raw radio values preserved, decoded radio values unavailable, the preceding
@@ -16,6 +16,13 @@ Theory/rules (each is a reviewable choice, see docs/weekly/WEEK05_NORMALIZED_EXP
 * Counters: a decrease of RxErrors or Fixed starts a new counter segment; deltas
   are only computed inside one segment (raw count differences, not rates or PLR).
 * ARM state: from ARM records; UNKNOWN before the first ARM record.
+* Owner decisions 2026-11-08 (docs/reviews/OWNER_DECISION_20261108_B0_RECOVERY_SCHEMA.md):
+  - 1B: CORROBORATED_POST_RECOVERY / GPS_CORROBORATED_POST_RECOVERY are ADDITIVE;
+    POST_RECOVERY_UNVERIFIED stays on the same row (week05_recovery_corroboration
+    .post_recovery_corroboration and corroborated_record define the criteria).
+  - 2B: rows in an open final ARM interval of a file classified
+    RIGHT_CENSORED_RECORDING_END also carry that flag; no end time is invented.
+  - schema v0.1 ACTIVE: column contract fixed; eligibility still NOT_EVALUATED.
 
 Output CSV contains coordinates: it must be written outside the repository and is
 not committed. Units: TimeUS us; timestamp_s, delta_t_s, gps_age_s seconds;
@@ -30,9 +37,11 @@ import json
 import math
 from pathlib import Path
 
-from week05_recovery_corroboration import KEEP, SHORT_ISLAND_RECORDS, audit_bytes, decode, walk
+from week05_recovery_corroboration import (KEEP, SHORT_ISLAND_RECORDS, audit_bytes, corroborate,
+                                           corroborated_record, decode, walk)
 
-SCHEMA_VERSION = 'adaptive-uav-common-timeseries/0.1-PROPOSED'
+SCHEMA_VERSION = 'adaptive-uav-common-timeseries/0.1'
+SCHEMA_STATUS = 'ACTIVE'
 UNAVAILABLE = ''
 GPS_FIELDS = (('Lat', 'lat_deg', 'lat_raw'), ('Lng', 'lon_deg', 'lon_raw'), ('Alt', 'alt_m', 'alt_raw'),
               ('HDop', 'gps_hdop', None))
@@ -72,6 +81,10 @@ def rows_for(data, label, digest):
     walked = walk(data, keep=KEEP | {'FMTU', 'MULT'})
     chains = walked['chains']
     scale = multipliers(data, walked)
+    checked = corroborate(data)
+    support = checked['postRecoveryCorroboration']
+    censored = checked['finalArmInterval']['classification'] == 'RIGHT_CENSORED_RECORDING_END'
+    confirmed = lambda r: corroborated_record(support, chains[r[4]], r[0], r[1])
     get = lambda name: [(r, decode(data, walked['schemas'], r)) for r in walked['kept'] if r[3] == name]
     rad, gps, arm = get('RAD'), get('GPS'), get('ARM')
     if len({f['I'] for _, f in gps}) > 1:
@@ -84,6 +97,8 @@ def rows_for(data, label, digest):
         cls = chains[r[4]]['classification']
         if cls != 'PRE_RECOVERY':
             flags.append('POST_RECOVERY_UNVERIFIED')
+            if confirmed(r):
+                flags.append('CORROBORATED_POST_RECOVERY')
         if chains[r[4]]['records'] < SHORT_ISLAND_RECORDS:
             flags.append('SHORT_CHAIN_ISLAND')
         if prev and (f['RxErrors'] < prev['RxErrors'] or f['Fixed'] < prev['Fixed']):
@@ -97,6 +112,8 @@ def rows_for(data, label, digest):
         arm_state = arm[k - 1][1]['ArmState'] if k else 'UNKNOWN'
         if k and k == len(arm) and arm_state == 1:
             flags.append('OPEN_FINAL_ARM_INTERVAL')
+            if censored:
+                flags.append('RIGHT_CENSORED_RECORDING_END')
         g = bisect.bisect_right(gps_times, f['TimeUS']) - 1
         row = dict(schema_version=SCHEMA_VERSION, dataset=label, dataset_sha256=digest, rad_index=index,
                    rad_byte_offset=r[0], timeus_exact=str(f['TimeUS']), timestamp_s=f['TimeUS'] / 1e6,
@@ -109,7 +126,7 @@ def rows_for(data, label, digest):
                    delta_fixed=UNAVAILABLE if start else f['Fixed'] - prev['Fixed'],
                    rssi_decoded=UNAVAILABLE, remote_rssi_decoded=UNAVAILABLE, noise_decoded=UNAVAILABLE,
                    remote_noise_decoded=UNAVAILABLE, eligibility='NOT_EVALUATED',
-                   provenance='MEASURED raw RAD/GPS; DERIVED timestamp/deltas/age/flags; schema PROPOSED')
+                   provenance='MEASURED raw RAD/GPS; DERIVED timestamp/deltas/age/flags; schema v0.1 ACTIVE')
         if g < 0 or not gps_times or f['TimeUS'] > gps_times[-1]:
             flags.append('OUTSIDE_GPS_SUPPORT')
             row.update({c: UNAVAILABLE for c in COLUMNS if c.startswith(('gps_', 'lat_', 'lon_', 'alt_'))})
@@ -119,6 +136,8 @@ def rows_for(data, label, digest):
                        gps_status=gf['Status'], gps_nsats=gf['NSats'])
             if chains[gr[4]]['classification'] != 'PRE_RECOVERY' and 'GPS_POST_RECOVERY_UNVERIFIED' not in flags:
                 flags.append('GPS_POST_RECOVERY_UNVERIFIED')
+                if confirmed(gr):
+                    flags.append('GPS_CORROBORATED_POST_RECOVERY')
             for col, scaled, raw in GPS_FIELDS:
                 m = scale.get(('GPS', col))
                 if raw:
@@ -127,7 +146,9 @@ def rows_for(data, label, digest):
         row['flags'] = ';'.join(flags)
         rows.append(row)
         prev = f
-    return rows, dict(gpsScaling={c: scale.get(('GPS', c)) for c, _, _ in GPS_FIELDS})
+    return rows, dict(gpsScaling={c: scale.get(('GPS', c)) for c, _, _ in GPS_FIELDS},
+                      postRecoveryCorroboration={k: support.get(k) for k in ('status', 'criteria', 'label')},
+                      finalArmInterval=checked['finalArmInterval'], taintCleared=False)
 
 
 def to_csv(rows):
@@ -145,7 +166,7 @@ def summary(rows, extra, csv_bytes):
         for flag in filter(None, row['flags'].split(';')):
             flags[flag] = flags.get(flag, 0) + 1
     complete = {c: sum(row[c] != UNAVAILABLE for row in rows) for c in COLUMNS}
-    return dict(schemaVersion=SCHEMA_VERSION, schemaStatus='PROPOSED_NOT_ACTIVE', rows=len(rows), columns=COLUMNS,
+    return dict(schemaVersion=SCHEMA_VERSION, schemaStatus=SCHEMA_STATUS, rows=len(rows), columns=COLUMNS,
                 flagCounts=dict(sorted(flags.items())), nonEmptyCounts=complete,
                 counterSegments=len({row['counter_segment'] for row in rows}),
                 csvSha256=hashlib.sha256(csv_bytes).hexdigest(), csvBytes=len(csv_bytes),

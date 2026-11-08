@@ -93,12 +93,18 @@ Keep decoded radio fields unavailable until an exact modem/firmware conversion i
 
 Record dataset identity/hash, historical RFD868x configuration, autopilot and modem firmware separately, segment identifier, original record index/byte offset, time basis, evidence channel and QA flags in companion metadata. Proposed flags are `PARSE_ANOMALY_WINDOW` and `SUSPECT_RADIO_STATUS`; they are not new measured radio fields. Preserve raw values and any inclusion decision separately.
 
-## Proposed v0.1 RAD export (not active)
+## v0.1 RAD export (ACTIVE since 2026-11-08, owner decision)
 
-`scripts/week05_normalized_export.py` implements a **proposed** v0.1 row format
-for RAD records (one row per RAD, preceding GPS attached, raw radio values,
-decoded values unavailable, reset-aware counter deltas, QA flags,
-`eligibility=NOT_EVALUATED`). See
-[WEEK05_NORMALIZED_EXPORT.md](../weekly/WEEK05_NORMALIZED_EXPORT.md). It becomes
-active only after Student A/B review and an owner decision; until then this
-section is a proposal and the provisional mapping above remains the reference.
+`scripts/week05_normalized_export.py` implements the v0.1 row format
+(`schema_version = adaptive-uav-common-timeseries/0.1`) for RAD records: one row
+per RAD, preceding GPS attached, raw radio values, decoded values unavailable,
+reset-aware counter deltas, QA flags, `eligibility=NOT_EVALUATED`. See
+[WEEK05_NORMALIZED_EXPORT.md](../weekly/WEEK05_NORMALIZED_EXPORT.md).
+
+Activated by owner decision
+([OWNER_DECISION_20261108_B0_RECOVERY_SCHEMA.md](../reviews/OWNER_DECISION_20261108_B0_RECOVERY_SCHEMA.md))
+before Student A/B review; those reviews remain PENDING. ACTIVE fixes the column
+contract, the empty-cell convention and the flag vocabulary. It does not make any
+row eligible, does not decode radio fields and does not approve a GPS-age
+threshold, mask or fitting. Changes to columns or flag meanings need a new
+schema version.

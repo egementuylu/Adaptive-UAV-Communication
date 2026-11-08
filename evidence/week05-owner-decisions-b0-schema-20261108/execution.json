@@ -1,0 +1,35 @@
+{
+  "executor": "Claude (AI); not Student A/B review",
+  "testedSourceSHA": "45d1f0188b1f9323e936d762b22e1a55d4d81e8f",
+  "baseSHA": "4329e65",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "rawInput": "read-only copies; B0/B1 canonical identity PASS; S1 SRC-019 identity PASS (diagnostics only)",
+  "ownerDecision": "docs/reviews/OWNER_DECISION_20261108_B0_RECOVERY_SCHEMA.md (Q1=1B, Q2=2B, Q3 not asked -> 3A, schema v0.1 ACTIVE)",
+  "commands": [
+    "python3 -m unittest discover -s scripts -p \"test_*.py\" -v",
+    "python3 scripts/week05_normalized_export.py --identity B0|B1|S1 --raw <read-only copy> --out <directory outside repository>",
+    "corroborate() per dataset -> owner-labels-corroboration.json",
+    "local CSV comparison against PR62 CSVs (source bccf6c1) -> csv-diff-vs-pr62.json"
+  ],
+  "results": {
+    "pythonTests": "106/106 OK (100 + 6 new); 5/5 targeted mutants killed after one added test",
+    "exports": "B0 856, B1 1620, S1 995 rows; exit 0; schema adaptive-uav-common-timeseries/0.1 ACTIVE",
+    "b0PostRecovery": "CORROBORATED: 493/493 POST_RECOVERY_UNVERIFIED RAD rows also CORROBORATED_POST_RECOVERY; taint kept",
+    "b0FinalInterval": "RIGHT_CENSORED_RECORDING_END on 717 rows (= OPEN_FINAL_ARM_INTERVAL rows)",
+    "csvDiff": "only schema_version, provenance and (B0) flags differ from PR62; 0 flags removed",
+    "gitStatus": "CSV files written outside the repository"
+  },
+  "csvFiles": "not committed (coordinates); SHA-256 and byte counts in each summary",
+  "notRun": [
+    "MATLAB: NOT RUN",
+    "Student A review: NOT DONE",
+    "Student B regeneration: NOT DONE"
+  ],
+  "taintCleared": false,
+  "eligibility": "NOT_EVALUATED",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "policyBApproved": false
+}

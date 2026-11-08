@@ -1,0 +1,98 @@
+{
+  "B0": {
+    "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+    "envelope": [
+      9586197,
+      9600509
+    ],
+    "lowCoverageBlocks": [
+      18723,
+      18724,
+      18749,
+      18750
+    ],
+    "recordingEnd": "NO_DISARM_RECORDED_STAT_ARMED_AT_LAST_RECORD",
+    "postRecoveryCorroboration": {
+      "status": "CORROBORATED",
+      "criteria": {
+        "byteAccountingResidualZeroAndNoDrops": true,
+        "gnssNoOffsetStepAboveThreshold": true,
+        "armEvStatAgreement": true
+      },
+      "label": "CORROBORATED_POST_RECOVERY",
+      "recordRule": {
+        "minChainRecords": 10,
+        "excludedByteRanges": [
+          [
+            9586176,
+            9586688
+          ],
+          [
+            9586688,
+            9587200
+          ],
+          [
+            9599488,
+            9600000
+          ],
+          [
+            9600000,
+            9600512
+          ]
+        ]
+      },
+      "additiveOnly": true,
+      "taintCleared": false,
+      "eligibility": "NOT_EVALUATED",
+      "decision": "OWNER_DECISION_B0_Q1_1B_20261108"
+    },
+    "finalArmInterval": {
+      "classification": "RIGHT_CENSORED_RECORDING_END",
+      "decision": "OWNER_DECISION_B0_Q2_2B_20261108",
+      "policyBApproved": false,
+      "measurementAccepted": false
+    },
+    "taintCleared": false,
+    "endpointStatus": "BOUNDS_UNVERIFIED",
+    "approvedMeasurements": 0,
+    "fittingAuthorized": false
+  },
+  "B1": {
+    "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+    "envelope": null,
+    "lowCoverageBlocks": [],
+    "recordingEnd": "NOT_CLASSIFIED",
+    "postRecoveryCorroboration": {
+      "status": "NOT_APPLICABLE_NO_ENVELOPE",
+      "criteria": {},
+      "label": null
+    },
+    "finalArmInterval": {
+      "classification": null,
+      "decision": null
+    },
+    "taintCleared": false,
+    "endpointStatus": "BOUNDS_UNVERIFIED",
+    "approvedMeasurements": 0,
+    "fittingAuthorized": false
+  },
+  "S1": {
+    "sha256": "BD9D43A1EBC6EDA96D38F71D7D21C36DE01FE5E2269C3666B7070359D4594B5A",
+    "envelope": null,
+    "lowCoverageBlocks": [],
+    "recordingEnd": "NOT_CLASSIFIED",
+    "postRecoveryCorroboration": {
+      "status": "NOT_APPLICABLE_NO_ENVELOPE",
+      "criteria": {},
+      "label": null
+    },
+    "finalArmInterval": {
+      "classification": null,
+      "decision": null
+    },
+    "taintCleared": false,
+    "endpointStatus": "BOUNDS_UNVERIFIED",
+    "approvedMeasurements": 0,
+    "fittingAuthorized": false
+  }
+}

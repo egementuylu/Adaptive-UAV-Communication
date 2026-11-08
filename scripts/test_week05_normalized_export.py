@@ -6,7 +6,8 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from week05_normalized_export import COLUMNS, rows_for, run, scaled_value, to_csv
+from test_week05_recovery_corroboration import build, corrupt
+from week05_normalized_export import COLUMNS, SCHEMA_VERSION, rows_for, run, scaled_value, to_csv
 
 HEAD = b'\xa3\x95'
 PACK = dict(Q='Q', B='B', H='H', I='I', b='b', d='d', N='16s', Z='64s', c='h', L='i', e='i', f='f')
@@ -90,6 +91,39 @@ class NormalizedExportTests(unittest.TestCase):
         self.assertIn('POST_RECOVERY_UNVERIFIED', rows[1]['flags'])
         self.assertIn('GPS_POST_RECOVERY_UNVERIFIED', rows[1]['flags'])
 
+    def test_uncorroborated_post_recovery_keeps_only_taint(self):
+        rows = self.rows([gps(1), rad(2), b'junk', gps(3)] + [rad(4 + k) for k in range(12)] + [gps(99)])
+        self.assertIn('POST_RECOVERY_UNVERIFIED', rows[1]['flags'])  # no DSF: accounting not established
+        self.assertNotIn('CORROBORATED_POST_RECOVERY', rows[1]['flags'])
+        self.assertNotIn('GPS_CORROBORATED_POST_RECOVERY', rows[1]['flags'])
+
+    def test_owner_1b_2b_flags_are_additive(self):
+        rows, extra = rows_for(corrupt(build(), 6), 'B0', 'X' * 64)
+        post = [r for r in rows if r['recovery_class'] == 'POST_RECOVERY_UNVERIFIED']
+        self.assertTrue(post)
+        for row in post:
+            flags = row['flags'].split(';')
+            self.assertLess(flags.index('POST_RECOVERY_UNVERIFIED'), flags.index('CORROBORATED_POST_RECOVERY'))
+            self.assertIn('GPS_CORROBORATED_POST_RECOVERY', flags)
+            self.assertEqual(row['eligibility'], 'NOT_EVALUATED')
+        for row in rows:
+            if row['recovery_class'] == 'PRE_RECOVERY':
+                self.assertNotIn('CORROBORATED_POST_RECOVERY', row['flags'])
+            self.assertIn('RIGHT_CENSORED_RECORDING_END', row['flags'])
+        self.assertEqual((extra['postRecoveryCorroboration']['status'], extra['taintCleared'],
+                          extra['finalArmInterval']['classification']),
+                         ('CORROBORATED', False, 'RIGHT_CENSORED_RECORDING_END'))
+        closed, _ = rows_for(build(arm_off_at=200), 'B1', 'X' * 64)
+        self.assertFalse(any('RIGHT_CENSORED_RECORDING_END' in r['flags'] for r in closed))
+        stat_off, _ = rows_for(build(stat_armed_end=0), 'B1', 'X' * 64)  # STAT shows disarm, ARM does not
+        self.assertTrue(all('OPEN_FINAL_ARM_INTERVAL' in r['flags'] for r in stat_off))
+        self.assertFalse(any('RIGHT_CENSORED_RECORDING_END' in r['flags'] for r in stat_off))
+
+    def test_schema_v01_active(self):
+        rows = self.rows([gps(1), rad(2), gps(3)])
+        self.assertEqual((SCHEMA_VERSION, rows[0]['schema_version']), ('adaptive-uav-common-timeseries/0.1',) * 2)
+        self.assertIn('schema v0.1 ACTIVE', rows[0]['provenance'])
+
     def test_multiple_gps_instances_fail_closed(self):
         with self.assertRaisesRegex(ValueError, 'GPS_INSTANCE_AMBIGUITY'):
             self.rows([gps(1, inst=0), gps(2, inst=1), rad(3)])
@@ -119,7 +153,7 @@ class NormalizedExportTests(unittest.TestCase):
                 run(path, 'B0', Path(d) / 'out', expected=(len(data), '0' * 64))
             result = run(path, 'B0', Path(d) / 'out', expected=(len(data), digest))
             self.assertEqual((result['rows'], result['csvCommitted'], result['schemaStatus']),
-                             (1, False, 'PROPOSED_NOT_ACTIVE'))
+                             (1, False, 'ACTIVE'))
             with self.assertRaisesRegex(ValueError, 'OUTPUT_EXISTS'):
                 run(path, 'B0', Path(d) / 'out', expected=(len(data), digest))
 
