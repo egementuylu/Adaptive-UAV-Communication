@@ -7,3 +7,5 @@ week05_corroboration_pymavlink.py text eol=lf
 test_week05_corroboration_pymavlink.py text eol=lf
 week05_rad_field_qa.py text eol=lf
 test_week05_rad_field_qa.py text eol=lf
+week05_normalized_export.py text eol=lf
+test_week05_normalized_export.py text eol=lf
