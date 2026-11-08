@@ -2,7 +2,8 @@
 import math
 import struct
 import unittest
-from week05_ground_antenna_reference import (angle_diff, azimuth_range, candidates, local_en, sensitivity,
+from week05_ground_antenna_reference import (angle_diff, azimuth_range, candidates, disc_azimuth_deviation_deg,
+                                             load_geometry_sensitivity, local_en, sensitivity,
                                              stated_south_offset)
 
 HEAD = b'\xa3\x95'
@@ -89,15 +90,34 @@ class GroundAntennaReferenceTests(unittest.TestCase):
         self.assertAlmostEqual(out['versusHomeAntenna']['gpsFly']['maxAzimuthDiffDeg'],
                                math.degrees(math.atan2(2.5, 110.0)), delta=0.02)
 
-    def test_offset_uncertainty_bound(self):
+    def test_disc_azimuth_deviation_hand_values(self):
+        self.assertAlmostEqual(disc_azimuth_deviation_deg(10.0, 20.0), 30.0)        # asin(1/2); atan gave 26.565
+        self.assertAlmostEqual(disc_azimuth_deviation_deg(1.0, 178.0), math.degrees(math.asin(1 / 178)))
+        self.assertEqual(disc_azimuth_deviation_deg(0.0, 50.0), 0.0)
+        self.assertEqual(disc_azimuth_deviation_deg(10.0, 10.0), 'UNBOUNDED')       # delta == r
+        self.assertEqual(disc_azimuth_deviation_deg(10.0, 5.0), 'UNBOUNDED')        # target inside the disc
+        with self.assertRaisesRegex(ValueError, 'NEGATIVE_DISTANCE'):
+            disc_azimuth_deviation_deg(-1.0, 5.0)
+
+    def test_uncertainty_radius_is_separate_from_offset(self):
         times, found, track = candidates(log())
-        out = sensitivity(found, track, 10.0)
+        out = sensitivity(found, track, 10.0, radii=(2.0, 20.0))
         rng = out['rangeFromHomeAntennaM']
-        self.assertLess(rng['min'], 20.0)  # closest point (about 15 m) is below the threshold: no bound
-        self.assertNotIn('min', out['azimuthBoundIfOffsetUnknownDeg'])
-        self.assertAlmostEqual(out['azimuthBoundIfOffsetUnknownDeg']['max'],
-                               math.degrees(math.atan2(10.0, rng['max'])), places=9)
+        self.assertEqual(out['positionUncertaintyRadiusM'], 'UNKNOWN')
+        self.assertEqual(set(out['azimuthDeviationForIllustrativeRadiiDeg']), {'2.0', '20.0'})  # not the 10 m offset
+        self.assertAlmostEqual(out['azimuthDeviationForIllustrativeRadiiDeg']['2.0']['max'],
+                               math.degrees(math.asin(2.0 / rng['max'])))
+        self.assertEqual(out['azimuthDeviationForIllustrativeRadiiDeg']['20.0']['min'], 'UNBOUNDED')  # r about 15 m
         self.assertAlmostEqual(rng['max'], 260.0, delta=0.05)
+        self.assertNotIn('azimuthBoundIfOffsetUnknownDeg', out)
+
+    def test_geometry_config_declares_radius_unknown(self):
+        config = load_geometry_sensitivity()
+        self.assertEqual(config['positionUncertaintyRadiusM'], 'UNKNOWN')
+        self.assertIn('ASSUMED', config['illustrativeRadiiProvenance'])
+        times, found, track = candidates(log())
+        self.assertEqual(set(sensitivity(found, track, 10.0)['azimuthDeviationForIllustrativeRadiiDeg']),
+                         {str(r) for r in config['illustrativeRadiiM']})
 
     def test_offsets_come_from_registry(self):
         self.assertEqual((stated_south_offset('B0'), stated_south_offset('B1')), (1.0, 10.0))

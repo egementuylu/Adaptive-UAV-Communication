@@ -1,0 +1,98 @@
+{
+  "rows": 1620,
+  "roles": {
+    "CALIBRATION": 897,
+    "EXCLUDED": 83,
+    "GUARD": 238,
+    "HOLDOUT": 402
+  },
+  "rolesWithoutPostRecovery": {
+    "CALIBRATION": 897,
+    "EXCLUDED": 83,
+    "GUARD": 238,
+    "HOLDOUT": 402
+  },
+  "exclusionReasons": {
+    "CLOSE_RANGE": 54,
+    "FLAG_SUSPECT_RADIO_STATUS": 3,
+    "NOT_FLYING": 77
+  },
+  "blocks": {
+    "0": {
+      "role": "CALIBRATION",
+      "rows": 105,
+      "guard": 10
+    },
+    "1": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "2": {
+      "role": "HOLDOUT",
+      "rows": 101,
+      "guard": 19
+    },
+    "3": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "4": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "5": {
+      "role": "HOLDOUT",
+      "rows": 101,
+      "guard": 19
+    },
+    "6": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "7": {
+      "role": "CALIBRATION",
+      "rows": 101,
+      "guard": 19
+    },
+    "8": {
+      "role": "HOLDOUT",
+      "rows": 99,
+      "guard": 20
+    },
+    "9": {
+      "role": "CALIBRATION",
+      "rows": 99,
+      "guard": 21
+    },
+    "10": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "11": {
+      "role": "HOLDOUT",
+      "rows": 101,
+      "guard": 21
+    },
+    "12": {
+      "role": "CALIBRATION",
+      "rows": 92,
+      "guard": 9
+    }
+  },
+  "label": "B1",
+  "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+  "policyId": "week05-measurement-policy-v1",
+  "takeoffS": 1121.375102,
+  "landingS": 1893.174854,
+  "lastStatS": 1907.574213,
+  "rowCsvSha256": "a90762d6826ee46729376f3198767ff215adc52794d8558dba62bb3b67493650",
+  "rowCsvContainsCoordinates": false,
+  "fittingAuthorized": false,
+  "eligibility": "NOT_APPROVED",
+  "provenance": "MEASURED records; DERIVED selection; policy OWNER_DECISION + ASSUMED values"
+}

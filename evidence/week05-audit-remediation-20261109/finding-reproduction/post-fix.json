@@ -1,0 +1,39 @@
+{
+  "H1_same_path": {
+    "status": "ValueError: OUTPUT_IS_INPUT",
+    "inputChanged": false
+  },
+  "H1_existing_output": {
+    "status": "ValueError: OUTPUT_EXISTS",
+    "existingChanged": false
+  },
+  "M1_columns": [
+    "selection_schema_version",
+    "policy_id",
+    "dataset",
+    "dataset_sha256",
+    "rad_index",
+    "timeus_exact",
+    "candidate_status",
+    "role",
+    "block",
+    "range_m",
+    "rad_recovery_class",
+    "rad_corroborated",
+    "gps_index",
+    "gps_status",
+    "gps_age_s",
+    "gps_recovery_class",
+    "gps_corroborated",
+    "any_post_recovery",
+    "export_flags",
+    "reasons"
+  ],
+  "M2_unsorted_gps": {
+    "status": "ValueError: TIME_ORDER_VIOLATION:GPS:index=1:previousUS=10000000:thisUS=5000000"
+  },
+  "M3_bound_delta10_r20": {
+    "atanDeg": 26.56505117707799,
+    "asinDeg": 30.000000000000004
+  }
+}

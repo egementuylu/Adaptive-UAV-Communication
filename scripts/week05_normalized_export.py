@@ -16,6 +16,13 @@ Theory/rules (each is a reviewable choice, see docs/weekly/WEEK05_NORMALIZED_EXP
 * Counters: a decrease of RxErrors or Fixed starts a new counter segment; deltas
   are only computed inside one segment (raw count differences, not rates or PLR).
 * ARM state: from ARM records; UNKNOWN before the first ARM record.
+* Time order (2026-11-09 audit fix, fail closed): within each of RAD, GPS and ARM
+  the TimeUS values must be STRICTLY increasing in file order. A decrease
+  (clock regression, reboot, damage) raises TIME_ORDER_VIOLATION and an equal
+  pair raises DUPLICATE_TIMESTAMP; nothing is sorted, trimmed, interpolated or
+  segmented. Reboot segmentation would be a separate, reviewed policy. Equal
+  times ACROSS types are allowed and mean "at or before" (a RAD at the same
+  TimeUS as a GPS fix pairs with that fix; an ARM at the same TimeUS applies).
 * Owner decisions 2026-11-08 (docs/reviews/OWNER_DECISION_20261108_B0_RECOVERY_SCHEMA.md):
   - 1B: CORROBORATED_POST_RECOVERY / GPS_CORROBORATED_POST_RECOVERY are ADDITIVE;
     POST_RECOVERY_UNVERIFIED stays on the same row (week05_recovery_corroboration
@@ -25,7 +32,8 @@ Theory/rules (each is a reviewable choice, see docs/weekly/WEEK05_NORMALIZED_EXP
   - schema v0.1 ACTIVE: column contract fixed; eligibility still NOT_EVALUATED.
 
 Output CSV contains coordinates: it must be written outside the repository and is
-not committed. Units: TimeUS us; timestamp_s, delta_t_s, gps_age_s seconds;
+not committed. It is written with week05_safe_output.write_new (exclusive create;
+never the raw input, never an existing file or symlink). Units: TimeUS us; timestamp_s, delta_t_s, gps_age_s seconds;
 lat/lon degrees; alt metres (as declared by FMTU).
 """
 import argparse
@@ -37,6 +45,7 @@ import json
 import math
 from pathlib import Path
 
+from week05_safe_output import check_new_output, write_new
 from week05_recovery_corroboration import (KEEP, SHORT_ISLAND_RECORDS, audit_bytes, corroborate,
                                            corroborated_record, decode, walk)
 
@@ -77,6 +86,16 @@ def scaled_value(raw, multiplier):
     return raw * multiplier
 
 
+def require_strictly_increasing(name, times):
+    """Fail closed on any time regression or duplicate within one record type."""
+    for index in range(1, len(times)):
+        before, now = times[index - 1], times[index]
+        if now < before:
+            raise ValueError(f'TIME_ORDER_VIOLATION:{name}:index={index}:previousUS={before}:thisUS={now}')
+        if now == before:
+            raise ValueError(f'DUPLICATE_TIMESTAMP:{name}:index={index}:timeUS={now}')
+
+
 def rows_for(data, label, digest):
     walked = walk(data, keep=KEEP | {'FMTU', 'MULT'})
     chains = walked['chains']
@@ -91,6 +110,8 @@ def rows_for(data, label, digest):
         raise ValueError('GPS_INSTANCE_AMBIGUITY')
     gps_times = [f['TimeUS'] for _, f in gps]
     arm_times = [f['TimeUS'] for _, f in arm]
+    for name, times in (('RAD', [f['TimeUS'] for _, f in rad]), ('GPS', gps_times), ('ARM', arm_times)):
+        require_strictly_increasing(name, times)
     rows, segment, prev = [], 0, None
     for index, (r, f) in enumerate(rad):
         flags = []
@@ -147,6 +168,7 @@ def rows_for(data, label, digest):
         rows.append(row)
         prev = f
     return rows, dict(gpsScaling={c: scale.get(('GPS', c)) for c, _, _ in GPS_FIELDS},
+                      timeOrderCheck='RAD/GPS/ARM STRICTLY_INCREASING (fail closed)',
                       postRecoveryCorroboration={k: support.get(k) for k in ('status', 'criteria', 'label')},
                       finalArmInterval=checked['finalArmInterval'], taintCleared=False)
 
@@ -180,14 +202,13 @@ def run(path, label, out, expected=None):
     out = out.resolve()
     if out == repo or repo in out.parents:
         raise ValueError('OUTPUT_INSIDE_REPOSITORY')
+    target = out / f'{label}-rad-normalized-v0.1.csv'
+    check_new_output(target, [path])  # refuse early, before any processing
     data, meta = audit_bytes(path, label, expected)
     rows, extra = rows_for(data, label, meta['sha256'])
     payload = to_csv(rows)
     out.mkdir(parents=True, exist_ok=True)
-    target = out / f'{label}-rad-normalized-v0.1.csv'
-    if target.exists():
-        raise ValueError('OUTPUT_EXISTS')
-    target.write_bytes(payload)
+    write_new(target, payload, [path])
     return dict(summary(rows, extra, payload), **meta)
 
 

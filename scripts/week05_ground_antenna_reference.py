@@ -84,7 +84,32 @@ def candidates(data):
     return dict(armS=arm / 1e6, takeoffS=fly / 1e6), found, track
 
 
-def sensitivity(found, track, south_m):
+def disc_azimuth_deviation_deg(delta_m, r_m):
+    """Largest azimuth change (deg) when the antenna may lie anywhere in a disc of radius
+    delta_m around its estimated position and the target is r_m from the disc centre.
+
+    Geometry: the angle at the target between centre and antenna is largest when the
+    antenna sits where the line from the target is tangent to the disc, so
+    sin(theta) = delta / r. If delta >= r the target can be inside or on the disc and
+    every azimuth is possible: returns 'UNBOUNDED'.
+    """
+    if delta_m < 0 or r_m < 0:
+        raise ValueError('NEGATIVE_DISTANCE')
+    if delta_m >= r_m:
+        return 'UNBOUNDED'
+    return math.degrees(math.asin(delta_m / r_m))
+
+
+def load_geometry_sensitivity(path=None):
+    root = Path(__file__).resolve().parents[1]
+    config = json.loads(Path(path or root / 'config/week05_geometry_sensitivity.json').read_text(encoding='utf-8'))
+    if config['positionUncertaintyRadiusM'] != 'UNKNOWN' and not isinstance(config['positionUncertaintyRadiusM'],
+                                                                           (int, float)):
+        raise ValueError('BAD_UNCERTAINTY_RADIUS')
+    return config
+
+
+def sensitivity(found, track, south_m, radii=None):
     if 'home' not in found:
         raise ValueError('NO_HOME_REFERENCE')
     lat0, lon0 = found['home']['lat'], found['home']['lon']
@@ -107,11 +132,15 @@ def sensitivity(found, track, south_m):
             worst[k]['maxRangeDiffM'] = max(worst[k]['maxRangeDiffM'], abs(r - base_r))
     ranges = sorted(azimuth_range(pe - antennas['home'][0], pn - antennas['home'][1])[1] for pe, pn in points)
     summary = dict(min=ranges[0], median=ranges[len(ranges) // 2], max=ranges[-1]) if ranges else None
-    # The offset is an owner estimate: if the antenna could be anywhere within south_m of its estimated
-    # position, the horizontal azimuth error at range r is at most atan(south_m / r) (r >= MIN_RANGE_M).
-    bound = ({k: math.degrees(math.atan2(south_m, r)) for k, r in summary.items() if r >= MIN_RANGE_M}
-             if summary else None)
-    return dict(candidateOffsetsFromHomeM=offsets, azimuthBoundIfOffsetUnknownDeg=bound,
+    geometry = load_geometry_sensitivity() if radii is None else dict(
+        positionUncertaintyRadiusM='UNKNOWN', illustrativeRadiiM=list(radii))
+    illustrative = ({str(d): {k: disc_azimuth_deviation_deg(d, r) for k, r in summary.items()}
+                     for d in geometry['illustrativeRadiiM']} if summary else None)
+    return dict(candidateOffsetsFromHomeM=offsets,
+                positionUncertaintyRadiusM=geometry['positionUncertaintyRadiusM'],
+                azimuthDeviationForIllustrativeRadiiDeg=illustrative,
+                azimuthDeviationModel='disc: asin(delta/r) for delta < r, UNBOUNDED for delta >= r; '
+                                      'radii are ASSUMED illustrations, not a physical bound',
                 spreadBetweenCandidatesM=max(math.hypot(a[0] - b[0], a[1] - b[1])
                                              for a in plane.values() for b in plane.values()),
                 statedSouthOffsetM=south_m,
