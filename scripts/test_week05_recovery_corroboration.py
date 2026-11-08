@@ -4,7 +4,7 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from week05_recovery_corroboration import BLOCK_BYTES, audit, corroborate, identity
+from week05_recovery_corroboration import BLOCK_BYTES, audit, corroborate, corroborated_record, identity
 
 HEAD = b'\xa3\x95'
 SCHEMAS = {  # tid: (name, encoding, columns) using ArduPilot field layouts
@@ -134,6 +134,44 @@ class CorroborationTests(unittest.TestCase):
         r = corroborate(data)
         flags = [t.get('flag') for t in r['context']['prefixTail']]
         self.assertIn('PREFIX_RECORD_CLOCK_EXCEEDS_EXACT_INTEGER', flags)
+
+    def test_owner_1b_label_is_additive_and_fail_closed(self):
+        r = corroborate(corrupt(build(), 6))
+        c = r['postRecoveryCorroboration']
+        self.assertEqual((c['status'], c['label']), ('CORROBORATED', 'CORROBORATED_POST_RECOVERY'))
+        self.assertTrue(all(c['criteria'].values()))
+        self.assertEqual(c['recordRule']['excludedByteRanges'], [[6 * BLOCK_BYTES, 7 * BLOCK_BYTES]])
+        self.assertEqual((r['taintCleared'], c['taintCleared'], c['eligibility']), (False, False, 'NOT_EVALUATED'))
+        self.assertTrue(any(ch['classification'] == 'POST_RECOVERY_UNVERIFIED' for ch in r['chains']))
+        data = build()
+        cut = corroborate(data[:6 * BLOCK_BYTES] + data[6 * BLOCK_BYTES + 200:])['postRecoveryCorroboration']
+        self.assertEqual(cut['status'], 'NOT_CORROBORATED')
+        self.assertFalse(cut['criteria']['byteAccountingResidualZeroAndNoDrops'])
+        step = corroborate(corrupt(build(gnss_step_at=104_000_000), 6))['postRecoveryCorroboration']
+        self.assertEqual((step['status'], step['criteria']['gnssNoOffsetStepAboveThreshold']),
+                         ('NOT_CORROBORATED', False))
+        clean = corroborate(build(arm_off_at=200))
+        self.assertEqual(clean['postRecoveryCorroboration']['status'], 'NOT_APPLICABLE_NO_ENVELOPE')
+
+    def test_owner_1b_record_rule(self):
+        c = corroborate(corrupt(build(), 6))['postRecoveryCorroboration']
+        post = dict(classification='POST_RECOVERY_UNVERIFIED', records=50)
+        lo, hi = 6 * BLOCK_BYTES, 7 * BLOCK_BYTES
+        self.assertTrue(corroborated_record(c, post, hi, hi + 20))
+        self.assertFalse(corroborated_record(c, post, hi - 1, hi + 20))   # touches the excluded block
+        self.assertFalse(corroborated_record(c, post, lo - 20, lo + 1))
+        self.assertTrue(corroborated_record(c, post, lo - 20, lo))       # ends exactly at block start
+        self.assertFalse(corroborated_record(c, dict(post, records=9), hi, hi + 20))  # short island
+        self.assertFalse(corroborated_record(c, dict(post, classification='PRE_RECOVERY'), hi, hi + 20))
+        self.assertFalse(corroborated_record(dict(c, status='NOT_CORROBORATED'), post, hi, hi + 20))
+
+    def test_owner_2b_right_censoring_only_without_disarm(self):
+        r = corroborate(build())
+        self.assertEqual(r['finalArmInterval']['classification'], 'RIGHT_CENSORED_RECORDING_END')
+        self.assertEqual((r['finalArmInterval']['policyBApproved'], r['finalArmInterval']['measurementAccepted']),
+                         (False, False))
+        self.assertEqual(r['endpointStatus'], 'BOUNDS_UNVERIFIED')
+        self.assertIsNone(corroborate(build(arm_off_at=200))['finalArmInterval']['classification'])
 
     def test_identity_gate(self):
         data = build()

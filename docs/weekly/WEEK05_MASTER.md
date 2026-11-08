@@ -51,6 +51,14 @@ pymavlink pairing), reset-aware counter deltas and QA flags; CSVs local only
 NOT_EVALUATED. See [normalized export](WEEK05_NORMALIZED_EXPORT.md). Python
 100/100 (AI-executed); MATLAB NOT RUN.
 
+2026-11-08 owner decisions (recorded by Claude AI, draft PR): Q1 = 1B additive
+`CORROBORATED_POST_RECOVERY` label (taint kept), Q2 = 2B
+`RIGHT_CENSORED_RECORDING_END` for the B0 final interval (Policy B not approved),
+Q3 not asked (3A stays), schema v0.1 ACTIVE. B0: 493/493 post-recovery RAD rows
+corroborated; no row eligible. See
+[owner decision](../reviews/OWNER_DECISION_20261108_B0_RECOVERY_SCHEMA.md).
+Student A/B reviews PENDING. Python 106/106 (AI-executed); MATLAB NOT RUN.
+
 2026-11-08 RFD868x field configuration (owner-supplied, recorded by Claude AI,
 draft PR): RFD Tools screenshot SRC-026 and owner answers recorded as
 USER_RECORDED P-035…P-048 (B0: ground SiK 3.56, air 3.57, TX 10, 867.5–868.0 MHz,
