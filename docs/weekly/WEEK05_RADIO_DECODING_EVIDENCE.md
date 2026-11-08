@@ -92,6 +92,11 @@ with one counter source; "local = air modem" is SUPPORTED but TO_BE_VERIFIED
 (three MAVLink ports exist; RFD firmware source not available). RAD rows come in
 near-pairs and repeat remote fields, so they are not independent samples.
 
+Update 2026-11-09 (item 4): owner decision "Sadece göreli ham" — RSSI/Noise are
+used only as raw, relative values within one flight/radio; no dBm and no direct
+B0–B1 comparison ([record](../reviews/OWNER_DECISION_20261109_MEASUREMENT_POLICY.md)).
+`rssiToDbm` stays NOT_ESTABLISHED; radioDecoding stays PENDING for review.
+
 ## Validation
 
 Source `1b8aaae`, Python 3.13.18: 91/91 OK (85 + 6 new). MATLAB **NOT RUN**.
