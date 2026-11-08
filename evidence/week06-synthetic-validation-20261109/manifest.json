@@ -1,0 +1,43 @@
+{
+  "testedSourceSHA": "e410b9bc96472320dc1d930c30aee65c90f97052",
+  "files": {
+    ".gitattributes": {
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    "execution.json": {
+      "bytes": 2516,
+      "sha256": "1954346ffd20ecef7bec4e4513c2422690bfba011a4cf6355479f0abbe58108c"
+    },
+    "matlab-test-results.csv": {
+      "bytes": 7153,
+      "sha256": "5aff72c7cb93f31c68a1af59ba73554a1587ca48fa0cda11cb3a12a7e43bdf5e"
+    },
+    "matlab.scrubbed.log": {
+      "bytes": 1524,
+      "sha256": "6cae691c53f7420c040aef7bfa886c20e28947eb18a104f2a40a25b6c1d46818"
+    },
+    "python-tests.scrubbed.log": {
+      "bytes": 19535,
+      "sha256": "f5c78f73ecd05ba2feaef24e89d02a2847c362b717049e174dcd54951df8237c"
+    },
+    "README.md": {
+      "bytes": 569,
+      "sha256": "878d228afeb9f5bd0d8470c3b2da7bf872b99401e43baa4394b64c8b5b008f74"
+    }
+  },
+  "sourceGitBlobs": {
+    "src/rf/evaluateSyntheticHoldout.m": {
+      "bytes": 3693,
+      "sha256": "e41acdb89a6b5bdecc56d2bab2a5c5e6ed4a1461884643a97a9144c676043d0a"
+    },
+    "tests/unit/test_synthetic_holdout.m": {
+      "bytes": 4782,
+      "sha256": "e5ca99c8ef48b100892b6afacfb18b1f58046fde2c0b01b1392cbf62811de38c"
+    },
+    "scripts/run_week06_validation.m": {
+      "bytes": 1631,
+      "sha256": "09cd623a528a9698fefaae1a2caec2c5be4069cd7c3a984dddd638f5bd72b06a"
+    }
+  }
+}
