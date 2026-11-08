@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "designId": "week06-robustness-v1",
+  "provenance": "ASSUMED",
+  "seeds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+  "cases": ["clean","iid-noise","correlated-noise","intercept-offset","narrow-calibration","holdout-shift","calibration-outlier"],
+  "frequencies_Hz": [900000000,5735000000],
+  "referenceDistance_m": 10,
+  "generatingExponent": 3,
+  "noiseSigma_dB": 2,
+  "correlationCoefficient": 0.9,
+  "interceptOffset_dB": 6,
+  "holdoutShift_dB": 6,
+  "outlierOffset_dB": 20,
+  "narrowRelativeStep": 0.0001,
+  "note": "Frozen numerical stress fixtures, not measured hardware distributions or thresholds. CAL 0:15, GUARD 16:19, HOLD 20:43, EXCLUDED 44:47; no holdout tuning."
+}

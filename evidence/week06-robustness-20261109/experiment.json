@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "testedSourceSHA": "332f137a3bef4214489be83b18e034bdcea5ae10",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "designRef": "week06-robustness-v1",
+  "inputProvenance": "ASSUMED",
+  "parameterProvenance": "FITTED",
+  "outputProvenance": "DERIVED",
+  "independence": "NOT_ESTABLISHED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "modelApproval": "PENDING",
+  "week6": "ACTIVE/PENDING"
+}

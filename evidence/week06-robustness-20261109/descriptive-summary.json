@@ -1,0 +1,79 @@
+[
+  {
+    "case": "clean",
+    "attempts": 20,
+    "rejected": 0,
+    "exponentMedian": 3.0,
+    "exponentMin": 3.0,
+    "exponentMax": 3.0,
+    "holdoutRMSEmedian": 9.17306727455842e-15,
+    "holdoutRMSEmax": 9.17306727455842e-15,
+    "fsplRMSEmedian": 16.6251653430931
+  },
+  {
+    "case": "iid-noise",
+    "attempts": 20,
+    "rejected": 0,
+    "exponentMedian": 2.997983921252645,
+    "exponentMin": 2.92398375242013,
+    "exponentMax": 3.04853375567935,
+    "holdoutRMSEmedian": 1.943410190321575,
+    "holdoutRMSEmax": 2.68312436074487,
+    "fsplRMSEmedian": 16.7801830137307
+  },
+  {
+    "case": "correlated-noise",
+    "attempts": 20,
+    "rejected": 0,
+    "exponentMedian": 2.991276874954785,
+    "exponentMin": 2.7485954629354,
+    "exponentMax": 3.26159404565172,
+    "holdoutRMSEmedian": 1.921417840810085,
+    "holdoutRMSEmax": 7.83368964800819,
+    "fsplRMSEmedian": 16.7467901804672
+  },
+  {
+    "case": "intercept-offset",
+    "attempts": 20,
+    "rejected": 0,
+    "exponentMedian": 3.513347455026625,
+    "exponentMin": 3.43934728619411,
+    "exponentMax": 3.56389728945333,
+    "holdoutRMSEmedian": 3.14407863599418,
+    "holdoutRMSEmax": 3.8810838199928,
+    "fsplRMSEmedian": 22.7246279144371
+  },
+  {
+    "case": "narrow-calibration",
+    "attempts": 20,
+    "rejected": 11,
+    "exponentMedian": 38.5779927258016,
+    "exponentMin": 4.18939007603593,
+    "exponentMax": 132.343488618545,
+    "holdoutRMSEmedian": 591.710046225084,
+    "holdoutRMSEmax": 2149.83827601671,
+    "fsplRMSEmedian": 16.7801830137307
+  },
+  {
+    "case": "holdout-shift",
+    "attempts": 20,
+    "rejected": 0,
+    "exponentMedian": 2.997983921252645,
+    "exponentMin": 2.92398375242013,
+    "exponentMax": 3.04853375567935,
+    "holdoutRMSEmedian": 6.30875944883824,
+    "holdoutRMSEmax": 8.14104330338281,
+    "fsplRMSEmedian": 22.7246279144371
+  },
+  {
+    "case": "calibration-outlier",
+    "attempts": 20,
+    "rejected": 0,
+    "exponentMedian": 3.090842215626335,
+    "exponentMin": 3.01684204679382,
+    "exponentMax": 3.14139205005304,
+    "holdoutRMSEmedian": 2.31711565758976,
+    "holdoutRMSEmax": 3.05287280035587,
+    "fsplRMSEmedian": 16.7801830137307
+  }
+]

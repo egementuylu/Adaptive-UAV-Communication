@@ -1,0 +1,25 @@
+{
+  "matlabSourceSHA": "332f137a3bef4214489be83b18e034bdcea5ae10",
+  "pythonSourceSHA": "1d579a02fa83833c7ef08ffa55675d29a66f46c6",
+  "matlab": "132 PASS, zero failed/incomplete, exit 0; R2026a U5 PCWIN64",
+  "python": "148 PASS, exit 0",
+  "repeat": "all three export files byte-identical",
+  "originalLogSHA256": {
+    "python.log": "c9998203cf53e2d29631fca8bb70a073770484c5bdfc7e83ccbef6cc5d378cbe",
+    "matlab.log": "4f0ab146b4bc137d1041db8c2b9aa0dab2049d794f18ec0ee2f65f50ddda0c86"
+  },
+  "transformations": "CSV/JSON CRLF to LF; logs workspace redaction and trailing whitespace removal; UTF-8 LF",
+  "commands": [
+    "addpath('scripts'); run_week06_validation('NEW_EXTERNAL_OUTPUT')",
+    "export_week06_robustness('NEW_EXTERNAL_OUTPUT') twice",
+    "python -B -m unittest discover -s scripts -p 'test_*.py' -v",
+    "python -B scripts/week06_robustness_audit.py EXPORT_DIRECTORY"
+  ],
+  "notRun": [
+    "Student A/B and Claude review",
+    "hardware",
+    "measured fitting",
+    "raw BIN rerun",
+    "Studio GUI/compatibility"
+  ]
+}

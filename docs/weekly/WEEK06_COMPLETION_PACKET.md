@@ -48,3 +48,12 @@ PR72 merge bd5eabe703eb4744321d460c40a53013fe875f9d was verified; merging does
 not supply independent review. Studio pin and measured policies stay intact.
 CP-L1-002 OPEN; fittingAuthorized=false; approvedMeasurements=0. No raw BIN
 rerun, Studio GUI/compatibility, hardware execution or measured calibration.
+
+## Robustness extension before closure
+
+WEEK06_ROBUSTNESS_REPORT adds 280 frozen stress attempts, correlated/IID noise,
+fixed-intercept misspecification, narrow calibration support, holdout shift and
+outlier sensitivity. All failures are retained. This supersedes interpreting
+the earlier noiseless self-consistency experiment as sufficient scientific
+assessment. Claude review of the exact final head is requested by the owner
+after preparation; it is not yet performed and is additional AI review.

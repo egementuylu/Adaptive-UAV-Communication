@@ -80,3 +80,16 @@ evidence/week06-export-audit-20261109; subsequent records/evidence only.
 WEEK06_COMPLETION_PACKET maps all five original gates to evidence and the
 remaining human/scientific decisions. Same AI author, not independent student
 approval. Week6 remains ACTIVE/PENDING; measured calibration BLOCKED.
+
+## 2026-11-09 — robustness and misspecification study
+
+Following the owner's request for deeper assessment before Claude review,
+added a frozen 7-case/20-seed/two-role study, 280 attempts and 13,440 samples.
+Actual MATLAB source 332f137a3bef4214489be83b18e034bdcea5ae10: 132/132 PASS;
+two exports byte-identical. Python source 1d579a02fa83833c7ef08ffa55675d29a66f46c6:
+148/148 PASS; independent arithmetic verifies every run and all 22 retained
+nonpositive-slope rejections. MATLAB/config unchanged between these sources.
+See WEEK06_ROBUSTNESS_REPORT for results, conditional summaries, assumptions,
+limits and Claude/Student A/B review handoff. Positive slope alone is not a
+sufficient applicability guard: narrow support produced unstable large slopes.
+No threshold was invented to hide this finding; no held-out model tuning.

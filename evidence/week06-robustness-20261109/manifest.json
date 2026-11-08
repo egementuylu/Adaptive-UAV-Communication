@@ -1,0 +1,23 @@
+{
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "arithmetic-audit.json": "cf6cdf82081a200b0bc257611e5b1235ba5056ada7c3b83e80a9d31cb72e03ab",
+    "descriptive-summary.json": "d813ee1f2c3ac7ac06186065f437437632fca24aa11e056d9caab6846ce68b81",
+    "execution.json": "ba5edfb33a51fff28fc2f49890ef3a518c1d47fe00bb7e383fc685e65468ebf8",
+    "experiment.json": "f78dd795633157a41ce054e4c6b1d4b343e08c759eb6755922960ebafb1cea57",
+    "holdout-errors.png": "ccf85ff7020373dc61985977b26141b844afff1a4763a28bcd73725ec83f466a",
+    "matlab.log": "c1a8de8bdce9f4523f26c1a507192c690e81d0b7ea3ca816c0e99ab2fa00e6d6",
+    "metrics.csv": "509443e0abed09480b030e39c287b0c5f70607c74313819f6e1cfd8bf0628cac",
+    "python.log": "db7c5baecec68d688a11e51c1af6715bf4c63efdc9609c0c1b44158d00c7c66f",
+    "samples.csv": "55a94bb119a5e12e6183f9465bad2a035fd76d6c8546b58017dba215cba93e78",
+    "test-results.csv": "7297cff51b100addc1ce9ef63674fb50bc41d90c926c98230dbc8010bd525b8b"
+  },
+  "sourceGitBlobs": {
+    "config/week06_robustness_design.json": "51de533f3263dfcef088ca7ac8dc4ca8e4de08b75c0a2bd0e4d81a3182ee8afd",
+    "experiments/week06RobustnessStudy.m": "9f5250a11f174da73d7549d6d6f1cc9c353a01b8428871614434a5f5535fb2fd",
+    "scripts/export_week06_robustness.m": "fa48aeb8948b2b78ff32fb2648ea333724be82486cdda9c6d3104becaecdbcd5",
+    "tests/integration/test_week06_robustness.m": "3a0a1dd0d385d59fb3920dbf956fab1d5f64f16ff3f744e9a4e109042f56f63c",
+    "scripts/week06_robustness_audit.py": "b55d63e6eb0264f414995ef9c468018419cb2222197881adf6ed0bd72c05e2e4",
+    "scripts/test_week06_robustness_audit.py": "89dad687391dfea8b36a4c3d13337b808e7d7211d744608459835f117f87fdd6"
+  }
+}
