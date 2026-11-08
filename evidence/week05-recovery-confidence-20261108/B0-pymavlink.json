@@ -1,0 +1,14 @@
+{
+  "pymavlinkVersion": "2.4.50",
+  "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+  "agreement": 15742,
+  "frozenOnly": 0,
+  "libraryOnly": 0,
+  "badHeaderDiagnostics": 1680,
+  "differenceExamples": [],
+  "comparison": "type/end-offset/exact-TimeUS; library does not prove candidate start",
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "approvedMask": false,
+  "fittingAuthorized": false,
+  "independentHumanReview": "PENDING"
+}
