@@ -1,0 +1,29 @@
+{
+  "testedSourceSHA": "bccf6c19ca2dec8f3b336e2981cf957c3f120bb1",
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "B0-export-summary.json": {
+      "bytes": 2685,
+      "sha256": "9a2877c252cc21b4272556533b614b285a421ed7ce8e8c36b94da23fa4c627b3"
+    },
+    "B1-export-summary.json": {
+      "bytes": 2637,
+      "sha256": "5755dad62ecb6b75c8ca8dff0dabba46835c489018b247de23ce2ceefb8f182f"
+    },
+    "S1-export-summary.json": {
+      "bytes": 2569,
+      "sha256": "21a5bba21878fd665e7a5a523155a6d0211b5ba4f9f330e5dcc01c79e0a18a24"
+    },
+    "execution.json": {
+      "bytes": 1219,
+      "sha256": "bf7ec728fb030de4dc1efe8b8d23fed285247c3da08a56e2ce059ea547ba770b"
+    },
+    "python-tests.log": {
+      "bytes": 13389,
+      "sha256": "ba8c283d3e5dedfccab7ef3a72d130588bde72ee1635d5b1c4ed8a98e5bc679f"
+    }
+  }
+}
