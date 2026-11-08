@@ -1,0 +1,474 @@
+{
+  "testedSourceSHA": "9d15fdcd3c050bc1dc328dca48659751fe713161",
+  "rawParserBaselineSHA": "2acfa2d6e892d1bc491c8a0a1c86fb7c276633cd",
+  "method": "on-stream FMT lengths; structural candidates only; no per-record CRC claim",
+  "independentReview": {
+    "Student A": "PENDING",
+    "Student B": "PENDING",
+    "Claude AI": "PENDING",
+    "owner": "PENDING"
+  },
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "fittingAuthorized": false,
+  "logs": {
+    "python-tests.log": {
+      "sha256": "6878551259b3385805c77cc133ab95937a4a4229f1ce8a5209ae3ac153ab8de8",
+      "bytes": 5333
+    },
+    "matlab.log": {
+      "sha256": "a88fa93ccea0e8afa14f453665fa3251dfa852198855f8824750e4f1bf536cff",
+      "bytes": 1460
+    },
+    "test-results.csv": {
+      "sha256": "e11c25f2f1e84b55298d7ce1904d0d2f5c3e374943f53e8a03553dc5f2e0c708",
+      "bytes": 6571
+    }
+  },
+  "logsData": {
+    "B0": {
+      "expectedBytes": 22515712,
+      "expectedSHA256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+      "endpointStatus": "BOUNDS_UNVERIFIED",
+      "fittingAuthorized": false,
+      "approvedMeasurements": 0,
+      "rawVerification": "PASS",
+      "status": "STRUCTURAL_ONLY",
+      "counts": {
+        "FMT": 190,
+        "FMTU": 217,
+        "MSG": 99,
+        "AUXF": 7,
+        "RCIN": 10636,
+        "RCI2": 10637,
+        "IMU": 63774,
+        "ATT": 10630,
+        "PIDR": 10628,
+        "PIDP": 10628,
+        "XKF4": 31885,
+        "XKF1": 31885,
+        "XKF2": 31886,
+        "XKF3": 31887,
+        "XKF5": 10628,
+        "XKFS": 31886,
+        "XKQ": 31886,
+        "XKV1": 819,
+        "XKV2": 819,
+        "XKT": 255,
+        "AHR2": 10629,
+        "POS": 10629,
+        "CTUN": 10629,
+        "NTUN": 10629,
+        "RCOU": 10629,
+        "RCO2": 10629,
+        "AETR": 10629,
+        "VIBE": 31886,
+        "PARM": 1373,
+        "DCM": 4252,
+        "EAHR": 4252,
+        "GPS": 2125,
+        "GPA": 2125,
+        "MAG": 12750,
+        "ARSP": 4250,
+        "BARO": 8500,
+        "POWR": 4249,
+        "MCU": 4249,
+        "BAT": 4250,
+        "AOA": 4249,
+        "STAT": 2125,
+        "DSF": 418,
+        "HEAT": 424,
+        "TERR": 423,
+        "UART": 1700,
+        "MAV": 1254,
+        "RAD": 856,
+        "UNIT": 37,
+        "MULT": 15,
+        "VER": 1,
+        "CMD": 9,
+        "MODE": 9,
+        "ORGN": 22,
+        "FILE": 2784,
+        "STAK": 4207,
+        "IOMC": 415,
+        "CANS": 424,
+        "CAND": 1,
+        "TSYN": 40,
+        "MAVC": 83,
+        "PM": 85,
+        "XKY0": 18370,
+        "XKY1": 18371,
+        "ARM": 6,
+        "EV": 6,
+        "MISE": 30,
+        "TEC2": 2304,
+        "TEC3": 150,
+        "TECS": 2304,
+        "DSTL": 1
+      },
+      "unverifiedSpans": [
+        [
+          9586197,
+          9586420
+        ],
+        [
+          9586474,
+          9586582
+        ],
+        [
+          9586618,
+          9586980
+        ],
+        [
+          9587022,
+          9587083
+        ],
+        [
+          9587155,
+          9587215
+        ],
+        [
+          9599492,
+          9599670
+        ],
+        [
+          9599711,
+          9599768
+        ],
+        [
+          9599804,
+          9599952
+        ],
+        [
+          9599970,
+          9600208
+        ],
+        [
+          9600264,
+          9600509
+        ],
+        [
+          22515706,
+          22515712
+        ]
+      ],
+      "lastStructuralEnd": 22515706,
+      "lastStructuralRecord": {
+        "type": "XKFS",
+        "idx": 31885,
+        "start": 22515686,
+        "end": 22515706,
+        "recoveryTainted": true
+      },
+      "crcStatus": "NOT_AVAILABLE_IN_THIS_DIAGNOSTIC",
+      "lastRAD": {
+        "type": "RAD",
+        "idx": 855,
+        "start": 22486165,
+        "end": 22486185,
+        "recoveryTainted": true,
+        "TimeUS": 1148769580
+      },
+      "lastRADToPhysicalEOFBytes": 29527,
+      "armEvents": [
+        {
+          "type": "ARM",
+          "idx": 0,
+          "start": 640795,
+          "end": 640813,
+          "recoveryTainted": false,
+          "TimeUS": 269109605,
+          "ArmState": 0
+        },
+        {
+          "type": "ARM",
+          "idx": 1,
+          "start": 1341098,
+          "end": 1341116,
+          "recoveryTainted": false,
+          "TimeUS": 438609798,
+          "ArmState": 1
+        },
+        {
+          "type": "ARM",
+          "idx": 2,
+          "start": 1908965,
+          "end": 1908983,
+          "recoveryTainted": false,
+          "TimeUS": 448709583,
+          "ArmState": 0
+        },
+        {
+          "type": "ARM",
+          "idx": 3,
+          "start": 2610652,
+          "end": 2610670,
+          "recoveryTainted": false,
+          "TimeUS": 774410485,
+          "ArmState": 1
+        },
+        {
+          "type": "ARM",
+          "idx": 4,
+          "start": 3113803,
+          "end": 3113821,
+          "recoveryTainted": false,
+          "TimeUS": 783209907,
+          "ArmState": 0
+        },
+        {
+          "type": "ARM",
+          "idx": 5,
+          "start": 3603294,
+          "end": 3603312,
+          "recoveryTainted": false,
+          "TimeUS": 793709961,
+          "ArmState": 1
+        }
+      ],
+      "clockAnomalies": [
+        {
+          "previous": {
+            "type": "ATT",
+            "idx": 4524,
+            "start": 9584697,
+            "end": 9584733,
+            "recoveryTainted": false,
+            "TimeUS": 905129380
+          },
+          "current": {
+            "type": "ATT",
+            "idx": 4525,
+            "start": 9586582,
+            "end": 9586618,
+            "recoveryTainted": true,
+            "TimeUS": 74309463476259667
+          }
+        },
+        {
+          "previous": {
+            "type": "ATT",
+            "idx": 4525,
+            "start": 9586582,
+            "end": 9586618,
+            "recoveryTainted": true,
+            "TimeUS": 74309463476259667
+          },
+          "current": {
+            "type": "ATT",
+            "idx": 4526,
+            "start": 9589088,
+            "end": 9589124,
+            "recoveryTainted": true,
+            "TimeUS": 905209636
+          }
+        },
+        {
+          "previous": {
+            "type": "ATT",
+            "idx": 4530,
+            "start": 9597286,
+            "end": 9597322,
+            "recoveryTainted": true,
+            "TimeUS": 905369614
+          },
+          "current": {
+            "type": "ATT",
+            "idx": 4531,
+            "start": 9599768,
+            "end": 9599804,
+            "recoveryTainted": true,
+            "TimeUS": 1730508707469948121
+          }
+        },
+        {
+          "previous": {
+            "type": "ATT",
+            "idx": 4531,
+            "start": 9599768,
+            "end": 9599804,
+            "recoveryTainted": true,
+            "TimeUS": 1730508707469948121
+          },
+          "current": {
+            "type": "ATT",
+            "idx": 4532,
+            "start": 9601786,
+            "end": 9601822,
+            "recoveryTainted": true,
+            "TimeUS": 905450220
+          }
+        },
+        {
+          "previous": {
+            "type": "BAT",
+            "idx": 1809,
+            "start": 9595089,
+            "end": 9595130,
+            "recoveryTainted": true,
+            "TimeUS": 905309632
+          },
+          "current": {
+            "type": "BAT",
+            "idx": 1810,
+            "start": 9599670,
+            "end": 9599711,
+            "recoveryTainted": true,
+            "TimeUS": 18155411512718463
+          }
+        },
+        {
+          "previous": {
+            "type": "BAT",
+            "idx": 1810,
+            "start": 9599670,
+            "end": 9599711,
+            "recoveryTainted": true,
+            "TimeUS": 18155411512718463
+          },
+          "current": {
+            "type": "BAT",
+            "idx": 1811,
+            "start": 9606129,
+            "end": 9606170,
+            "recoveryTainted": true,
+            "TimeUS": 905509504
+          }
+        }
+      ]
+    },
+    "B1": {
+      "expectedBytes": 43298816,
+      "expectedSHA256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+      "endpointStatus": "BOUNDS_UNVERIFIED",
+      "fittingAuthorized": false,
+      "approvedMeasurements": 0,
+      "rawVerification": "PASS",
+      "status": "STRUCTURAL_ONLY",
+      "counts": {
+        "FMT": 188,
+        "FMTU": 218,
+        "MSG": 152,
+        "AUXF": 4,
+        "RCIN": 20282,
+        "RCI2": 20282,
+        "IMU": 121674,
+        "GPS": 4057,
+        "GPA": 4057,
+        "ATT": 20279,
+        "PIDR": 20279,
+        "PIDP": 20279,
+        "XKF4": 60837,
+        "XKF1": 60837,
+        "XKF2": 60837,
+        "XKF3": 60837,
+        "XKF5": 20279,
+        "XKFS": 60836,
+        "XKQ": 60836,
+        "XKV1": 1561,
+        "XKV2": 1561,
+        "XKT": 486,
+        "AHR2": 20278,
+        "POS": 20278,
+        "CTUN": 20278,
+        "NTUN": 20278,
+        "RCOU": 20278,
+        "RCO2": 20278,
+        "AETR": 20278,
+        "VIBE": 60834,
+        "DSF": 796,
+        "PARM": 1368,
+        "DCM": 8112,
+        "MAG": 24331,
+        "ARSP": 8110,
+        "BARO": 16220,
+        "POWR": 8110,
+        "MCU": 8110,
+        "BAT": 8110,
+        "AOA": 8110,
+        "STAT": 4057,
+        "HEAT": 811,
+        "TERR": 811,
+        "UART": 3244,
+        "MAV": 2387,
+        "RAD": 1620,
+        "UNIT": 38,
+        "MULT": 15,
+        "VER": 1,
+        "CMD": 46,
+        "MODE": 16,
+        "ORGN": 20,
+        "FILE": 1378,
+        "STAK": 8019,
+        "PM": 162,
+        "CANS": 811,
+        "IOMC": 800,
+        "CAND": 1,
+        "XKY0": 40344,
+        "XKY1": 40344,
+        "ARM": 3,
+        "EV": 3,
+        "LAND": 4,
+        "TEC2": 6835,
+        "TEC3": 2996,
+        "TEC4": 2996,
+        "TECS": 6835,
+        "MISE": 51,
+        "MAVC": 2
+      },
+      "unverifiedSpans": [
+        [
+          43298801,
+          43298816
+        ]
+      ],
+      "lastStructuralEnd": 43298801,
+      "lastStructuralRecord": {
+        "type": "XKF3",
+        "idx": 60836,
+        "start": 43298759,
+        "end": 43298801,
+        "recoveryTainted": false
+      },
+      "crcStatus": "NOT_AVAILABLE_IN_THIS_DIAGNOSTIC",
+      "lastRAD": {
+        "type": "RAD",
+        "idx": 1619,
+        "start": 43278753,
+        "end": 43278773,
+        "recoveryTainted": false,
+        "TimeUS": 1907353463
+      },
+      "lastRADToPhysicalEOFBytes": 20043,
+      "armEvents": [
+        {
+          "type": "ARM",
+          "idx": 0,
+          "start": 501473,
+          "end": 501491,
+          "recoveryTainted": false,
+          "TimeUS": 849673730,
+          "ArmState": 0
+        },
+        {
+          "type": "ARM",
+          "idx": 1,
+          "start": 1292933,
+          "end": 1292951,
+          "recoveryTainted": false,
+          "TimeUS": 1119375557,
+          "ArmState": 1
+        },
+        {
+          "type": "ARM",
+          "idx": 2,
+          "start": 42537563,
+          "end": 42537581,
+          "recoveryTainted": false,
+          "TimeUS": 1892974558,
+          "ArmState": 0
+        }
+      ],
+      "clockAnomalies": []
+    }
+  }
+}
