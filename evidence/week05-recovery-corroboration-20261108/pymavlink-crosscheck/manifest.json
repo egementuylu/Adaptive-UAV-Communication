@@ -1,0 +1,25 @@
+{
+  "testedSourceSHA": "a0a38d4180fadaa04ca223e0c0988d8700849740",
+  "files": {
+    "B0-pymavlink-crosscheck.json": {
+      "bytes": 605,
+      "sha256": "571d05a845b1a58306190c48ba2e1b39a2ff375bb29bc126ec3ab26c9eaf7b2e"
+    },
+    "B1-pymavlink-crosscheck.json": {
+      "bytes": 605,
+      "sha256": "12ccf5419676a393742f832a9c25bd1cc59c80acb4a46ab8b490032cce402a16"
+    },
+    "python-tests.log": {
+      "bytes": 9754,
+      "sha256": "b4e3cc583ae39c2d5197247efdaabad64f4206f72934eb3efc012d49b4ba1813"
+    },
+    "execution.json": {
+      "bytes": 787,
+      "sha256": "4c48ce0a7e234538fa21f624644854009c7cc85c4ad080f028100c47bbfbc93b"
+    },
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "executor": "Claude (AI); not Student B review",
+  "testedSourceSHA": "a0a38d4180fadaa04ca223e0c0988d8700849740",
+  "commands": [
+    "python3 -m unittest discover -s scripts -p \"test_week05*.py\" -v",
+    "python3 scripts/week05_corroboration_pymavlink.py --identity B0|B1 --raw <read-only canonical copy>"
+  ],
+  "results": {
+    "pythonTests": "75/75 OK",
+    "B0": "ALL_COMPARED_FIELDS_EQUAL",
+    "B1": "ALL_COMPARED_FIELDS_EQUAL",
+    "gitStatusBeforeAndAfter": "clean"
+  },
+  "notes": "week05_recovery_corroboration.py unchanged between 4e0a65e and this source; previous evidence directory files untouched",
+  "notRun": [
+    "MATLAB: NOT RUN"
+  ],
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "taintCleared": false,
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0
+}
