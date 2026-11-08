@@ -1,0 +1,54 @@
+{
+  "note": "Local comparison of PR62 CSVs (source bccf6c1, 0.1-PROPOSED) with this source (0.1 ACTIVE). CSVs are not committed (coordinates).",
+  "allowedAddedFlags": [
+    "CORROBORATED_POST_RECOVERY",
+    "GPS_CORROBORATED_POST_RECOVERY",
+    "RIGHT_CENSORED_RECORDING_END"
+  ],
+  "datasets": {
+    "B0": {
+      "rowsOld": 856,
+      "rowsNew": 856,
+      "sameColumns": true,
+      "columnsWithChangedValues": {
+        "schema_version": 856,
+        "provenance": 856,
+        "flags": 717
+      },
+      "flagsAdded": {
+        "RIGHT_CENSORED_RECORDING_END": 717,
+        "GPS_CORROBORATED_POST_RECOVERY": 493,
+        "CORROBORATED_POST_RECOVERY": 493
+      },
+      "flagsRemoved": 0,
+      "oldCsvSha256": "002253b3ac2c8669d06d74d72c232cc3a75e546ce0c0e128cd4a878f0b267af5",
+      "newCsvSha256": "d25ebf312b68131c8670bded24a6c1c3605bd38f68cddd44abb180651f123a4f"
+    },
+    "B1": {
+      "rowsOld": 1620,
+      "rowsNew": 1620,
+      "sameColumns": true,
+      "columnsWithChangedValues": {
+        "schema_version": 1620,
+        "provenance": 1620
+      },
+      "flagsAdded": {},
+      "flagsRemoved": 0,
+      "oldCsvSha256": "b8befd9f9e316bae0731041eb626fb3aed9294f1bf013136df5b6555647a4765",
+      "newCsvSha256": "21b15d8194efb7adc0de1fff06929dfe08e9afda468cfbc4ccea064fa789969b"
+    },
+    "S1": {
+      "rowsOld": 995,
+      "rowsNew": 995,
+      "sameColumns": true,
+      "columnsWithChangedValues": {
+        "schema_version": 995,
+        "provenance": 995
+      },
+      "flagsAdded": {},
+      "flagsRemoved": 0,
+      "oldCsvSha256": "161dee8fca5e8f101c6d28d04d794483986e4bee8b4cac3eea681efdc3e7ca55",
+      "newCsvSha256": "7dc1408b42287fc7c84ac839c4825f6564821f40c23b6ff2678716e7b20328dc"
+    }
+  }
+}

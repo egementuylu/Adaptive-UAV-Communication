@@ -1,0 +1,41 @@
+{
+  "testedSourceSHA": "45d1f0188b1f9323e936d762b22e1a55d4d81e8f",
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "B0-export-summary.json": {
+      "bytes": 3275,
+      "sha256": "15823c957166a12cad083bf7c5c4d053092e67de14aa3ebc041fa058423c9042"
+    },
+    "B1-export-summary.json": {
+      "bytes": 2838,
+      "sha256": "5493fbc84dce44489b27570f2b14654a2e82a2dc5f39ef0632ed3050513a7367"
+    },
+    "README.md": {
+      "bytes": 673,
+      "sha256": "5b492a947a75c30c8d343c5903b4d663a2eef6d2af609273046fb85a82d7f878"
+    },
+    "S1-export-summary.json": {
+      "bytes": 2770,
+      "sha256": "32acc8ea0866df65dff6d9c58603baddfafda9693a28d2df8c7b9d511d656b5d"
+    },
+    "csv-diff-vs-pr62.json": {
+      "bytes": 1730,
+      "sha256": "299ffc009cbd7c89e63495b3106e7571ff5eee152265e93c2e7d975c582a007b"
+    },
+    "execution.json": {
+      "bytes": 1843,
+      "sha256": "f942cc50a3a91174939719fc50c41e3392bf6f8b6a274795faaeaeb823567525"
+    },
+    "owner-labels-corroboration.json": {
+      "bytes": 2517,
+      "sha256": "7581073ccd075c7b9d3b10031592796644e7808a4ac4d6e97737270f20567618"
+    },
+    "python-tests.log": {
+      "bytes": 14118,
+      "sha256": "81c0657a97b132f7c5631152cf7338e2a23e4f9fbec915c6fc4f0ad4bf30f7ff"
+    }
+  }
+}
