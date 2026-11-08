@@ -1,0 +1,387 @@
+{
+  "executionSHA": "614b6b6f6f8554fbcd80c0456d948a9f014cbf1c",
+  "python": "3.11.1",
+  "inputParserSourceSHA": "2acfa2d6e892d1bc491c8a0a1c86fb7c276633cd",
+  "inputSHA256": {
+    "evidence/week05-measured-qa-20261107/report.json": "8f85c7e995ed164acdc1c8514878d8cf95cce88950a275067acf09f0276bb44b",
+    "config/week05_data_readiness.json": "15b864b81de82995c425a9397342213378696fb6d6ebce5ba762728615f4240a",
+    "scripts/week05_segment_diagnostic.py": "9f72f02a02fee9d7cb9e0babcb2327707d674830280446450a71973f37b85834",
+    "scripts/week05_arm_sensitivity.py": "9dc4e342b6470cf1a6884249a91ef1d7b3d6c315898c6431a9da3558b5d8c5df",
+    "scripts/week05_measured_qa.py": "d5e491f1c7f81ecbe7cf2777cd333bdba439682adc4acd279d6d3688e0bb5868",
+    "scripts/week03_dataflash_qa.py": "0dcbea5341489bb09b2c7b18f0f1474e3d91ceeec1bd1f8840c4542ba1a7cfc7",
+    "docs/weekly/evidence/week03/2026-11-06_student_b_dataflash_qa.txt": "92bdb2637ccc36dace37b8801f7efd161a14cc3d99ccc3bbdd30c3b56d34805b",
+    "evidence/week05-measured-qa-20261107/00000030-gps-age.csv": "6e5da4311e14b5a67860c7dd0a7c9894b825b3d9fbe2a4aa342628e2eb307be8",
+    "evidence/week05-measured-qa-20261107/00000143-gps-age.csv": "06e4ab9c264363e6bad5fa332ad8a5644408dd79f4ba27a4a797860563b0f058"
+  },
+  "rawIdentityReverifiedThisRun": false,
+  "rawIdentitiesFromPriorReport": [
+    {
+      "file": "00000030.BIN",
+      "bytes": 22515712,
+      "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB"
+    },
+    {
+      "file": "00000143.BIN",
+      "bytes": 43298816,
+      "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE"
+    }
+  ],
+  "status": "BLOCKED",
+  "fittingAuthorized": false,
+  "approvedMask": false,
+  "policyB": "UNVERIFIED_COUNTERFACTUAL_ONLY_NO_MEASUREMENT_MASK",
+  "intervalConvention": "[startUS,endUS); last RAD at end is excluded",
+  "anomalyIntersectionMeaning": "Offset envelope/gap proxies only; no record-start offsets or exact bad-byte list in export. ATT/BAT invalid indices cannot be mapped to pair rows.",
+  "logs": [
+    {
+      "file": "00000030.BIN",
+      "pairCount": 856,
+      "intervalsNotAccepted": [
+        {
+          "startUS": 438609798,
+          "endUS": 448709583,
+          "endKind": "CLOSED_ARM",
+          "duration_s": 10.099785
+        },
+        {
+          "startUS": 774410485,
+          "endUS": 783209907,
+          "endKind": "CLOSED_ARM",
+          "duration_s": 8.799422
+        },
+        {
+          "startUS": 793709961,
+          "endUS": 1148769580,
+          "endKind": "OPEN_END_LAST_RAD",
+          "duration_s": 355.059619
+        }
+      ],
+      "lastExportedPair": {
+        "rad_idx": "855",
+        "rad_end_offset": "22486185",
+        "rad_TimeUS": "1148769580",
+        "gps_idx": "2122",
+        "gps_end_offset": "22486126",
+        "gps_TimeUS": "1148769534",
+        "precedingGpsAge_s": "4.6e-05",
+        "provenance": "DERIVED_DIAGNOSTIC_NOT_ACCEPTED"
+      },
+      "badHeaderCount": 1680,
+      "badHeaderSpan": [
+        9586197,
+        9600508
+      ],
+      "clockAuditFromPriorParser": {
+        "RAD": {
+          "count": 856,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ARM": {
+          "count": 6,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "GPS": {
+          "count": 2125,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "GPA": {
+          "count": 2125,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "POS": {
+          "count": 10629,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ATT": {
+          "invalidIndices": [
+            4525,
+            4531
+          ],
+          "alignmentEligible": false
+        },
+        "BAT": {
+          "invalidIndices": [
+            1810
+          ],
+          "alignmentEligible": false
+        },
+        "ORGN": {
+          "count": 22,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        }
+      },
+      "thresholds": [
+        {
+          "illustrativeUnapprovedGpsAge_s": 0.1,
+          "policyA_candidateCount": 24,
+          "policyB_hypotheticalCount": 500,
+          "hypotheticalDelta": 476,
+          "endpointStatus": "BOUNDS_UNVERIFIED",
+          "exportEndpointConsistent": true,
+          "approvedCount": 0,
+          "approvedMask": false,
+          "fittingAuthorized": false,
+          "structuralErrors": [],
+          "policyA_rejectionReasonCounts": {
+            "OUTSIDE_CANDIDATE_ARM": 102,
+            "GPS_STALE_DIAGNOSTIC_RULE": 298,
+            "OPEN_ARM_END_UNAPPROVED": 716
+          },
+          "radEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "radGapsBracketingBadHeaderEnvelope_laterInputRows": [
+            363
+          ],
+          "gpsEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "rxErrorsDecrease_inputRows": []
+        },
+        {
+          "illustrativeUnapprovedGpsAge_s": 0.25,
+          "policyA_candidateCount": 38,
+          "policyB_hypotheticalCount": 754,
+          "hypotheticalDelta": 716,
+          "endpointStatus": "BOUNDS_UNVERIFIED",
+          "exportEndpointConsistent": true,
+          "approvedCount": 0,
+          "approvedMask": false,
+          "fittingAuthorized": false,
+          "structuralErrors": [],
+          "policyA_rejectionReasonCounts": {
+            "OUTSIDE_CANDIDATE_ARM": 102,
+            "OPEN_ARM_END_UNAPPROVED": 716
+          },
+          "radEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "radGapsBracketingBadHeaderEnvelope_laterInputRows": [
+            363
+          ],
+          "gpsEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "rxErrorsDecrease_inputRows": []
+        },
+        {
+          "illustrativeUnapprovedGpsAge_s": 0.5,
+          "policyA_candidateCount": 38,
+          "policyB_hypotheticalCount": 754,
+          "hypotheticalDelta": 716,
+          "endpointStatus": "BOUNDS_UNVERIFIED",
+          "exportEndpointConsistent": true,
+          "approvedCount": 0,
+          "approvedMask": false,
+          "fittingAuthorized": false,
+          "structuralErrors": [],
+          "policyA_rejectionReasonCounts": {
+            "OUTSIDE_CANDIDATE_ARM": 102,
+            "OPEN_ARM_END_UNAPPROVED": 716
+          },
+          "radEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "radGapsBracketingBadHeaderEnvelope_laterInputRows": [
+            363
+          ],
+          "gpsEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "rxErrorsDecrease_inputRows": []
+        },
+        {
+          "illustrativeUnapprovedGpsAge_s": 1.0,
+          "policyA_candidateCount": 38,
+          "policyB_hypotheticalCount": 754,
+          "hypotheticalDelta": 716,
+          "endpointStatus": "BOUNDS_UNVERIFIED",
+          "exportEndpointConsistent": true,
+          "approvedCount": 0,
+          "approvedMask": false,
+          "fittingAuthorized": false,
+          "structuralErrors": [],
+          "policyA_rejectionReasonCounts": {
+            "OUTSIDE_CANDIDATE_ARM": 102,
+            "OPEN_ARM_END_UNAPPROVED": 716
+          },
+          "radEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "radGapsBracketingBadHeaderEnvelope_laterInputRows": [
+            363
+          ],
+          "gpsEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "rxErrorsDecrease_inputRows": []
+        }
+      ]
+    },
+    {
+      "file": "00000143.BIN",
+      "pairCount": 1620,
+      "intervalsNotAccepted": [
+        {
+          "startUS": 1119375557,
+          "endUS": 1892974558,
+          "endKind": "CLOSED_ARM",
+          "duration_s": 773.599001
+        }
+      ],
+      "lastExportedPair": {
+        "rad_idx": "1619",
+        "rad_end_offset": "43278773",
+        "rad_TimeUS": "1907353463",
+        "gps_idx": "4054",
+        "gps_end_offset": "43272712",
+        "gps_TimeUS": "1907233341",
+        "precedingGpsAge_s": "0.120122",
+        "provenance": "DERIVED_DIAGNOSTIC_NOT_ACCEPTED"
+      },
+      "badHeaderCount": 0,
+      "badHeaderSpan": null,
+      "clockAuditFromPriorParser": {
+        "RAD": {
+          "count": 1620,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ARM": {
+          "count": 3,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "GPS": {
+          "count": 4057,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "GPA": {
+          "count": 4057,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "POS": {
+          "count": 20278,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ATT": {
+          "count": 20279,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "BAT": {
+          "count": 8110,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        },
+        "ORGN": {
+          "count": 20,
+          "regressionIndices": [],
+          "duplicateIndices": [],
+          "alignmentEligible": true
+        }
+      },
+      "thresholds": [
+        {
+          "illustrativeUnapprovedGpsAge_s": 0.1,
+          "policyA_candidateCount": 581,
+          "policyB_hypotheticalCount": 581,
+          "hypotheticalDelta": 0,
+          "endpointStatus": "NO_OPEN_INTERVAL",
+          "exportEndpointConsistent": true,
+          "approvedCount": 0,
+          "approvedMask": false,
+          "fittingAuthorized": false,
+          "structuralErrors": [],
+          "policyA_rejectionReasonCounts": {
+            "OUTSIDE_CANDIDATE_ARM": 73,
+            "GPS_STALE_DIAGNOSTIC_RULE": 1012
+          },
+          "radEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "radGapsBracketingBadHeaderEnvelope_laterInputRows": [],
+          "gpsEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "rxErrorsDecrease_inputRows": [
+            1591,
+            1592
+          ]
+        },
+        {
+          "illustrativeUnapprovedGpsAge_s": 0.25,
+          "policyA_candidateCount": 1546,
+          "policyB_hypotheticalCount": 1546,
+          "hypotheticalDelta": 0,
+          "endpointStatus": "NO_OPEN_INTERVAL",
+          "exportEndpointConsistent": true,
+          "approvedCount": 0,
+          "approvedMask": false,
+          "fittingAuthorized": false,
+          "structuralErrors": [],
+          "policyA_rejectionReasonCounts": {
+            "OUTSIDE_CANDIDATE_ARM": 73,
+            "GPS_STALE_DIAGNOSTIC_RULE": 1
+          },
+          "radEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "radGapsBracketingBadHeaderEnvelope_laterInputRows": [],
+          "gpsEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "rxErrorsDecrease_inputRows": [
+            1591,
+            1592
+          ]
+        },
+        {
+          "illustrativeUnapprovedGpsAge_s": 0.5,
+          "policyA_candidateCount": 1546,
+          "policyB_hypotheticalCount": 1546,
+          "hypotheticalDelta": 0,
+          "endpointStatus": "NO_OPEN_INTERVAL",
+          "exportEndpointConsistent": true,
+          "approvedCount": 0,
+          "approvedMask": false,
+          "fittingAuthorized": false,
+          "structuralErrors": [],
+          "policyA_rejectionReasonCounts": {
+            "OUTSIDE_CANDIDATE_ARM": 73,
+            "GPS_STALE_DIAGNOSTIC_RULE": 1
+          },
+          "radEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "radGapsBracketingBadHeaderEnvelope_laterInputRows": [],
+          "gpsEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "rxErrorsDecrease_inputRows": [
+            1591,
+            1592
+          ]
+        },
+        {
+          "illustrativeUnapprovedGpsAge_s": 1.0,
+          "policyA_candidateCount": 1546,
+          "policyB_hypotheticalCount": 1546,
+          "hypotheticalDelta": 0,
+          "endpointStatus": "NO_OPEN_INTERVAL",
+          "exportEndpointConsistent": true,
+          "approvedCount": 0,
+          "approvedMask": false,
+          "fittingAuthorized": false,
+          "structuralErrors": [],
+          "policyA_rejectionReasonCounts": {
+            "OUTSIDE_CANDIDATE_ARM": 73,
+            "GPS_STALE_DIAGNOSTIC_RULE": 1
+          },
+          "radEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "radGapsBracketingBadHeaderEnvelope_laterInputRows": [],
+          "gpsEndOffsetsWithinBadHeaderEnvelope_inputRows": [],
+          "rxErrorsDecrease_inputRows": [
+            1591,
+            1592
+          ]
+        }
+      ]
+    }
+  ],
+  "detailSHA256": "f0d5fa293a08cf0e926ca47ee430cc18fabc47c1c43bd811a11c08eb8d9f0bfc"
+}
