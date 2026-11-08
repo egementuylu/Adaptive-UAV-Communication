@@ -1,0 +1,24 @@
+{
+  "testedSourceSHA": "d669fa638a8a21beb7b55fff7412d44e2fadfbe1",
+  "executor": "Codex AI, not independent Student A/B review",
+  "matlab": "R2026a Update 5 PCWIN64: 129 PASS, 0 failed/incomplete, exit 0",
+  "python": "140 PASS, exit 0; not MATLAB execution",
+  "repeat": "all three export files byte-identical across two actual exports",
+  "transformations": "CSV/JSON CRLF to LF; logs replace workspace root and strip trailing whitespace, UTF-8 LF",
+  "originalLogSHA256": {
+    "matlab.log": "fcaaf06b32ddfdc7e0d33264f580cb5c74f2d7905e4973b4f5558b3ec51ec2c2",
+    "python.log": "2a9cbf09f99df1fc6549290f0d2af12f7724c97699fa2fdf6e50abf87ea29b7b"
+  },
+  "commands": [
+    "addpath('scripts'); run_week06_validation('NEW_EXTERNAL_DIRECTORY')",
+    "export_week06_experiment('NEW_EXTERNAL_DIRECTORY') (twice, separate outputs)",
+    "python -B -m unittest discover -s scripts -p 'test_*.py' -v"
+  ],
+  "notRun": [
+    "raw BIN reproduction",
+    "hardware",
+    "Studio compatibility/GUI",
+    "measured fitting",
+    "Student A/B review"
+  ]
+}

@@ -37,7 +37,9 @@ It is intentionally the validation foundation of the roadmap deliverable.
    environment, counts, failures/incomplete/skips, logs and SHA-256 manifest.
 3. Synthetic calibration-only fit plus fixed held-out prediction experiment,
    reproducible input/prediction/partition references and comparison to FSPL;
-   no parameter selection using held-out error. Not completed by this increment.
+   no parameter selection using held-out error. Software now implemented by
+   the synthetic fit and deterministic experiment increments; independent
+   human acceptance remains PENDING. See WEEK06_EXPERIMENT.md.
 4. Before measured fitting: explicit authorization, admitted observations and
    calibrated response semantics, exact link/config/geometry applicability,
    predeclared reviewed split/correlation policy and remaining Week5 human gates.

@@ -1,0 +1,17 @@
+{
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "execution.json": "e15edf4ea6a40c93ec917de453dbc19b7464048e46fef5d82948c95c60ff55e2",
+    "experiment.json": "1be767d43138439685475cf947cf8504852a62064a10318600e1680e8cb05659",
+    "matlab.log": "38fa11d242c7dd8baecf3ed523c2373c14f2a5af541a1437294915cb4d046773",
+    "metrics.csv": "8eb6ef5018030e99dd9d0db6ab196b9e0e3084679f3d31c3497b5497906006bc",
+    "python.log": "3afa50c0865ef95b4f28900466cf786c933717d7252c2a9e42206e541bf66051",
+    "samples.csv": "c50b4807944ee87070255849e3ee92361078e7b18482832907747b59ee6b7dd4",
+    "test-results.csv": "e4ebe3697e0b56dff1f1662e517f6ca6d6a0e48b355f28928ef9bf811d5b5e38"
+  },
+  "sourceGitBlobs": {
+    "experiments/week06SyntheticExperiment.m": "103cf8789fbd82d7e1b5935629d75233422f73464e29d5b13a354e86d1ac2fa7",
+    "scripts/export_week06_experiment.m": "e4054baf61302652e7ba9836ec150475a54cc9d7009a48a5e6cd0862a6abccb8",
+    "tests/integration/test_week06_experiment.m": "80667f5b9350bd4eaf6f779591c8bf53b7609ad4ae0233152f131a59087c6dba"
+  }
+}
