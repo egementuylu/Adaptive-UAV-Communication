@@ -10,9 +10,15 @@ committed**. Nothing here selects a propagation model or approves a measurement.
 "temiz uçuşta kalkışın 1m güneyinde. yarışmada ise kalkışın 10m güneyinde.
 enlem boylam bilgisi yok"
 
-Recorded as USER_RECORDED **P-053** (B0, 1 m) and **P-054** (B1, 10 m). Earlier
-answers: height about 1 m, stock RFD868x antennas, pointed toward the aircraft
+Recorded as **P-053** (B0, 1 m) and **P-054** (B1, 10 m). Earlier answers:
+height about 1 m, stock RFD868x antennas, pointed toward the aircraft
 (P-050…P-052).
+
+Follow-up (2026-11-08 23:29, verbatim): reference "A"; true or magnetic south:
+"bilmiyorum net veriler değil tamamen kendi kafamda okeyleştirdiğim veriler".
+The offsets and the height are therefore **owner estimates from memory**:
+P-050, P-053 and P-054 were reclassified from USER_RECORDED to **ASSUMED**
+(status TO_BE_VERIFIED). The direction "south" is also an estimate.
 
 ## Problem
 
@@ -67,7 +73,9 @@ effect is about atan(d/r): B0 1.77 m at 178 m ≈ 0.6°; B1 10 m at 578 m ≈ 1.
   altitude: home ORGN, GPS, or barometer), antenna patterns. These remain
   open for gate 1.
 
-## Decision needed (owner / Student A)
+## Decision (owner, 2026-11-08 23:29): option A — `home`
+
+The options offered were:
 
 | Option | Meaning |
 | --- | --- |
@@ -75,12 +83,37 @@ effect is about atan(d/r): B0 1.77 m at 178 m ≈ 0.6°; B1 10 m at 578 m ≈ 1.
 | B — `gpsArm` | Raw GPS at arming; independent of the EKF. |
 | C — `gpsFly` | Position at the start of flight; in B0 the aircraft has already moved 1.77 m. |
 
-AI view: A or B; C is not a take-off *point* in B0. For B0 the result should
-carry a ±2 m horizontal position uncertainty, whichever option is chosen. Please
-also say whether "south" was true (map) or compass (magnetic) south.
+The tool now reports `chosenReference = home` (`CHOSEN_REFERENCE`). Candidates
+B and C stay in the output as a sensitivity check.
+
+## Uncertainty with estimated offsets (DERIVED)
+
+The offsets are estimates and the direction is uncertain. One way to bound the
+effect is to assume only that the antenna stood within one offset radius of its
+estimated position (itself an ASSUMED bound). The horizontal azimuth error at
+range r is then at most atan(offset / r). Ranges are measured from the
+home-based antenna estimate.
+
+| | r = 100 m | median r | max r |
+| --- | --- | --- | --- |
+| B0 (1 m) | 0.57° | 0.32° (178 m) | 0.13° (430 m) |
+| B1 (10 m) | 5.71° | 0.99° (578 m) | 0.62° (922 m) |
+
+Consequences:
+
+* **B0:** the azimuth is insensitive to the offset beyond about 50 m (≤ 1.2°).
+  The unknown absolute GPS accuracy of the home point (UNKNOWN) is a separate
+  error.
+* **B1:** a 10 m estimate matters close in (5.7° at 100 m, 2.9° at 200 m) but
+  stays at or below 1° beyond the median range.
+* **Height** (about 1 m, ASSUMED) only enters the elevation angles, which have
+  not been computed yet. The altitude datum is still open.
+
+These bounds are an illustration, not an error model. Whether to use the close
+part of B1 (for example below 200 m) is a later segment/eligibility decision.
 
 ## Validation
 
-Python 3.13.18: 113/113 OK (109 + 4 new). 8/8 targeted mutants killed; three
+Python 3.13.18: 114/114 OK (109 + 5 new). 10/10 targeted mutants killed; three
 survived first and got stronger tests. Output JSON checked to contain no
 latitude/longitude. MATLAB **NOT RUN**.

@@ -83,7 +83,9 @@ antennas stood 1 m (B0) / 10 m (B1) south of take-off, no lat/lon (P-053/P-054).
 Four log readings of the take-off point agree within 0.12 m in B1 but spread
 1.77 m in B0 (aircraft moved before isFlying), so B0 carries about ±2 m
 horizontal uncertainty. Ignoring the B1 offset would change azimuth by up to 23°
-near the antenna. Owner choice of reference (home / GPS at arm) and true vs
-magnetic south pending. No coordinates committed. See
-[ground-antenna reference](WEEK05_GROUND_ANTENNA_REFERENCE.md). Python 113/113
+near the antenna. Owner decision 23:29: reference A (`home`). Offsets and height
+are owner estimates from memory, so P-050/P-053/P-054 are ASSUMED; true vs
+magnetic south unknown. Azimuth bound atan(offset/r): B1 ≤ 1° beyond the median
+range, 5.7° at 100 m. No coordinates committed. See
+[ground-antenna reference](WEEK05_GROUND_ANTENNA_REFERENCE.md). Python 114/114
 (AI-executed); MATLAB NOT RUN.

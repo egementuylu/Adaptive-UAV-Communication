@@ -89,6 +89,16 @@ class GroundAntennaReferenceTests(unittest.TestCase):
         self.assertAlmostEqual(out['versusHomeAntenna']['gpsFly']['maxAzimuthDiffDeg'],
                                math.degrees(math.atan2(2.5, 110.0)), delta=0.02)
 
+    def test_offset_uncertainty_bound(self):
+        times, found, track = candidates(log())
+        out = sensitivity(found, track, 10.0)
+        rng = out['rangeFromHomeAntennaM']
+        self.assertLess(rng['min'], 20.0)  # closest point (about 15 m) is below the threshold: no bound
+        self.assertNotIn('min', out['azimuthBoundIfOffsetUnknownDeg'])
+        self.assertAlmostEqual(out['azimuthBoundIfOffsetUnknownDeg']['max'],
+                               math.degrees(math.atan2(10.0, rng['max'])), places=9)
+        self.assertAlmostEqual(rng['max'], 260.0, delta=0.05)
+
     def test_offsets_come_from_registry(self):
         self.assertEqual((stated_south_offset('B0'), stated_south_offset('B1')), (1.0, 10.0))
 

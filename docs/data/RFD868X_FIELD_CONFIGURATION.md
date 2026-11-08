@@ -92,7 +92,7 @@ kullanılmıştır." / RFD RSSI statement or ATI7 output: "yok".
 | Item | Value (both flights) | Class | Registry |
 | --- | --- | --- | --- |
 | Air modem autopilot port | SERIAL1 | USER_RECORDED | P-049 |
-| Ground antenna height | about 1 m above ground | USER_RECORDED (approximate) | P-050 |
+| Ground antenna height | about 1 m above ground | ASSUMED (owner estimate from memory, 23:29) | P-050 |
 | Ground antenna type | small straight antennas supplied with the RFD868x | USER_RECORDED | P-051 |
 | Ground antenna pointing | "pointed toward the aircraft" | USER_RECORDED | P-052 |
 

@@ -7,7 +7,8 @@ measures how far apart those readings are and how much the choice moves the
 horizontal azimuth/range from the antenna to the aircraft. It outputs only
 relative metres/degrees: no coordinates leave the machine.
 
-Candidates (all MEASURED records, chosen rule = owner/Student A decision):
+Candidates (all MEASURED records). Owner decision 2026-11-08: option A, `home`.
+The offsets are owner estimates from memory (ASSUMED), not records.
   home      last ORGN Type 1 (AHRS home) at or before the first isFlying 0->1
   gpsArm    first GPS fix (Status >= 3) at or after the last ARM-on before flight
   posArm    first POS (EKF) record at or after that ARM-on
@@ -38,6 +39,7 @@ WGS84_F = 1 / 298.257223563
 WGS84_E2 = WGS84_F * (2 - WGS84_F)
 GPS_FIX_MIN = 3
 MIN_RANGE_M = 20.0                       # ASSUMED reporting threshold only
+CHOSEN_REFERENCE = 'home'                # owner decision 2026-11-08 (option A)
 
 
 def local_en(lat0_deg, lon0_deg, lat_deg, lon_deg):
@@ -104,13 +106,17 @@ def sensitivity(found, track, south_m):
             worst[k]['maxAzimuthDiffDeg'] = max(worst[k]['maxAzimuthDiffDeg'], angle_diff(az, base_az))
             worst[k]['maxRangeDiffM'] = max(worst[k]['maxRangeDiffM'], abs(r - base_r))
     ranges = sorted(azimuth_range(pe - antennas['home'][0], pn - antennas['home'][1])[1] for pe, pn in points)
-    return dict(candidateOffsetsFromHomeM=offsets,
+    summary = dict(min=ranges[0], median=ranges[len(ranges) // 2], max=ranges[-1]) if ranges else None
+    # The offset is an owner estimate: if the antenna could be anywhere within south_m of its estimated
+    # position, the horizontal azimuth error at range r is at most atan(south_m / r) (r >= MIN_RANGE_M).
+    bound = ({k: math.degrees(math.atan2(south_m, r)) for k, r in summary.items() if r >= MIN_RANGE_M}
+             if summary else None)
+    return dict(candidateOffsetsFromHomeM=offsets, azimuthBoundIfOffsetUnknownDeg=bound,
                 spreadBetweenCandidatesM=max(math.hypot(a[0] - b[0], a[1] - b[1])
                                              for a in plane.values() for b in plane.values()),
                 statedSouthOffsetM=south_m,
                 pointsAfterTakeoff=len(points), pointsUsed=keep, minRangeM=MIN_RANGE_M,
-                rangeFromHomeAntennaM=dict(min=ranges[0], median=ranges[len(ranges) // 2], max=ranges[-1])
-                if ranges else None,
+                rangeFromHomeAntennaM=summary,
                 versusHomeAntenna=worst)
 
 
@@ -136,7 +142,9 @@ def run(path, label, south_m=None):
     out.update(times, candidateTimesS={k: v['timeS'] for k, v in found.items()},
                candidateClassification={k: v['classification'] for k, v in found.items()},
                provenance='MEASURED records; DERIVED relative geometry; AI-authored diagnostic',
-               coordinatesExported=False, chosenReference='NOT_DECIDED', antennaGeometry='PENDING',
+               coordinatesExported=False, chosenReference=CHOSEN_REFERENCE,
+               chosenReferenceDecision='OWNER_2026-11-08_OPTION_A', offsetProvenance='ASSUMED (owner estimate)',
+               antennaGeometry='PENDING',
                approvedMeasurements=0, fittingAuthorized=False, label=label, sha256=meta['sha256'],
                offsetSource=OFFSET_PARAMETERS[label])
     return out
