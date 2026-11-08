@@ -1,0 +1,8 @@
+{
+  "status": "SYNTHETIC_ARITHMETIC_VERIFIED",
+  "samples": 120,
+  "metrics": 24,
+  "sourceSHA": "d669fa638a8a21beb7b55fff7412d44e2fadfbe1",
+  "humanReview": "PENDING",
+  "fittingAuthorized": false
+}

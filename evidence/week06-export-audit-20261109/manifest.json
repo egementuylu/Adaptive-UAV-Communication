@@ -1,0 +1,14 @@
+{
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "audit-result.json": "260dafa28f513fcb64b3d14e38ae5adda291d8b7039c4129c6279422b91302d3",
+    "execution.json": "7087706a355a1b61a880f52a9f3b9ab0f0f1a420986ad44d259baa0febe69031",
+    "matlab.log": "d1acda67fe98569d5217b81dc57cf45a35421d067a40bd79f88eafa08ad4eb39",
+    "python.log": "6bf9fb8857750d544ab74fdecf8ff1626128fb19618fa0534cf68cc3317bef8d",
+    "test-results.csv": "e4ebe3697e0b56dff1f1662e517f6ca6d6a0e48b355f28928ef9bf811d5b5e38"
+  },
+  "sourceGitBlobs": {
+    "scripts/week06_export_audit.py": "996dc704fcc97914bd997f0517ccba969aaccc619f816e9fc31935bd81abdfdb",
+    "scripts/test_week06_export_audit.py": "e7107fbb8d565feeece4f41c9dd20d8e7cd6dc52c8dfa40170d5c8c1b94cd3e6"
+  }
+}

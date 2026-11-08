@@ -8,7 +8,7 @@ Status: PENDING. Do not fill any field on behalf of Student A/B.
 * Each reviewer's READ / RUN / NOT RUN scope, commands, environment and result
   hashes: PENDING. Distinguish supplied evidence from personal execution.
 * Check holdout perturbations cannot alter calibration metrics, block/sample
-  overlap fails, guard/excluded rows do not score, no measured admission or fit,
+  overlap fails, guard/excluded rows do not score, no measured admission or measured fit,
   no inference that declared blocks prove independence.
 * Inspect final diff against base and source/evidence-only changes after the
   tested SHA; actual MATLAB and Python evidence, historical artifacts unchanged.
