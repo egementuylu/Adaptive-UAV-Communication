@@ -1,0 +1,181 @@
+{
+  "provenance": "DERIVED raw-field QA; no dBm, PLR or link-quality conversion",
+  "radioDecodingStatus": "PENDING",
+  "rssiToDbm": "NOT_ESTABLISHED_FOR_THIS_MODEM_AND_FIRMWARE",
+  "rxErrorsToPacketLoss": "NOT_AUTHORIZED",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "assumedParameters": {
+    "wrapMarginCounts": 1024
+  },
+  "records": 1620,
+  "postRecoveryRecords": 0,
+  "fmtu": {
+    "status": "DECLARED_IN_FILE",
+    "typeId": 79,
+    "columns": [
+      "TimeUS",
+      "RSSI",
+      "RemRSSI",
+      "TxBuf",
+      "Noise",
+      "RemNoise",
+      "RxErrors",
+      "Fixed"
+    ],
+    "unitIds": "s-------",
+    "multIds": "F-------",
+    "perColumn": {
+      "TimeUS": {
+        "unit": "s",
+        "multiplier": 9.999999974752427e-07
+      },
+      "RSSI": {
+        "unit": "",
+        "multiplier": "none"
+      },
+      "RemRSSI": {
+        "unit": "",
+        "multiplier": "none"
+      },
+      "TxBuf": {
+        "unit": "",
+        "multiplier": "none"
+      },
+      "Noise": {
+        "unit": "",
+        "multiplier": "none"
+      },
+      "RemNoise": {
+        "unit": "",
+        "multiplier": "none"
+      },
+      "RxErrors": {
+        "unit": "",
+        "multiplier": "none"
+      },
+      "Fixed": {
+        "unit": "",
+        "multiplier": "none"
+      }
+    }
+  },
+  "fields": {
+    "RSSI": {
+      "min": 0,
+      "max": 206,
+      "distinct": 64,
+      "zeros": 1,
+      "atMax": 71
+    },
+    "RemRSSI": {
+      "min": 0,
+      "max": 206,
+      "distinct": 54,
+      "zeros": 3,
+      "atMax": 72
+    },
+    "TxBuf": {
+      "min": 92,
+      "max": 100,
+      "distinct": 9,
+      "zeros": 0,
+      "atMax": 242
+    },
+    "Noise": {
+      "min": 17,
+      "max": 182,
+      "distinct": 131,
+      "zeros": 0,
+      "atMax": 1
+    },
+    "RemNoise": {
+      "min": 0,
+      "max": 167,
+      "distinct": 121,
+      "zeros": 3,
+      "atMax": 2
+    },
+    "RxErrors": {
+      "min": 0,
+      "max": 1501,
+      "distinct": 860,
+      "zeros": 2,
+      "atMax": 2
+    },
+    "Fixed": {
+      "min": 0,
+      "max": 0,
+      "distinct": 1,
+      "zeros": 1620,
+      "atMax": 1620
+    }
+  },
+  "counters": {
+    "RxErrors": {
+      "first": 101,
+      "allZero": false,
+      "discontinuities": [
+        {
+          "fromTimeUS": "1891774039",
+          "toTimeUS": "1892534732",
+          "before": 1501,
+          "after": 1,
+          "classification": "RESET_CANDIDATE"
+        },
+        {
+          "fromTimeUS": "1892534732",
+          "toTimeUS": "1894093073",
+          "before": 1,
+          "after": 0,
+          "classification": "RESET_CANDIDATE"
+        }
+      ]
+    },
+    "Fixed": {
+      "first": 0,
+      "allZero": true,
+      "discontinuities": []
+    }
+  },
+  "txBufWithinPercentRange": true,
+  "zeroRemoteOrLocalRows": [
+    {
+      "TimeUSExact": "1892534732",
+      "RSSI": 45,
+      "RemRSSI": 0,
+      "TxBuf": 100,
+      "Noise": 91,
+      "RemNoise": 0,
+      "RxErrors": 1,
+      "Fixed": 0,
+      "classification": "PRE_RECOVERY"
+    },
+    {
+      "TimeUSExact": "1894093073",
+      "RSSI": 0,
+      "RemRSSI": 0,
+      "TxBuf": 98,
+      "Noise": 76,
+      "RemNoise": 0,
+      "RxErrors": 0,
+      "Fixed": 0,
+      "classification": "PRE_RECOVERY"
+    },
+    {
+      "TimeUSExact": "1894373140",
+      "RSSI": 40,
+      "RemRSSI": 0,
+      "TxBuf": 100,
+      "Noise": 70,
+      "RemNoise": 0,
+      "RxErrors": 0,
+      "Fixed": 0,
+      "classification": "PRE_RECOVERY"
+    }
+  ],
+  "identity": "B1",
+  "rawVerification": "PASS",
+  "bytes": 43298816,
+  "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE"
+}

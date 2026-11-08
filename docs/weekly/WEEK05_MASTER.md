@@ -36,3 +36,10 @@ and flying. See [recovery corroboration](WEEK05_RECOVERY_CORROBORATION.md) and
 [PR56 AI review](../reviews/PR56_CLAUDE_AI_REVIEW.md). Taint not cleared; no
 endpoint accepted; Week5 ACTIVE/PENDING; CP-L1-002 OPEN; fitting BLOCKED;
 0 accepted measurements. Python 73/73 (AI-executed); MATLAB NOT RUN.
+
+2026-11-08 radio decoding evidence (Claude AI, draft PR): RAD fields are declared
+unitless/unscaled by the logs' own FMTU; no RSSI->dBm mapping is established for
+the RFD868x firmware in use; counters run from radio start (B1 "suspect final
+RAD" follows an RxErrors reset 1501->1); Fixed is always 0. See
+[radio decoding evidence](WEEK05_RADIO_DECODING_EVIDENCE.md). radioDecoding
+stays PENDING; no conversion approved. Python 91/91 (AI-executed); MATLAB NOT RUN.

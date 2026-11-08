@@ -30,7 +30,9 @@ independence). It then reports, without gating anything:
 
 `residual = (offset2 - offset1) - DSF2.Bytes - len(DSF2)` is an empirical
 relation observed in both canonical files; it is not taken from firmware
-documentation.
+documentation. (ArduPilot's log documentation describes `DSF.Bytes` as "Current write
+offset", which does not match this per-interval behaviour; see
+WEEK05_RADIO_DECODING_EVIDENCE.md S-g. The relation therefore stays empirical.)
 
 ## Results (DERIVED from canonical bytes; evidence in `evidence/week05-recovery-corroboration-20261108/`)
 
