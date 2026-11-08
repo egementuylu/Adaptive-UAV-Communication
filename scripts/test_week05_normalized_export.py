@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from test_week05_recovery_corroboration import build, corrupt
+import week05_normalized_export as export_module
+from unittest import mock
 from week05_normalized_export import COLUMNS, SCHEMA_VERSION, rows_for, run, scaled_value, to_csv
 
 HEAD = b'\xa3\x95'
@@ -133,6 +135,63 @@ class NormalizedExportTests(unittest.TestCase):
         parsed = list(csv.DictReader(io.StringIO(to_csv(rows).decode())))
         self.assertEqual(list(parsed[0]), COLUMNS)
         self.assertEqual(scaled_value(47, 0.01), 0.47)
+
+    def test_time_order_is_verified_not_repaired(self):
+        cases = [
+            ([gps(10_000_000), gps(5_000_000), gps(20_000_000), rad(12_000_000)], 'TIME_ORDER_VIOLATION:GPS'),
+            ([gps(1), gps(1), rad(2)], 'DUPLICATE_TIMESTAMP:GPS'),
+            ([gps(1), arm(5, 1), arm(3, 0), rad(6)], 'TIME_ORDER_VIOLATION:ARM'),
+            ([gps(1), arm(5, 1), arm(5, 0), rad(6)], 'DUPLICATE_TIMESTAMP:ARM'),
+            ([gps(1), rad(9), rad(4), gps(99)], 'TIME_ORDER_VIOLATION:RAD'),
+            ([gps(1), rad(4), rad(4), gps(99)], 'DUPLICATE_TIMESTAMP:RAD'),
+            # ambiguous reboot: the clock restarts near zero; no silent segmentation
+            ([gps(50_000_000), rad(50_000_001), gps(1_000), rad(2_000)], 'TIME_ORDER_VIOLATION:'),
+        ]
+        for body, code in cases:
+            with self.assertRaisesRegex(ValueError, code):
+                self.rows(body)
+
+    def test_equal_times_across_types_mean_at_or_before(self):
+        rows = self.rows([gps(10), arm(20, 1), rad(20), gps(30)])
+        self.assertEqual((rows[0]['gps_timeus_exact'], rows[0]['arm_state']), ('10', 1))
+
+    def test_export_never_overwrites_raw_or_existing_target(self):
+        data = log([gps(1), rad(2)])
+        digest = hashlib.sha256(data).hexdigest().upper()
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / 'out'
+            out.mkdir()
+            raw = out / 'B0-rad-normalized-v0.1.csv'  # raw input named like the target
+            raw.write_bytes(data)
+            with mock.patch.object(export_module, 'audit_bytes', wraps=export_module.audit_bytes) as audit:
+                with self.assertRaisesRegex(ValueError, 'OUTPUT_IS_INPUT'):
+                    run(raw, 'B0', out, expected=(len(data), digest))
+                audit.assert_not_called()  # refused before reading the raw input
+            self.assertEqual(hashlib.sha256(raw.read_bytes()).hexdigest().upper(), digest)
+            other = Path(d) / 'out2'
+            other.mkdir()
+            try:
+                (other / 'B0-rad-normalized-v0.1.csv').symlink_to(Path(d) / 'elsewhere.csv')
+            except (OSError, NotImplementedError) as error:
+                self.skipTest(f'SKIPPED: symlink not supported here ({error})')
+            with self.assertRaisesRegex(ValueError, 'OUTPUT_EXISTS'):
+                run(raw, 'B0', other, expected=(len(data), digest))
+            self.assertFalse((Path(d) / 'elsewhere.csv').exists())
+            third = Path(d) / 'out3'
+            target = third / 'B0-rad-normalized-v0.1.csv'
+            source = Path(d) / 'raw.bin'
+            source.write_bytes(data)
+            real_rows_for = export_module.rows_for
+
+            def rows_then_file_appears(*args):
+                third.mkdir(exist_ok=True)
+                target.write_bytes(b'created during processing')
+                return real_rows_for(*args)
+
+            with mock.patch.object(export_module, 'rows_for', side_effect=rows_then_file_appears):
+                with self.assertRaisesRegex(ValueError, 'OUTPUT_EXISTS'):
+                    run(source, 'B0', third, expected=(len(data), digest))
+            self.assertEqual(target.read_bytes(), b'created during processing')
 
     def test_output_guard_and_identity_gate(self):
         data = log([gps(1), rad(2)])

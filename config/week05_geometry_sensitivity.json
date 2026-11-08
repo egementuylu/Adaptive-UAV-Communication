@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Illustrative horizontal-azimuth sensitivity for an unknown ground-antenna position error (week05_ground_antenna_reference.py)",
+  "positionUncertaintyRadiusM": "UNKNOWN",
+  "model": "antenna anywhere in a horizontal disc of radius delta around its estimated position (home + estimated south offset); for a target at distance r from the disc centre the largest azimuth deviation is asin(delta / r) when delta < r, and the azimuth is unbounded when delta >= r",
+  "illustrativeRadiiM": [1.0, 2.0, 5.0, 10.0],
+  "illustrativeRadiiProvenance": "ASSUMED (proposed by Claude AI as illustration only; not measured, not a physical upper bound)",
+  "notes": "The estimated south offset (P-053/P-054) shifts the disc centre; its magnitude is NOT the uncertainty radius."
+}

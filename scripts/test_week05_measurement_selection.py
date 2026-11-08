@@ -1,19 +1,25 @@
 """Synthetic tests for week05_measurement_selection (no raw flight data)."""
+import csv
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+import week05_measurement_selection as sel
 from test_week05_ground_antenna_reference import HEAD, deg, log, rec
-from week05_measurement_selection import classify, flight_window, load_policy, summarize, to_csv
+from week05_measurement_selection import (ROW_COLUMNS, SELECTION_SCHEMA_VERSION, classify, flight_window, load_policy,
+                                          summarize, to_csv)
 
 TAKEOFF, LANDING, END = 100.0, 400.0, 410.0
 HOME = dict(lat=41.0, lon=29.0)
 
 
-def row(i, t, north=100.0, flags='', gps=True):
+def row(i, t, north=100.0, flags='', gps=True, status=3, age=0.1):
     la, lo = deg(0.0, north)
     return dict(rad_index=i, timeus_exact=str(int(t * 1e6)), timestamp_s=t, flags=flags,
-                lat_deg=la / 1e7 if gps else '', lon_deg=lo / 1e7 if gps else '')
+                lat_deg=la / 1e7 if gps else '', lon_deg=lo / 1e7 if gps else '', gps_index=i if gps else '',
+                gps_status=status if gps else '', gps_age_s=age if gps else '')
 
 
 class MeasurementSelectionTests(unittest.TestCase):
@@ -49,7 +55,11 @@ class MeasurementSelectionTests(unittest.TestCase):
         self.assertEqual(d[5]['reasons'], 'FLAG_SUSPECT_RADIO_STATUS')
         self.assertEqual(d[6]['reasons'], 'POST_RECOVERY_NOT_INCLUDED')
         self.assertEqual(d[7]['reasons'], 'GPS_POST_RECOVERY_NOT_INCLUDED')
-        self.assertEqual((d[8]['role'], d[8]['post_recovery'], d[8]['range_m']), ('CALIBRATION', True, 110.0))
+        self.assertEqual((d[8]['role'], d[8]['any_post_recovery'], d[8]['range_m']), ('CALIBRATION', True, 110.0))
+        self.assertEqual((d[8]['rad_recovery_class'], d[8]['rad_corroborated'], d[8]['gps_recovery_class'],
+                          d[8]['gps_corroborated'], d[8]['candidate_status']),
+                         ('POST_RECOVERY_UNVERIFIED', True, 'POST_RECOVERY_UNVERIFIED', True, 'CANDIDATE_NOT_APPROVED'))
+        self.assertEqual((d[3]['gps_recovery_class'], d[1]['candidate_status']), ('', 'NOT_SELECTED'))
         self.assertEqual(d[9]['reasons'], 'FLAG_SHORT_CHAIN_ISLAND')
 
     def test_right_censored_final_seconds(self):
@@ -66,18 +76,80 @@ class MeasurementSelectionTests(unittest.TestCase):
         self.assertEqual(got, [(0, 'CALIBRATION'), (0, 'CALIBRATION'), (0, 'GUARD'), (1, 'GUARD'),
                                (1, 'CALIBRATION'), (2, 'HOLDOUT'), (3, 'CALIBRATION'), (4, 'CALIBRATION')])
 
-    def test_summary_and_csv_have_no_coordinates(self):
-        decided = classify([row(1, TAKEOFF + 10), row(2, TAKEOFF + 130),
+    def test_summary_and_csv_keep_flags_and_provenance_without_coordinates(self):
+        flags_kept = 'COUNTER_SEGMENT_START;OPEN_FINAL_ARM_INTERVAL;RIGHT_CENSORED_RECORDING_END'
+        decided = classify([row(1, TAKEOFF + 10, flags=flags_kept), row(2, TAKEOFF + 130),
                             row(3, TAKEOFF + 130, flags='POST_RECOVERY_UNVERIFIED;CORROBORATED_POST_RECOVERY'),
-                            row(4, TAKEOFF - 5)], TAKEOFF, LANDING, END, HOME, 10.0, self.policy)
+                            row(5, TAKEOFF + 131, flags='GPS_POST_RECOVERY_UNVERIFIED;GPS_CORROBORATED_POST_RECOVERY'),
+                            row(4, TAKEOFF - 5)], TAKEOFF, None, END, HOME, 10.0, self.policy)
         s = summarize(decided)
-        self.assertEqual(s['roles'], dict(CALIBRATION=1, EXCLUDED=1, HOLDOUT=2))
+        self.assertEqual(s['roles'], dict(CALIBRATION=1, EXCLUDED=1, HOLDOUT=3))
+        # GPS-only post-recovery also leaves the "without post-recovery" sensitivity set
         self.assertEqual(s['rolesWithoutPostRecovery'], dict(CALIBRATION=1, EXCLUDED=1, HOLDOUT=1))
+        self.assertEqual(s['postRecoveryBreakdown'], dict(radPost=1, gpsPost=1, gpsPostWithPreRad=1,
+                                                          radPostWithPreGps=1))
         self.assertEqual(s['blocks'], {'0': dict(role='CALIBRATION', rows=1, guard=0),
-                                       '2': dict(role='HOLDOUT', rows=2, guard=0)})
-        text = to_csv(decided).decode()
-        self.assertEqual(text.splitlines()[0], 'rad_index,timeus_exact,role,block,range_m,post_recovery,reasons')
-        self.assertNotIn('41.0', text)
+                                       '2': dict(role='HOLDOUT', rows=3, guard=0)})
+        text = to_csv(decided, 'B0', 'AB' * 32, 'policy-x').decode()
+        rows = list(csv.DictReader(text.splitlines()))
+        self.assertEqual(list(rows[0]), ROW_COLUMNS)
+        self.assertEqual(rows[0]['export_flags'], flags_kept)  # verbatim, incl. RIGHT_CENSORED_RECORDING_END
+        self.assertEqual({(r['selection_schema_version'], r['policy_id'], r['dataset'], r['dataset_sha256'])
+                          for r in rows}, {(SELECTION_SCHEMA_VERSION, 'policy-x', 'B0', 'AB' * 32)})
+        self.assertEqual([r['candidate_status'] for r in rows],
+                         ['CANDIDATE_NOT_APPROVED'] * 4 + ['NOT_SELECTED'])
+        for forbidden in ('lat', 'lon', '41.0', '29.0'):
+            self.assertNotIn(forbidden, text)
+
+    def test_validation_availability_and_gps_quality(self):
+        only_pre_cal = classify([row(1, TAKEOFF + 10, status=3, age=0.1), row(2, TAKEOFF + 70, status=1, age=0.3),
+                                 row(3, TAKEOFF + 130, flags='POST_RECOVERY_UNVERIFIED;CORROBORATED_POST_RECOVERY')],
+                                TAKEOFF, None, END, HOME, 10.0, self.policy)
+        va = summarize(only_pre_cal)['validationAvailability']
+        self.assertEqual(va['withPostRecovery']['status'], 'HOLDOUT_AVAILABLE')
+        self.assertEqual(va['withoutPostRecovery'], dict(calibrationRows=2, holdoutRows=0, status='NO_HOLDOUT'))
+        self.assertIn('NO_HOLDOUT_WITHOUT_POST_RECOVERY', va['limitations'])
+        self.assertIs(va['validatedHoldoutPerformanceClaimAllowed'], False)
+        gq = summarize(only_pre_cal)['gpsQuality']
+        self.assertEqual((gq['gpsStatusCounts'], gq['fixQualityRule'], gq['ageRule']),
+                         ({'1': 1, '3': 2}, 'NONE_IN_POLICY_V1', 'NONE_IN_POLICY_V1'))
+        self.assertEqual(gq['gpsAgeS'], dict(median=0.1, max=0.3))
+        both = summarize(classify([row(1, TAKEOFF + 10), row(2, TAKEOFF + 130)], TAKEOFF, None, END, HOME, 10.0,
+                                  self.policy))['validationAvailability']
+        self.assertEqual(both['withoutPostRecovery']['status'], 'HOLDOUT_AVAILABLE')
+        self.assertNotIn('NO_HOLDOUT_WITHOUT_POST_RECOVERY', both['limitations'])
+
+    def test_run_never_overwrites_input_or_existing_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / 'synthetic.bin'
+            data = log()
+            raw.write_bytes(data)
+            before = hashlib.sha256(data).hexdigest()
+            existing = Path(tmp) / 'existing.csv'
+            existing.write_bytes(b'keep me')
+            with mock.patch.object(sel, 'audit_bytes', return_value=(data, dict(sha256=before))) as audit, \
+                    mock.patch.object(sel, 'stated_south_offset', return_value=10.0):
+                with self.assertRaisesRegex(ValueError, 'OUTPUT_IS_INPUT'):
+                    sel.run(raw, 'B0', out_csv=raw)
+                with self.assertRaisesRegex(ValueError, 'OUTPUT_EXISTS'):
+                    sel.run(raw, 'B0', out_csv=existing)
+                audit.assert_not_called()  # refused before reading or processing anything
+                late = Path(tmp) / 'appears_later.csv'
+                real_rows_for = sel.rows_for
+
+                def rows_then_file_appears(*args):
+                    late.write_bytes(b'created during processing')
+                    return real_rows_for(*args)
+
+                with mock.patch.object(sel, 'rows_for', side_effect=rows_then_file_appears):
+                    with self.assertRaisesRegex(ValueError, 'OUTPUT_EXISTS'):
+                        sel.run(raw, 'B0', out_csv=late)
+                self.assertEqual(late.read_bytes(), b'created during processing')
+                out = sel.run(raw, 'B0', out_csv=Path(tmp) / 'new.csv')
+            self.assertEqual(hashlib.sha256(raw.read_bytes()).hexdigest(), before)
+            self.assertEqual(existing.read_bytes(), b'keep me')
+            self.assertEqual(hashlib.sha256((Path(tmp) / 'new.csv').read_bytes()).hexdigest(), out['rowCsvSha256'])
+            self.assertEqual((out['selectionSchemaVersion'], out['fittingAuthorized']), (SELECTION_SCHEMA_VERSION, False))
 
     def test_flight_window_from_log(self):
         takeoff, landing, end, home = flight_window(log())
