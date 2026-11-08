@@ -1,0 +1,219 @@
+{
+  "provenance": "DERIVED; structural/temporal corroboration only; AI-authored diagnostic",
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "taintCleared": false,
+  "approvedMask": false,
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "assumedParameters": {
+    "shortIslandRecords": 10,
+    "blockBytes": 512,
+    "gnssStepReportUS": 50000,
+    "rateWindowS": 6
+  },
+  "chains": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 43298801,
+      "records": 1039465,
+      "classification": "PRE_RECOVERY"
+    }
+  ],
+  "gaps": [
+    [
+      43298801,
+      43298816
+    ]
+  ],
+  "envelope": null,
+  "islands": [],
+  "blocks": [],
+  "lowCoverageBlocks": [],
+  "islandsInsideLowCoverageBlocks": null,
+  "byteAccounting": "NO_ENVELOPE",
+  "dsf": {
+    "records": 796,
+    "residualHistogram": {
+      "0": 794,
+      "21789": 1
+    },
+    "exceptions": [
+      {
+        "fromTimeUS": "864293466",
+        "toTimeUS": "1120175176",
+        "fromOffset": 1271111,
+        "toOffset": 1342439,
+        "residualBytes": 21789
+      }
+    ],
+    "intervalSpanningEnvelope": null,
+    "droppedMax": 0,
+    "relation": "residual=(offset2-offset1)-DSF2.Bytes-len(DSF2); empirical, not firmware-documented"
+  },
+  "gnssClock": {
+    "status": "REPORTED",
+    "fixes": 4057,
+    "offsetReference": "first fix",
+    "regions": {
+      "PRE": {
+        "fixes": 4057,
+        "minUS": -59885,
+        "maxUS": 19914,
+        "medianUS": -36118
+      }
+    },
+    "driftPPM": -35.88945729915437,
+    "residualMaxAbsUS": 32045.944428632105,
+    "stepsAboveReport": [],
+    "stepReportThresholdUS": 50000,
+    "acrossEnvelope": null
+  },
+  "rates": null,
+  "arm": {
+    "armEvents": [
+      {
+        "TimeUSExact": "849673730",
+        "ArmState": 0,
+        "offset": 501473,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "1119375557",
+        "ArmState": 1,
+        "offset": 1292933,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "1892974558",
+        "ArmState": 0,
+        "offset": 42537563,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      }
+    ],
+    "evIds": [
+      {
+        "TimeUSExact": "849673748",
+        "Id": 11
+      },
+      {
+        "TimeUSExact": "1119375593",
+        "Id": 10
+      },
+      {
+        "TimeUSExact": "1892974562",
+        "Id": 11
+      }
+    ],
+    "statTransitions": [
+      {
+        "TimeUSExact": "849775037",
+        "Armed": 0
+      },
+      {
+        "TimeUSExact": "1119473193",
+        "Armed": 1
+      },
+      {
+        "TimeUSExact": "1893174854",
+        "Armed": 0
+      }
+    ],
+    "disarmEvidenceAfterLastArmOn": {
+      "arm": true,
+      "ev": true,
+      "stat": true
+    },
+    "finalStat": {
+      "TimeUSExact": "1907574213",
+      "Armed": 0,
+      "isFlying": 0,
+      "Stage": 3,
+      "Crash": 0
+    },
+    "recordingEnd": "NOT_CLASSIFIED",
+    "tolerancesUS": {
+      "ev": 10000,
+      "stat": 500000
+    }
+  },
+  "context": {
+    "loggingParameters": {
+      "LOG_BITMASK": 65535.0,
+      "LOG_BACKEND_TYPE": 1.0,
+      "LOG_DISARMED": 0.0
+    },
+    "prefixTail": [
+      {
+        "type": "XKFS",
+        "start": 43298565,
+        "end": 43298585,
+        "TimeUSExact": "1907731758"
+      },
+      {
+        "type": "XKQ",
+        "start": 43298585,
+        "end": 43298613,
+        "TimeUSExact": "1907731758"
+      },
+      {
+        "type": "XKF4",
+        "start": 43298613,
+        "end": 43298657,
+        "TimeUSExact": "1907731758"
+      },
+      {
+        "type": "XKF1",
+        "start": 43298657,
+        "end": 43298713,
+        "TimeUSExact": "1907731758"
+      },
+      {
+        "type": "XKF2",
+        "start": 43298713,
+        "end": 43298759,
+        "TimeUSExact": "1907731758"
+      },
+      {
+        "type": "XKF3",
+        "start": 43298759,
+        "end": 43298801,
+        "TimeUSExact": "1907731758"
+      }
+    ],
+    "radIntervalMedianUS": 499983,
+    "lastRADTimeUSExact": "1907353463",
+    "lastRADClassification": "PRE_RECOVERY",
+    "lastChainEnd": 43298801,
+    "messagesNearEnvelope": [],
+    "lastMessages": [
+      {
+        "TimeUSExact": "1893175089",
+        "Message": "PreArm: Gyros inconsistent"
+      },
+      {
+        "TimeUSExact": "1896537703",
+        "Message": "ELRS: Link rate 50Hz, Telemetry rate 65380Hz"
+      },
+      {
+        "TimeUSExact": "1901541942",
+        "Message": "ELRS: Link rate 50Hz, Telemetry rate 65406Hz"
+      }
+    ],
+    "lastModeNum": 5
+  },
+  "pr56BoundaryAgreement": {
+    "chainsEqual": true,
+    "independence": "SAME_RESYNC_RULE_IMPLEMENTATION_CHECK_ONLY"
+  },
+  "identity": "B1",
+  "rawVerification": "PASS",
+  "bytes": 43298816,
+  "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE"
+}

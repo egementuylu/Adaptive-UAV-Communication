@@ -1,0 +1,30 @@
+{
+  "testedSourceSHA": "4e0a65eba6d7f4fafdc6a2b00d28b2ed44ed62b5",
+  "provenance": "DERIVED; AI-executed; not independent human review",
+  "files": {
+    "B0-corroboration.json": {
+      "bytes": 17497,
+      "sha256": "5044b52673b8e9ca8bedc7cf9de8c3562ae449402e269193a039d3a90cff1d52"
+    },
+    "B1-corroboration.json": {
+      "bytes": 4939,
+      "sha256": "d6e0f7c9d6427a5228011d99fad605b7fd5a36736424ae15de6e61c43f377f32"
+    },
+    "python-tests.log": {
+      "bytes": 9443,
+      "sha256": "13637c9702a85ca865f3c9f3741c8f7b2fa340cfd914aaceee65f296980e3130"
+    },
+    "execution.json": {
+      "bytes": 2072,
+      "sha256": "133818f6d8bf41fdfdb0f14a5b8fa37e271200a5cac7a57abeafb9beb1ad4f3a"
+    },
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    }
+  },
+  "sourceFiles": {
+    "scripts/week05_recovery_corroboration.py": "2e276258a7da8a206b660b3362d6ba0a61abb101bad859ecb3f237c7e6c10b85",
+    "scripts/test_week05_recovery_corroboration.py": "4e046a079e13e739b10ef8205cc7ab0ca380d03f01f10763bbf57ca5c8911f29"
+  }
+}

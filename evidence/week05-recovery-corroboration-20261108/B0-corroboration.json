@@ -1,0 +1,830 @@
+{
+  "provenance": "DERIVED; structural/temporal corroboration only; AI-authored diagnostic",
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "taintCleared": false,
+  "approvedMask": false,
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "assumedParameters": {
+    "shortIslandRecords": 10,
+    "blockBytes": 512,
+    "gnssStepReportUS": 50000,
+    "rateWindowS": 6
+  },
+  "chains": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 9586197,
+      "records": 229709,
+      "classification": "PRE_RECOVERY"
+    },
+    {
+      "index": 1,
+      "start": 9586420,
+      "end": 9586474,
+      "records": 1,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 2,
+      "start": 9586582,
+      "end": 9586618,
+      "records": 1,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 3,
+      "start": 9586980,
+      "end": 9587022,
+      "records": 1,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 4,
+      "start": 9587083,
+      "end": 9587155,
+      "records": 2,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 5,
+      "start": 9587215,
+      "end": 9599492,
+      "records": 295,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 6,
+      "start": 9599670,
+      "end": 9599711,
+      "records": 1,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 7,
+      "start": 9599768,
+      "end": 9599804,
+      "records": 1,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 8,
+      "start": 9599952,
+      "end": 9599970,
+      "records": 1,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 9,
+      "start": 9600208,
+      "end": 9600264,
+      "records": 1,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    },
+    {
+      "index": 10,
+      "start": 9600509,
+      "end": 22515706,
+      "records": 311056,
+      "classification": "POST_RECOVERY_UNVERIFIED"
+    }
+  ],
+  "gaps": [
+    [
+      9586197,
+      9586420
+    ],
+    [
+      9586474,
+      9586582
+    ],
+    [
+      9586618,
+      9586980
+    ],
+    [
+      9587022,
+      9587083
+    ],
+    [
+      9587155,
+      9587215
+    ],
+    [
+      9599492,
+      9599670
+    ],
+    [
+      9599711,
+      9599768
+    ],
+    [
+      9599804,
+      9599952
+    ],
+    [
+      9599970,
+      9600208
+    ],
+    [
+      9600264,
+      9600509
+    ],
+    [
+      22515706,
+      22515712
+    ]
+  ],
+  "envelope": [
+    9586197,
+    9600509
+  ],
+  "islands": [
+    {
+      "start": 9586420,
+      "end": 9586474,
+      "records": 1,
+      "block": 18723
+    },
+    {
+      "start": 9586582,
+      "end": 9586618,
+      "records": 1,
+      "block": 18723
+    },
+    {
+      "start": 9586980,
+      "end": 9587022,
+      "records": 1,
+      "block": 18724
+    },
+    {
+      "start": 9587083,
+      "end": 9587155,
+      "records": 2,
+      "block": 18724
+    },
+    {
+      "start": 9599670,
+      "end": 9599711,
+      "records": 1,
+      "block": 18749
+    },
+    {
+      "start": 9599768,
+      "end": 9599804,
+      "records": 1,
+      "block": 18749
+    },
+    {
+      "start": 9599952,
+      "end": 9599970,
+      "records": 1,
+      "block": 18749
+    },
+    {
+      "start": 9600208,
+      "end": 9600264,
+      "records": 1,
+      "block": 18750
+    }
+  ],
+  "blocks": [
+    {
+      "block": 18721,
+      "start": 9585152,
+      "end": 9585664,
+      "syncMarkers": 12,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18722,
+      "start": 9585664,
+      "end": 9586176,
+      "syncMarkers": 15,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18723,
+      "start": 9586176,
+      "end": 9586688,
+      "syncMarkers": 2,
+      "longChainBytes": 21,
+      "islandBytes": 90,
+      "unverifiedBytes": 401
+    },
+    {
+      "block": 18724,
+      "start": 9586688,
+      "end": 9587200,
+      "syncMarkers": 3,
+      "longChainBytes": 0,
+      "islandBytes": 114,
+      "unverifiedBytes": 398
+    },
+    {
+      "block": 18725,
+      "start": 9587200,
+      "end": 9587712,
+      "syncMarkers": 13,
+      "longChainBytes": 497,
+      "islandBytes": 0,
+      "unverifiedBytes": 15
+    },
+    {
+      "block": 18726,
+      "start": 9587712,
+      "end": 9588224,
+      "syncMarkers": 14,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18727,
+      "start": 9588224,
+      "end": 9588736,
+      "syncMarkers": 11,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18728,
+      "start": 9588736,
+      "end": 9589248,
+      "syncMarkers": 12,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18729,
+      "start": 9589248,
+      "end": 9589760,
+      "syncMarkers": 11,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18730,
+      "start": 9589760,
+      "end": 9590272,
+      "syncMarkers": 13,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18731,
+      "start": 9590272,
+      "end": 9590784,
+      "syncMarkers": 14,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18732,
+      "start": 9590784,
+      "end": 9591296,
+      "syncMarkers": 10,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18733,
+      "start": 9591296,
+      "end": 9591808,
+      "syncMarkers": 12,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18734,
+      "start": 9591808,
+      "end": 9592320,
+      "syncMarkers": 14,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18735,
+      "start": 9592320,
+      "end": 9592832,
+      "syncMarkers": 12,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18736,
+      "start": 9592832,
+      "end": 9593344,
+      "syncMarkers": 11,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18737,
+      "start": 9593344,
+      "end": 9593856,
+      "syncMarkers": 12,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18738,
+      "start": 9593856,
+      "end": 9594368,
+      "syncMarkers": 14,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18739,
+      "start": 9594368,
+      "end": 9594880,
+      "syncMarkers": 13,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18740,
+      "start": 9594880,
+      "end": 9595392,
+      "syncMarkers": 11,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18741,
+      "start": 9595392,
+      "end": 9595904,
+      "syncMarkers": 12,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18742,
+      "start": 9595904,
+      "end": 9596416,
+      "syncMarkers": 12,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18743,
+      "start": 9596416,
+      "end": 9596928,
+      "syncMarkers": 14,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18744,
+      "start": 9596928,
+      "end": 9597440,
+      "syncMarkers": 11,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18745,
+      "start": 9597440,
+      "end": 9597952,
+      "syncMarkers": 11,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18746,
+      "start": 9597952,
+      "end": 9598464,
+      "syncMarkers": 13,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18747,
+      "start": 9598464,
+      "end": 9598976,
+      "syncMarkers": 14,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18748,
+      "start": 9598976,
+      "end": 9599488,
+      "syncMarkers": 11,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18749,
+      "start": 9599488,
+      "end": 9600000,
+      "syncMarkers": 3,
+      "longChainBytes": 4,
+      "islandBytes": 95,
+      "unverifiedBytes": 413
+    },
+    {
+      "block": 18750,
+      "start": 9600000,
+      "end": 9600512,
+      "syncMarkers": 2,
+      "longChainBytes": 3,
+      "islandBytes": 56,
+      "unverifiedBytes": 453
+    },
+    {
+      "block": 18751,
+      "start": 9600512,
+      "end": 9601024,
+      "syncMarkers": 13,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    },
+    {
+      "block": 18752,
+      "start": 9601024,
+      "end": 9601536,
+      "syncMarkers": 16,
+      "longChainBytes": 512,
+      "islandBytes": 0,
+      "unverifiedBytes": 0
+    }
+  ],
+  "lowCoverageBlocks": [
+    18723,
+    18724,
+    18749,
+    18750
+  ],
+  "islandsInsideLowCoverageBlocks": true,
+  "byteAccounting": "LOGGER_BYTE_COUNT_MATCHES_FILE_ACROSS_ENVELOPE",
+  "dsf": {
+    "records": 418,
+    "residualHistogram": {
+      "0": 415,
+      "21488": 1,
+      "32002": 1
+    },
+    "exceptions": [
+      {
+        "fromTimeUS": "283649598",
+        "toTimeUS": "438629428",
+        "fromOffset": 1319577,
+        "toOffset": 1341438,
+        "residualBytes": 21488
+      },
+      {
+        "fromTimeUS": "463071077",
+        "toTimeUS": "775090327",
+        "fromOffset": 2578617,
+        "toOffset": 2647213,
+        "residualBytes": 32002
+      }
+    ],
+    "intervalSpanningEnvelope": {
+      "fromTimeUS": "904493377",
+      "toTimeUS": "905509602",
+      "fromOffset": 9551908,
+      "toOffset": 9606189,
+      "residualBytes": 0
+    },
+    "droppedMax": 0,
+    "relation": "residual=(offset2-offset1)-DSF2.Bytes-len(DSF2); empirical, not firmware-documented"
+  },
+  "gnssClock": {
+    "status": "REPORTED",
+    "fixes": 2125,
+    "offsetReference": "first fix",
+    "regions": {
+      "PRE": {
+        "fixes": 904,
+        "minUS": -40130,
+        "maxUS": 20050,
+        "medianUS": -19689.0
+      },
+      "ENVELOPE": {
+        "fixes": 2,
+        "minUS": -19736,
+        "maxUS": 3805,
+        "medianUS": -7965.5
+      },
+      "POST": {
+        "fixes": 1219,
+        "minUS": -39197,
+        "maxUS": 3899,
+        "medianUS": -19703
+      }
+    },
+    "driftPPM": -14.08291725147871,
+    "residualMaxAbsUS": 34104.07929329628,
+    "stepsAboveReport": [],
+    "stepReportThresholdUS": 50000,
+    "acrossEnvelope": {
+      "lastPreTimeUS": "904969541",
+      "firstPostTimeUS": "905569579",
+      "offsetStepUS": 38
+    }
+  },
+  "rates": {
+    "envelopeSecond": "905",
+    "counts": {
+      "IMU": {
+        "envelopeSecondCount": 144,
+        "neighbourMedian": 150.0,
+        "deficitVsMedian": 6.0
+      },
+      "ATT": {
+        "envelopeSecondCount": 23,
+        "neighbourMedian": 25.0,
+        "deficitVsMedian": 2.0
+      },
+      "XKF1": {
+        "envelopeSecondCount": 72,
+        "neighbourMedian": 75.0,
+        "deficitVsMedian": 3.0
+      },
+      "BAT": {
+        "envelopeSecondCount": 9,
+        "neighbourMedian": 10.0,
+        "deficitVsMedian": 1.0
+      },
+      "GPS": {
+        "envelopeSecondCount": 5,
+        "neighbourMedian": 5.0,
+        "deficitVsMedian": 0.0
+      },
+      "RAD": {
+        "envelopeSecondCount": 2,
+        "neighbourMedian": 2.0,
+        "deficitVsMedian": 0.0
+      },
+      "STAT": {
+        "envelopeSecondCount": 5,
+        "neighbourMedian": 5.0,
+        "deficitVsMedian": 0.0
+      }
+    },
+    "note": "long-chain records only; deficit is DERIVED, not a loss proof"
+  },
+  "arm": {
+    "armEvents": [
+      {
+        "TimeUSExact": "269109605",
+        "ArmState": 0,
+        "offset": 640795,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "438609798",
+        "ArmState": 1,
+        "offset": 1341098,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "448709583",
+        "ArmState": 0,
+        "offset": 1908965,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "774410485",
+        "ArmState": 1,
+        "offset": 2610652,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "783209907",
+        "ArmState": 0,
+        "offset": 3113803,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      },
+      {
+        "TimeUSExact": "793709961",
+        "ArmState": 1,
+        "offset": 3603294,
+        "classification": "PRE_RECOVERY",
+        "evCorroborated": true,
+        "statCorroborated": true
+      }
+    ],
+    "evIds": [
+      {
+        "TimeUSExact": "269109609",
+        "Id": 11
+      },
+      {
+        "TimeUSExact": "438609803",
+        "Id": 10
+      },
+      {
+        "TimeUSExact": "448709587",
+        "Id": 11
+      },
+      {
+        "TimeUSExact": "774410490",
+        "Id": 10
+      },
+      {
+        "TimeUSExact": "783209911",
+        "Id": 11
+      },
+      {
+        "TimeUSExact": "793709966",
+        "Id": 10
+      }
+    ],
+    "statTransitions": [
+      {
+        "TimeUSExact": "269209799",
+        "Armed": 0
+      },
+      {
+        "TimeUSExact": "438810079",
+        "Armed": 1
+      },
+      {
+        "TimeUSExact": "448809990",
+        "Armed": 0
+      },
+      {
+        "TimeUSExact": "774609856",
+        "Armed": 1
+      },
+      {
+        "TimeUSExact": "783410529",
+        "Armed": 0
+      },
+      {
+        "TimeUSExact": "793810018",
+        "Armed": 1
+      }
+    ],
+    "disarmEvidenceAfterLastArmOn": {
+      "arm": false,
+      "ev": false,
+      "stat": false
+    },
+    "finalStat": {
+      "TimeUSExact": "1149209922",
+      "Armed": 1,
+      "isFlying": 1,
+      "Stage": 3,
+      "Crash": 0
+    },
+    "recordingEnd": "NO_DISARM_RECORDED_STAT_ARMED_AT_LAST_RECORD",
+    "tolerancesUS": {
+      "ev": 10000,
+      "stat": 500000
+    }
+  },
+  "context": {
+    "loggingParameters": {
+      "LOG_BITMASK": 65535.0,
+      "LOG_BACKEND_TYPE": 1.0,
+      "LOG_DISARMED": 0.0
+    },
+    "prefixTail": [
+      {
+        "type": "RCI2",
+        "start": 9586026,
+        "end": 9586044,
+        "TimeUSExact": "905129589"
+      },
+      {
+        "type": "RCOU",
+        "start": 9586044,
+        "end": 9586083,
+        "TimeUSExact": "905129596"
+      },
+      {
+        "type": "RCO2",
+        "start": 9586083,
+        "end": 9586102,
+        "TimeUSExact": "905129599"
+      },
+      {
+        "type": "AETR",
+        "start": 9586102,
+        "end": 9586141,
+        "TimeUSExact": "905129603"
+      },
+      {
+        "type": "VIBE",
+        "start": 9586141,
+        "end": 9586169,
+        "TimeUSExact": "905129607"
+      },
+      {
+        "type": "VIBE",
+        "start": 9586169,
+        "end": 9586197,
+        "TimeUSExact": "1152930318784867975",
+        "flag": "PREFIX_RECORD_CLOCK_EXCEEDS_EXACT_INTEGER"
+      }
+    ],
+    "radIntervalMedianUS": 400053,
+    "lastRADTimeUSExact": "1148769580",
+    "lastRADClassification": "POST_RECOVERY_UNVERIFIED",
+    "lastChainEnd": 22515706,
+    "messagesNearEnvelope": [
+      {
+        "TimeUSExact": "895609377",
+        "Message": "Passed waypoint #5 dist 16m",
+        "classification": "PRE_RECOVERY"
+      },
+      {
+        "TimeUSExact": "895609400",
+        "Message": "Mission: 6 WP",
+        "classification": "PRE_RECOVERY"
+      },
+      {
+        "TimeUSExact": "904009319",
+        "Message": "Reached waypoint #6 dist 20m",
+        "classification": "PRE_RECOVERY"
+      },
+      {
+        "TimeUSExact": "904009356",
+        "Message": "Mission: 7 WP",
+        "classification": "PRE_RECOVERY"
+      },
+      {
+        "TimeUSExact": "913109385",
+        "Message": "Reached waypoint #7 dist 17m",
+        "classification": "POST_RECOVERY_UNVERIFIED"
+      },
+      {
+        "TimeUSExact": "913109403",
+        "Message": "Mission: 8 Jump 2/10",
+        "classification": "POST_RECOVERY_UNVERIFIED"
+      },
+      {
+        "TimeUSExact": "913109464",
+        "Message": "Mission: 1 WP",
+        "classification": "POST_RECOVERY_UNVERIFIED"
+      }
+    ],
+    "lastMessages": [
+      {
+        "TimeUSExact": "1147809043",
+        "Message": "EKF3 IMU2 switching to compass 1"
+      },
+      {
+        "TimeUSExact": "1149309355",
+        "Message": "Passed waypoint #5 dist 98m"
+      },
+      {
+        "TimeUSExact": "1149309379",
+        "Message": "Mission: 6 WP"
+      }
+    ],
+    "lastModeNum": 10
+  },
+  "pr56BoundaryAgreement": {
+    "chainsEqual": true,
+    "independence": "SAME_RESYNC_RULE_IMPLEMENTATION_CHECK_ONLY"
+  },
+  "identity": "B0",
+  "rawVerification": "PASS",
+  "bytes": 22515712,
+  "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB"
+}
