@@ -1,0 +1,29 @@
+{
+  "testedSourceSHA": "87b60e7422c7e0a8a6d0c1dd9f9062225147cb8e",
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "B0-ground-antenna-reference.json": {
+      "bytes": 2125,
+      "sha256": "5c4fd7b499285c90af8d547200ed2ebe17b2e239a82cf08695ef5f6a8f7f20a1"
+    },
+    "B1-ground-antenna-reference.json": {
+      "bytes": 2197,
+      "sha256": "9e344c77c165396148bd9539aa01942984bf8f96381eff7be39ea086da29c970"
+    },
+    "README.md": {
+      "bytes": 277,
+      "sha256": "418fccd16cbf3ae506cec10ad695a031730df0d2c7511a6c3e146999f770d9e2"
+    },
+    "execution.json": {
+      "bytes": 1332,
+      "sha256": "e9b97a03ae1cff9ef2de53c7051cd4ebc417b4929356c49e197c60dd38ceed7a"
+    },
+    "python-tests.log": {
+      "bytes": 15192,
+      "sha256": "9e376458f7d634143e1d01ececf222685980598d12f5cb5fee911de11d9b5bb8"
+    }
+  }
+}
