@@ -1,5 +1,23 @@
 # Week05 independent review handoff
 
+## 2026-11-09 completion preparation (Codex AI)
+
+See [current completion packet](WEEK05_COMPLETION_PACKET_20261109.md) and
+`evidence/week05-completion-independent-ai-20261109/`. Clean main source
+`754ba6e5a67a7b1ba32b64656739ad942626ab94` was actually run with MATLAB R2026a
+U5: 110/110 PASS, 0 failed/incomplete; Python 140/140 PASS. Independent AI
+raw reproduction matched all B0/B1/S1 export hashes and both B0/B1 selection
+hashes; original raw hashes did not change. These are AI execution results,
+not a student review or owner acceptance.
+
+Owner selected preparation of a proposal keeping B0 diagnostic/sensitivity-only
+and B1 blocks as validation candidates; no policy or split changed. B0 has no
+recovery-independent holdout. Human review and the final named gate decision
+remain PENDING. Week5 is ACTIVE/PENDING; fitting BLOCKED; CP-L1-002 OPEN.
+The older handoff below is historical; current PR state must be resolved live.
+
+## Earlier handoff (retained)
+
 Gate ACTIVE / PENDING. Student B review: PENDING, no PASS or signature supplied.
 CP-L1-002 policy OPEN. Week4 closure scope unchanged.
 
