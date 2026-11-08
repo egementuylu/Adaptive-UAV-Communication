@@ -1,0 +1,27 @@
+{
+  "executor": "Claude (AI); not Student A/B review",
+  "testedSourceSHA": "ae949a234bd0e8f3989456653f69e59c0fb0ebe6",
+  "baseSHA": "5f5081e",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "rawInput": "read-only copies; B0/B1 canonical identity PASS",
+  "ownerInput": "P-053 (B0 1 m south of take-off), P-054 (B1 10 m south), owner 2026-11-08 23:23",
+  "commands": [
+    "python3 -m unittest discover -s scripts -p \"test_*.py\" -v",
+    "python3 scripts/week05_ground_antenna_reference.py --identity B0|B1 --raw <read-only copy>"
+  ],
+  "results": {
+    "pythonTests": "113/113 OK (109 + 4 new); 8/8 targeted mutants killed after test fixes",
+    "B0": "candidate spread 1.77 m; offset 1 m; max az change ignoring offset 2.07 deg",
+    "B1": "candidate spread 0.12 m; offset 10 m; max az change ignoring offset 22.73 deg"
+  },
+  "coordinatesCommitted": false,
+  "chosenReference": "NOT_DECIDED",
+  "antennaGeometry": "PENDING",
+  "notRun": [
+    "MATLAB: NOT RUN",
+    "Student A/B review: NOT DONE"
+  ],
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false
+}
