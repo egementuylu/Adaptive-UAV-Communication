@@ -1,0 +1,47 @@
+{
+  "executor": "Claude (AI) in an isolated cloud worktree; not Student A/B review",
+  "date": "2026-11-08",
+  "testedSourceSHA": "4e0a65eba6d7f4fafdc6a2b00d28b2ed44ed62b5",
+  "baseSHA": "b4b9477a38abdd03eca65b9cda8b78b6ece32d9e",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "pymavlinkVersionForPR56Rerun": "2.4.50",
+  "rawInput": {
+    "method": "read-only copies staged from the owner computer; original files not modified; copies chmod a-w; raw bytes not committed",
+    "B0": {
+      "bytes": 22515712,
+      "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+      "verification": "PASS (sha256sum before run and identity gate in tool)"
+    },
+    "B1": {
+      "bytes": 43298816,
+      "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+      "verification": "PASS"
+    }
+  },
+  "commands": [
+    "python3 -m unittest discover -s scripts -p \"test_week05*.py\" -v",
+    "python3 scripts/week05_recovery_corroboration.py --identity B0 --raw <read-only canonical B0 copy>",
+    "python3 scripts/week05_recovery_corroboration.py --identity B1 --raw <read-only canonical B1 copy>"
+  ],
+  "results": {
+    "pythonTests": "73/73 OK (65 existing + 8 new)",
+    "B0": "exit 0",
+    "B1": "exit 0",
+    "gitStatusBeforeAndAfter": "clean (excluding this new evidence directory)"
+  },
+  "pr56Rerun": {
+    "note": "PR56 tools re-executed on the same canonical bytes from main b4b9477 (scripts unchanged since d921ad3)",
+    "week05_recovery_confidence": "B0/B1 JSON identical to committed evidence",
+    "week05_recovery_pymavlink": "B0/B1 JSON identical (pymavlink 2.4.50)",
+    "week05_raw_boundaries_summary": "B0 lastRAD idx855 TimeUS 1148769580, 29527 B to EOF; B1 idx1619"
+  },
+  "notRun": [
+    "MATLAB (not available in this environment): NOT RUN",
+    "GitHub CI for this branch: see PR checks; CI does not execute these Python diagnostics"
+  ],
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "taintCleared": false,
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false
+}

@@ -27,3 +27,12 @@ Source 20386378787debe8d2710d5c310938eda9aeae16: Python 65/65 PASS; official
 MATLAB R2026a U5 regression 110/110 PASS (does not execute Python). No recovery
 taint cleared, no open ARM endpoint accepted; Week5 ACTIVE/PENDING,
 CP-L1-002 OPEN, fitting BLOCKED, 0 accepted measurements. Draft review only.
+
+2026-11-08 corroboration increment (Claude AI, draft PR): DSF byte accounting,
+GNSS week/ms clock offsets and ARM/EV/STAT agreement bound B0's damage to four
+512-byte blocks with no inserted/removed bytes, show no TimeUS step, and show
+that the final ARM interval is an open recording end while STAT reports armed
+and flying. See [recovery corroboration](WEEK05_RECOVERY_CORROBORATION.md) and
+[PR56 AI review](../reviews/PR56_CLAUDE_AI_REVIEW.md). Taint not cleared; no
+endpoint accepted; Week5 ACTIVE/PENDING; CP-L1-002 OPEN; fitting BLOCKED;
+0 accepted measurements. Python 73/73 (AI-executed); MATLAB NOT RUN.
