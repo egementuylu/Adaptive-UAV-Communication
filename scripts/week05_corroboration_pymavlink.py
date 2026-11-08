@@ -98,6 +98,6 @@ def crosscheck(path, label):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--raw', type=Path, required=True)
-    parser.add_argument('--identity', choices=['B0', 'B1'], required=True)
+    parser.add_argument('--identity', choices=['B0', 'B1', 'S1'], required=True)
     args = parser.parse_args()
     print(json.dumps(crosscheck(args.raw, args.identity), indent=2))

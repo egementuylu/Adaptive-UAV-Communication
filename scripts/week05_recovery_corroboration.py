@@ -30,6 +30,7 @@ FMT records inside the file itself; no external schema is assumed.
 """
 import argparse
 import collections
+import csv
 import hashlib
 import json
 import re
@@ -328,12 +329,24 @@ def corroborate(data):
         arm=arm_corroboration(data, walked), context=context(data, walked, env))
 
 
+def identity(label):
+    """Canonical B0/B1 from the readiness config; secondary S1 (SRC-019) from
+    SOURCE_REGISTRY.csv. S1 stays non-canonical and is never added to the
+    readiness population (owner decision 2026-11-08 allows diagnostics only)."""
+    root = Path(__file__).resolve().parents[1]
+    if label == 'S1':
+        with (root / 'SOURCE_REGISTRY.csv').open(newline='', encoding='utf-8') as stream:
+            row = next(r for r in csv.DictReader(stream) if r['source_id'] == 'SRC-019')
+        return int(row['size_bytes']), row['sha256'].upper()
+    config = json.loads((root / 'config/week05_data_readiness.json').read_text())
+    name = {'B0': '00000030.BIN', 'B1': '00000143.BIN'}[label]
+    row = next(r for r in config['rawIdentities'] if r['file'] == name)
+    return row['bytes'], row['sha256']
+
+
 def audit(path, label, expected=None):
     if expected is None:
-        config = json.loads((Path(__file__).resolve().parents[1] / 'config/week05_data_readiness.json').read_text())
-        name = {'B0': '00000030.BIN', 'B1': '00000143.BIN'}[label]
-        row = next(r for r in config['rawIdentities'] if r['file'] == name)
-        expected = (row['bytes'], row['sha256'])
+        expected = identity(label)
     size, digest = expected
     if path.stat().st_size != size:
         raise ValueError('IDENTITY_SIZE_MISMATCH')
@@ -356,6 +369,6 @@ def audit(path, label, expected=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--raw', type=Path, required=True)
-    parser.add_argument('--identity', choices=['B0', 'B1'], required=True)
+    parser.add_argument('--identity', choices=['B0', 'B1', 'S1'], required=True)
     args = parser.parse_args()
     print(json.dumps(audit(args.raw, args.identity), indent=2))
