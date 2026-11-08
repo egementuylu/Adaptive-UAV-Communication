@@ -1,0 +1,29 @@
+{
+  "executor": "Codex AI; separate reproduction of Claude author evidence; not Student A/B approval",
+  "testedSourceSHA": "754ba6e5a67a7b1ba32b64656739ad942626ab94",
+  "date": "2026-11-09 Europe/Istanbul",
+  "python": "3.11.1",
+  "pythonResult": "140 tests; zero failed or skipped",
+  "matlab": "R2026a Update 5 (26.1.0.3346908), PCWIN64",
+  "matlabResult": "110 passed; zero failed or incomplete; clean checkout before and after",
+  "rawResult": "B0/B1/S1 identities verified; before/after hashes equal; all export CSV hashes and B0/B1 selection CSV hashes equal to PR67 evidence",
+  "transformations": {
+    "matlab.scrubbed.log": {
+      "method": "replace local checkout path with <CHECKOUT>; UTF-8 LF serialization",
+      "originalSHA256": "87b45f6251d931f51e6a6ca024adf7e633e8957090c8721ef1b6229f01139ae3"
+    },
+    "python-tests.log": {
+      "method": "combined stdout/stderr; replace local workspace/user paths; UTF-8 LF serialization",
+      "originalSHA256": "e96dd8e629d4e67acaf9664ff714494ba88ef08e97336a4701ae2ccfe8d26187"
+    }
+  },
+  "notRun": [
+    "Student A/B human review",
+    "Studio GUI",
+    "Hardware execution",
+    "Measured model fitting"
+  ],
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "week5": "ACTIVE/PENDING"
+}

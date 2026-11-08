@@ -1,0 +1,58 @@
+{
+  "executor": "Codex AI; not Student A/B acceptance",
+  "testedSHA": "754ba6e5a67a7b1ba32b64656739ad942626ab94",
+  "python": "3.11.1",
+  "before": {
+    "B0": "8b51525e6bfa1658176f1a3faa3b1d89476d9f2494ba6604ac32a8167db38dab",
+    "B1": "367b968691de9653e12844c85fce536f0fbe3002dd6f1697ee3458d97f3e76ee",
+    "S1": "bd9d43a1ebc6eda96d38f71d7d21c36de01fe5e2269c3666b7070359d4594b5a"
+  },
+  "after": {
+    "B0": "8b51525e6bfa1658176f1a3faa3b1d89476d9f2494ba6604ac32a8167db38dab",
+    "B1": "367b968691de9653e12844c85fce536f0fbe3002dd6f1697ee3458d97f3e76ee",
+    "S1": "bd9d43a1ebc6eda96d38f71d7d21c36de01fe5e2269c3666b7070359d4594b5a"
+  },
+  "rawUnchanged": true,
+  "comparisons": {
+    "B0": {
+      "exportCsvHashEqual": true,
+      "selectionCsvHashEqual": true,
+      "rolesEqual": true,
+      "roles": {
+        "CALIBRATION": 406,
+        "EXCLUDED": 176,
+        "GUARD": 102,
+        "HOLDOUT": 172
+      },
+      "withoutRecovery": {
+        "CALIBRATION": 179,
+        "EXCLUDED": 164,
+        "GUARD": 20,
+        "HOLDOUT": 0
+      }
+    },
+    "B1": {
+      "exportCsvHashEqual": true,
+      "selectionCsvHashEqual": true,
+      "rolesEqual": true,
+      "roles": {
+        "CALIBRATION": 897,
+        "EXCLUDED": 83,
+        "GUARD": 238,
+        "HOLDOUT": 402
+      },
+      "withoutRecovery": {
+        "CALIBRATION": 897,
+        "EXCLUDED": 83,
+        "GUARD": 238,
+        "HOLDOUT": 402
+      }
+    },
+    "S1": {
+      "exportCsvHashEqual": true
+    }
+  },
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "coordinateExports": "local only, excluded from delivery/commit"
+}

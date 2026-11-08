@@ -1,0 +1,91 @@
+{
+  "selected": "posRelHome",
+  "antennaHeightM": 1.0,
+  "pointsAfterTakeoff": 1724,
+  "pointsUsed": 1695,
+  "minRangeM": 20.0,
+  "variants": {
+    "posRelHome": {
+      "elevationDeg": {
+        "n": 1695,
+        "min": -5.736109712894426,
+        "median": 14.393712211775775,
+        "p95": 32.69362551168763,
+        "max": 47.93307645432372
+      },
+      "heightM": {
+        "n": 1695,
+        "min": -17.1607608795166,
+        "median": 48.78825759887695,
+        "p95": 57.687400817871094,
+        "max": 67.97290802001953
+      }
+    },
+    "gpsMinusHome": {
+      "elevationDeg": {
+        "n": 1695,
+        "min": 0.025352904559473425,
+        "median": 14.612799057724695,
+        "p95": 33.32078674836955,
+        "max": 48.231325938890855
+      },
+      "heightM": {
+        "n": 1695,
+        "min": 1.0800000000000125,
+        "median": 50.09,
+        "p95": 58.400000000000006,
+        "max": 74.62
+      },
+      "vsSelected": {
+        "heightDiffM": {
+          "n": 1695,
+          "min": -3.849416503906241,
+          "median": 1.3924620056152435,
+          "p95": 5.310094909667981,
+          "max": 20.467216148376465
+        },
+        "maxAbsHeightDiffM": 20.467216148376465,
+        "maxAbsElevationDiffDeg": 7.111994901966153,
+        "lastHeightDiffM": 18.240760879516614
+      }
+    },
+    "baroSinceArm": {
+      "elevationDeg": {
+        "n": 1695,
+        "min": -5.806013440479501,
+        "median": 13.733359703944453,
+        "p95": 31.024233834334726,
+        "max": 46.49420204105031
+      },
+      "heightM": {
+        "n": 1695,
+        "min": -16.6954345703125,
+        "median": 46.47008514404297,
+        "p95": 55.76770782470703,
+        "max": 65.7916488647461
+      },
+      "vsSelected": {
+        "heightDiffM": {
+          "n": 1695,
+          "min": -17.80331802368164,
+          "median": -2.3503646850585938,
+          "p95": 0.2762260437011719,
+          "max": 9.410018920898438
+        },
+        "maxAbsHeightDiffM": 17.80331802368164,
+        "maxAbsElevationDiffDeg": 11.283141632609372,
+        "lastHeightDiffM": 1.073984146118164
+      }
+    }
+  },
+  "antennaHeightPlus1mMaxElevationChangeDeg": 2.714522026631199,
+  "label": "B0",
+  "sha256": "8B51525E6BFA1658176F1A3FAA3B1D89476D9F2494BA6604AC32A8167DB38DAB",
+  "coordinatesExported": false,
+  "selectedBy": "Claude (AI), owner-delegated 2026-11-08 23:52; reviewable",
+  "antennaHeightProvenance": "ASSUMED (P-050 owner estimate)",
+  "antennaGeometry": "PENDING",
+  "provenance": "MEASURED records; DERIVED geometry; AI-authored diagnostic",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false
+}

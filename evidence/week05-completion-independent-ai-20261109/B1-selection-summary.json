@@ -1,0 +1,137 @@
+{
+  "rows": 1620,
+  "roles": {
+    "CALIBRATION": 897,
+    "EXCLUDED": 83,
+    "GUARD": 238,
+    "HOLDOUT": 402
+  },
+  "rolesWithoutPostRecovery": {
+    "CALIBRATION": 897,
+    "EXCLUDED": 83,
+    "GUARD": 238,
+    "HOLDOUT": 402
+  },
+  "postRecoveryBreakdown": {
+    "radPost": 0,
+    "gpsPost": 0,
+    "gpsPostWithPreRad": 0,
+    "radPostWithPreGps": 0
+  },
+  "exclusionReasons": {
+    "CLOSE_RANGE": 54,
+    "FLAG_SUSPECT_RADIO_STATUS": 3,
+    "NOT_FLYING": 77
+  },
+  "blocks": {
+    "0": {
+      "role": "CALIBRATION",
+      "rows": 105,
+      "guard": 10
+    },
+    "1": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "2": {
+      "role": "HOLDOUT",
+      "rows": 101,
+      "guard": 19
+    },
+    "3": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "4": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "5": {
+      "role": "HOLDOUT",
+      "rows": 101,
+      "guard": 19
+    },
+    "6": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "7": {
+      "role": "CALIBRATION",
+      "rows": 101,
+      "guard": 19
+    },
+    "8": {
+      "role": "HOLDOUT",
+      "rows": 99,
+      "guard": 20
+    },
+    "9": {
+      "role": "CALIBRATION",
+      "rows": 99,
+      "guard": 21
+    },
+    "10": {
+      "role": "CALIBRATION",
+      "rows": 100,
+      "guard": 20
+    },
+    "11": {
+      "role": "HOLDOUT",
+      "rows": 101,
+      "guard": 21
+    },
+    "12": {
+      "role": "CALIBRATION",
+      "rows": 92,
+      "guard": 9
+    }
+  },
+  "validationAvailability": {
+    "withPostRecovery": {
+      "calibrationRows": 897,
+      "holdoutRows": 402,
+      "status": "HOLDOUT_AVAILABLE"
+    },
+    "withoutPostRecovery": {
+      "calibrationRows": 897,
+      "holdoutRows": 402,
+      "status": "HOLDOUT_AVAILABLE"
+    },
+    "limitations": [
+      "GUARD_ADEQUACY_UNKNOWN",
+      "PARTITION_VALUES_ASSUMED"
+    ],
+    "validatedHoldoutPerformanceClaimAllowed": false,
+    "note": "Availability of candidate rows only; no model was fitted or validated."
+  },
+  "gpsQuality": {
+    "candidateRows": 1299,
+    "gpsStatusCounts": {
+      "3": 823,
+      "4": 476
+    },
+    "gpsAgeS": {
+      "median": 0.117061,
+      "max": 0.200388
+    },
+    "fixQualityRule": "NONE_IN_POLICY_V1",
+    "ageRule": "NONE_IN_POLICY_V1"
+  },
+  "label": "B1",
+  "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+  "policyId": "week05-measurement-policy-v1",
+  "selectionSchemaVersion": "adaptive-uav-week05-selection-rows/2",
+  "takeoffS": 1121.375102,
+  "landingS": 1893.174854,
+  "lastStatS": 1907.574213,
+  "rowCsvSha256": "c6e98819e41625681a5a3495aeff0ea40a3c6982ab9380b25507ca6e78536a20",
+  "rowCsvContainsCoordinates": false,
+  "fittingAuthorized": false,
+  "eligibility": "NOT_APPROVED",
+  "candidateRolesAreNotAcceptedMeasurements": true,
+  "provenance": "MEASURED records; DERIVED selection; policy OWNER_DECISION + ASSUMED values"
+}

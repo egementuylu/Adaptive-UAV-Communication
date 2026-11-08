@@ -42,6 +42,15 @@ Gate statuses above are unchanged.
 
 ## What can close Week 5
 
+Current-source execution update (2026-11-09, Codex AI): main
+`754ba6e5a67a7b1ba32b64656739ad942626ab94` now has actual clean-checkout
+MATLAB R2026a U5 110/110 PASS, Python 140/140 PASS, and read-only B0/B1/S1
+reproduction with identical export/selection hashes. See
+[completion packet](WEEK05_COMPLETION_PACKET_20261109.md). This supersedes the
+missing current-source MATLAB execution item above, not its missing human review.
+No readiness flag is promoted by this AI execution. The owner selected
+preparation of a B0-diagnostic/B1-candidate scope proposal, not final acceptance.
+
 1. Student B exact-head review of PR57–PR66 (or a merged head), including
    regenerating the export/selection CSVs and comparing hashes.
 2. Student A/owner explanation of geometry, policy and limits in their own
