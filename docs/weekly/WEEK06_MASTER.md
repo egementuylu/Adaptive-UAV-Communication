@@ -56,3 +56,16 @@ WEEK06_REVIEW_TEMPLATE. Current-head independent review and distinct owner
 pre-merge decision remain PENDING. Next implementation is W6-3 synthetic
 calibration-only fitting after model/contract review; measured fitting stays
 blocked by the explicitly carried prerequisites.
+
+## 2026-11-09 — reproducible synthetic experiment increment
+
+PR71 was verified merged at ab6341b83f8802866a1598f2fefe25783b82f3ef.
+This increment starts there and adds a frozen two-link, three-case benchmark,
+sample/prediction CSV, separate model/partition metrics and source metadata.
+Actual source d669fa638a8a21beb7b55fff7412d44e2fadfbe1: clean full MATLAB
+R2026a U5 129/129 PASS, zero failed/incomplete; Python 140/140 PASS. Two
+actual exports agree byte for byte. See WEEK06_EXPERIMENT.md and
+evidence/week06-experiment-20261109 for design, evidence and limitations.
+Subsequent changes are records/evidence only. This implements the software
+part of exit gate 3; student cross-review and owner disposition remain PENDING.
+No new scientific acceptance, measured fitting or Studio pin update.

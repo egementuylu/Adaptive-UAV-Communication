@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "testedSourceSHA": "d669fa638a8a21beb7b55fff7412d44e2fadfbe1",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "designRef": "week06-frozen-time-blocks-v1",
+  "inputProvenance": "ASSUMED",
+  "parameterProvenance": "FITTED",
+  "outputProvenance": "DERIVED",
+  "independence": "NOT_ESTABLISHED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "modelApproval": "PENDING",
+  "week6": "ACTIVE/PENDING"
+}
