@@ -50,3 +50,11 @@ pymavlink pairing), reset-aware counter deltas and QA flags; CSVs local only
 (coordinates), hashes committed. Schema PROPOSED_NOT_ACTIVE; eligibility
 NOT_EVALUATED. See [normalized export](WEEK05_NORMALIZED_EXPORT.md). Python
 100/100 (AI-executed); MATLAB NOT RUN.
+
+2026-11-08 RFD868x field configuration (owner-supplied, recorded by Claude AI,
+draft PR): RFD Tools screenshot SRC-026 and owner answers recorded as
+USER_RECORDED P-035…P-048 (B0: ground SiK 3.56, air 3.57, TX 10, 867.5–868.0 MHz,
+"RSSI in dBm" off; B1: both 3.57, TX 30, 868.5–869.0 MHz). Band and KTR-formula
+conflicts flagged. radioDecoding, linkConfiguration and antennaGeometry stay
+PENDING; Student B cross-check PENDING. See
+[field configuration](../data/RFD868X_FIELD_CONFIGURATION.md).

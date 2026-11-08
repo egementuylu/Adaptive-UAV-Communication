@@ -77,6 +77,13 @@ Observations (DERIVED, not explanations):
 Until then: raw values only, relative within one radio/firmware and one uptime,
 never compared with RFD900x.
 
+Update 2026-11-08: item 1 is **partly supplied** by the owner (SRC-026, P-035…P-048,
+[RFD868X_FIELD_CONFIGURATION.md](../data/RFD868X_FIELD_CONFIGURATION.md)): B0
+ground SiK 3.56 / air SiK 3.57, "RSSI in dBm" off, ECC off, MAVLink on; B1 both
+SiK 3.57. TARGET_RSSI and the B1 register settings are still missing. The team
+KTR table (SRC-005) uses the Si1000 formula, which is not established for this
+modem/firmware. Items 2–4 stay open; radioDecoding stays PENDING.
+
 ## Validation
 
 Source `1b8aaae`, Python 3.13.18: 91/91 OK (85 + 6 new). MATLAB **NOT RUN**.

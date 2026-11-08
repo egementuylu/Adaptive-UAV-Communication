@@ -30,6 +30,8 @@ Important:
 
 Student B confirmed from firsthand RFD Tools configuration that the team-recorded RFD868x TXPOWER setting for this flight was `10 dBm`. The RFDesign Point-to-Point/SiK Firmware User Manual v1.4 defines S4 TXPOWER in dBm (SRC-024, Section 4.2, Table 4-3, printed p. 11). This is a user-recorded setting, not a value independently extracted from the raw `.BIN` log or a measurement of actual RF output power; see P-007. The exact historical modem variant and firmware remain `TO_BE_VERIFIED`.
 
+Owner-supplied 2026-11-08 (USER_RECORDED, Student B cross-check PENDING): RFD Tools screenshot SRC-026 shows ground SiK 3.56 / air SiK 3.57 on RFD868x2, 867.5–868.0 MHz, 1 channel, air speed 200, "RSSI in dBm" off; see [RFD868X_FIELD_CONFIGURATION.md](RFD868X_FIELD_CONFIGURATION.md) and P-035…P-045.
+
 ### Intended use
 
 This dataset is the canonical relatively clean RF reference used for:
@@ -65,6 +67,8 @@ This dataset is the canonical relatively clean RF reference used for:
 Important:
 
 Student B confirmed from firsthand RFD Tools configuration that the team-recorded RFD868x TXPOWER setting for this flight was `30 dBm`. The RFDesign Point-to-Point/SiK Firmware User Manual v1.4 defines S4 TXPOWER in dBm (SRC-024, Section 4.2, Table 4-3, printed p. 11). This is a user-recorded setting, not a value independently extracted from the raw `.BIN` log or a measurement of actual RF output power; see P-008. The exact historical modem variant and firmware remain `TO_BE_VERIFIED`.
+
+Owner statement 2026-11-08 (USER_RECORDED, no screenshot, Student B cross-check PENDING): both radios on SiK 3.57, band 868.5–869.0 MHz, TX power 30; other modem settings not stated; see [RFD868X_FIELD_CONFIGURATION.md](RFD868X_FIELD_CONFIGURATION.md) and P-046…P-048.
 
 ### Intended use
 
