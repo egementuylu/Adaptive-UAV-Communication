@@ -67,7 +67,7 @@ def _schema(data, offset):
     return tid, (length, name, enc, cols)
 
 
-def walk(data):
+def walk(data, keep=KEEP):
     """Frozen-prefix boundary walk keeping chains, a prefix tail and kept types."""
     schemas = {128: FMT_SCHEMA}
     packers, chains, gaps, kept = {}, [], [], []
@@ -103,7 +103,7 @@ def walk(data):
         record = (offset, offset + length, tid, name, chain['index'])
         if not tainted:
             tail.append(record)
-        if name in KEEP:
+        if name in keep:
             kept.append(record)
         if name in RATE_TYPES:
             rate_rows.append(record)
@@ -344,7 +344,8 @@ def identity(label):
     return row['bytes'], row['sha256']
 
 
-def audit(path, label, expected=None):
+def audit_bytes(path, label, expected=None):
+    """Read once and verify size/SHA256 of the ingested bytes (fail closed)."""
     if expected is None:
         expected = identity(label)
     size, digest = expected
@@ -355,6 +356,11 @@ def audit(path, label, expected=None):
     actual = hashlib.sha256(data).hexdigest().upper()
     if len(data) != size or actual != digest:
         raise ValueError('IDENTITY_HASH_MISMATCH')
+    return data, dict(identity=label, rawVerification='PASS', bytes=size, sha256=actual)
+
+
+def audit(path, label, expected=None):
+    data, meta = audit_bytes(path, label, expected)
     result = corroborate(data)
     from week05_recovery_confidence import inspect
     reference = inspect(data)
@@ -362,7 +368,7 @@ def audit(path, label, expected=None):
     theirs = [(c['start'], c['end'], c['records']) for c in reference['chains']]
     result['pr56BoundaryAgreement'] = dict(
         chainsEqual=ours == theirs, independence='SAME_RESYNC_RULE_IMPLEMENTATION_CHECK_ONLY')
-    result.update(identity=label, rawVerification='PASS', bytes=size, sha256=actual)
+    result.update(meta)
     return result
 
 

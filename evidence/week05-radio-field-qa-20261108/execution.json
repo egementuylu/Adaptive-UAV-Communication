@@ -1,0 +1,26 @@
+{
+  "executor": "Claude (AI); not Student A/B review",
+  "testedSourceSHA": "1b8aaaeddecc86f1988f135c8230f4461b820de9",
+  "baseSHA": "64fac64",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "rawInput": "read-only copies; B0/B1 canonical identity PASS, S1 SRC-019 identity PASS (owner decision 2026-11-08, diagnostics only); raw bytes not committed",
+  "commands": [
+    "python3 -m unittest discover -s scripts -p \"test_week05*.py\" -v",
+    "python3 scripts/week05_rad_field_qa.py --identity B0|B1|S1 --raw <read-only copy>"
+  ],
+  "results": {
+    "pythonTests": "91/91 OK (85 existing + 6 new)",
+    "B0": "exit 0",
+    "B1": "exit 0",
+    "S1": "exit 0",
+    "gitStatusBeforeAndAfter": "clean"
+  },
+  "notRun": [
+    "MATLAB: NOT RUN"
+  ],
+  "radioDecoding": "PENDING",
+  "rssiToDbm": "NOT_ESTABLISHED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0
+}
