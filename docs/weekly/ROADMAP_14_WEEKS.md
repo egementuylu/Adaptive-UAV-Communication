@@ -19,4 +19,12 @@ Responsibility target: Student A ~50%, Student B ~50%.
 | 13 | Monte Carlo, uncertainty, sensitivity and interaction analysis | Robustness + telemetry/tracker/video interaction study |
 | 14 | Multi-fidelity integrated digital twin | Reproducible calibrated and validated final simulation system |
 
-Week gates are mandatory under `PROJECT_RULES.md`: do not implement future-week modules before the current week gate passes. Week 1 passed on 2026-10-07. Week 2 passed on 2026-10-20. Week 3 was closed PASS by the user's explicit transition decision on 2026-11-03, with technical evidence gaps carried forward in WEEK03_REVIEW.md. Week 4 is now ACTIVE / RESEARCH (RF link budget and uncertainty). This is not a claim that all Week 3 evidence gaps were resolved. Week 4 formula implementation/model freeze requires its own human research review; Week 5+ implementation remains blocked.
+Week gates remain evidence-based under `PROJECT_RULES.md`. Week 1 passed on
+2026-10-07, Week 2 on 2026-10-20; Week 3 was owner-closed on 2026-11-03 with
+carry-forward. Week 4 is CLOSED / PASS for synthetic analytical software per
+WEEK04_REVIEW.md. Week 5 is CLOSED / OWNER-DIRECTED on 2026-11-09 for synthetic
+software and data QA only, with explicit carry-forward in
+`docs/reviews/OWNER_DECISION_20261109_WEEK05_CLOSURE.md`. This does not establish
+model freeze, measured calibration, hardware performance or Student A/B review.
+Fitting remains blocked and CP-L1-002 remains OPEN. No Week6 implementation is
+started by this status update.

@@ -1,5 +1,19 @@
 # Week05 independent review handoff
 
+## Current disposition — owner-directed closure, 2026-11-09
+
+**CLOSED / OWNER-DIRECTED**, bounded synthetic software and data-QA scope.
+See [explicit owner decision and gate-by-gate carry-forward](../reviews/OWNER_DECISION_20261109_WEEK05_CLOSURE.md).
+This supersedes the earlier operational ACTIVE/PENDING labels below. It does
+not supply A/B review, a student explanation, model-freeze approval or measured
+fitting authorization. Those items remain pending; no student approval is inferred.
+Actual execution evidence: MATLAB 110/110 PASS and Python 140/140 PASS at
+`754ba6e5a67a7b1ba32b64656739ad942626ab94`, plus raw reproduction in the completion
+bundle. Main at recording is `0291260e8dff8e841a97d16b792ab57da6778d88`.
+CP-L1-002 OPEN; accepted measurements 0; fitting BLOCKED; Studio pin unchanged.
+
+## Historical preparation and review requests (retained)
+
 ## 2026-11-09 completion preparation (Codex AI)
 
 See [current completion packet](WEEK05_COMPLETION_PACKET_20261109.md) and
