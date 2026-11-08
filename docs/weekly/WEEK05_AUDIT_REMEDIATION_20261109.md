@@ -34,12 +34,13 @@ identical to `qa/week5-radio-status-source-audit-20261108` at that point.
 | M-4 | MEDIUM | B0 has 0 holdout rows without the recovered part; partition values ASSUMED | **CONFIRMED**; reporting FIXED, policy decision **left open** | `validationAvailability` in summaries; options for Student B |
 | L-1 | LOW | Week05 Python tests not in CI | **CONFIRMED → FIXED** (workflow added; first CI run is on the draft PR) | `.github/workflows/week05_python_regressions.yml` |
 | P-1 | HIGH (process) | merges without recorded review; #66 off main | **CONFIRMED**; not fixable by code | no approvals fabricated; this draft PR carries #66 to main for review |
+| X-1 | HIGH (found during this work) | the export test fixture (added by Claude in `bccf6c1`, PR62) used a latitude/longitude about **1 m from the real B0 home**. Student B's committed Week 3 QA text (`docs/weekly/evidence/week03/2026-11-06_student_b_dataflash_qa.txt`, `e27adba`) also prints the B0/B1 HOME coordinates | **CONFIRMED**; fixture **FIXED** (synthetic 10.1234567/20.7654321); Student B evidence **not modified** (historical) | git history still contains both; removing them needs a history rewrite and force push, which is an owner decision (see §6) |
 
 The repro harness and its pre-/post-fix outputs are in
 `evidence/week05-audit-remediation-20261109/finding-reproduction/`. The harness
 uses temporary synthetic files only.
 
-## 3. Behaviour changes (implementation commit `9e823fc`)
+## 3. Behaviour changes (implementation commits `9e823fc` + fixture fix `e883bdc`)
 
 * `scripts/week05_safe_output.py` (new):
   * `check_new_output` refuses any existing path: `OUTPUT_IS_INPUT` when it is
@@ -80,9 +81,9 @@ uses temporary synthetic files only.
 
 | Kind | Result |
 | --- | --- |
-| Synthetic Python suite (local, Python 3.13.18, bytecode cache off) | **140 run / 140 OK / 0 FAIL / 0 SKIPPED** (124 before + 16 new). Symlink/hard-link tests ran; they would self-report SKIPPED where unsupported. |
-| Clean venv (only numpy, matplotlib, pymavlink installed) | full suite OK. Without pymavlink, `test_week05_measured_qa` cannot import, so all three are real dependencies. |
-| Targeted mutants on the new code | 20/20 killed (four survived first and got stronger tests) |
+| Synthetic Python suite (local, Python 3.13.18, bytecode cache off, at `e883bdc`) | **140 run / 140 OK / 0 FAIL / 0 SKIPPED** (124 before + 16 new). Symlink/hard-link tests ran; they would self-report SKIPPED where unsupported. |
+| Clean venv (only numpy, matplotlib, pymavlink installed, at `e883bdc`) | 140/140 OK. Without pymavlink, `test_week05_measured_qa` cannot import, so all three are real dependencies. |
+| Targeted mutants on the new code | 20/20 killed at `9e823fc` (four survived first and got stronger tests); `e883bdc` changes only test fixture values |
 | Raw re-execution (read-only copies, identity PASS, SHA-256 before = after for B0/B1/S1) | export B0 856, B1 1620, S1 995 rows; CSV hashes unchanged; selection, ground-antenna and elevation summaries regenerated |
 | MATLAB | **NOT RUN** (not available to Claude) |
 | CI | runs on the draft PR; see PR checks. Not MATLAB, not raw data, not a review |
@@ -112,6 +113,11 @@ Proposed for the owner, who needs repository admin rights to apply it:
 * disallow force pushes and deletions.
 
 Claude has not changed these settings and does not assert that they are in force.
+
+Coordinates in history (X-1): the repositories are private. Purging the values
+from history would need `git filter-repo` (or BFG) on both affected paths, a
+force push to `main` and re-cloning by everyone. That breaks existing PR/commit
+references and needs the owner's explicit approval; it was not done here.
 
 ## 7. Exact-head review scope (Student A/B)
 

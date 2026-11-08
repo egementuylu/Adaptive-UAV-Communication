@@ -1,0 +1,101 @@
+{
+  "candidateOffsetsFromHomeM": {
+    "home": {
+      "eastM": 0.0,
+      "northM": 0.0,
+      "horizontalM": 0.0
+    },
+    "gpsArm": {
+      "eastM": 0.0351426472434413,
+      "northM": 0.05549804651000113,
+      "horizontalM": 0.06568895509675277
+    },
+    "posArm": {
+      "eastM": 0.008785661966925032,
+      "northM": 0.0,
+      "horizontalM": 0.008785661966925032
+    },
+    "gpsFly": {
+      "eastM": 0.02635698527651627,
+      "northM": 0.12209570247973743,
+      "horizontalM": 0.124908171217447
+    }
+  },
+  "positionUncertaintyRadiusM": "UNKNOWN",
+  "azimuthDeviationForIllustrativeRadiiDeg": {
+    "1.0": {
+      "min": 5.77458392953543,
+      "median": 0.09918362372218764,
+      "max": 0.0621210842014013
+    },
+    "2.0": {
+      "min": 11.608891091663219,
+      "median": 0.19836754466362047,
+      "max": 0.12424224142799488
+    },
+    "5.0": {
+      "min": 30.203637823367337,
+      "median": 0.495924063164184,
+      "max": 0.31060688152707694
+    },
+    "10.0": {
+      "min": "UNBOUNDED",
+      "median": 0.9918852847470899,
+      "max": 0.6212228917826738
+    }
+  },
+  "azimuthDeviationModel": "disc: asin(delta/r) for delta < r, UNBOUNDED for delta >= r; radii are ASSUMED illustrations, not a physical bound",
+  "spreadBetweenCandidatesM": 0.124908171217447,
+  "statedSouthOffsetM": 10.0,
+  "pointsAfterTakeoff": 3932,
+  "pointsUsed": 3921,
+  "minRangeM": 20.0,
+  "rangeFromHomeAntennaM": {
+    "min": 9.938879466336267,
+    "median": 577.6740754037019,
+    "max": 922.3243843070602
+  },
+  "versusHomeAntenna": {
+    "gpsArm": {
+      "maxAzimuthDiffDeg": 0.12775140353659253,
+      "maxRangeDiffM": 0.064301498641953
+    },
+    "posArm": {
+      "maxAzimuthDiffDeg": 0.01000669024108447,
+      "maxRangeDiffM": 0.00878565674395304
+    },
+    "gpsFly": {
+      "maxAzimuthDiffDeg": 0.3033718294278742,
+      "maxRangeDiffM": 0.12490811670636504
+    },
+    "homeNoOffset": {
+      "maxAzimuthDiffDeg": 22.733855092173656,
+      "maxRangeDiffM": 9.999998907753366
+    }
+  },
+  "armS": 1119.375557,
+  "takeoffS": 1121.375102,
+  "candidateTimesS": {
+    "home": 1119.39352,
+    "gpsArm": 1119.472917,
+    "posArm": 1119.413393,
+    "gpsFly": 1121.272871
+  },
+  "candidateClassification": {
+    "home": "PRE_RECOVERY",
+    "gpsArm": "PRE_RECOVERY",
+    "posArm": "PRE_RECOVERY",
+    "gpsFly": "PRE_RECOVERY"
+  },
+  "provenance": "MEASURED records; DERIVED relative geometry; AI-authored diagnostic",
+  "coordinatesExported": false,
+  "chosenReference": "home",
+  "chosenReferenceDecision": "OWNER_2026-11-08_OPTION_A",
+  "offsetProvenance": "ASSUMED (owner estimate)",
+  "antennaGeometry": "PENDING",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "label": "B1",
+  "sha256": "367B968691DE9653E12844C85FCE536F0FBE3002DD6F1697EE3458D97F3E76EE",
+  "offsetSource": "P-054"
+}

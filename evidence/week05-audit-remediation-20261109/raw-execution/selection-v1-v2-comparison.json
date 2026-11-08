@@ -1,0 +1,83 @@
+{
+  "note": "v1 = PR66 evidence (unchanged); v2 = this remediation; compared row by row",
+  "datasets": {
+    "B0": {
+      "rowsV1": 856,
+      "rowsV2": 856,
+      "sharedColumnsIdentical": true,
+      "postRecoveryConsistent": true,
+      "v1Columns": [
+        "rad_index",
+        "timeus_exact",
+        "role",
+        "block",
+        "range_m",
+        "post_recovery",
+        "reasons"
+      ],
+      "v2Columns": [
+        "selection_schema_version",
+        "policy_id",
+        "dataset",
+        "dataset_sha256",
+        "rad_index",
+        "timeus_exact",
+        "candidate_status",
+        "role",
+        "block",
+        "range_m",
+        "rad_recovery_class",
+        "rad_corroborated",
+        "gps_index",
+        "gps_status",
+        "gps_age_s",
+        "gps_recovery_class",
+        "gps_corroborated",
+        "any_post_recovery",
+        "export_flags",
+        "reasons"
+      ],
+      "v1Sha256": "a06111d6040f85910307a4aade90ec8891f96a1a327a86006f956ef6aa5684fa",
+      "v2Sha256": "55057ae6b54315f21ab98c5485c5eef012a282776f5e0f4f64f471b90caacf0d"
+    },
+    "B1": {
+      "rowsV1": 1620,
+      "rowsV2": 1620,
+      "sharedColumnsIdentical": true,
+      "postRecoveryConsistent": true,
+      "v1Columns": [
+        "rad_index",
+        "timeus_exact",
+        "role",
+        "block",
+        "range_m",
+        "post_recovery",
+        "reasons"
+      ],
+      "v2Columns": [
+        "selection_schema_version",
+        "policy_id",
+        "dataset",
+        "dataset_sha256",
+        "rad_index",
+        "timeus_exact",
+        "candidate_status",
+        "role",
+        "block",
+        "range_m",
+        "rad_recovery_class",
+        "rad_corroborated",
+        "gps_index",
+        "gps_status",
+        "gps_age_s",
+        "gps_recovery_class",
+        "gps_corroborated",
+        "any_post_recovery",
+        "export_flags",
+        "reasons"
+      ],
+      "v1Sha256": "a90762d6826ee46729376f3198767ff215adc52794d8558dba62bb3b67493650",
+      "v2Sha256": "c6e98819e41625681a5a3495aeff0ea40a3c6982ab9380b25507ca6e78536a20"
+    }
+  }
+}

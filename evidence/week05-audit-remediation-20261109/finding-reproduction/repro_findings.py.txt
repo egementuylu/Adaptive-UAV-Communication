@@ -1,0 +1,41 @@
+"""Reproduce audit findings on synthetic data only (run from repo scripts/ dir)."""
+import hashlib, json, math, sys, tempfile
+from pathlib import Path
+from unittest import mock
+sys.path.insert(0, '.')
+import week05_measurement_selection as sel
+import week05_normalized_export as exp
+from test_week05_ground_antenna_reference import log as ground_log
+from test_week05_normalized_export import log as export_log, gps, rad
+out = {}
+# H1: same input/output path
+with tempfile.TemporaryDirectory() as tmp:
+    raw = Path(tmp) / 'synthetic.bin'; data = ground_log(); raw.write_bytes(data)
+    before = hashlib.sha256(raw.read_bytes()).hexdigest()
+    with mock.patch.object(sel, 'audit_bytes', return_value=(data, {'sha256': before})), \
+         mock.patch.object(sel, 'stated_south_offset', return_value=10.0):
+        try:
+            sel.run(raw, 'B0', out_csv=raw); status = 'NO_ERROR'
+        except Exception as e:
+            status = f'{type(e).__name__}: {e}'
+    after = hashlib.sha256(raw.read_bytes()).hexdigest()
+    out['H1_same_path'] = dict(status=status, inputChanged=before != after)
+    existing = Path(tmp) / 'existing.csv'; existing.write_text('keep me')
+    with mock.patch.object(sel, 'audit_bytes', return_value=(data, {'sha256': before})), \
+         mock.patch.object(sel, 'stated_south_offset', return_value=10.0):
+        try:
+            sel.run(raw, 'B0', out_csv=existing); status = 'NO_ERROR'
+        except Exception as e:
+            status = f'{type(e).__name__}: {e}'
+    out['H1_existing_output'] = dict(status=status, existingChanged=existing.read_text() != 'keep me')
+# M1: selection CSV columns
+out['M1_columns'] = sel.ROW_COLUMNS if hasattr(sel, 'ROW_COLUMNS') else None
+# M2: GPS order 10 s, 5 s, 20 s; RAD 12 s
+try:
+    rows, _ = exp.rows_for(export_log([gps(10_000_000), gps(5_000_000), gps(20_000_000), rad(12_000_000)]), 'B0', 'X' * 64)
+    out['M2_unsorted_gps'] = dict(status='NO_ERROR', pairedGpsTimeUS=rows[0]['gps_timeus_exact'])
+except Exception as e:
+    out['M2_unsorted_gps'] = dict(status=f'{type(e).__name__}: {e}')
+# M3: azimuth bound definition
+out['M3_bound_delta10_r20'] = dict(atanDeg=math.degrees(math.atan2(10, 20)), asinDeg=math.degrees(math.asin(10 / 20)))
+print(json.dumps(out, indent=2))

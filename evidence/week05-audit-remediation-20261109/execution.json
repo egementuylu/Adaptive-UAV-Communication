@@ -1,0 +1,38 @@
+{
+  "executor": "Claude (AI); implementation evidence, not an independent review",
+  "implementationSHA": "e883bdca31e6e620c2472d1c04eb75b5aaa70678",
+  "baseMainSHA": "b8b6b881cee29d13400ac6f9ac83dae2591e9464",
+  "integratedPR66MergeSHA": "921ae7ead25a494546c29c274ac5c630a7607319",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "bytecodeCache": "disabled (PYTHONDONTWRITEBYTECODE=1)",
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p \"test_*.py\" -v",
+    "python3 scripts/week05_normalized_export.py --identity B0|B1|S1 --raw <read-only copy> --out <new dir outside repository>",
+    "python3 scripts/week05_measurement_selection.py --identity B0|B1 --raw <read-only copy> --rows-csv <new file>",
+    "python3 scripts/week05_ground_antenna_reference.py --identity B0|B1 --raw <read-only copy>",
+    "python3 scripts/week05_elevation_reference.py --identity B0|B1 --raw <read-only copy>",
+    "cd scripts && python3 ../evidence/.../finding-reproduction/repro_findings.py.txt (synthetic only); pre-fix output captured at dd95324"
+  ],
+  "results": {
+    "pythonTests": "140 run / 140 OK / 0 failed / 0 skipped",
+    "cleanVenv": "OK (140/140) at the implementation SHA with numpy 2.5.4, matplotlib 3.11.2, pymavlink 2.4.50 only",
+    "mutants": "20/20 targeted mutants killed (at 9e823fc; later change is a test fixture only)",
+    "rawIdentity": "B0/B1/S1 SHA-256 identical before and after execution",
+    "exportCsvSha256Unchanged": {
+      "B0": "d25ebf312b68",
+      "B1": "21b15d8194ef",
+      "S1": "7dc1408b4228"
+    },
+    "selectionCounts": "unchanged vs PR66: B0 CAL 406 / HOLD 172 / GUARD 102 / EXCL 176; B1 897 / 402 / 238 / 83"
+  },
+  "notRun": [
+    "MATLAB: NOT RUN",
+    "Studio GUI: NOT RUN (no Studio change)",
+    "Student A/B review: NOT DONE"
+  ],
+  "exportCsvCommitted": false,
+  "selectionRowCsvContainsCoordinates": false,
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0
+}

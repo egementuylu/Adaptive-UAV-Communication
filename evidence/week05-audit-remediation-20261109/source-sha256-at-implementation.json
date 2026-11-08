@@ -1,0 +1,18 @@
+{
+  "implementationSHA": "e883bdca31e6e620c2472d1c04eb75b5aaa70678",
+  "files": {
+    "scripts/week05_safe_output.py": "e3ff5d4b12512ac58e67059c104bd7ed3529ea370672c957003c4222f9b066b8",
+    "scripts/week05_measurement_selection.py": "6c8319c0b903069552b35a7db596dd09e192a814b44369a73d643af3d3ca3673",
+    "scripts/week05_normalized_export.py": "f204fdbbe662106e00a14f225dbab9120001c5511b4e01acb598c94da7c55264",
+    "scripts/week05_ground_antenna_reference.py": "c2f8069dedaaa55a339237c654a17e42a562d18d67da5895f3e653a8acfedf30",
+    "scripts/week05_elevation_reference.py": "6617f80bfc8eaf9bb6fd11e945463699f55209395629198a2b72c3b1bbb0e14b",
+    "scripts/test_week05_safe_output.py": "f796cc35354dc854e721296a021c7bfc4d2f3fcd87370784294ac8d8129a2ca6",
+    "scripts/test_week05_measurement_selection.py": "af995c6f6b0d505e1ae180e1205e3d1ccfa5b502d72b7f28c473653f4063a95a",
+    "scripts/test_week05_normalized_export.py": "1c05aa7e5a7379eb8c4647279bee5a2d0cab7264a4b8e867d0b0e5f8546372af",
+    "scripts/test_week05_ground_antenna_reference.py": "127929c3a2bc712630dee20fe56f699c64b028c0de2be69ac7e95c65b95fb719",
+    "config/week05_measurement_policy.json": "58a804c7b59b2482aa00c95491fd78154085bbe39194f8902572b769de873c30",
+    "config/week05_geometry_sensitivity.json": "ae49a2a3a97b600155add9c748569efaf09c688bd4f5eaacf333e2ce0ece8088",
+    ".github/workflows/week05_python_regressions.yml": "ba38950d43128a5fb902da76a6b2cb428cc99e7a22a083e98787133683a3d4e7",
+    ".github/workflows/week04_l0_reference.yml": "e500a1d31781c125cea12472640fc49303f746efa015110b0feebce583683027"
+  }
+}

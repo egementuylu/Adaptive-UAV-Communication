@@ -1,0 +1,27 @@
+{
+  "H1_same_path": {
+    "status": "NO_ERROR",
+    "inputChanged": true
+  },
+  "H1_existing_output": {
+    "status": "NO_ERROR",
+    "existingChanged": true
+  },
+  "M1_columns": [
+    "rad_index",
+    "timeus_exact",
+    "role",
+    "block",
+    "range_m",
+    "post_recovery",
+    "reasons"
+  ],
+  "M2_unsorted_gps": {
+    "status": "NO_ERROR",
+    "pairedGpsTimeUS": "5000000"
+  },
+  "M3_bound_delta10_r20": {
+    "atanDeg": 26.56505117707799,
+    "asinDeg": 30.000000000000004
+  }
+}

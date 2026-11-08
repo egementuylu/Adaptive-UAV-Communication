@@ -1,0 +1,93 @@
+{
+  "implementationSHA": "e883bdca31e6e620c2472d1c04eb75b5aaa70678",
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "README.md": {
+      "bytes": 754,
+      "sha256": "29e616240bffd0ab3f3474c9d31d7555ad59b78dec19d49adb9e58dee3f88ddb"
+    },
+    "execution.json": {
+      "bytes": 1990,
+      "sha256": "17eda23d814d74643078cd994c4def3e9be5c222e685e6a449005dc2d9dba4f9"
+    },
+    "finding-reproduction/post-fix.json": {
+      "bytes": 848,
+      "sha256": "17aca46066b1b72d072b3467a71a9c1728ff8d69ec158e34ea06639a5d7e81af"
+    },
+    "finding-reproduction/pre-fix.json": {
+      "bytes": 487,
+      "sha256": "fa7ab15a5045b6f807db385f97c808e3cf61168e665ff324a2f3ff0f4afda9b7"
+    },
+    "finding-reproduction/repro_findings.py.txt": {
+      "bytes": 2251,
+      "sha256": "2447a6731e5a111a5a848a7c22e0e6e1d752b01b63f82cbeadcb6b0ec43509b6"
+    },
+    "python-tests.log": {
+      "bytes": 18924,
+      "sha256": "8fb038a29ca0cceff77b0acbb8bc72388d9796b6669e8d0af73eea2e5b407400"
+    },
+    "raw-execution/B0-elevation-reference.json": {
+      "bytes": 2617,
+      "sha256": "40eb6d4506d590fd85840b73172762f369dcafa385745f98f73de27866a20787"
+    },
+    "raw-execution/B0-export-summary.json": {
+      "bytes": 3344,
+      "sha256": "5cc643c236987ca8a45d977a644bc9c8fbc9d249e12ca0a6c1059cb9ebbd23e2"
+    },
+    "raw-execution/B0-ground-antenna-reference.json": {
+      "bytes": 2726,
+      "sha256": "9334e0b7d8e076bd3718c72491bee76a5aeeb615b7e3994ecb0c83fc36cbdc8a"
+    },
+    "raw-execution/B0-selection-rows-v2.csv": {
+      "bytes": 317728,
+      "sha256": "55057ae6b54315f21ab98c5485c5eef012a282776f5e0f4f64f471b90caacf0d"
+    },
+    "raw-execution/B0-selection-summary.json": {
+      "bytes": 2408,
+      "sha256": "fc5f6c60e2f824311948b328668b211c7e2bc4984a1038656a52930fcc080059"
+    },
+    "raw-execution/B1-elevation-reference.json": {
+      "bytes": 2638,
+      "sha256": "c3f6afeef7102858efdbb23f2643db3d2376613c566e9e259d7678c1caaedd55"
+    },
+    "raw-execution/B1-export-summary.json": {
+      "bytes": 2907,
+      "sha256": "a02c4f6377c0a4802ba3746650ff349ad3f005a09bf6bd5dc55c0ad1b41276a0"
+    },
+    "raw-execution/B1-ground-antenna-reference.json": {
+      "bytes": 2808,
+      "sha256": "900cc54dda13252e581bdaaf9c31f62cbcdcd0deccfaeb6ed07c5c27f3598e8e"
+    },
+    "raw-execution/B1-selection-rows-v2.csv": {
+      "bytes": 406829,
+      "sha256": "c6e98819e41625681a5a3495aeff0ea40a3c6982ab9380b25507ca6e78536a20"
+    },
+    "raw-execution/B1-selection-summary.json": {
+      "bytes": 2973,
+      "sha256": "43ecb3a2e37ca47f9fef15973aca966ba9f66beae5b269523e20c22bfb80f9be"
+    },
+    "raw-execution/S1-export-summary.json": {
+      "bytes": 2839,
+      "sha256": "13c5e7eea153233d385c9b6a9351165e915eefec4364e184415640579b7f2ea5"
+    },
+    "raw-execution/raw-sha256-after.txt": {
+      "bytes": 268,
+      "sha256": "0590feb69660cb48eb29a89c3f3567f8a0f84a9425ad5fc8fcd38f55f9ca0de0"
+    },
+    "raw-execution/raw-sha256-before.txt": {
+      "bytes": 268,
+      "sha256": "0590feb69660cb48eb29a89c3f3567f8a0f84a9425ad5fc8fcd38f55f9ca0de0"
+    },
+    "raw-execution/selection-v1-v2-comparison.json": {
+      "bytes": 2085,
+      "sha256": "450d9669dcf0ed1b8c4cd37f211f1a4d9e5c9419edea8dfc65029f5d5a7cee00"
+    },
+    "source-sha256-at-implementation.json": {
+      "bytes": 1586,
+      "sha256": "3681780a522bb1ea8898826e145d556fd3b1b5bfe88b726a510456f28cdb842b"
+    }
+  }
+}
