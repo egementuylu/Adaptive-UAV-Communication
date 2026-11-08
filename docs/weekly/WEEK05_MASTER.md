@@ -89,3 +89,12 @@ magnetic south unknown. Azimuth bound atan(offset/r): B1 ≤ 1° beyond the medi
 range, 5.7° at 100 m. No coordinates committed. See
 [ground-antenna reference](WEEK05_GROUND_ANTENNA_REFERENCE.md). Python 114/114
 (AI-executed); MATLAB NOT RUN.
+
+2026-11-08 elevation reference (Claude AI, owner-delegated choice, draft PR):
+height reference `POS.RelHomeAlt` (EKF height above home) selected by Claude
+after the owner delegated the choice; GPS and BARO variants kept for comparison.
+B1 BARO agrees closely (median +0.2 m) while GPS height drifts +5…+14 m;
+elevations B0 median 14.4° / max 47.9°, B1 median 6.3° / max 26.5°. B0's last
+second shows an unexplained height split (UNKNOWN). See
+[elevation reference](WEEK05_ELEVATION_REFERENCE.md). Python 118/118
+(AI-executed); MATLAB NOT RUN.
