@@ -1,0 +1,70 @@
+{
+  "testedSourceSHA": "20386378787debe8d2710d5c310938eda9aeae16",
+  "baseSHA": "965b763816cfab6f13136e4e7c32d5cc857e3e7b",
+  "pythonTests": {
+    "passed": 65,
+    "failed": 0
+  },
+  "matlab": {
+    "version": "R2026a Update 5",
+    "passed": 110,
+    "failed": 0,
+    "incomplete": 0,
+    "scope": "Official MATLAB regression; does not execute Python diagnostics"
+  },
+  "provenance": "DERIVED; structural diagnostic only; not MEASURED eligibility",
+  "endpointStatus": "BOUNDS_UNVERIFIED",
+  "approvedMask": false,
+  "fittingAuthorized": false,
+  "acceptedMeasurements": 0,
+  "week5": "ACTIVE/PENDING",
+  "CP_L1_002": "OPEN",
+  "independentReviews": {
+    "Student A": "PENDING_EXACT_PR_HEAD",
+    "Student B": "PENDING_EXACT_PR_HEAD",
+    "Claude AI": "PENDING_EXACT_PR_HEAD",
+    "owner": "PENDING_EXACT_PR_HEAD"
+  },
+  "files": {
+    "evidence/week05-recovery-confidence-20261108/B0-pymavlink.json": {
+      "bytes": 459,
+      "sha256": "f369cccdbb9a2817d5b2d228a4efbd7eb79e12fb6744be129c9ce1ed563a0435"
+    },
+    "evidence/week05-recovery-confidence-20261108/B0-summary.json": {
+      "bytes": 54097,
+      "sha256": "5957b467cef59d60be6da5bc4ce8ace778cf6265b3c0aecdf7c70ef0fbb6f012"
+    },
+    "evidence/week05-recovery-confidence-20261108/B1-pymavlink.json": {
+      "bytes": 456,
+      "sha256": "efa2c713d1f58e5c9e1c1e777976d6e0915ad8268ef1b1395cbe8e95fda8e52d"
+    },
+    "evidence/week05-recovery-confidence-20261108/B1-summary.json": {
+      "bytes": 48998,
+      "sha256": "57743aad9dab2d645a95b7f817c36f953224c2dfdbdc7bab9771cc956ff57297"
+    },
+    "evidence/week05-recovery-confidence-20261108/matlab.log": {
+      "bytes": 1375,
+      "sha256": "3fae31f4628dd3ebe099474939464c3ec19f70d2a0e003bd0697729dac7f2970"
+    },
+    "evidence/week05-recovery-confidence-20261108/python-tests.log": {
+      "bytes": 8200,
+      "sha256": "e30da9938efc913d5f342a9e801adaa690369a95bc4f9443c42d8bca8a4e3999"
+    },
+    "evidence/week05-recovery-confidence-20261108/test-results.csv": {
+      "bytes": 6460,
+      "sha256": "1cca16889c3f46173be71b5770a042d868a62673f65d48fca1960db8ee35b46c"
+    },
+    "scripts/test_week05_recovery_confidence.py": {
+      "bytes": 3458,
+      "sha256": "a9e9ff5fffed9d3d53dceec2e4192bb048c48cc89ea85138ff4bee448ee724ce"
+    },
+    "scripts/week05_recovery_confidence.py": {
+      "bytes": 8192,
+      "sha256": "fbf3f520cc39cfb2f2f6caaf2e9af60454ffad0da758dcf2d51b35e0b2191b6b"
+    },
+    "scripts/week05_recovery_pymavlink.py": {
+      "bytes": 1955,
+      "sha256": "6eda1c01d8deb48b9754e72ac3d3ed08b95a00d4db485baa4d6eff9581a341cb"
+    }
+  }
+}

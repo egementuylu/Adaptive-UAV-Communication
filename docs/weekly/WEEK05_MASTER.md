@@ -18,3 +18,12 @@ cross-hardware calibration remain blocked. See WEEK05_DATA_READINESS.md for the
 current blockers and independent Claude/Student B handoff. No gate closure.
 
 Readiness increment actual validation: [103/103 MATLAB PASS plus BLOCKED demo](../../evidence/week05-readiness-20261107/README.md), source bf564d3e7c040bca13b1fc922590e72f94290e34, R2024b Update9, exit0. No fitting authorization or week closure.
+
+2026-11-08 recovery increment: independent frozen-schema boundary enumeration,
+PR55 cross-check and actual pymavlink 2.4.50 reparse reproduce B0's corruption,
+exact clock anomalies and unverified last RAD. See
+[recovery evidence and pending independent handoff](WEEK05_RECOVERY_CONFIDENCE.md).
+Source 20386378787debe8d2710d5c310938eda9aeae16: Python 65/65 PASS; official
+MATLAB R2026a U5 regression 110/110 PASS (does not execute Python). No recovery
+taint cleared, no open ARM endpoint accepted; Week5 ACTIVE/PENDING,
+CP-L1-002 OPEN, fitting BLOCKED, 0 accepted measurements. Draft review only.
