@@ -146,6 +146,34 @@ class RawBoundaryTests(unittest.TestCase):
     def test_header_only_tail(self):
         self.assertEqual(scan(fmt()+b'\xa3\x95')['unverifiedSpans'],[[89,91]])
 
+    # Review R-3/R-4 (2026-11-08): forward rule after taint and logging pauses.
+    def arm_fmt(self):
+        return (b'\xa3\x95\x80'+bytes([9, 18])+b'ARM\0'+b'QBIBB'.ljust(16,b'\0')
+                +b'TimeUS,ArmState,ArmChecks,Forced,Method'.ljust(64,b'\0'))
+
+    def arm(self, t, state):
+        return b'\xa3\x95\x09'+struct.pack('<QBIBB', t, state, 0, 0, 2)
+
+    def test_post_recovery_forward_spike_is_reported(self):
+        r=self.audit_fixture(fmt()+rad(1_000_000)+b'gap'+rad(2_000_000)+rad(10**12)+rad(3_000_000)+rad(10**12+5))
+        spikes=[x for x in r['clockAnomalies'] if 'FORWARD_FROM_TAINTED_OR_ANOMALOUS_REFERENCE' in x['reasons']]
+        self.assertEqual([x['current']['TimeUS'] for x in spikes],[10**12,10**12+5])
+
+    def test_disarmed_logging_pause_is_not_clock_anomaly(self):
+        data=fmt()+self.arm_fmt()+rad(1_000_000)+self.arm(2_000_000,0)+self.arm(200_000_000,1)+rad(200_100_000)
+        r=self.audit_fixture(data)
+        self.assertEqual(r['clockAnomalies'],[])
+        self.assertEqual(r['loggingPauseCandidates'][0]['armOnTimeUS'],[200_000_000])
+
+    def test_forward_jump_without_arm_on_stays_anomaly(self):
+        r=self.audit_fixture(fmt()+self.arm_fmt()+rad(1_000_000)+rad(200_100_000))
+        self.assertEqual(r['loggingPauseCandidates'],[])
+        self.assertIn('FORWARD_FROM_UNTAINTED_REFERENCE',r['clockAnomalies'][0]['reasons'])
+
+    def test_sparse_event_types_have_no_forward_rule(self):
+        r=self.audit_fixture(fmt()+self.arm_fmt()+self.arm(1_000_000,1)+self.arm(500_000_000,0))
+        self.assertEqual(r['clockAnomalies'],[])
+
 
 if __name__ == '__main__':
     unittest.main()
