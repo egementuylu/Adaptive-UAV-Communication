@@ -56,7 +56,10 @@ def scan(data):
                 valid = size >= 3 and 3+sum(SIZES[c] for c in enc) == size and len(cols) == len(enc)
             except (UnicodeError, KeyError):
                 valid = False
-            if valid and tid != 128:
+            if (valid and tid == 128 and size == 89 and nm == 'FMT' and enc == 'BBnNZ'
+                    and cols == ['Type', 'Length', 'Name', 'Format', 'Columns']):
+                pass  # Canonical self-definition; never replace the bootstrap schema.
+            elif valid and tid != 128:
                 candidate = (size, nm, enc, cols)
                 if tid in formats and formats[tid] != candidate:
                     recovered = True

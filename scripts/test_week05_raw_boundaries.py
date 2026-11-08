@@ -16,6 +16,18 @@ def rad(t=10):
 
 
 class RawBoundaryTests(unittest.TestCase):
+    def test_canonical_fmt_self_definition_is_not_corruption(self):
+        own=b'\xa3\x95\x80'+bytes([128,89])+b'FMT\0'+b'BBnNZ'.ljust(16,b'\0')+b'Type,Length,Name,Format,Columns'.ljust(64,b'\0')
+        r=scan(own+fmt()+rad())
+        self.assertEqual(r['rejectedFormats'],[])
+        self.assertFalse(r['selectedRecords'][0]['recoveryTainted'])
+
+    def test_noncanonical_reserved_definition_is_tainted(self):
+        bad=fmt().replace(bytes([7,11]),bytes([128,11]),1)
+        r=scan(bad+fmt()+rad())
+        self.assertEqual(len(r['rejectedFormats']),1)
+        self.assertTrue(r['selectedRecords'][0]['recoveryTainted'])
+
     def audit_fixture(self, data):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'fixture'; p.write_bytes(data)
