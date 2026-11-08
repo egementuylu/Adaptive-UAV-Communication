@@ -50,6 +50,60 @@ B/owner, not decided here:
 (c) validate B0-without-recovery only against B0's own corroborated holdout,
 reported as such.
 
+## Audit fixes 2026-11-09: output contract v2 and validation availability
+
+**Row CSV schema `adaptive-uav-week05-selection-rows/2`.** The policy rules are
+unchanged (policy v1). Columns:
+
+`selection_schema_version, policy_id, dataset, dataset_sha256, rad_index,
+timeus_exact, candidate_status, role, block, range_m, rad_recovery_class,
+rad_corroborated, gps_index, gps_status, gps_age_s, gps_recovery_class,
+gps_corroborated, any_post_recovery, export_flags, reasons`
+
+* `export_flags` holds the export flags verbatim. The v1 CSV dropped them, for
+  example `COUNTER_SEGMENT_START` and `RIGHT_CENSORED_RECORDING_END`.
+* `candidate_status` is `CANDIDATE_NOT_APPROVED` for CALIBRATION/HOLDOUT rows and
+  `NOT_SELECTED` otherwise. **Candidate roles are not accepted measurements.**
+* RAD and GPS recovery are separate columns. The "without post-recovery"
+  sensitivity now drops a row when either its RAD or its paired GPS record is
+  post-recovery.
+* No coordinates. Writing refuses the raw input and any existing file.
+
+**Counts did not change.** In B0 every post-recovery RAD row is also paired with
+a post-recovery GPS fix and vice versa (493/493, `postRecoveryBreakdown`). For
+the rows shared with v1, `rad_index`, time, role, block, range and reasons are
+identical (`selection-v1-v2-comparison.json`).
+
+**Machine-readable validation availability** (`validationAvailability`):
+
+| | with post-recovery | without post-recovery | limitations |
+| --- | --- | --- | --- |
+| B0 | CAL 406 / HOLD 172: HOLDOUT_AVAILABLE | CAL 179 / HOLD 0: **NO_HOLDOUT** | NO_HOLDOUT_WITHOUT_POST_RECOVERY, GUARD_ADEQUACY_UNKNOWN, PARTITION_VALUES_ASSUMED |
+| B1 | CAL 897 / HOLD 402: HOLDOUT_AVAILABLE | same | GUARD_ADEQUACY_UNKNOWN, PARTITION_VALUES_ASSUMED |
+
+`validatedHoldoutPerformanceClaimAllowed` is always false: no model has been
+fitted or validated.
+
+**GPS quality (descriptive only, no rule in policy v1).** All candidate rows
+have a fix: B0 status 4 (578 rows), age ≤ 0.22 s; B1 status 3 (823) or 4 (476),
+age ≤ 0.20 s. Status meanings follow ArduPilot's GPS status enum (LITERATURE,
+not re-verified here). Adding a fix-quality or age rule is a separate
+owner/Student B decision.
+
+## Options for B0 without its recovered part (for Student B; nothing chosen)
+
+No model scores exist yet, so none of these options was chosen or ranked
+against results. A choice must be made before any fitting and recorded as a
+separate owner/Student B decision.
+
+| Option | What it gives | Independence limit |
+| --- | --- | --- |
+| (a) Accept: B0-without-recovery is calibration-only | honest; no extra split | no B0 validation without the recovered part |
+| (b) B0-specific shorter blocks in the 100 s pre-recovery span (e.g. 20–30 s) | a small holdout | blocks seconds apart in one flight; 5 s guards not shown to remove correlation; very few independent segments |
+| (c) Leave-one-block-out inside the pre-recovery span | uses all 100 s | same correlation limit as (b); estimates of variance are optimistic |
+| (d) Validate B0 against B1 | a fully separate flight | different link identity (TX power, band, firmware, environment): this tests transfer, not fit |
+| (e) New controlled flight data | real independence | needs a new flight; outside Week 5 |
+
 ## Review items (Student B, exact head)
 
 * Re-run `scripts/week05_measurement_selection.py` on independently hashed raw

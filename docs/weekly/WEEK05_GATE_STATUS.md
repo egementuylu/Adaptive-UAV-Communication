@@ -31,6 +31,15 @@ Approved measurements: 0. `fittingAuthorized`: false. The Studio pin is unchange
 The statuses are not flipped by Claude: VERIFIED needs a reviewed evidence
 reference, and no human review has happened.
 
+## Update 2026-11-09 (audit remediation)
+
+PR #66 was merged into `qa/week5-radio-status-source-audit-20261108` after #65
+had already been merged into main. Its content (policy v1, selection tool, this
+map) therefore reached main only through the remediation draft PR from
+`fix/week5-audit-remediation-20261109`. That PR also adds a Week05 Python CI
+workflow; CI results are not MATLAB, not raw-data reproduction and not a review.
+Gate statuses above are unchanged.
+
 ## What can close Week 5
 
 1. Student B exact-head review of PR57–PR66 (or a merged head), including

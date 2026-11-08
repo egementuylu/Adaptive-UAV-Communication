@@ -84,6 +84,21 @@ no flag is removed and no other value differs (`csv-diff-vs-pr62.json`).
    implemented; Student A review PENDING.
 4. Local CSV location and Student B regeneration: still open.
 
+## Audit fixes 2026-11-09 (no column or value change)
+
+* **Time order, fail closed.** RAD, GPS and ARM TimeUS must each be strictly
+  increasing in file order. A regression raises `TIME_ORDER_VIOLATION:<type>`
+  and a duplicate raises `DUPLICATE_TIMESTAMP:<type>`. Nothing is sorted,
+  trimmed, interpolated or segmented; reboot segmentation would need a separate
+  reviewed policy. Equal times across types mean "at or before" (unchanged).
+  B0/B1/S1 pass, and their CSV SHA-256 values are unchanged (d25ebf312b68,
+  21b15d8194ef, 7dc1408b4228).
+* **Safe output.** The CSV is written with exclusive create
+  (`week05_safe_output.write_new`): never the raw input, never an existing
+  file or symlink. The check also runs before any processing.
+* GPS fix quality and GPS age: still no rule. Exporting `gps_status` and
+  `gps_age_s` remains descriptive. Any threshold is an owner/Student B decision.
+
 ## Validation
 
 Python 3.13.18: 100/100 OK (91 + 9 new); 6/6 targeted mutants killed.

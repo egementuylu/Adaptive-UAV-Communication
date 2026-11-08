@@ -112,6 +112,35 @@ Consequences:
 These bounds are an illustration, not an error model. Whether to use the close
 part of B1 (for example below 200 m) is a later segment/eligibility decision.
 
+## Correction 2026-11-09 (audit finding, `fix/week5-audit-remediation-20261109`)
+
+The table above is **withdrawn**. It had two errors:
+
+1. It used atan(offset / r). For an antenna anywhere in a disc of radius δ
+   around its estimate, the largest azimuth deviation is **asin(δ / r)** for
+   δ < r. When δ ≥ r the azimuth is unbounded. Example: δ = 10 m, r = 20 m
+   gives 30°, while atan gives 26.6°.
+2. It used the estimated offset as the uncertainty radius. The offset (P-053/
+   P-054) only moves the centre of the disc; how far the real antenna was from
+   that estimate is **UNKNOWN**.
+
+The tool now reports `positionUncertaintyRadiusM = UNKNOWN` and an
+illustrative sensitivity for ASSUMED radii from
+`config/week05_geometry_sensitivity.json`. These are not physical bounds.
+Results are in `evidence/week05-audit-remediation-20261109/raw-execution/`:
+
+| δ (ASSUMED illustration) | B0 at median 178 m | B0 at max 430 m | B1 at median 578 m | B1 at max 922 m |
+| --- | --- | --- | --- | --- |
+| 1 m | 0.32° | 0.13° | 0.10° | 0.06° |
+| 2 m | 0.64° | 0.27° | 0.20° | 0.12° |
+| 5 m | 1.61° | 0.67° | 0.50° | 0.31° |
+| 10 m | 3.22° | 1.33° | 0.99° | 0.62° |
+
+At the minimum ranges (B0 3.5 m, B1 9.9 m) the larger radii are UNBOUNDED.
+The "about atan(d/r)" hand checks in the Results section are approximations for
+a perpendicular shift; the tabulated maxima there come from the exact
+computation. The earlier evidence directories are unchanged.
+
 ## Validation
 
 Python 3.13.18: 114/114 OK (109 + 5 new). 10/10 targeted mutants killed; three

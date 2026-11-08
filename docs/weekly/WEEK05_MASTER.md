@@ -107,3 +107,19 @@ no holdout without its recovered part. Fitting not authorized. See
 [measurement policy](WEEK05_MEASUREMENT_POLICY.md) and
 [gate status](WEEK05_GATE_STATUS.md). Python 124/124 (AI-executed); MATLAB NOT
 RUN.
+
+2026-11-09 audit remediation (Claude AI, draft PR from
+`fix/week5-audit-remediation-20261109`; PR #66 had been merged into the #65
+branch, not main):
+* safe exclusive-create outputs that never overwrite the raw input;
+* selection row schema v2 with verbatim flags, separate RAD/GPS recovery and
+  `CANDIDATE_NOT_APPROVED`;
+* fail-closed RAD/GPS/ARM time-order checks;
+* azimuth sensitivity corrected to asin(δ/r) with an UNKNOWN uncertainty radius
+  (the earlier atan(offset/r) table is withdrawn);
+* machine-readable validation availability (B0 has no holdout without its
+  recovered part);
+* Week05 Python CI.
+
+Counts and export CSV hashes are unchanged. See
+[remediation](WEEK05_AUDIT_REMEDIATION_20261109.md). MATLAB NOT RUN.
