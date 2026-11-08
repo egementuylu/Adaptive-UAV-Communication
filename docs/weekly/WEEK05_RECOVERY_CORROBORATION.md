@@ -105,6 +105,15 @@ file stops while the aircraft is reported armed and flying. It is not a disarm
 that was lost inside the file. The cause of the stop is not identifiable from
 the file.
 
+### 5. Separate field decoder (pymavlink 2.4.50)
+
+`scripts/week05_corroboration_pymavlink.py` (source `a0a38d4`) recomputes DSF
+residuals, `Dp`, GNSS fix count/steps/offset range, ARM, EV, STAT transitions
+and the final STAT with pymavlink's `DFReader` field decoder. B0 and B1:
+**all compared fields equal** (`pymavlink-crosscheck/`). pymavlink still uses
+the same first-valid-header resynchronisation idea, so record boundaries are not
+independent; field decoding and type dispatch are.
+
 ## Evidence classes
 
 1. **Verified structural evidence** (re-executable from canonical bytes):
@@ -138,7 +147,8 @@ python scripts/week05_recovery_corroboration.py --identity B0 --raw <read-only c
 python scripts/week05_recovery_corroboration.py --identity B1 --raw <read-only canonical B1>
 ```
 
-Executed by Claude (AI) at source `4e0a65e`: Python 3.13.18, 73/73 tests OK.
+Executed by Claude (AI) at source `4e0a65e`: Python 3.13.18, 73/73 tests OK;
+at `a0a38d4` (adds the pymavlink cross-check): 75/75 OK.
 MATLAB: **NOT RUN** (not available; the MATLAB suite does not execute these
 Python diagnostics). See `execution.json` and `manifest.json`.
 
@@ -149,7 +159,7 @@ Review the final head of this draft PR; any later commit invalidates sign-off.
 * **Student A:** read sections 1–4 and decide whether the DSF and GNSS arguments
   are physically sound for this firmware; write the open-end/right-censoring
   recommendation in your own words; check that no geometry or RF claim is made.
-* **Student B:** rehash both originals independently; rerun the 73 tests and both
+* **Student B:** rehash both originals independently; rerun the 75 tests and the
   commands; recompute DSF residuals and GNSS offsets with a separate method
   (for example pymavlink field decode) and record every difference.
 * **Claude AI:** review any changes made after this commit at the exact head.
