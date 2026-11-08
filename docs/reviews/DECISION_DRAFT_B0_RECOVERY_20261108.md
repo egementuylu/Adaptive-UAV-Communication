@@ -54,3 +54,8 @@ Reason (own words):
 Name / date:
 Waits for Student A/B reviews? yes / no
 ```
+
+Status 2026-11-08: the owner's option selections (Q1 = 1B, Q2 = 2B, Q3 not
+asked so 3A remains) are recorded in
+[OWNER_DECISION_20261108_B0_RECOVERY_SCHEMA.md](OWNER_DECISION_20261108_B0_RECOVERY_SCHEMA.md).
+The block above is left for the owner's own reason, name and date.

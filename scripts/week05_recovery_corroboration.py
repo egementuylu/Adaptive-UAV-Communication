@@ -301,6 +301,59 @@ def _time_at(data, walked, offset):
     return decode(data, walked['schemas'], before[-1])['TimeUS'] if before else 0
 
 
+def post_recovery_corroboration(byte_accounting, gnss, arm, envelope_range, low_blocks):
+    """Owner decision 1B (2026-11-08): additive dataset-level corroboration label.
+
+    Purpose: say whether the structural/temporal checks of this module all agree
+    for the post-recovery part of a file. It never clears POST_RECOVERY_UNVERIFIED,
+    never approves a mask and never makes a record eligible.
+    Criteria (all required, each DERIVED from this module's own outputs):
+      * byte accounting: DSF residual 0 across the envelope and Dp max 0;
+      * GNSS clock: offsets REPORTED and no step above GNSS_STEP_REPORT_US;
+      * ARM: every ARM event has its EV id within ARM_EV_TOLERANCE_US and no
+        assessable STAT transition contradicts it (None = not assessable).
+    Record rule (applied by consumers via corroborated_record): the record is in a
+    POST_RECOVERY_UNVERIFIED chain of at least SHORT_ISLAND_RECORDS records and its
+    bytes do not touch a low-coverage 512-byte block.
+    Limitation: all checks share this module's resync rule (PR56 review R-1); the
+    label is corroboration, not independent verification.
+    """
+    if envelope_range is None:
+        return dict(status='NOT_APPLICABLE_NO_ENVELOPE', criteria={}, label=None)
+    events = arm['armEvents']
+    criteria = dict(
+        byteAccountingResidualZeroAndNoDrops=byte_accounting == 'LOGGER_BYTE_COUNT_MATCHES_FILE_ACROSS_ENVELOPE',
+        gnssNoOffsetStepAboveThreshold=gnss.get('status') == 'REPORTED' and not gnss.get('stepsAboveReport'),
+        armEvStatAgreement=bool(events) and all(e['evCorroborated'] and e['statCorroborated'] is not False
+                                                for e in events))
+    ok = all(criteria.values())
+    return dict(status='CORROBORATED' if ok else 'NOT_CORROBORATED', criteria=criteria,
+                label='CORROBORATED_POST_RECOVERY' if ok else None,
+                recordRule=dict(minChainRecords=SHORT_ISLAND_RECORDS,
+                                excludedByteRanges=[[b * BLOCK_BYTES, (b + 1) * BLOCK_BYTES] for b in low_blocks]),
+                additiveOnly=True, taintCleared=False, eligibility='NOT_EVALUATED',
+                decision='OWNER_DECISION_B0_Q1_1B_20261108')
+
+
+def corroborated_record(corroboration, chain, start, end):
+    """True only for a long POST_RECOVERY_UNVERIFIED chain record outside excluded blocks."""
+    if corroboration.get('status') != 'CORROBORATED' or chain['classification'] == 'PRE_RECOVERY':
+        return False
+    if chain['records'] < corroboration['recordRule']['minChainRecords']:
+        return False
+    return not any(start < hi and end > lo for lo, hi in corroboration['recordRule']['excludedByteRanges'])
+
+
+def final_arm_interval(arm):
+    """Owner decision 2B (2026-11-08): an armed interval with no disarm evidence
+    before the recording end is RIGHT-CENSORED at the last record; the true disarm
+    lies after the file. Policy B (closing it at a chosen time) is NOT approved."""
+    if arm['recordingEnd'] != 'NO_DISARM_RECORDED_STAT_ARMED_AT_LAST_RECORD':
+        return dict(classification=None, decision=None)
+    return dict(classification='RIGHT_CENSORED_RECORDING_END', decision='OWNER_DECISION_B0_Q2_2B_20261108',
+                policyBApproved=False, measurementAccepted=False)
+
+
 def corroborate(data):
     walked = walk(data)
     env = envelope(walked['gaps'], len(data))
@@ -314,6 +367,8 @@ def corroborate(data):
         span = dsf['intervalSpanningEnvelope']
         accounting = ('LOGGER_BYTE_COUNT_MATCHES_FILE_ACROSS_ENVELOPE' if span and span['residualBytes'] == 0
                       and dsf['droppedMax'] == 0 else 'BYTE_ACCOUNTING_NOT_ESTABLISHED')
+    gnss = gnss_clock(data, walked, env)
+    arm = arm_corroboration(data, walked)
     return dict(
         provenance='DERIVED; structural/temporal corroboration only; AI-authored diagnostic',
         endpointStatus='BOUNDS_UNVERIFIED', taintCleared=False, approvedMask=False,
@@ -325,8 +380,10 @@ def corroborate(data):
         islandsInsideLowCoverageBlocks=all(i['block'] in low and (i['end'] - 1) // BLOCK_BYTES in low
                                            for i in islands) if islands else None,
         byteAccounting=accounting, dsf=dsf,
-        gnssClock=gnss_clock(data, walked, env), rates=rate_window(data, walked, env),
-        arm=arm_corroboration(data, walked), context=context(data, walked, env))
+        gnssClock=gnss, rates=rate_window(data, walked, env),
+        arm=arm, context=context(data, walked, env),
+        postRecoveryCorroboration=post_recovery_corroboration(accounting, gnss, arm, env, low),
+        finalArmInterval=final_arm_interval(arm))
 
 
 def identity(label):
