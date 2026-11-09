@@ -1,5 +1,11 @@
 # Week 7 synthetic completion checkpoint - 2026-11-09
 
+Current authoritative disposition: CLOSED / PASS for bounded synthetic scope.
+Owner approved PR81 merge, synthetic closure and Week8 entry; merge51faab3.
+See ../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md. Criterion6 below is
+now satisfied by that separate owner decision; readiness checkpoint retained
+historically. Hardware applicability and scientific carry-forward remain open.
+
 Disposition: READY FOR OWNER DISPOSITION for the planned synthetic scope;
 Week7 remains ACTIVE / PENDING. No owner closure or hardware PASS invented.
 PR80 is merged as `20b627d52acfc895804b26547608298b0cdefe7d`.
