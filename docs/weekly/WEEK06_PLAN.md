@@ -1,6 +1,15 @@
 # Week06 — calibration versus held-out validation
 
-Status: ACTIVE / PENDING, started 2026-11-09 at the owner's explicit request.
+Current status: CLOSED / OWNER-DIRECTED (2026-11-09), bounded synthetic
+software/experiment/quality scope. Human reviews are optional under the owner
+amendment; absence is NOT DONE, not a progress blocker. Measured fitting
+BLOCKED, admitted observations0, CP-L1-002 OPEN; no physical model freeze.
+See WEEK06_REVIEW.md and
+../reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md. Earlier entries below
+retain historical scope/status and do not override the current decision.
+
+
+Historical opening status: ACTIVE / PENDING, started 2026-11-09 at the owner's explicit request.
 Base main: `342ab5f8f7f4f058ad9476261d9e728fee75c03d` (PR69).
 No Week06 plan/master/implementation existed in that tree. The existing
 ROADMAP_14_WEEKS assigns Week6 a fitted model and RMSE/MAE validation package.
@@ -29,7 +38,7 @@ both scored partitions, missing holdout, measured/raw-unit input and nonfinite
 values. It does not estimate parameters, generate splits or prove independence.
 It is intentionally the validation foundation of the roadmap deliverable.
 
-## Exit gates
+## Original exit gates retained for historical traceability
 
 1. Student A explains equations, model assumptions and identifiability; Student B
    independently verifies sources, units, numerical oracle and exact-head code.

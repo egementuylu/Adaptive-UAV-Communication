@@ -1,5 +1,13 @@
 # Contribution Workflow
 
+Current owner amendment (2026-11-09): human review and student
+explanations/reruns are optional, not delivery, merge, weekly-closure or progress
+blockers. Do not invent them. Actual tests, provenance, scientific measurement
+admission and explicit owner decisions remain separate. This takes precedence
+over conflicting older review prerequisites below. See
+[owner decision](docs/reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md).
+
+
 ## Branches
 - `main` — stable weekly-gate snapshots.
 - Feature work: `feature/<short-name>`.

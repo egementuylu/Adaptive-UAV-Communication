@@ -26,7 +26,12 @@ WEEK04_REVIEW.md. Week 5 is CLOSED / OWNER-DIRECTED on 2026-11-09 for synthetic
 software and data QA only, with explicit carry-forward in
 `docs/reviews/OWNER_DECISION_20261109_WEEK05_CLOSURE.md`. This does not establish
 model freeze, measured calibration, hardware performance or Student A/B review.
-Fitting remains blocked and CP-L1-002 remains OPEN. Week6 is ACTIVE / PENDING
-from 2026-11-09 at the owner's subsequent explicit request; the first isolated
-synthetic held-out metric increment is documented in WEEK06_PLAN.md. Measured
-calibration and the Week6 gate remain blocked/pending under their own criteria.
+Measured fitting remains BLOCKED and CP-L1-002 OPEN. Week6 is CLOSED /
+OWNER-DIRECTED on 2026-11-09 for synthetic software, experiments and quality
+verification per WEEK06_REVIEW.md and
+`docs/reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md`. Physical model freeze,
+measured calibration and hardware performance are not established. Human
+reviews are optional by explicit owner amendment; their absence is not a
+progress blocker and no review is invented. Remaining scientific prerequisites
+carry forward independently of that preference. Week7 can be scoped next under
+its own plan; no Week7 implementation or gate closure is claimed here.
