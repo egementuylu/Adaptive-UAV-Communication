@@ -1,6 +1,7 @@
 # Week9 implementation inventory
 
-2026-11-09. Planning only; new code NOT IMPLEMENTED / NOT RUN.
+2026-11-09. First causal hold/CV slice implemented and validated; Kalman and
+full tracker/RF benchmark remain NOT IMPLEMENTED / NOT RUN.
 
 Reuse pure geometry (ecefDeltaToEnu, enuToAzEl, geodeticToAzEl) without adding
 prediction inside geometry. For local ENU fixtures use enuToAzEl directly.
@@ -8,11 +9,12 @@ Reuse advanceCommonTracker/simulateCommonTrackerLinks for common mount and RF.
 Existing commandAge_s measures age of generated commands, not observation age.
 Week8 play and link isolation tests remain regression requirements.
 
-src/estimation is scaffold only in the inspected source; do not claim a Kalman
-implementation from folder existence. Planned first implementation slice:
+src/estimation/causalPositionBaseline.m now implements the first slice;
+no Kalman implementation is claimed. Implemented slice:
 pure causal observer and no-prediction/CV outputs with separate measurement,
 arrival and decision timestamps, validity/initialization and positionAge.
-Kalman and tracker adapters follow later. API names/schema remain unfrozen.
+Kalman and tracker adapters follow later. Baseline API frozen in
+[WEEK09_BASELINE_DESIGN](WEEK09_BASELINE_DESIGN.md).
 
 Meaningful tests: analytical stationary/CV, one/no available observation,
 irregular measured intervals vs arrival intervals, future-leakage mutation,
@@ -23,3 +25,11 @@ F05 duplicated long-run pan accumulator and F08 Week7 exporter/schema hardening
 remain deferred; neither is a claimed Week9 result. F07 historical export
 provenance note remains; no new Week7 export. F10 Studio gate alignment
 belongs in scoped Studio maintenance. See combined review disposition.
+
+Actual clean source98ddedc/tree984745e: MATLAB165 PASS,0failed/incomplete,
+exit0; Python178 PASS,exit0. Initial restricted MATLAB startup failed before
+tests; normal-access retry succeeded. Full logs/results/source hashes in
+[evidence](../../evidence/week09-causal-baseline-20261109/execution.json).
+The reused validation runner prints a historical Week6 status line; it is
+not authoritative for Week9. Week9 ACTIVE/PENDING, gate OPEN. No new export,
+Kalman, benchmark, independent replay or Studio compatibility claimed.
