@@ -2,6 +2,24 @@
 
 Status: Week 1 initial freeze.
 
+## Current disposition index (2026-11-09)
+
+The Week1 status above describes the original architecture freeze, not current
+weekly progress. This index links existing approved decisions; it introduces
+no new architecture, policy, review approval or numerical parameter.
+
+- [Week6 owner amendment](docs/reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md):
+  human/Student reviews are optional; absent reviews stay NOT DONE. Actual
+  validation, provenance and explicit owner closure remain separate.
+- [Week7 closure](docs/reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md) and
+  [Week8 closure](docs/reviews/OWNER_DECISION_20261109_WEEK08_CLOSURE.md):
+  CLOSED / PASS for bounded synthetic scope only. Week8 implementation PR84,
+  closure PR85; measured fitting BLOCKED, accepted measurements0,
+  CP-L1-002 OPEN, hardware applicability not established.
+- [Week8 closure audit](docs/weekly/WEEK08_CLOSURE_AUDIT.md) records source/CI
+  evidence and carried prerequisites. Studio pin unchanged; new compatibility
+  NOT RUN. D-014 remains the future Week9 benchmark, not completed work.
+
 ## D-001 — Project title
 **Adaptive UAV Communication and Antenna Tracking System**
 

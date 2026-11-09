@@ -1,5 +1,22 @@
 # Project Context
 
+## Verified progress and evidence boundaries (2026-11-09)
+
+Week8 is CLOSED / PASS **only for bounded synthetic software** under the
+[explicit owner decision](../reviews/OWNER_DECISION_20261109_WEEK08_CLOSURE.md)
+and [completion packet](../weekly/WEEK08_COMPLETION_PACKET.md).
+Communication PR84 supplied scalar play and event-time tracker validation;
+PR85 recorded closure. Actual tested source0607ce1 has MATLAB158/Python174
+archived PASS; later main changes are documentation/evidence, not new execution.
+
+Measured fitting remains BLOCKED, accepted measurements0, physical antenna
+patterns/backlash applicability NOT_ESTABLISHED and CP-L1-002 OPEN.
+Studio main5ad2b49 pins sciencec88e9bd; Week7/8 science is not integrated or
+compatibility-tested there. A Studio pin PR is conditional on a separately
+scoped integration and actual compatibility evidence, not a Week8 exit criterion.
+Week9 has not started: its benchmark remains no prediction / constant velocity /
+Kalman under D-014. See [closure audit](../weekly/WEEK08_CLOSURE_AUDIT.md).
+
 ## Project identity
 
 **Adaptive UAV Communication and Antenna Tracking System** is an Electrical/Electronics Engineering graduation project derived from real TEKNOFEST Savaşan İHA communication problems.
