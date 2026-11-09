@@ -1,0 +1,12 @@
+{
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "claude-report.txt": "6d58ee07b3917e937a55d6bb203d39e003ab9c826b15b8b7767f41bdc756bc19",
+    "execution.json": "f21a94a89872002ee0c09b34fbf2e0a02c623361708c1ae4183361c91ac117eb",
+    "initial-matlab-startup-failed.log": "4b73b7f1215759d0916047aeedee54fe54d145ee29cb74420cde72d3536325df",
+    "initial-python-failed.log": "16dd7b566974bc0c7b3eedc8423de5f5839db58d6496ab91d779e42bca13e912",
+    "matlab.log": "bb6cdf048179b7c973af10ec310b719fe7f13ab7f1284fcb12ce2c8877a3e132",
+    "python.log": "d38d2154b417210e8426a45d5a81421cfccf19e2ef5dca509440d231cde9868b",
+    "test-results.csv": "cfd752bf0e9de928b85ee3d10348eee79c095713364e0f50339b7fa0eae66a4a"
+  }
+}

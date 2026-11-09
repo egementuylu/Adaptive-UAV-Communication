@@ -67,3 +67,12 @@ CP-L1-002 OPEN. Studio pin unchanged; new-pin compatibility, GUI, hardware,
 raw BIN rerun and measured fitting NOT RUN. These missing physical claims are
 not being converted to synthetic software blockers or waived by readiness.
 No Week8 module, model winner, automatic merge or administrative change.
+
+## Retrospective provenance clarification 2026-11-09
+
+The historical execution SHAs efc8d02 and3e036b5 do not resolve through current
+GitHub commit endpoints (422). Preserve their original local execution identities;
+do not relabel old CSVs as newly exported. Week8 published0607ce1 validates the
+then-current Week7 code; the combined-review correction adds a fresh full160-test
+MATLAB run at a published matching tree. No fresh Week7 export is claimed.
+See [combined review disposition](../reviews/WEEK07_WEEK08_CLAUDE_DISPOSITION.md).

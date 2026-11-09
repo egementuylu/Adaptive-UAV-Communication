@@ -1,0 +1,37 @@
+{
+  "localTestedSHA": "a9bd6d6289f187631371b60d7766740b45971638",
+  "publishedMatchingTreeSHA": "a27fe9e5c663a2e005ef4756cfc01947323c3225",
+  "sourceTree": "86b3c0f4471197f81fb10652e62f97e2a7d77408",
+  "matlab": "R2026a Update5 PCWIN64",
+  "matlabPassed": 160,
+  "matlabFailed": 0,
+  "matlabIncomplete": 0,
+  "matlabExitCode": 0,
+  "python": "3.11.1",
+  "pythonPassed": 178,
+  "pythonExitCode": 0,
+  "sourceGitBlobSHA256": {
+    "scripts/test_week07_orientation_audit.py": "1be51436ec52e08304dcde0eecc3e6990cd61c7292c0deb0aa0c8f66b1a265de",
+    "scripts/test_week08_tracker_audit.py": "034a138e3df3570994ac1054b9afc040da0bf9d0fc76cc7473e7e4235f5a9be3",
+    "scripts/week07_orientation_audit.py": "d09ff4561167d27984ca5dd33d78a4bffd6a07713ba27ccc36124444bd6504f3",
+    "scripts/week08_tracker_audit.py": "8e3b9d23d67a0d14cf4a5537af6a47dec54a630ab51718f23ce92c7d8706fe1d",
+    "src/antenna/assumedDirectionalGain.m": "86cb7ff264222e2aaaf235c385cae8081f8388979ab497e93d877b990147d1af",
+    "tests/unit/test_shared_tracker.m": "56669acd81bb62a0c8b7bd310e8041e14707ac9e5dbac0b0d248cef86a08bbde"
+  },
+  "sourceReportDocxSHA256": "0b330f7cd94607197d7c8e4a97f54e7aa6634a72eb8abd5ce9efceabe2323251",
+  "logTransformations": "UTF8 LF, home/workspace paths redacted; startup failure transcribed from captured process output",
+  "commands": [
+    "addpath('scripts'); run_week06_validation('../week78-review-matlab-20261109');",
+    "python -B -m unittest discover -s scripts -p 'test_*.py' -v",
+    "python -B scripts/week07_orientation_audit.py evidence/week07-orientation-20261109",
+    "python -B scripts/week08_tracker_audit.py evidence/week08-tracker-20261109"
+  ],
+  "notRun": [
+    "fresh exports/repeat",
+    "hardware",
+    "raw BIN",
+    "measured fitting",
+    "Studio",
+    "corrected-head Claude follow-up"
+  ]
+}
