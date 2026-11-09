@@ -2,6 +2,12 @@
 
 Status: ACTIVE / PENDING; gate OPEN, not CLOSED/PASS.
 
+Current evidence supersedes the startup table below: W7-2/3/4 static experiment
+executed, 94 rows arithmetic-verified, repeats identical, MATLAB144/Python163
+PASS. See WEEK07_EXPERIMENT_REPORT.md for exact sources and limitations.
+Hardware applicability and explicit owner Week7 closure remain unavailable;
+no Student A/B review is claimed or required as a progression blocker.
+
 | Plan criterion | Current evidence/disposition |
 | --- | --- |
 | 1 coordinate/provenance contract | Existing-code inventory and synthetic design recorded; hardware pattern sources not admitted |
