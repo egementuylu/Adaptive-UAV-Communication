@@ -1,5 +1,11 @@
 # Week 7 engineering log
 
+Final operational disposition: CLOSED / PASS, bounded synthetic software,
+2026-11-09. Owner explicitly approved PR81 merge and synthetic closure;
+merge51faab3 completed at expected head4816f38. See
+../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md. Earlier entries below are
+historical. Week8 startup authorized, not Week8 closure or future auto-merges.
+
 Readiness checkpoint: merged PR80 verified; auditor optimized-mode and schema
 gaps corrected, combined-offset/nonfinite/boresight/link-isolation regressions
 added. Clean source efc8d02: MATLAB148 and Python166 PASS; fresh94-row export

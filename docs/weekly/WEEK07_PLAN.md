@@ -1,5 +1,10 @@
 # Week 7 - 3D antenna orientation and common pointing
 
+Current authoritative status: CLOSED / PASS, bounded synthetic scope,
+2026-11-09, under ../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md.
+Explicit owner disposition completes criterion6. Measured fitting BLOCKED,
+admitted measurements0, CP-L1-002 OPEN. Earlier checkpoints below are historical.
+
 Latest checkpoint: synthetic criteria1-5 verified; completion packet prepared,
 criterion6 explicit owner closure PENDING. See WEEK07_COMPLETION_PACKET.md.
 This current checkpoint supersedes historical startup states below.

@@ -1,5 +1,12 @@
 # Week 7 review checkpoint
 
+Authoritative disposition, 2026-11-09: CLOSED / PASS for bounded synthetic
+software scope, explicitly owner-approved. See
+../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md. Completion criteria1-5
+are evidenced in WEEK07_COMPLETION_PACKET.md; criterion6 owner closure is now
+APPROVED. All readiness/startup checkpoints below are historical and subordinate
+to this decision. No measured/hardware applicability or CP-L1-002 closure.
+
 Current disposition: READY FOR OWNER DISPOSITION for synthetic scope;
 ACTIVE / PENDING until explicit closure. See WEEK07_COMPLETION_PACKET.md for
 criterion-by-criterion results: MATLAB148/148, Python166/166 and fresh94-row

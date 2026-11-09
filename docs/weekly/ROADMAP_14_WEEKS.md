@@ -35,7 +35,10 @@ reviews are optional by explicit owner amendment; their absence is not a
 progress blocker and no review is invented. Remaining scientific prerequisites
 carry forward independently of that preference. Week7 is ACTIVE / PENDING under
 [WEEK07_PLAN](WEEK07_PLAN.md): existing antenna inventory and predeclared static
-orientation design and sweep/export are implemented and tested. Synthetic
-scope is ready for owner disposition per [completion packet](WEEK07_COMPLETION_PACKET.md);
-its gate remains pending. See [entry audit](WEEK06_TO_WEEK07_AUDIT.md). No Week7 closure or
-hardware-pattern validation is claimed.
+orientation design and sweep/export are implemented and tested. Week7 is now
+CLOSED / PASS for bounded synthetic software by the explicit
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md),
+following PR81 merge51faab3 and the [completion packet](WEEK07_COMPLETION_PACKET.md).
+Hardware-pattern validation is not established. Week8 is ACTIVE / PENDING under
+[WEEK08_PLAN](WEEK08_PLAN.md); tracker inventory and scalar play design recorded,
+new implementation/execution and Week8 gate still pending.
