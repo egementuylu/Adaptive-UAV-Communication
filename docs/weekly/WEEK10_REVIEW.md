@@ -1,14 +1,16 @@
 # Week10 gate checkpoint
 
-ACTIVE/PENDING,gate OPEN. Planning alone never passes this week.
+READY FOR OWNER DISPOSITION / ACTIVE PENDING,gate OPEN.
+See [completion packet](WEEK10_COMPLETION_PACKET.md);bounded synthetic
+criteria1-5 evidenced;criterion6 owner closure pending.
 
 | Criterion | Current status |
 |---|---|
-| 1 metric/time/provenance contract | Initial inventory/receipt-age contract documented; later metrics TODO |
-| 2 causal continuity/filtering | Receipt continuity implemented/analytical+negative tests PASS;irregular-dt filtering TODO |
-| 3 normalization/composite/hysteresis | W10-TRANSPARENT-LQE-V1 numerical/API design frozen;implementation NOT RUN |
-| 4 frozen full LQE benchmark | Five-case/two-link/three-method design and exact schemas frozen;execution NOT RUN |
-| 5 clean suites/replay/repeats/hashes | First component MATLAB181/Python197 PASS;8 receipts/22 decisions replay/repeats/hashes PASS;full LQE benchmark pending |
+| 1 metric/time/provenance contract | Synthetic interval/denominator/proxy and age/availability contracts PASS;raw-radio conversion not claimed |
+| 2 causal continuity/filtering | Reception+measurement-epoch EWMA analytical/negative/gap/future/grid tests PASS |
+| 3 normalization/composite/hysteresis | Frozen missingness/score/state/dwell behavior implemented and tested PASS |
+| 4 frozen full LQE benchmark | Five-case/two-link/three-method experiment executed;no tuning or physical accuracy claim |
+| 5 clean suites/replay/repeats/hashes | MATLAB188/Python203 PASS,290/3750 rows+30 summaries PASS;two exports identical;source/hash evidence |
 | 6 report/review/separate owner closure | PENDING |
 
 Human/student reviews optional and NOT DONE where absent; suggested roles not

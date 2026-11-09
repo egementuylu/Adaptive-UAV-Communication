@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "designID": "W10-TRANSPARENT-LQE-V1",
+  "sourceSHA": "7347c091bf4a69de1a8dd5ba453cd9ef5f716a0a",
+  "sourceTree": "a51b8792ef7f6d17ed6d6ff24f6d3cfbc7bb03d5",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "observationRows": 290,
+  "decisionRows": 3750,
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "hardwareApplicability": "NOT_ESTABLISHED"
+}
