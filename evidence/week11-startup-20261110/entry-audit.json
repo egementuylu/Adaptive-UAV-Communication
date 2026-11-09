@@ -1,0 +1,30 @@
+{
+  "week10-continuity-20261110": {
+    "verifiedCommittedFiles": 9
+  },
+  "week10-lqe-20261110": {
+    "verifiedCommittedFiles": 10,
+    "replay": {
+      "status": "PASS",
+      "observationRows": 290,
+      "decisionRows": 3750,
+      "summaryGroups": 30,
+      "sourceSHA": "7347c091bf4a69de1a8dd5ba453cd9ef5f716a0a",
+      "scope": "Synthetic rule arithmetic,not calibrated radio-quality accuracy or human review"
+    }
+  },
+  "week10-claude-remediation-20261110": {
+    "verifiedCommittedFiles": 13,
+    "replay": {
+      "status": "PASS",
+      "observationRows": 290,
+      "decisionRows": 3750,
+      "summaryGroups": 30,
+      "sourceSHA": "4eab90179168671c952850e36bdbb3b1da75cf70",
+      "scope": "Synthetic rule arithmetic,not calibrated radio-quality accuracy or human review"
+    }
+  },
+  "week10SourceHashes": 183,
+  "week10SourceUnchangedOnMain": true,
+  "matlabArchivedRowsVerified": 192
+}
