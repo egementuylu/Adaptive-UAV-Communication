@@ -1,0 +1,20 @@
+{
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "audit.json": "5cc58a60215acec355e068fcbf8c319a22979a93fd4c035d2742d7d0c700a048",
+    "execution.json": "4f7f0828840d4c250f739a3541a23fe3618a740c8633c8d63b8c665e39144191",
+    "experiment.json": "3b73bec4ffd34404bae844411c103df86cf08c9e49dca6333656b578c42b26d0",
+    "matlab.log": "a9673cea0f296b7614efd33e84f2dca38506f4da99d69d3a9436651de6e70d05",
+    "python.log": "c2f9bad406ba9e26ce3ac60b72249d9240cabe8d34a4d6be5232d66f253bdd94",
+    "test-results.csv": "3e74d9e1a07f472608792138a407b3d90262750847dd1cbdf4bc855cb76766be"
+  },
+  "sourceGitBlobs": {
+    "config/week06_robustness_design.json": "a1cf580961e4a6f26d024f70614bc89917ce78efea215a6d8c73dfb9eca5f2d5",
+    "experiments/week06StudyDesign.m": "47095e301373eda3d3ad74233f26b622bf64c6b9b074155e9d995d1e7b8b1951",
+    "scripts/test_week06_design.py": "bc21dc9c93a8036a0a40378fdae9c4941a23b6f1fbcebb63e8b76b3684a7f15d",
+    "scripts/week06SourceGuard.m": "433382c1b932294ce6ebfb09d28fad3eab4d4665131a1aebc433224a930e4dbe",
+    "scripts/week06_design.py": "af9641292c6eb641da5e11377edd44d2a0747cfa553d65dd6eb9a0f69eb3ec69",
+    "src/rf/fitSyntheticCloseIn.m": "033a50006448d69ed86da4149f6293fa3d61a8e75ed0a44660ebfd45128bb151",
+    "tests/integration/test_week06_model_comparison.m": "d544f9ab032e530b794456b6819171d5c15de6ac0c061bb4a37cb7a981238d25"
+  }
+}

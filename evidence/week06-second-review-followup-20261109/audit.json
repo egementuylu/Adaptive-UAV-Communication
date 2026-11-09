@@ -1,0 +1,8 @@
+{
+  "status": "ARITHMETIC_VERIFIED",
+  "runs": 280,
+  "samples": 13440,
+  "fixedRejected": 28,
+  "floatingRejected": 20,
+  "scope": "Independent arithmetic by same AI author, not human approval"
+}

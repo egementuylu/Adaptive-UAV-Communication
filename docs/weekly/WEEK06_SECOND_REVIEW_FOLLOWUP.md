@@ -32,3 +32,13 @@ or retrospective approval is inferred from that fact and no repository setting
 is changed. Week6 ACTIVE/PENDING; corrected-head review, Student A/B acceptance
 and owner disposition remain separate. CP-L1-002 OPEN, measured fitting BLOCKED,
 accepted observations zero, Studio pin/raw data unchanged.
+
+Actual clean-source verification at 291f227f8e26f52d2327dc4f4b6a617ccbc30246:
+MATLAB R2026a U5 PCWIN64 142/142 PASS, zero failed/incomplete, exit 0; Python
+155/155 PASS. Fresh schema-v2 comparison export (config schema 2) passed
+source-config and arithmetic checks. Normalized samples.csv and metrics.csv
+are byte-identical to the prior preserved remediation CSV blobs; no new copies
+of those rows were needed. New source metadata, log/test evidence and reuse
+digests are in evidence/week06-second-review-followup-20261109. Updated
+auditors also passed historical model/robustness archives. Final additional
+commit is records/evidence only. Corrected-head independent review still pending.
