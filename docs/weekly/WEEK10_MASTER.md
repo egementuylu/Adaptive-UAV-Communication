@@ -16,3 +16,11 @@ evidence archived with source identity/hashes; earlier Week9 counts not
 relabeled. [Report](WEEK10_CONTINUITY_REPORT.md). Numerical filtering/
 normalization/composite/hysteresis and full benchmark pending;gate OPEN.
 No fresh Claude/Student/hardware/Studio run claimed.
+
+2026-11-10 numerical freeze: verified PR97 mergedmain5a721e4; froze
+W10-TRANSPARENT-LQE-V1 before new pipeline/scoring. Explicit interval delivery
+counts and abstract signal proxy,causal measurement-epoch EWMA,non-renormalized
+weights,missing/expired-to-UNKNOWN and event-confirmed dwell. Fixed five cases,
+two independent links,three methods;290 inputs/3750 decisions/30 summaries.
+JSON/schema and hand arithmetic/state-transition/count validation only;no new
+MATLAB/Python suite,pipeline execution,hardware or LQE label calibration.

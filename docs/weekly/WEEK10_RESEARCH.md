@@ -19,7 +19,10 @@ in this branch;full LQE still pending):
 - No verified packet-sent denominator, queue, RTT,jitter,goodput or receiver
   sensitivity for this first slice; missing stays missing, not filled by RF.
 
-Future within-week design must explicitly predeclare causal irregular-dt filter
+The now-frozen [pipeline design](WEEK10_LQE_PIPELINE_DESIGN.md) and
+[experiment design](WEEK10_LQE_EXPERIMENT_DESIGN.md) resolve numerical choices;
+implementation/execution are still pending. Original checklist follows:
+Within-week design must explicitly predeclare causal irregular-dt filter
 initialization/gaps/reset, normalization monotonicity and ranges, missing-metric
 coverage and weights, hysteresis thresholds/dwell/equalities. Missingness must
 not silently improve quality. Counter decreases are reset/invalid intervals,
