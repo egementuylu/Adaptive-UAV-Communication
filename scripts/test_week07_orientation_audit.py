@@ -1,4 +1,4 @@
-import csv,json,pathlib,shutil,tempfile,unittest
+import csv,json,pathlib,shutil,tempfile,unittest,subprocess,sys
 from week07_orientation_audit import audit
 
 class OrientationAuditTests(unittest.TestCase):
@@ -32,4 +32,17 @@ class OrientationAuditTests(unittest.TestCase):
     def test_forged_admission(self):
         p=self.path/'experiment.json'; meta=json.loads(p.read_text())
         meta['fittingAuthorized']=True; p.write_text(json.dumps(meta))
+        with self.assertRaises(AssertionError): audit(self.path)
+    def test_optimized_python_rejected(self):
+        script=pathlib.Path(__file__).with_name('week07_orientation_audit.py')
+        p=subprocess.run([sys.executable,'-O',str(script),str(self.path)],capture_output=True,text=True)
+        self.assertNotEqual(p.returncode,0)
+        self.assertIn('without -O',p.stderr)
+    def test_duplicate_header_rejected(self):
+        p=self.path/'orientation.csv'
+        p.write_text(p.read_text().replace('gain_dBi,attenuation_dB','gain_dBi,gain_dBi',1))
+        with self.assertRaises(AssertionError): audit(self.path)
+    def test_extra_value_rejected(self):
+        p=self.path/'orientation.csv'; lines=p.read_text().splitlines()
+        lines[1]+=',unexpected'; p.write_text('\n'.join(lines)+'\n')
         with self.assertRaises(AssertionError): audit(self.path)

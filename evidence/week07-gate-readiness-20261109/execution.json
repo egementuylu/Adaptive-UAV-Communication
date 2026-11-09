@@ -1,0 +1,26 @@
+{
+  "sourceSHA": "efc8d029ba185e7cadb93f1914a62659a468a229",
+  "sourceTree": "fd0f671dab854a64479bbcd57ba3fa7872fc7ead",
+  "matlab": "R2026a U5 PCWIN64",
+  "matlabPassed": 148,
+  "matlabFailed": 0,
+  "matlabIncomplete": 0,
+  "matlabExitCode": 0,
+  "python": "3.11.1",
+  "pythonPassed": 166,
+  "pythonExitCode": 0,
+  "exportExitCode": 0,
+  "arithmeticAuditRows": 94,
+  "numericalCSVUnchanged": true,
+  "reusedCSV": "evidence/week07-orientation-20261109/orientation.csv",
+  "reusedCSV_SHA256": "443c0f8fa1a58678ccd4ea7390d0e9feb5a0ccaab22badd9a73ea487834547a5",
+  "scope": "Synthetic only; owner closure pending; human review optional and NOT DONE",
+  "transformations": "UTF8 replacement decode, LF, workspace/home paths redacted; numerical CSV reused without changes",
+  "sourceGitBlobSHA256": {
+    "scripts/export_week07_orientation.m": "9bc1bd14fb53bef0ceb7bdd5988a4d8bcee8732bacdd3b0c54499d4406cf7c61",
+    "scripts/week07_orientation_audit.py": "aa7a61e2aee16666b888056642a2009444527f56e34ae832dd94628fe9e3c320",
+    "scripts/test_week07_orientation_audit.py": "b211a54ef5c579e0017f250f586095e9fbf39c76d7abac9758d1fdbdec0b9447",
+    "tests/unit/test_shared_tracker.m": "cad4b1cd55ad69b396a6f06a8d0ea8c30d4bb7857c631691803002b3bbdb1fc3",
+    "tests/integration/test_shared_tracker_links.m": "5cd5f907a3caae20cdf8910ca40c2d28d7f3094687919f079d2f7a410f2f30a7"
+  }
+}

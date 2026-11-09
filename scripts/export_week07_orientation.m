@@ -13,13 +13,14 @@ function export_week07_orientation(outDir)
     [ec,s]=system([git 'status --porcelain --untracked-files=all']);
     assert(ec==0 && isempty(strtrim(s)),'Clean source required');
     [ec,sha]=system([git 'rev-parse HEAD']); assert(ec==0);
-    startupProject; addpath(fullfile(root,'experiments'));
+    addpath(fullfile(root,'experiments'));
     for name={'startupProject','week07StaticOrientation','assumedDirectionalGain','week06ExclusiveDirectory'}
         found=which(name{1});
         assert(startsWith(lower(found),[lower(root) filesep]),'External function shadow');
         [ec,~]=system([git 'ls-files --error-unmatch "' found(numel(root)+2:end) '"']);
         assert(ec==0,'Function must be tracked');
     end
+    startupProject;
     rows=week07StaticOrientation();
     week06ExclusiveDirectory(outDir);
     writetable(rows,fullfile(outDir,'orientation.csv'));

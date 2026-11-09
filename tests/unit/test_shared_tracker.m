@@ -113,3 +113,37 @@ function p=patternFixture()
         'beamwidthEl_deg',30,'maxAtten_dB',30, ...
         'azOffset_deg',0,'elOffset_deg',0);
 end
+
+function testCombinedOffsetsAtHighTilt(tc)
+    p=patternFixture(); p.azOffset_deg=5; p.elOffset_deg=-3;
+    % At pan=0, forward=[0,cos(t),sin(t)], right=[1,0,0].
+    % Explicit independent ENU components after yaw then local elevation.
+    t=80;
+    bore=[cosd(-3)*sind(5); ...
+        cosd(-3)*cosd(5)*cosd(t)-sind(-3)*sind(t); ...
+        cosd(-3)*cosd(5)*sind(t)+sind(-3)*cosd(t)];
+    [g,a,~,~,sep]=assumedDirectionalGain(0,t, ...
+        atan2d(bore(1),bore(2)),atan2d(bore(3),norm(bore(1:2))),p);
+    verifyEqual(tc,g,10,'AbsTol',1e-9);
+    verifyLessThan(tc,abs(a),1e-9); verifyLessThan(tc,sep,1e-9);
+end
+
+function testBoresightSeparationAtTilt60(tc)
+    [~,~,~,~,sep]=assumedDirectionalGain(0,60,0,60,patternFixture());
+    verifyLessThan(tc,sep,1e-9); % acos roundoff regression.
+end
+
+function testNonfinitePatternAndDirectionRejected(tc)
+    p=patternFixture();
+    for name=fieldnames(p)'
+        bad=p; bad.(name{1})=NaN;
+        verifyTrue(tc,rejects(@()assumedDirectionalGain(0,0,0,0,bad)));
+    end
+    verifyTrue(tc,rejects(@()assumedDirectionalGain(Inf,0,0,0,p)));
+    verifyError(tc,@()assumedDirectionalGain(0,0,NaN,0,p),'antenna:InvalidAzimuth');
+    verifyError(tc,@()assumedDirectionalGain(0,0,0,91,p),'antenna:InvalidElevation');
+end
+function yes=rejects(call)
+    yes=false;
+    try; call(); catch; yes=true; end
+end

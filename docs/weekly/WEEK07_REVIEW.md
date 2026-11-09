@@ -1,6 +1,9 @@
 # Week 7 review checkpoint
 
-Status: ACTIVE / PENDING; gate OPEN, not CLOSED/PASS.
+Current disposition: READY FOR OWNER DISPOSITION for synthetic scope;
+ACTIVE / PENDING until explicit closure. See WEEK07_COMPLETION_PACKET.md for
+criterion-by-criterion results: MATLAB148/148, Python166/166 and fresh94-row
+arithmetic/export PASS. The earlier startup checkpoint below is historical.
 
 Current evidence supersedes the startup table below: W7-2/3/4 static experiment
 executed, 94 rows arithmetic-verified, repeats identical, MATLAB144/Python163

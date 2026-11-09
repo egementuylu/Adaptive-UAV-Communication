@@ -218,3 +218,13 @@ function p=trackerFixture()
         'panRate_deg_s',30,'tiltRate_deg_s',20, ...
         'tiltMin_deg',-20,'tiltMax_deg',60,'commandLatency_s',0,'keyholeElevation_deg',85);
 end
+
+function testVideoPatternChangeLeavesTelemetryUnchanged(tc)
+    s=trackerFixture(); s.mode='IDEAL'; [tele,video]=linkFixtures();
+    a=simulateCommonTrackerLinks([0;1],[20;35],[10;20],[1000;1100],s,tele,video);
+    video.pattern.azOffset_deg=15; video.pattern.peakGain_dBi=15;
+    b=simulateCommonTrackerLinks([0;1],[20;35],[10;20],[1000;1100],s,tele,video);
+    verifyEqual(tc,a.telemetry,b.telemetry);
+    verifyEqual(tc,a.pan_deg,b.pan_deg); verifyEqual(tc,a.tilt_deg,b.tilt_deg);
+    verifyGreaterThan(tc,max(abs(a.video.gain_dBi-b.video.gain_dBi)),1);
+end
