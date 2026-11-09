@@ -13,11 +13,11 @@ function run_week06_validation(outDir)
     git=sprintf('git -c safe.directory="%s" ',root);
     [ec,state]=system([git 'status --porcelain --untracked-files=all']);
     assert(ec==0 && isempty(strtrim(state)),'Clean checkout required');
-    mkdir(outDir); diary(fullfile(outDir,'matlab.log'));
+    week06ExclusiveDirectory(outDir); diary(fullfile(outDir,'matlab.log'));
     d=onCleanup(@()diary('off')); %#ok<NASGU>
     disp(version); fprintf('Release: %s\nArchitecture: %s\n',version('-release'),computer);
     [ec,sha]=system([git 'rev-parse HEAD']); assert(ec==0); fprintf('TESTED_SHA=%s',sha);
-    startupProject;
+    startupProject; addpath(fullfile(root,'experiments')); week06SourceGuard(root);
     r=runtests('tests','IncludeSubfolders',true);
     t=table(string({r.Name})',[r.Passed]',[r.Failed]',[r.Incomplete]', ...
         'VariableNames',{'Name','Passed','Failed','Incomplete'});

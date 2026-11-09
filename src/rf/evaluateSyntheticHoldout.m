@@ -37,6 +37,9 @@ function result = evaluateSyntheticHoldout(s)
         error('holdout:Length','Prediction and observation lengths must agree.');
     end
     ids=s.sampleId(:); blocks=s.blockId(:); roles=s.role(:);
+    if any(ids~=strtrim(ids)) || any(blocks~=lower(strtrim(blocks)))
+        error('holdout:CanonicalLabels','Sample IDs must be trimmed; block IDs trimmed lowercase.');
+    end
     if numel(unique(ids))~=n
         error('holdout:DuplicateSample','A sample may appear only once.');
     end

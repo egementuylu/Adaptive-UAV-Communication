@@ -1,0 +1,31 @@
+{
+  "reviewFileSHA256": "4819562911f333983123cdbfec5d5a6f1b0ff8268b58145b7758edbc80eab0b0",
+  "reviewedBase": "641d46bc4d902adaf4800c74596fe47b242b8357",
+  "matlabSourceSHA": "0e11da1da8623dc0d190241dccfa25d6348a3b88",
+  "pythonSourceSHA": "ed0915b1ab0846da4ae602c492956327b19aff00",
+  "matlab": "R2026a U5 PCWIN64 141 PASS, 0 failed/incomplete, exit 0",
+  "python": "154 PASS, exit 0",
+  "repeat": "all three comparison export files byte-identical",
+  "originalLogSHA256": {
+    "python.log": "c769c5cfab6d1118a0faa8e3f1bd30d5facf4f02b50b6d48972b4b7382c15d75",
+    "matlab.log": "ab51be0ce8f9c77068817fc58f6e664a7223d1bd30aaadc7adbf7731c275c383"
+  },
+  "transformations": "UTF-8 LF; logs workspace root redacted and trailing whitespace stripped; CSV/JSON CRLF normalized",
+  "commands": [
+    "addpath('scripts'); run_week06_validation('NEW_EXTERNAL_OUTPUT')",
+    "export_week06_model_comparison('NEW_EXTERNAL_OUTPUT') twice",
+    "export_week06_robustness('NEW_EXTERNAL_OUTPUT')",
+    "python -B -m unittest discover -s scripts -p 'test_*.py' -v",
+    "python -B scripts/week06_model_audit.py EXPORT_DIRECTORY",
+    "python -B scripts/week06_robustness_audit.py EXPORT_DIRECTORY",
+    "python -B scripts/week06_covariance_diagnostic.py EXPORT_DIRECTORY"
+  ],
+  "notRun": [
+    "Claude review of corrected head",
+    "Student A/B review",
+    "hardware",
+    "measured fitting",
+    "raw BIN rerun",
+    "Studio GUI/compatibility"
+  ]
+}
