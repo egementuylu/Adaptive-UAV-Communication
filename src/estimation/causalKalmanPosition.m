@@ -79,7 +79,7 @@ function s=validateSpec(s)
             norm(R-R','fro')>1e-12*max(1,norm(R,'fro'))
         error('week09:InvalidSpec','Finite symmetric R required.');
     end
-    R=(R+R')/2; [~,bad]=chol(R);
+    R=R/2+R'/2; [~,bad]=chol(R);
     if bad, error('week09:InvalidSpec','Strictly positive definite R required.'); end
     s.R_m2=R;
 end
@@ -93,7 +93,7 @@ function P=checkCov(P)
     if any(~isfinite(P),'all') || norm(P-P','fro')>1e-12*max(1,norm(P,'fro'))
         error('week09:NumericalFailure','Nonfinite/asymmetric covariance.');
     end
-    P=(P+P')/2;
+    P=P/2+P'/2;
     if min(eig(P))< -1e-12*max(1,norm(P,2))
         error('week09:NumericalFailure','Covariance is not PSD.');
     end

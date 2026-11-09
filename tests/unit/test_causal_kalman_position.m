@@ -83,3 +83,16 @@ function testRejectInvalidSpecAndStreams(tc)
     for k=1:numel(bad), c=bad{k}; verifyError(tc,@()causalKalmanPosition(c{:},s),'week09:InvalidInput'); end
     verifyError(tc,@()causalKalmanPosition(0,0,[1 2 3],realmax,s),'week09:NumericalFailure');
 end
+function testManeuverMismatchAndLargeFiniteCovariance(tc)
+    % Model mismatch must remain finite/PSD; no superiority requirement.
+    s=defaults; t=(0:10)'; z=[100+2*t.^2,20-t,10+0*t];
+    r=causalKalmanPosition(t,t+.25,z,t+.25,s);
+    verifyTrue(tc,all(isfinite(r.positionEnu_m),'all'));
+    verifyGreaterThan(tc,norm(r.positionEnu_m(end,:)-[100+2*10.25^2,20-10.25,10]),0.01);
+    for k=1:numel(t), verifyGreaterThanOrEqual(tc,min(eig(r.covariance(:,:,k))),-1e-10); end
+    % Symmetrizing finite covariance must not overflow just by adding P+P'.
+    s.q_m2_s3=0; s.initialPositionVariance_m2=realmax*.6;
+    s.initialVelocityVariance_m2_s2=0; s.R_m2=eye(3)*(realmax*.6);
+    r=causalKalmanPosition(0,0,[1 2 3],0,s);
+    verifyTrue(tc,all(isfinite(r.covariance),'all'));
+end
