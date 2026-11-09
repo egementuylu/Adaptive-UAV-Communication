@@ -37,4 +37,16 @@ class DesignTests(unittest.TestCase):
             p.write_text(json.dumps(dict(schemaVersion=2,designRef='x')))
             with self.assertRaises(ValueError): load(tmp,True)
             d=legacy(True); p.write_text(json.dumps(dict(schemaVersion=2,designRef=d['designId'],design=d)))
-            self.assertEqual(load(tmp,True),d)
+            self.assertEqual(load(tmp,True,verify_source=False),d)
+
+    def test_serialized_design_matches_exact_source_config(self):
+        import subprocess
+        from week06_design import verify_committed_design
+        root=Path(__file__).resolve().parents[1]
+        sha=subprocess.check_output(['git','-c',f'safe.directory={root}','rev-parse','HEAD'],cwd=root,text=True).strip()
+        config=json.loads(subprocess.check_output(['git','-c',f'safe.directory={root}','show',
+            sha+':config/week06_robustness_design.json'],cwd=root))
+        config['seeds']=config['comparisonSeeds']; config['designId']=config['comparisonDesignId']
+        verify_committed_design(dict(testedSourceSHA=sha),config,True)
+        config['referenceDistance_m']+=1
+        with self.assertRaises(ValueError): verify_committed_design(dict(testedSourceSHA=sha),config,True)

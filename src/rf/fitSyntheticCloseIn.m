@@ -27,7 +27,8 @@ function result = fitSyntheticCloseIn(s, scenario, referenceDistance_m)
     cal=s.role(:)=="CALIBRATION";
     % Two distinct calibration ranges are required by this experiment, even
     % though one nonzero regressor could algebraically identify the slope.
-    if numel(unique(d(cal)))<2 || max(abs(x(cal)))<=sqrt(eps)*max(1,max(abs(x(cal))))
+    % One-column fit: guard a near-zero regressor, not relative column rank.
+    if numel(unique(d(cal)))<2 || max(abs(x(cal)))<=sqrt(eps)
         error('fit:Identifiability','Two distinct informative calibration ranges required.');
     end
     intercept=freeSpacePathLoss(referenceDistance_m,scenario.frequency_Hz);

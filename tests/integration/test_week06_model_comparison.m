@@ -29,6 +29,21 @@ function testExclusiveOutputRefusesExistingDirectory(tc)
     out=tempname; week06ExclusiveDirectory(out); cleanup=onCleanup(@()rmdir(out)); %#ok<NASGU>
     verifyError(tc,@()week06ExclusiveDirectory(out),'week06:ExclusiveOutput');
 end
+function testStartupAndPropagationShadowingRejected(tc)
+    for name={'startupProject','comparePropagationCandidates'}
+        out=tempname; mkdir(out); old=path;
+        cleanup=onCleanup(@()removeShadow(out,old)); %#ok<NASGU>
+        fid=fopen(fullfile(out,[name{1} '.m']),'w');
+        fprintf(fid,'function x=%s(varargin)\nx=[];\nend\n',name{1}); fclose(fid);
+        addpath(out); verifyTrue(tc,throws(@()week06SourceGuard(tc.TestData.root)));
+        clear cleanup
+    end
+end
+function removeShadow(out,old)
+    path(old); files=dir(fullfile(out,'*.m'));
+    for i=1:numel(files), delete(fullfile(out,files(i).name)); end
+    rmdir(out);
+end
 function testCanonicalLabelsAndStrictUnscoredContract(tc)
     [s,a]=fixture(); s.blockId(4)="cal ";
     verifyError(tc,@()fitSyntheticFloatingIntercept(s,a,10),'holdout:CanonicalLabels');
