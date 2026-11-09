@@ -172,5 +172,5 @@
     "measured fitting",
     "independent human/Claude review"
   ],
-  "logTransformations": "UTF8 LF; workspace/home redacted; initial startup failure retained"
+  "logTransformations": "UTF8 LF; workspace/home redacted; initial startup failure retained; startup transcript trailing whitespace removed"
 }
