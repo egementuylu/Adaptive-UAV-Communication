@@ -39,8 +39,9 @@ orientation design and sweep/export are implemented and tested. Week7 is now
 CLOSED / PASS for bounded synthetic software by the explicit
 [owner decision](../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md),
 following PR81 merge51faab3 and the [completion packet](WEEK07_COMPLETION_PACKET.md).
-Hardware-pattern validation is not established. Week8 is ACTIVE / PENDING under
+Hardware-pattern validation is not established. Week8 is CLOSED / PASS for bounded synthetic scope under
 [WEEK08_PLAN](WEEK08_PLAN.md); scalar play, event-time tracker integration and
 frozen comparison are implemented and validated (MATLAB158/Python174 PASS).
-See [completion packet](WEEK08_COMPLETION_PACKET.md): READY FOR OWNER
-DISPOSITION; Week8 closure remains pending. No hardware applicability claimed.
+See [completion packet](WEEK08_COMPLETION_PACKET.md): owner-approved closure recorded in
+[Week8 decision](../reviews/OWNER_DECISION_20261109_WEEK08_CLOSURE.md).
+No hardware applicability claimed. Week9 has not been started by this closure.
