@@ -8,6 +8,12 @@ from week06_model_audit import check
 
 
 class DesignTests(unittest.TestCase):
+    def test_covariance_quadratic_oracle(self):
+        from week06_covariance_diagnostic import quadratic
+        self.assertAlmostEqual(quadratic([1,-1],0.9),0.2)
+        self.assertAlmostEqual(quadratic([1,2,-3],0),14)
+        self.assertAlmostEqual(quadratic([1,2,-3],1),0)
+
     def test_changed_reference_frequency_and_partition(self):
         d=legacy(True); d.update(referenceDistance_m=20,frequencies_Hz=[915e6,5600e6],partitionCounts=[5,1,6,0])
         b=20*math.log10(4*math.pi*20*915e6/299792458)
