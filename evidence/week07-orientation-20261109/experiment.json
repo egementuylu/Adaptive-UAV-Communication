@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "designID": "W7-STATIC-ORIENTATION-V1",
+  "sourceSHA": "3e036b5afd6e2bb8e530f0a6120188eccc8e998a",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "rowCount": 94,
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "hardwareApplicability": "NOT_ESTABLISHED"
+}

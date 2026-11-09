@@ -1,6 +1,8 @@
 # Week 7 implementation inventory and next increment
 
-Status: startup inventory DONE; new scientific implementation NOT STARTED.
+Current status: static sweep/export and separate Python arithmetic audit implemented
+and executed. See WEEK07_EXPERIMENT_REPORT.md. Startup inventory below is retained;
+its next-task description is now implemented by that report's increment.
 Author: Codex AI, 2026-11-09. Inspected tree: `36b86502ac15811440512f5a441180d09dd80625`,
 the tree of Communication main `350c7ec` and local source `619dea5`.
 

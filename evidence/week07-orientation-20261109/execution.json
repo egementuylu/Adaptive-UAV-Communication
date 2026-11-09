@@ -1,0 +1,21 @@
+{
+  "matlabSource": "3e036b5afd6e2bb8e530f0a6120188eccc8e998a",
+  "matlabSourceTree": "afeb72c536ccbfca83b15b573e1661a3598bd606",
+  "matlabPassed": 144,
+  "matlabFailed": 0,
+  "matlabIncomplete": 0,
+  "matlabExitCode": 0,
+  "pythonPassed": 163,
+  "pythonExitCode": 0,
+  "pythonVersion": "3.11.1",
+  "repeatCSVIdentical": true,
+  "sourceGitBlobSHA256": {
+    "experiments/week07StaticOrientation.m": "51c2cbf510bbf19224f42cdb5578ac941b226b7e369353b5c4398fba9d7cc8fe",
+    "scripts/export_week07_orientation.m": "88bd935d2c7d84bbbde71af9aa119478204e304f815843ec0af38c6c42028800",
+    "scripts/week07_orientation_audit.py": "1accd3efe045c96d259d2a7d5d5eb4f8e10e8a4df4ee8904f1c28c60f983ad98",
+    "src/antenna/assumedDirectionalGain.m": "8b521086717916c23b7925d8b9ca2f5b76a8ab0e279e6fc61a49a387499908b7",
+    "tests/integration/test_week07_orientation.m": "e15d8deb947219803ea12693af5813da5d865c3f568853791494ea4aee3dddc7"
+  },
+  "transformations": "CSV/JSON/test rows LF; logs UTF-8 replacement decoding, LF and local paths redacted",
+  "scope": "ASSUMED synthetic; no human review or hardware validation"
+}

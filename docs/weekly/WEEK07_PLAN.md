@@ -1,5 +1,9 @@
 # Week 7 - 3D antenna orientation and common pointing
 
+Current increment: sweep/export and arithmetic audit executed; see
+WEEK07_EXPERIMENT_REPORT.md. The startup-state table below is historical;
+W7-3/W7-4 are now implemented and tested, gate disposition still pending.
+
 Status: ACTIVE / PENDING, 2026-11-09. This startup is documentation, baseline
 verification and experiment design; it does not pass Week7 or claim a new
 antenna implementation. Base main: `350c7ecea3f1af536c05607116e6f34e1a6cd1c4`.

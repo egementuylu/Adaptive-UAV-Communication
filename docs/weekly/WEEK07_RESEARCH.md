@@ -1,6 +1,7 @@
 # Week 7 predeclared synthetic orientation experiment
 
-Design ID: W7-STATIC-ORIENTATION-V1. Status: DESIGN ONLY / NOT EXECUTED.
+Design ID: W7-STATIC-ORIENTATION-V1. Current status: EXECUTED, design unchanged.
+Results and numerical correction: WEEK07_EXPERIMENT_REPORT.md.
 Authored by Codex AI, 2026-11-09. No external source or hardware parameter is
 newly verified here; the starting equations are the existing implementation
 and architecture contract listed in [implementation](WEEK07_IMPLEMENTATION.md).

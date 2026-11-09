@@ -64,7 +64,8 @@ function [gain_dBi,attenuation_dB,azError_deg,elError_deg, ...
        cosd(losAz_deg)*cosd(losEl_deg); sind(losEl_deg)];
     azError_deg=atan2d(dot(u,rA),dot(u,boresight));
     elError_deg=asind(max(-1,min(1,dot(u,vA))));
-    angularSeparation_deg=acosd(max(-1,min(1,dot(u,boresight))));
+    % atan2 avoids acos amplification of roundoff near parallel vectors.
+    angularSeparation_deg=atan2d(norm(cross(u,boresight)),dot(u,boresight));
     attenuation_dB=min(pattern.maxAtten_dB, ...
         12*(azError_deg/pattern.beamwidthAz_deg)^2 + ...
         12*(elError_deg/pattern.beamwidthEl_deg)^2);
