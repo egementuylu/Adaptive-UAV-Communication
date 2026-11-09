@@ -51,6 +51,12 @@ positionError_m,losSeparation_deg and P11,P12,... upper-triangle21 elements.
 difference thereafter; covariance only Kalman, others NaN. Unavailable errors
 and estimates NaN. positionError is Euclidean3D, not axiswise RMSE.
 
+Post-review semantic clarification, no schema/data change: observation index
+is original0-based sample i; latestObservationIndex is1-based row ordinal in
+the supplied filtered case stream,0 if unavailable. Join available records by
+(caseID,measurementTime_s), not by equating these indices. See
+[index semantics](WEEK09_OBSERVATION_INDEX_SEMANTICS.md).
+
 tracker.csv: caseID,method,link,time_s,truthAz_deg,truthEl_deg,range_m,
 pan_deg,tilt_deg,motorPanUnwrapped_deg,motorTilt_deg,outputPanUnwrapped_deg,
 commandAge_s,keyholeActive,poseError_deg,gain_dBi,attenuation_dB,pathLoss_dB,

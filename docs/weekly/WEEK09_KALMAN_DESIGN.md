@@ -75,3 +75,8 @@ specs. Separate Python scalar-axis filter/replay for all experiment rows.
 State/covariance oracle tolerances1e-10 absolute for hand case; full replay
 state/covariance1e-8 absolute, LOS/pose1e-7deg, RF1e-8dB. Frozen now, not widened
 to accommodate failures. No gate or accuracy score until actual execution.
+
+Post-review numerical implementation note: symmetry and PSD inequalities are
+evaluated after division by max(1,max(abs(P))). This is algebraically the same
+absolute/relative1e-12 bound while avoiding overflow of norms or P-P'. No
+parameter/tolerance change. See WEEK09_CLAUDE_DISPOSITION for actual tests.
