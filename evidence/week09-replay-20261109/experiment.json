@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "designID": "W9-CAUSAL-REPLAY-V1",
+  "sourceSHA": "0699deb4cb26f84a1918ac1dc040882f1ebb8c70",
+  "sourceTree": "28babd6dd2ad746b767b84d9db9776a5ac81306c",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "observationRows": 8,
+  "decisionRows": 17,
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "hardwareApplicability": "NOT_ESTABLISHED"
+}

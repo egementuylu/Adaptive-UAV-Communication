@@ -26,6 +26,15 @@ remain deferred; neither is a claimed Week9 result. F07 historical export
 provenance note remains; no new Week7 export. F10 Studio gate alignment
 belongs in scoped Studio maintenance. See combined review disposition.
 
+## Causal baseline replay completed
+
+W9-3 analytical baseline replay now implemented: week09BaselineReplay,
+export_week09_baseline and week09_baseline_audit.py. Frozen fixtures, strict
+schemas and every-field comparison; seven negative/known-value test groups.
+Actual source0699deb: MATLAB165/Python185 PASS;8 observations/17 decisions
+audited twice; repeated raw CSV bytes identical. See [report](WEEK09_REPLAY_REPORT.md).
+The later full Kalman/tracker/RF benchmark replay is still pending.
+
 Actual clean source98ddedc/tree984745e: MATLAB165 PASS,0failed/incomplete,
 exit0; Python178 PASS,exit0. Initial restricted MATLAB startup failed before
 tests; normal-access retry succeeded. Full logs/results/source hashes in
