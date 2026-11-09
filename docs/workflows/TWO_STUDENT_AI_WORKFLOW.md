@@ -1,5 +1,13 @@
 # Two-student, AI-assisted execution workflow (2026-11-06)
 
+Current owner amendment (2026-11-09): human review and student
+explanations/reruns are optional, not delivery, merge, weekly-closure or progress
+blockers. Do not invent them. Actual tests, provenance, scientific measurement
+admission and explicit owner decisions remain separate. This takes precedence
+over conflicting older review prerequisites below. See
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md).
+
+
 Current tool access, as reported by project owner:
 - **Student A:** ChatGPT Plus (GPT) + Claude Pro.
 - **Student B:** Claude Pro.

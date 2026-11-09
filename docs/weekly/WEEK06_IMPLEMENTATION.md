@@ -1,5 +1,10 @@
 # Week06 — implementation and scientific contract
 
+Current Week6 scope is owner-closed; student learning/review tasks below are
+optional opportunities under OWNER_DECISION_20261109_WEEK06_CLOSURE.md, not
+mandatory human-review blockers. Scientific measurement restrictions remain.
+
+
 AI-authored first increment, 2026-11-09. Primary environment: MATLAB; modular
 `src/rf` function, session-only paths from `startupProject`. No file writes in
 the evaluator and no additional toolbox dependency.

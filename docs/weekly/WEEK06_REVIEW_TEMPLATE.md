@@ -1,5 +1,11 @@
 # Week06 — independent current-head review template
 
+Optional review template. Blank fields do not represent performed reviews
+and are not prerequisites for bounded closure or progress. The actual owner
+closure is in WEEK06_REVIEW.md; the owner optional-review amendment supersedes
+any older mandatory-review wording below.
+
+
 Status: PENDING. Do not fill any field on behalf of Student A/B.
 
 * Final reviewed head SHA / date / reviewer identity: PENDING.

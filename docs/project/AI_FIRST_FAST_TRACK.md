@@ -1,5 +1,13 @@
 # AI-first fast-track execution — owner decision (2026-11-06)
 
+Current owner amendment (2026-11-09): human review and student
+explanations/reruns are optional, not delivery, merge, weekly-closure or progress
+blockers. Do not invent them. Actual tests, provenance, scientific measurement
+admission and explicit owner decisions remain separate. This takes precedence
+over conflicting older review prerequisites below. See
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md).
+
+
 Status: **proposed on feature branch; not merged / not model-frozen**.
 The owner authorized faster AI-assisted implementation while retaining the
 14-week naming, architecture, technical provenance and publication ambitions.

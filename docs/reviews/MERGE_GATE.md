@@ -1,5 +1,16 @@
 # Pre-merge evidence gate
 
-Follow-up corrections and Studio science-pin updates stay draft until the author explains the change and validation and an independent reviewer records exact head SHA, date, identity, actual executed/read scope, findings and disposition. Record a distinct human decision; an AI report or green CI does not supply that decision. No automatic merge. No retrospective approval of past merges.
+Current owner amendment, 2026-11-09: independent human review is optional,
+not a delivery, merge, weekly-closure or progression blocker. This applies to
+code, tests, config/policy, corrections and Studio-pin work. Authors still
+explain changes and actual exact-source validation, record provenance and any
+real reviews with identity/date/SHA/READ/RUN/NOT RUN scope. No invented signoff.
 
-This applies the existing PROJECT_RULES rule 14 and AI-first amendment; it creates no exception. Week gates and model/policy freeze remain separate. Owner-only branch-protection enforcement is not configured or asserted by this document.
+Record explicit owner decisions separately from AI findings or green CI.
+No automatic merge or retrospective fabrication of past review. See
+OWNER_DECISION_20261109_WEEK06_CLOSURE.md for the exact owner instruction.
+
+This explicit owner amendment supersedes conflicting older human-review
+prerequisites, including PROJECT_RULES rule14 timing/review requirements.
+Actual evidence, measurement admission and physical-model applicability remain
+separate. No GitHub protection setting is changed or asserted by this document.

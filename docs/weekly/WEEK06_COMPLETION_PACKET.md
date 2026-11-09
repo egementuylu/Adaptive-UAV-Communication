@@ -1,6 +1,15 @@
 # Week 6 completion review packet — 2026-11-09
 
-Status: ACTIVE / PENDING. AI-prepared; no gate closure or human approval.
+Current status: CLOSED / OWNER-DIRECTED (2026-11-09), bounded synthetic
+software/experiment/quality scope. Human reviews are optional under the owner
+amendment; absence is NOT DONE, not a progress blocker. Measured fitting
+BLOCKED, admitted observations0, CP-L1-002 OPEN; no physical model freeze.
+See WEEK06_REVIEW.md and
+../reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md. Earlier entries below
+retain historical scope/status and do not override the current decision.
+
+
+Historical preparation status: ACTIVE / PENDING; superseded by the owner decision above.
 
 | Original exit gate | Evidence | Remaining acceptance |
 | --- | --- | --- |

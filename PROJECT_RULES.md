@@ -1,5 +1,13 @@
 # Project Rules
 
+Current owner amendment (2026-11-09): human review and student
+explanations/reruns are optional, not delivery, merge, weekly-closure or progress
+blockers. Do not invent them. Actual tests, provenance, scientific measurement
+admission and explicit owner decisions remain separate. This takes precedence
+over conflicting older review prerequisites below. See
+[owner decision](docs/reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md).
+
+
 1. Measured RFD868x data and proposed RFD900x simulations are always separated.
 2. No numerical value without a provenance class.
 3. No fabricated simulation, experiment, antenna pattern, citation or datasheet value.
@@ -30,8 +38,8 @@ This amendment takes precedence over the *timing* restrictions in rules 11
 and 14 for **synthetic, isolated prototype work**: AI can implement code
 and tests directly, including parallel candidate modules from later weeks,
 without prior student tutorial or hand calculations. Learning can follow.
-It does not bypass actual MATLAB tests, documentation, provenance, human
-cross-review before merge, model-freeze signoff or physical flight safety.
+It does not bypass actual MATLAB tests, documentation, provenance, physical evidence requirements, model applicability or physical flight safety.
+Human cross-review is optional under the 2026-11-09 amendment above.
 
 Week gate labels remain evidence-based (or explicitly user-directed with
 carry-forward), and unverified data cannot be fitted, calibrated or reported

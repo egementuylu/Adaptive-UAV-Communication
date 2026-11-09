@@ -1,5 +1,14 @@
 # Week06 engineering log
 
+Current status: CLOSED / OWNER-DIRECTED (2026-11-09), bounded synthetic
+software/experiment/quality scope. Human reviews are optional under the owner
+amendment; absence is NOT DONE, not a progress blocker. Measured fitting
+BLOCKED, admitted observations0, CP-L1-002 OPEN; no physical model freeze.
+See WEEK06_REVIEW.md and
+../reviews/OWNER_DECISION_20261109_WEEK06_CLOSURE.md. Earlier entries below
+retain historical scope/status and do not override the current decision.
+
+
 2026-11-09 — Codex AI, owner-requested execution. Fresh isolated science checkout
 from live main `342ab5f8f7f4f058ad9476261d9e728fee75c03d`. No pre-existing Week06
 records in this tree. Existing roadmap specifies calibration/held-out validation.
