@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "testedSourceSHA": "7932a1c8ce393315b9f7aa589d96eeb5f78ac24e",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "designRef": "week06-model-comparison-v1",
+  "inputProvenance": "ASSUMED",
+  "parameterProvenance": "FITTED",
+  "outputProvenance": "DERIVED",
+  "independence": "NOT_ESTABLISHED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "modelApproval": "PENDING",
+  "week6": "ACTIVE/PENDING"
+}

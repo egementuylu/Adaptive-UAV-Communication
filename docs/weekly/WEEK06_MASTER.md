@@ -93,3 +93,17 @@ See WEEK06_ROBUSTNESS_REPORT for results, conditional summaries, assumptions,
 limits and Claude/Student A/B review handoff. Positive slope alone is not a
 sufficient applicability guard: narrow support produced unstable large slopes.
 No threshold was invented to hide this finding; no held-out model tuning.
+
+## 2026-11-09 — predeclared fixed/floating-intercept comparison
+
+PR74 merge aa3ce4e6fbbe29eeb3f8994db306ba4ff455b74b verified. New design
+committed before execution: two calibration-only candidates, fresh seeds
+101–120, same seven ASSUMED generators; no model winner or threshold selected.
+MATLAB source 7932a1c8ce393315b9f7aa589d96eeb5f78ac24e: 136/136 PASS and
+two byte-identical exports. Python source c9fc1828b3c98584e8e9ea7b7664403fd62b48b7:
+151/151 PASS, all 280 paired attempts arithmetically verified, retaining 28
+fixed and 20 floating rejections. MATLAB source unchanged between those SHAs.
+WEEK06_MODEL_COMPARISON_REPORT gives paired-subset counts and conditional
+errors: a free intercept is not a general improvement and does not cure narrow
+support. No automatic selection, model freeze, measured admission or gate
+closure. Claude and Student A/B review remain pending.
