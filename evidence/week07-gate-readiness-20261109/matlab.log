@@ -1,0 +1,112 @@
+26.1.0.3346908 (R2026a) Update 5
+Release: 2026a
+Architecture: PCWIN64
+TESTED_SHA=efc8d029ba185e7cadb93f1914a62659a468a229
+Project root: <WORKSPACE>\week07-science-start-20261109
+Added 9 of 9 project folders to the path.
+Running test_cp_l1_002_metric_envelope
+.......... ....
+Done test_cp_l1_002_metric_envelope
+__________
+
+Running test_cp_l1_002_overhead
+.....
+Done test_cp_l1_002_overhead
+__________
+
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+Running test_refined_convergence
+..
+Done test_refined_convergence
+__________
+
+Running test_shared_tracker_links
+.......... ....
+Done test_shared_tracker_links
+__________
+
+Running test_week05_comparison_experiment
+.
+Done test_week05_comparison_experiment
+__________
+
+Running test_week05_manifest
+.
+Done test_week05_manifest
+__________
+
+Running test_week06_experiment
+...
+Done test_week06_experiment
+__________
+
+Running test_week06_model_comparison
+......
+Done test_week06_model_comparison
+__________
+
+Running test_week06_robustness
+...
+Done test_week06_robustness
+__________
+
+Running test_week07_orientation
+..
+Done test_week07_orientation
+__________
+
+Running test_data_readiness
+.......
+Done test_data_readiness
+__________
+
+Running test_floating_intercept
+....
+Done test_floating_intercept
+__________
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+Running test_measurement_clock
+.....
+Done test_measurement_clock
+__________
+
+Running test_propagation_candidates
+.......... .
+Done test_propagation_candidates
+__________
+
+Running test_rf_baseline
+.......
+Done test_rf_baseline
+__________
+
+Running test_shared_tracker
+.......... ....
+Done test_shared_tracker
+__________
+
+Running test_synthetic_fit
+.......
+Done test_synthetic_fit
+__________
+
+Running test_synthetic_holdout
+.........
+Done test_synthetic_holdout
+__________
+
+Running test_units
+........
+Done test_units
+__________
+
+COMPLETE: 148 PASS; Week6 ACTIVE/PENDING; measured fitting BLOCKED.

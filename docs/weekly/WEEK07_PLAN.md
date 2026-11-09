@@ -1,5 +1,9 @@
 # Week 7 - 3D antenna orientation and common pointing
 
+Latest checkpoint: synthetic criteria1-5 verified; completion packet prepared,
+criterion6 explicit owner closure PENDING. See WEEK07_COMPLETION_PACKET.md.
+This current checkpoint supersedes historical startup states below.
+
 Current increment: sweep/export and arithmetic audit executed; see
 WEEK07_EXPERIMENT_REPORT.md. The startup-state table below is historical;
 W7-3/W7-4 are now implemented and tested, gate disposition still pending.

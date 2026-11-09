@@ -1,6 +1,10 @@
 """Frozen W7 design audit. Separate Python arithmetic, same AI author."""
 import csv, json, math, pathlib, re, sys
 
+# Validation below uses assertions: optimized Python must fail, never print PASS.
+if not __debug__:
+    raise RuntimeError('Run this auditor without -O/-OO; validation is mandatory')
+
 def audit(folder):
     folder=pathlib.Path(folder)
     meta=json.loads((folder/'experiment.json').read_text())
@@ -10,7 +14,13 @@ def audit(folder):
     assert meta['outputProvenance']=='DERIVED'
     assert meta['fittingAuthorized'] is False and meta['approvedMeasurements']==0
     assert meta['hardwareApplicability']=='NOT_ESTABLISHED'
-    rows=list(csv.DictReader((folder/'orientation.csv').open(newline='')))
+    with (folder/'orientation.csv').open(newline='') as stream:
+        reader=csv.DictReader(stream)
+        assert reader.fieldnames==['poseID','pan_deg','tilt_deg','losAz_deg',
+            'losEl_deg','gain_dBi','attenuation_dB','localAz_deg','localEl_deg',
+            'separation_deg','link'], 'Unexpected CSV schema'
+        rows=list(reader)
+        assert all(None not in row for row in rows), 'Extra CSV values'
     assert len(rows)==94
     poses=[(p,t,p+d,t) for p in (0,90,359) for t in (0,60,85) for d in (-30,-15,0,15,30)]
     poses += [(0,90,float('nan'),90),(0,-90,float('nan'),-90)]
