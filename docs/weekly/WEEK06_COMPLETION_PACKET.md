@@ -57,3 +57,10 @@ outlier sensitivity. All failures are retained. This supersedes interpreting
 the earlier noiseless self-consistency experiment as sufficient scientific
 assessment. Claude review of the exact final head is requested by the owner
 after preparation; it is not yet performed and is additional AI review.
+
+The follow-up WEEK06_MODEL_COMPARISON_DESIGN was committed before scoring a
+new synthetic cohort (seeds 101–120). WEEK06_MODEL_COMPARISON_REPORT preserves
+fixed/floating candidates, all rejections and paired conditional summaries.
+An extra intercept can worsen held-out errors and still fails on narrow
+support. There is no automatic winner, physical admission rule or universal
+calibration-quality threshold; scientific applicability remains unresolved.

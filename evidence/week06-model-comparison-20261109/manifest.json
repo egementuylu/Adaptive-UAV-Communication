@@ -1,0 +1,22 @@
+{
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "arithmetic-audit.json": "a1bcf1006b065bd6bf5429217faa8f5ad7ac084578bbc9329b5a5b9db58b031f",
+    "descriptive-summary.json": "a1be9af861ba0a59239f30ff56c4798e19555803d9290064d85f465ef1724586",
+    "execution.json": "22c6da15274638c3e82a76f1115f27ed32c94b5ab0da33fc43234b438f76136d",
+    "experiment.json": "7c145c26065b1e5ba0100125f056f86583f5930a40e65aa30989afa69e0e5678",
+    "matlab.log": "607c8e959636bcfd0e1453df4cd919c56495f31aba5a46e1eb8045c8bee204a9",
+    "metrics.csv": "817ebc128d39f57f337d74425a3d31502102a8ce3b57af482739dba82b2c3171",
+    "python.log": "52400ebe59cc99111532b0f5a4cd7746a09cde45aa3d240d73161bf44bf54a68",
+    "samples.csv": "228a53a5c8a2a578e7f66ab29a93f86d7557edd5a7dcef172f54a1bf41994c5c",
+    "test-results.csv": "1f7a7e090842526984532fb9b179de7f221902c9db5bbcce0fbf7540cb282d4c"
+  },
+  "sourceGitBlobs": {
+    "src/rf/fitSyntheticFloatingIntercept.m": "4aadfbb0a287065b50f6d6e2969478829551a1d03dfd4125b0f92c2bcc7a5b0e",
+    "experiments/week06ModelComparison.m": "08c4c68cc4172ec00003aa59d57a055d65ac5bc7cd0a419f0edda54e4de1d89c",
+    "scripts/export_week06_model_comparison.m": "9ca387677fe389c14795f07e365d1c6df7d1c34d6156176c43a9e35d55249dcc",
+    "tests/unit/test_floating_intercept.m": "37a361650e1d29e48fedc50a5f0039e3e036b8d503ee9a51e735da9aa412c170",
+    "scripts/week06_model_audit.py": "d635fe532de6658b781f18e8ccef17a42a4c1f2a49e473dfcfcd5b8af2db6bbd",
+    "scripts/test_week06_model_audit.py": "1f1b3e9a2391c3d82c486d8b3b9f622946d3be2478c90b19ca6df57f787eca73"
+  }
+}
