@@ -1,0 +1,38 @@
+{
+  "testedSourceSHA": "291f227f8e26f52d2327dc4f4b6a617ccbc30246",
+  "matlab": "R2026a U5 PCWIN64 142 PASS, 0 failed/incomplete, exit 0",
+  "python": "155 PASS, exit 0",
+  "reusedCSV": {
+    "samples.csv": {
+      "repositoryPath": "evidence/week06-review-remediation-20261109/model-comparison/samples.csv",
+      "normalizedSHA256": "09f40eb7b3bba733126912377a3478439a59a70a22e904e6fdc9fecf78ba2e41",
+      "rawSHA256": "d5e73d7bda89a372914eadac4aff163dec0b085109b1453fabcf5afbdc35ba28",
+      "bytes": 2646062
+    },
+    "metrics.csv": {
+      "repositoryPath": "evidence/week06-review-remediation-20261109/model-comparison/metrics.csv",
+      "normalizedSHA256": "ef4c314f7a81472283cedd5f5788c2d8250b673c71198406d7340e787388215a",
+      "rawSHA256": "81a5ddbf97e34586dbe0f066f30e5ec80c4ba6c67f05d9e21663a8fa05faf201",
+      "bytes": 109159
+    }
+  },
+  "originalLogSHA256": {
+    "python.log": "029fb81cb6bf76b5cb4f12a5db6fb9738f1810dbe774f910260f59a134b130c8",
+    "matlab.log": "58e95ca466c2c1ba9afb0bc669f44b5e6ea46f54684c6fbf5864eb26592dc5f4"
+  },
+  "transformations": "UTF-8 LF; logs workspace root redacted and trailing whitespace stripped; CSV/JSON normalized CRLF to LF",
+  "commands": [
+    "addpath('scripts'); run_week06_validation('NEW_EXTERNAL_OUTPUT')",
+    "export_week06_model_comparison('NEW_EXTERNAL_OUTPUT')",
+    "python -B -m unittest discover -s scripts -p 'test_*.py' -v",
+    "python -B scripts/week06_model_audit.py EXPORT_DIRECTORY"
+  ],
+  "scope": "No fresh full CSV copies committed: exact normalized output equals preserved prior CSV blobs; new metadata source/config schema differs.",
+  "notRun": [
+    "Corrected-head independent Claude/Student review",
+    "hardware",
+    "measured fit",
+    "raw BIN rerun",
+    "Studio GUI/compatibility"
+  ]
+}

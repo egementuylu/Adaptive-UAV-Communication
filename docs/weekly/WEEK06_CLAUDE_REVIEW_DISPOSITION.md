@@ -1,5 +1,11 @@
 # Week 6 Claude review disposition
 
+Second-review correction: C-6's relative-tolerance description below is
+superseded by WEEK06_SECOND_REVIEW_FOLLOWUP.md. Fixed regression uses an
+absolute near-zero floor; floating regression uses relative centered variation.
+The same followup completes source guards, source-config comparison and config
+schema versioning. Historical evidence and original review context are retained.
+
 2026-11-09, Codex AI corrections to the owner-supplied Claude AI report on
 641d46bc4d902adaf4800c74596fe47b242b8357. Source document digest is in the
 new execution.json. Claude ran Python 151/151 and recalculated exported

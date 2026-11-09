@@ -122,3 +122,13 @@ MATLAB at 0e11da1: 141/141 PASS, zero failed/incomplete, two identical model
 exports plus robustness export. Python at ed0915b: 154/154 PASS. Historical
 evidence unchanged; new bundle evidence/week06-review-remediation-20261109.
 Corrected-head Claude/Student A/B review and owner disposition still PENDING.
+
+## 2026-11-09 second review low-priority followup
+
+Owner supplied Claude re-review of e9f7f3d: eleven findings resolved and two
+partial; technical scope ready for human review, not approved. Remaining four
+small points addressed in WEEK06_SECOND_REVIEW_FOLLOWUP: truthful fixed-model
+near-zero floor semantics, startup/propagation shadow checks, exact-source
+config comparison and config schema 2. Actual source 291f227: MATLAB142/142,
+Python155/155 PASS; fresh experiment CSVs equal prior preserved rows exactly.
+Week6 remains ACTIVE/PENDING; human acceptance and measured blockers unchanged.
