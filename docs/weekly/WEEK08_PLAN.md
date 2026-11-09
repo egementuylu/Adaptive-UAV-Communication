@@ -1,6 +1,13 @@
 # Week8 - synthetic tracker dynamics and control
 
-Status: ACTIVE / PENDING, 2026-11-09; startup planning and inventory only.
+Current status: ACTIVE / PENDING; READY FOR OWNER DISPOSITION, 2026-11-09.
+Scalar play, integration and frozen comparison implemented and validated.
+See [completion packet](WEEK08_COMPLETION_PACKET.md) and
+[experiment report](WEEK08_EXPERIMENT_REPORT.md). Owner closure remains separate.
+
+## Historical startup checkpoint (superseded)
+
+Status at startup: ACTIVE / PENDING; planning/inventory only.
 Entry: Week7 CLOSED / PASS for bounded synthetic scope under
 [owner decision](../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md).
 Base: PR81 merge `51faab3ba8845b3fbc3670ba0c92b5560473e616`.
@@ -22,7 +29,7 @@ Pan unwrapping/wrap, initialization, stop interactions and command timing need
 explicit tests before shared-mount integration; do not wrap each scalar sample
 and feed a discontinuity into the play operator.
 
-## Work packages and balanced suggested roles
+## Work packages and balanced suggested roles (historical startup state)
 
 | ID | Suggested role | Deliverable / current state |
 | --- | --- | --- |
