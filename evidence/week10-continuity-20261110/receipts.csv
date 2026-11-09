@@ -1,0 +1,9 @@
+caseID,receptionIndex,receiveTime_s
+boundary,1,0.25
+boundary,2,1.25
+boundary,3,3
+irregular,1,0
+irregular,2,0.7
+irregular,3,2.4
+irregular,4,6
+irregular,5,9
