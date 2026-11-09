@@ -15,8 +15,9 @@ function export_week06_experiment(outDir)
     assert(ec==0 && isempty(strtrim(state)),'Clean source required');
     [ec,sha]=system([git 'rev-parse HEAD']); assert(ec==0);
     startupProject; addpath(fullfile(root,'experiments'));
+    week06SourceGuard(root);
     [samples,summary]=week06SyntheticExperiment();
-    mkdir(outDir); writetable(samples,fullfile(outDir,'samples.csv'));
+    week06ExclusiveDirectory(outDir); writetable(samples,fullfile(outDir,'samples.csv'));
     writetable(summary,fullfile(outDir,'metrics.csv'));
     meta=struct('schemaVersion',1,'testedSourceSHA',strtrim(sha),'matlabVersion',version, ...
         'designRef','week06-frozen-time-blocks-v1','inputProvenance','ASSUMED', ...

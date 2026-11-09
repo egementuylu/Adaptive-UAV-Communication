@@ -1,5 +1,5 @@
 function export_week06_model_comparison(outDir)
-%EXPORT_WEEK06_EXPERIMENT Clean-source reproducible synthetic CSV package.
+%EXPORT_WEEK06_MODEL_COMPARISON Clean-source reproducible synthetic CSV package.
     root=fileparts(fileparts(mfilename('fullpath')));
     outDir=char(java.io.File(outDir).getCanonicalPath());
     root=char(java.io.File(root).getCanonicalPath());
@@ -15,11 +15,14 @@ function export_week06_model_comparison(outDir)
     assert(ec==0 && isempty(strtrim(state)),'Clean source required');
     [ec,sha]=system([git 'rev-parse HEAD']); assert(ec==0);
     startupProject; addpath(fullfile(root,'experiments'));
-    [samples,summary]=week06ModelComparison();
-    mkdir(outDir); writetable(samples,fullfile(outDir,'samples.csv'));
+    week06SourceGuard(root);
+    design=week06StudyDesign();
+    design.seeds=design.comparisonSeeds; design.designId=design.comparisonDesignId;
+    [samples,summary]=week06ModelComparison(design);
+    week06ExclusiveDirectory(outDir); writetable(samples,fullfile(outDir,'samples.csv'));
     writetable(summary,fullfile(outDir,'metrics.csv'));
-    meta=struct('schemaVersion',1,'testedSourceSHA',strtrim(sha),'matlabVersion',version, ...
-        'designRef','week06-model-comparison-v1','inputProvenance','ASSUMED', ...
+    meta=struct('schemaVersion',2,'testedSourceSHA',strtrim(sha),'matlabVersion',version, ...
+        'designRef',design.designId,'design',design,'inputProvenance','ASSUMED', ...
         'parameterProvenance','FITTED','outputProvenance','DERIVED', ...
         'independence','NOT_ESTABLISHED','fittingAuthorized',false, ...
         'approvedMeasurements',0,'modelApproval','PENDING','week6','ACTIVE/PENDING');
