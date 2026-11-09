@@ -1,0 +1,12 @@
+{
+  "docxSHA256": "19d76d8fd8419c951cf944e4fc8531d614b8a24ac4968e6ed7fdaa8bde4a07b1",
+  "binaryDwellDifference": 1.9999999999999996,
+  "dwellPredicate": false,
+  "intervalFractionEwma": 0.6321205588285577,
+  "pooledFraction": 0.999000999000999,
+  "notRun": [
+    "Reviewer28800-timing-combinations",
+    "Week11",
+    "new moderate-degradation scored scenario"
+  ]
+}

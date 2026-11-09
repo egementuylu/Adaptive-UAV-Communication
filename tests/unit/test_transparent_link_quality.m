@@ -90,3 +90,35 @@ end
 function yes=didReject(f)
     yes=false; try, f(); catch e, yes=startsWith(e.identifier,'week10:'); end
 end
+function testSeedBadAndBandRetention(tc)
+    s=defaults; fresh=struct('state',"UNKNOWN",'candidate',"NONE",'since',NaN);
+    m=advanceLqeHysteresis(fresh,.30,1,s); verifyEqual(tc,m.state,"BAD");
+    m=advanceLqeHysteresis(m,.40,2,s); verifyEqual(tc,m.state,"BAD"); verifyEqual(tc,m.candidate,"NONE");
+    m=struct('state',"GOOD",'candidate',"NONE",'since',NaN);
+    m=advanceLqeHysteresis(m,.70,1,s); verifyEqual(tc,m.state,"GOOD");
+    m=advanceLqeHysteresis(m,.60,2,s); verifyEqual(tc,m.state,"MARGINAL");
+    m=advanceLqeHysteresis(m,.30,3,s); verifyEqual(tc,m.state,"BAD");
+end
+function testBandRetentionThroughPublicPipeline(tc)
+    s=defaults; s.filterTau_s=[1e-6 1e-6]; % analytical override,not scored benchmark
+    t=(1:7)'; q=[.8;.8;.8;.7;.6;.3;.4];
+    x=samples(t,-10+40*q,round(1000*(.7+.3*q)),1000+0*t,t);
+    o=transparentLinkQuality(x,t,s);
+    verifyEqual(tc,o.hysteresisState,["MARGINAL";"MARGINAL";"GOOD";"GOOD";"MARGINAL";"BAD";"BAD"]);
+    o=transparentLinkQuality(samples(1,-10,50,100,1),1,defaults);
+    verifyEqual(tc,o.hysteresisState,"BAD");
+end
+function testDocumentedBinaryDwellEquality(tc)
+    s=defaults; s.maxReceiveAge_s=10; s.maxMetricAge_s=10;
+    t=[2;4;5]; a=[2.1;4.1;5.1]; x=samples(t,20+0*t,100+0*t,100+0*t,a);
+    verifyLessThan(tc,a(2)-a(1),2);
+    o=transparentLinkQuality(x,a,s);
+    verifyEqual(tc,o.hysteresisState,["MARGINAL";"MARGINAL";"GOOD"]);
+    verifyEqual(tc,o.candidateSince_s(2),2.1);
+end
+function testIntervalFractionIsNotPooledDelivery(tc)
+    s=defaults; t=[1;2]; x=samples(t,[20;20],[0;1000],[1;1000],t);
+    o=transparentLinkQuality(x,t,s);
+    verifyEqual(tc,o.filteredDeliveryFraction(2),1-exp(-1),'AbsTol',1e-12);
+    verifyGreaterThan(tc,1000/1001-o.filteredDeliveryFraction(2),.3);
+end
