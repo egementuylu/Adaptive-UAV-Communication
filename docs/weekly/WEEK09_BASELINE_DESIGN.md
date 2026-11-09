@@ -1,5 +1,10 @@
 # W9-CAUSAL-BASELINE-V1
 
+Historical checkpoint: original execution/design status below is preserved.
+Current Week9 bounded synthetic CLOSED/PASS is recorded in
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md);
+this document does not reopen that gate.
+
 Preimplementation design, 2026-11-09, Codex AI. ASSUMED synthetic inputs,
 DERIVED outputs. This slice is not the full Kalman/tracker benchmark.
 

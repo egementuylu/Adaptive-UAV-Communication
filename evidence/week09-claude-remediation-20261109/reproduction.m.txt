@@ -1,0 +1,24 @@
+% External diagnostic; old main reproduced without altering its files.
+root=fullfile(fileparts(mfilename('fullpath')),'week09-causal-work'); cd(root);
+cfg=jsondecode(fileread(fullfile(root,'config','week09_prediction_design.json')));
+s=cfg.kalman; s.initialVelocity_m_s=s.initialVelocity_m_s(:);
+L=realmax*.6; s.R_m2=[L realmax*.1 0;0 L 0;0 0 L];
+old=fullfile(fileparts(root),'week09-claude-old','src','estimation');
+addpath(old); clear causalKalmanPosition;
+oldAccepted=false;
+try
+    r=causalKalmanPosition(0,0,[1 2 3],0,s); oldAccepted=r.available;
+catch e
+    fprintf('OLD_ERROR=%s\n',e.identifier);
+end
+fprintf('OLD_ASYMMETRIC_R_ACCEPTED=%d\n',oldAccepted); assert(oldAccepted);
+rmpath(old); clear causalKalmanPosition;
+startupProject;
+rejected=false;
+try
+    causalKalmanPosition(0,0,[1 2 3],0,s);
+catch e
+    rejected=strcmp(e.identifier,'week09:InvalidSpec');
+    fprintf('NEW_ERROR=%s\n',e.identifier);
+end
+assert(rejected); fprintf('NEW_ASYMMETRIC_R_REJECTED=1\n');

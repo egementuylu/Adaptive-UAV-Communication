@@ -1,5 +1,10 @@
 # Week9 causal Kalman component validation
 
+Historical checkpoint: original execution/design status below is preserved.
+Current Week9 bounded synthetic CLOSED/PASS is recorded in
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md);
+this document does not reopen that gate.
+
 2026-11-09. PASS for frozen analytical Kalman component; Week9 ACTIVE/PENDING.
 Codex AI implementation and separate arithmetic, not independent human review.
 Full noisy tracker/RF comparison is NOT RUN; no universal superiority claim.

@@ -1,0 +1,296 @@
+Week 9 Retrospektif AI Teknik İncelemesi
+Adaptive UAV Communication: causal hold/CV, Kalman, ortak tracker ve iki link karşılaştırması. Tarih: 9 Kasım 2026.
+Bu bir retrospektif AI incelemesidir; merge öncesi inceleme, Student A/B ya da owner imzası yerine geçmez. Week 9 owner kararıyla zaten kapandı. Hiçbir dosya, PR, dal veya ayar değiştirilmedi. Week 10 koduna başlanmadı.
+MATLAB NOT RUN by reviewer (bu ortamda MATLAB yok). MATLAB sonuçları yalnızca arşivlenmiş kanıttan OKUNDU ve ayrıca etiketlendi.
+1. Özet karar
+Boyut
+Sonuç
+Yazılım ve deney doğruluğu
+PASS (sınırlı sentetik kapsam). Hesap hatası bulmadım. 1212 karar satırının tamamını yeniden hesapladım; Kalman'ı özyinelemesiz bir yöntemle (toplu Gauss koşullama) hesapladım. 4824 tracker/RF satırını da yeniden ürettim. En büyük farklar: tahmin 8.9e-12 m, kovaryans 2.7e-11, poz 1.1e-13°, RF 5.1e-13 dB. Nedensellik ihlali 0.
+Kanıt bütünlüğü
+PASS. 4 kanıt paketindeki 35 dosyanın hash'i manifestle ve Git kaydıyla aynı. Kayıtlı kaynak kopyası (blob) listeleri 4/4 pakette eksiksiz eşleşti ve beyan edilen tree'ler doğru. Tekrar digest'leri, arşiv baytlarının CRLF karşılığıyla birebir tutuyor. c917734'ten 645fa8e'ye kadar docs/evidence dışında yalnız PROJECT_DECISIONS.md değişti.
+Fiziksel uygulanabilirlik
+KURULMADI. GNSS gürültüsü, anten, backlash ve RF parametreleri ASSUMED. Deterministik bozucu R=4I dağılımından çekilmiyor. Kovaryans kalibre edilmiş güven değil. Ölçülmüş fitting BLOCKED, kabul edilen ölçüm 0, CP-L1-002 OPEN.
+Week 10'a hazırlık
+Koşullu. Kod tarafında engel yok. Ancak karşılaştırmanın yorumu (P1 bulgusu F-01) Week 10'dan önce açıkça düzeltilmeli. Mevcut sıralamalar yöntem seçimi ya da LQE girdisi olarak kullanılmamalı.
+Bulgu sayısı: P0 = 0, P1 = 1 (yorum/deney tasarımı, kod hatası değil), P2 = 6, bilgi notu = 3.
+2. Kimlik, SHA ve erişim
+Öğe
+Değer
+İnceleyen
+Claude (Anthropic), Claude Code oturumu. Yapılandırılmış model kimliği claude-opus-5-5; hizmet veren model farklı olabilir.
+İncelenen SHA
+645fa8e677b7d6bfa3069b95a61e5bef0714e4c0 (tree c5733231…). İnceleme anında canlı main tam olarak bu commit, yani fark yok. Ayrık worktree /home/claude/wt-w9.
+Yürütülen kaynaklar (arşiv)
+Karşılaştırma c917734 (tree 315903b). Kalman 13992be. Replay 0699deb. Baseline 98ddedc. Dördü de GitHub'da mevcut ve tree'leri beyanla aynı.
+PR durumu
+PR 88–95 merge edilmiş; her birinde 0 review, merge eden hesap egementuylu. 645fa8e check: week05_python success. CI, MATLAB çalıştırması değildir.
+Studio
+main 5ad2b49; science-link.json pin = c88e9bd. Studio'da Week 9 PR'ı yok; tree'de estimation/Kalman/week09 tüketicisi yok.
+Erişim sınırı
+İki repo da okunabildi. Erişemediğim dosya yok. MATLAB yok.
+3. READ / ACTUALLY RUN / NOT RUN
+READ
+Yönetişim ve plan: PROJECT_RULES, PROJECT_DECISIONS (D-013/D-014), PROJECT_CONTEXT, ROADMAP.
+Week 9 dokümanları: PLAN, RESEARCH, IMPLEMENTATION, MASTER, REVIEW, BASELINE/REPLAY/KALMAN/KALMAN_REPLAY/COMPARISON_DESIGN, KALMAN/REPLAY/COMPARISON_REPORT, COMPLETION_PACKET, OWNER_DECISION_WEEK09, config/week09_prediction_design.json.
+Kaynak: causalPositionBaseline.m, causalKalmanPosition.m (tamamı), week09PredictionComparison.m, export_week09_comparison.m. Week 8 tracker/play/gain bağımlılıkları önceki incelemede okundu ve 50f7bc3'ten beri değişmedi (git diff).
+MATLAB testleri: test_causal_position_baseline.m, test_causal_kalman_position.m, test_week09_prediction_comparison.m.
+Python: week09_baseline/kalman/comparison_audit.py ve test_week09_comparison/kalman_audit.py.
+Kanıt: 4 paket (execution, manifest, log'lar, test-results, CSV/JSON).
+ACTUALLY RUN (reviewer)
+Ortam: Python 3.13.18, temiz venv (numpy 2.5.4), PYTHONDONTWRITEBYTECODE=1.
+Komut / kontrol
+Sonuç
+python -B -m unittest discover -s scripts -p 'test_*.py'
+194/194 OK, exit 0. Checkout önce ve sonra temiz.
+week09_baseline_audit.py evidence/week09-replay-20261109
+PASS: 8 gözlem ve 17 karar, exit 0
+week09_kalman_audit.py evidence/week09-kalman-20261109
+PASS: 17 karar, exit 0
+week09_comparison_audit.py evidence/week09-comparison-20261109
+PASS: 80 / 1212 / 4824 satır ve 12 + 24 özet grubu, exit 0
+Özet kurcalama (repo dışı kopya)
+stationary/hold RMSE 1.593 → 1.0: denetim ValueError ile reddetti. Week 8 F-02 düzeltmesi Week 9'da çalışıyor.
+Manifest ve kaynak blob
+35/35 dosya için disk = manifest = Git blob. Kaynak blob'ları 150/150, 154/154, 161/161 ve 166/166 hem 645fa8e hem yürütülen SHA ile eşleşti. Hash'lenmeyen dosyalar yalnızca literature, legacy, .gitkeep ve yönetişim dosyaları.
+Tekrar digest'leri
+Karşılaştırmanın 5 CSV'si ve replay'in 2 CSV'si: arşiv LF baytlarının CRLF karşılığı, kayıtlı ham digest ile birebir. kalman.json LF ile birebir. İki export'un kendisini yeniden üretemem (MATLAB yok).
+Nedensellik (MATLAB CSV'si üzerinde doğrudan)
+1212 satırın her biri için latestObservationIndex = varışı ≤ karar olan gözlem sayısı; measurementTime ve positionAge = d − t_m. İhlal 0, yaş uyuşmazlığı 0. Kullanılamayan satır sayısı 24 (4 senaryo × 3 yöntem × 2 karar).
+Bağımsız hold/CV
+En büyük fark: tahmin 5.0e-12 m, hata 5.7e-14 m, LOS 2.6e-15°, hız 4.6e-14 m/s.
+Bağımsız Kalman (toplu Gauss koşullama, özyinelemesiz)
+Tüm epoch durumlarının ortak kovaryansı açıkça kurulup gözlemlere koşullandı. Durum farkı 8.9e-12, hız 9.8e-13, 21 kovaryans hücresi 2.7e-11. CSV kovaryansının en küçük özdeğeri 0.755 (PD).
+Bağımsız tracker/RF
+Komutlar kendi tahminlerimden kuruldu. Pan/tilt/motor 1.1e-13, commandAge 4.4e-16, gain/att/FSPL/Rx 5.1e-13, truth az/el/poz 1.4e-13. keyhole uyuşmazlığı 0. Truth'un komutlara sızmadığını gösteriyor.
+Izgara değişmezliği (port)
+Aynı komutlarla k/10 ve k/20 ortak zamanlarda farkı 0 (bit düzeyinde).
+El hesabı
+Kalman oracle'ı: P⁻=[[88/3,51/2],[51/2,26]], S=100/3, K=[22/25,153/200], x=[108.8,7.65], P⁺=[[88/25,153/50],[153/50,2597/400]], E(1.25)=110.7125. Bağımsız türetimle doğru.
+Tanı: bozucu spektrumu (reviewer, puan değil)
+400 tohum, beyaz Gauss gürültü; F-01'de ayrıntı. Bu bir yeniden ayar ya da yeni proje sonucu değil.
+NOT RUN
+MATLAB suite ve iki export. MATLAB testlerinin (0.05/0.1 ızgara, video mutasyonu, realmax) kendisi: yalnız kaynak ve arşiv sonuçları okundu. Studio uyumluluğu ve GUI, donanım, GNSS kalibrasyonu, ölçülmüş fitting de çalıştırılmadı.
+4. Bulgular
+ID
+Öncelik
+Konu
+Konum
+F-01
+P1
+CV>Kalman ve 'RF sıralaması konum hatasını izlemiyor' yorumları deney tasarımının ürünü
+WEEK09_COMPARISON_REPORT.md:55-60, 70-76; week09PredictionComparison.m:18
+F-02
+P2
+RF metrikleri tahminciye neredeyse duyarsız (play ve gecikme baskın)
+RF-summary.csv; config tracker.backlash
+F-03
+P2
+Gözlem indeksi semantiği tutarsız (0/1 tabanlı, filtrelenmiş ve orijinal)
+week09PredictionComparison.m:16-19; causalPositionBaseline.m:31; week09_baseline_audit.py:26
+F-04
+P2
+Kalman güncellemesi yanlış prior / düşük gürültü ile MATLAB'da sınanmıyor
+test_causal_kalman_position.m:75-92
+F-05
+P2
+Kapanış kaydı: PR94 sorudan önce merge edilmiş, yanıt 'devam'
+OWNER_DECISION_20261109_WEEK09_CLOSURE.md:10-20
+F-06
+P2
+Ara dokümanlarda etiketsiz 'ACTIVE/PENDING, gate OPEN'
+WEEK09_IMPLEMENTATION.md:66; KALMAN_REPORT.md:3; REPLAY_REPORT.md:3; BASELINE_DESIGN.md:34
+F-07
+P2
+checkCov simetri kontrolü ‖P‖_F taştığında etkisiz kalıyor
+causalKalmanPosition.m:92-93
+F-08
+Bilgi
+Python oracle'ları tasarımı paylaşıyor
+week09_comparison_audit.py:41-54, 85-107
+F-09
+Bilgi
+Başlangıç pozu truth'a yakın; edinim sınanmıyor
+config tracker.initialPan_deg=80
+F-10
+Bilgi
+Studio: Week 9 tüketicisi yok; MERGE_GATE sapması sürüyor
+Studio main 5ad2b49
+F-01 · P1 · Yöntem sıralamaları deney tasarımının ürünü
+Alan
+İçerik
+Konum
+experiments/week09PredictionComparison.m:18 (bozucu e(i)=[2 sin .7i, cos .4i, .5 sin .3i]); docs/weekly/WEEK09_COMPARISON_REPORT.md:55-60, 70-76
+Sorun
+Raporda iki gözlem var:
+(a) CV dört senaryonun hepsinde Kalman'dan daha düşük RMSE veriyor.
+(b) Daha düşük konum hatası daha düşük sönüm anlamına gelmiyor.
+Rapor bunları 'gözlenen sonuç' diye sınırlıyor; ancak nedenlerini açıklamıyor ve iki nedenin de sistematik olduğunu söylemiyor.
+Somut yeniden üretim (a)
+Bozucu düşük frekanslı ve zamanda güçlü korelasyonlu. Ardışık farkların RMS'i [0.975, 0.284, 0.103] m. Aynı güçte beyaz gürültüde bu değer [1.99, 0.99, 0.50] m olurdu. Sonuç: CV'nin sonlu fark hızı yapay olarak az gürültülü.
+Tanı: aynı truth, varış ve parametrelerle 400 tohum, beyaz N(0,4I). Kalman RMSE CV'den düşük: stationary/cv/maneuver/dropout'ta 400/400. Medyanlar: cv 6.98→4.10 m, maneuver 6.93→4.69 m.
+Eksen RMS'leri dondurulmuş bozucuyla eşlenmiş beyaz gürültüde, Kalman'ın kazandığı tohum oranı 1.0 / 1.0 / 0.61 / 0.99.
+Somut yeniden üretim (b)
+Telemetri desenine ofset yok. Orada hareketli üç senaryonun hepsinde poz ve sönüm sıralaması konum RMSE sıralamasıyla aynı: CV < Kalman < Hold (cv'de att 0.02526 / 0.02539 / 0.02585 dB). Ters sıralama yalnızca videoda.
+Akıl yürütme: video boresight'ı mekanik eksenin 5° sağında; hedef azimutu artarken gecikmeli hold ekseni geride bırakıyor ve bu ofseti kısmen telafi ediyor.
+Beklenen / gerçek
+Beklenen: raporda 'CV avantajı korelasyonlu deterministik bozucuya özgü; R=4I varsayımı altında tersine dönüyor' ve 'RF tersliği video ofsetinin ürünü; telemetride sıralama konum hatasını izliyor' açıkça yazsın.
+Gerçek: genel ifadeler, bir yöntem seçimi ya da 'RF konum hatasını izlemez' sonucu gibi okunabilir.
+Etki
+Week 10 LQE ve sonrası bu sıralamaları predictor seçimi ya da RF varsayımı olarak kullanırsa yanlış yöne gider.
+En küçük düzeltme
+Doküman: COMPARISON_REPORT ve completion packet'e iki cümlelik açıklama. Dondurulmuş deney ve puanlar değişmez, yeniden ayar yok. Tercihe bağlı: Week 10 öncesi, önceden kaydedilmiş ve tohumlu bir beyaz gürültü senaryosu ayrı tasarım olarak eklenebilir.
+
+F-02 · P2 · RF metrikleri tahminciye neredeyse duyarsız
+Alan
+İçerik
+Konum
+evidence/week09-comparison-20261109/RF-summary.csv, decision-summary.csv; config backlash 2°/1°, gecikme 0.25 s
+Yeniden üretim
+cv senaryosu:
+• Tahmin LOS hatası ortalaması: hold 0.156°, CV 0.050°, Kalman 0.059°.
+• Telemetri poz hatası ortalaması: 1.283°, 1.273°, 1.275°.
+• Telemetri sönüm farkı ≤ 0.0006 dB; tüm senaryolarda en fazla ≈ 0.006 dB.
+stationary'de çıkış play ölü bandından hiç çıkmıyor; üç yöntemin RF'i birebir aynı.
+Beklenen / gerçek
+Rapor stationary için bunu söylüyor. Hareketli senaryolarda ise tahmin LOS hatasının, poz hatasının yalnızca ~%4–20'i büyüklüğünde olduğu (poz hatasında play, gecikme ve hız baskın) ve RF farklarının anlamsız büyüklükte olduğu belirtilmemiş.
+Etki
+Bu deney, RF düzeyinde tahmincileri ayırt edecek güçte değil. Week 10 LQE bu farkları sinyal sanmamalı.
+En küçük düzeltme
+Raporda tek paragraf: büyüklük karşılaştırması ve 'RF farkları ayırt edici değil'.
+
+F-03 · P2 · Gözlem indeksi semantiği tutarsız
+Alan
+İçerik
+Konum
+week09PredictionComparison.m:16-19 (observations.csv index = orijinal 0 tabanlı i); causalPositionBaseline.m:31 ve causalKalmanPosition.m (latestObservationIndex = filtrelenmiş akışta 1 tabanlı konum); week09_baseline_audit.py:26 (replay observations index 1 tabanlı)
+Yeniden üretim
+dropout, d=20 s: latestObservationIndex=16, measurementTime_s=19; observations.csv'deki karşılığı index=19. Replay paketinde hand,1,0,… (1 tabanlı); karşılaştırmada stationary,0,0,… (0 tabanlı).
+Beklenen / gerçek
+Beklenen: karar satırı ile gözlem satırı açık bir anahtarla birleştirilebilsin. Gerçek: aynı ad altında üç farklı anlam var. MATLAB ve Python kendi içinde tutarlı; hata yok.
+Etki
+Week 10 ya da Studio bu dosyaları birleştirirse sessiz off-by-one veya dropout kayması olur.
+En küçük düzeltme
+Şemaya latestObservationOriginalIndex sütunu, ya da tasarım dokümanına semantik notu ve schemaVersion artışı. Yeni export gerektirir; acil değil.
+
+F-04 · P2 · Kalman ölçüm güncellemesinin MATLAB testleri zayıf
+Alan
+İçerik
+Konum
+tests/unit/test_causal_kalman_position.m:75-92
+Sorun
+Düşük gürültü testi (R=1e-6) prior hızı tam doğru veriyor. Düzensiz zaman testi ise P0=0, q=0 kullanıyor; bu durumda K=0 olur ve güncelleme hiç çalışmaz. Güncellemeyi gerçekten çalıştıran MATLAB testleri yalnızca dt=1 olan el hesabı ve korelasyonlu-R testi. Manevra testi yalnız sonluluk ve PSD kontrol ediyor.
+Beklenen / gerçek
+Beklenen: yanlış prior + düşük gürültüde CV'ye yakınsama ve dt≠1 güncellemesi MATLAB'da da sınansın. Gerçek: dt=2/3 güncellemesi yalnız Python replay'inde (irregular fixture) doğrulanıyor. Benim toplu hesabım da 1212 satırda doğruladı.
+Etki
+Bugün kusur yok. Q'nun dt ölçeklemesinde bir regresyon MATLAB suite'inde yakalanmaz.
+En küçük düzeltme
+İki test: R=1e-6 ve prior hızı 0 iken ikinci gözlemden sonra hız ≈ sonlu fark; dt=2 için tek eksenli el hesabı.
+
+F-05 · P2 · Kapanış kaydının sıralaması ve ifadesi
+Alan
+İçerik
+Konum
+docs/reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md:10-20
+Gözlem
+Soru '#94'ü birleştirip … kapatayım mı?' idi. Kayıt, PR94'ün soru sorulduğunda zaten merge edildiğini yazıyor: GitHub merged_at 13:46:05Z, karar commit'i 16:48 +03 = 13:48Z. Owner'ın yanıtı 'devam'; kayıt bunu kapanış onayı olarak yorumluyor.
+Değerlendirme
+Owner'ın niyetini ben yargılayamam. Ancak 'devam' bir evet/hayır sorusuna dolaylı bir yanıt; ayrıca merge, sorulan eylemden önce gerçekleşmiş. Bu bir kanıt kalitesi notudur; kural ihlali iddiası değildir (insan incelemesi isteğe bağlı).
+En küçük düzeltme
+Owner'ın kapanışı açık bir ifadeyle teyit etmesi. Kayıt merge zamanını açıkça belirttiği için şeffaf.
+
+F-06 · P2 · Doküman sapması: etiketsiz eski durumlar
+Alan
+İçerik
+Konum
+WEEK09_IMPLEMENTATION.md:66, WEEK09_KALMAN_REPORT.md:3, WEEK09_REPLAY_REPORT.md:3, WEEK09_BASELINE_DESIGN.md:34
+Gözlem
+Bu satırlar 'Week9 ACTIVE/PENDING' ya da 'gate OPEN' diyor ve aynı satırda 'historical' etiketi yok. Başlık açıklaması bazı dosyalarda var, bazılarında yok.
+En küçük düzeltme
+Dosya başına tek satır 'tarihsel checkpoint' etiketi.
+
+F-07 · P2 · checkCov simetri testi taşmada etkisiz kalıyor (akıl yürütme, MATLAB NOT RUN)
+Alan
+İçerik
+Konum
+src/estimation/causalKalmanPosition.m:92-93
+Sorun
+norm(P,'fro') realmax'ı aşarsa Inf olur ve norm(P-P','fro') > 1e-12*Inf her zaman false döner. Sonuç: çok büyük ama asimetrik bir P kontrolden geçer ve P/2+P'/2 ile sessizce simetrikleştirilir. Mevcut realmax×0.6 testi tam bu bölgede (‖P‖_F ≈ 1.04·realmax) geçiyor; yani simetri kontrolü o testte fiilen devre dışı.
+Etki
+Pratikte metre ölçekli durumlarda erişilemez. Tasarımın 'tolerans gevşetilmez' iddiasının sınır durumu.
+En küçük düzeltme
+Ölçeklenmiş karşılaştırma, ör. norm((P-P')/s,'fro') > 1e-12*norm(P/s,'fro') ile s=max(abs(P),[],'all'). Ya da sınırın belgelenmesi.
+
+F-08 · Bilgi · Ortak oracle varsayımları
+Alan
+İçerik
+Not
+Python denetçileri aynı AI yazarından ve q=1, R=4 (köşegen), P0=diag(4,25), sıfır hız priori, tracker ve RF değerlerini koda gömüyor. Seçim kuralı (arrival<=d), CV formülü ve soğuk başlangıç kuralı MATLAB ile ortak. Cebirleri farklı: skaler koşullu kovaryans ve ayrı olay döngüsü. Benim toplu koşullama hesabım üçüncü ve yapısal olarak farklı bir yöntem. Ama tasarım seçimlerinin fiziksel doğruluğunu hiçbiri sınamıyor.
+
+F-09 · Bilgi · Başlangıç pozu truth'a yakın
+Alan
+İçerik
+Not
+Başlangıç pan 80° ve tilt 5°; truth azimutu 78.69°. Ortak ve adil, ancak 'edinim' dönemi gerçek bir edinimi sınamıyor. Week 10/11'de soğuk başlangıç senaryosu ayrıca düşünülmeli.
+
+F-10 · Bilgi · Studio
+Alan
+İçerik
+Not
+Studio main 5ad2b49, pin c88e9bd. Week 9 PR'ı ya da estimation tüketicisi yok; bu, beyan edilen 'Studio pin unchanged, new compatibility NOT RUN' kapsamıyla tutarlı. Gerçek entegrasyon ihtiyacı: Studio'nun tahmin ya da positionAge göstermesi gerekiyorsa ayrı bir pin PR'ı ve gerçek uyumluluk koşusu gerekir. Bu PASS sayılmaz. Week 8 incelemesindeki MERGE_GATE doküman sapması (F-10) sürüyor.
+
+5. Exit criterion değerlendirmesi
+S = kaynak okuma, A = arşiv yürütme (OKUNDU), R = reviewer koşusu. Owner kararı, test kanıtından ayrı tutuldu.
+Kriter
+S
+A
+R
+Sonuç
+1 Zamanlar, yaş, ufuk, birim, nedensellik, unavailable
+RESEARCH sözleşmesi açık. positionAge ölçüm zamanından; commandAge ayrı; karara kadar tahmin, gecikme bir kez
+—
+1212 satırda nedensellik ve yaş ihlali 0; commandAge 4e-16
+PASS
+2 Hold/CV el hesabı, soğuk başlangıç, dropout, geçersiz girdi
+Testler analitik; CV ölçüm dt'si kullanıyor; varış dt'si yok
+165 (baseline), 174 (son)
+Replay denetimi PASS; bağımsız hold/CV 5e-12
+PASS
+3 Kalman denklemleri, Q/R/P0, kovaryans, uyumsuzluk
+Sürekli beyaz ivme Q, Joseph, lineer çözüm, kopya üzerinde projeksiyon, tek başlatma. Test boşluğu F-04, kenar durumu F-07
+172 (Kalman), 174
+El hesabı doğrulandı; toplu koşullama 2.7e-11; min özdeğer 0.755
+PASS (P2 notları)
+4 Puanlamadan önce dondurma, eşit bilgi, ayar yok
+Tasarım ve config 3c0e635 (PR92, 13:26:54Z), implementasyondan önce; config sonra değişmedi. Aynı diziler, aynı mount
+—
+Komutlar yalnız tahminden; truth sızıntısı yok; warm-up elemesi yok
+PASS (temsiliyet F-01)
+5 Temiz kaynak suite, replay, özet, tekrar, hash
+c917734: 174/0/0, Py 194, exit 0
+Tekrar digest'leri, log, sonuç CSV'si
+Py 194 PASS; 3 denetim PASS; 35/35 manifest; blob'lar 4/4; özet kurcalaması yakalandı; MATLAB NOT RUN
+PASS (arşiv)
+6 Üstünlük iddiası yok, kapsam ayrımı, ayrı owner kapanışı
+Rapor evrensel üstünlük iddia etmiyor; sınırlar açık. Yorum eksikleri F-01/F-02
+—
+Owner kaydı var (F-05 notu)
+PASS (yönetişim), yorum P1
+6. Week 10'dan önce
+Zorunlu (önerilen asgari)
+F-01: COMPARISON_REPORT ve completion packet'e iki açıklama ekle (yalnız doküman): CV avantajı korelasyonlu deterministik bozucuya özgü; video RF tersliği 5° ofsetin ürünü ve telemetri RF'i konum hatasını izliyor.
+F-02: Week 10 LQE tasarımında Week 9 RF farklarını sinyal olarak kullanmama kuralı. Hangi tahmincinin kullanılacağı ayrı ve önceden kaydedilmiş bir kararla belirlenmeli.
+Ertelenebilir
+F-03 şema anahtarı (bir sonraki schemaVersion'da).
+F-04 iki ek Kalman testi.
+F-06 doküman etiketleri.
+F-07 ölçeklenmiş simetri kontrolü.
+F-05 için owner'ın açık teyidi.
+Studio entegrasyonu ayrı kapsamda.
+Week 8'den kalan F-05/F-08/F-10.
+7. Sınırlar
+MATLAB bu incelemede çalıştırılmadı. MATLAB testlerinin geçtiği bilgisi arşivden okundu. Kendi hesaplarım arşiv CSV'lerinin aritmetiğini ve nedenselliğini doğruluyor; MATLAB'ın aynı çıktıyı bugün yeniden ürettiğini değil.
+Beyaz gürültü tanısı bir reviewer diagnostiğidir: proje puanı değil, parametre ayarı değil ve tasarıma eklenmiş bir senaryo değil.
+Bulgu olmaması yalnızca incelenen kapsam için geçerlidir; mutlak doğruluk iddia edilmez.
+Student A'nın bu modelleri açıkladığına dair bir kayıt görmedim. Proje kuralları insan incelemesini isteğe bağlı yaptığı için bu bir gate hatası değil; yine de CLAUDE.md'deki 'öğrenci anlamalı' ilkesi açısından not edilmeli.
+Bilimsel sınırlar değişmedi: ölçülmüş fitting BLOCKED, kabul edilen ölçüm 0, CP-L1-002 OPEN, fiziksel GNSS/anten/backlash uygulanabilirliği doğrulanmadı, Studio yeni uyumluluğu NOT RUN.
