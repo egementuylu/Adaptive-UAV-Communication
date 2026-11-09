@@ -7,7 +7,8 @@ age,positionAge,commandAge,one-way latency,packet loss or a radio quality score.
 Receive equality is available; age<=explicit maxAge means FRESH for this
 declared application requirement only. Never infer a physical threshold.
 
-Metric inventory at merged1e9d6a5:
+Historical entry inventory at merged1e9d6a5 (receipt component now implemented
+in this branch;full LQE still pending):
 - src/lqe is scaffold only. No composite LQE/filter/state pipeline is claimed.
 - config/week05_measurement_policy.json: historical RFD868x raw RSSI usable
   only relatively; no dBm conversion/cross-flight comparison or RFD900x claim.

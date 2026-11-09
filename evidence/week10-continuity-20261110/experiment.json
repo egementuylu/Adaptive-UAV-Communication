@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "designID": "W10-RECEIVE-CONTINUITY-V1",
+  "sourceSHA": "594ce96eea3d0ce245ea8b0d684495bc3b81e669",
+  "sourceTree": "2200d7bcdfb6c1f0f1073a8a67d8b785de386693",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "receptionRows": 8,
+  "decisionRows": 22,
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "hardwareApplicability": "NOT_ESTABLISHED"
+}

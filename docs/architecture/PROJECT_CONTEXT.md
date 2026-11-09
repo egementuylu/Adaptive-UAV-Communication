@@ -21,7 +21,11 @@ common-input tracker/RF comparison under D-014, per
 PR94 merged23d5a6f; actual sourcec917734 MATLAB174/Python194 PASS, all-row/
 summary/repeat/hash evidence in [completion packet](../weekly/WEEK09_COMPLETION_PACKET.md).
 This is not calibrated GNSS/hardware/policy or new Studio compatibility.
-Week10 not started here. Prior [Week8 audit](../weekly/WEEK08_CLOSURE_AUDIT.md)
+That Week9 closure did not itself start Week10. Week10 is now ACTIVE/PENDING
+under [plan](../weekly/WEEK10_PLAN.md),after mergedPR96 Claude corrections.
+First receipt-freshness component validated(MATLAB181/Python197);remaining
+LQE pipeline/gate pending. No Week9 rankings/tiny RF differences promoted
+into LQE feature/quality labels. Prior [Week8 audit](../weekly/WEEK08_CLOSURE_AUDIT.md)
 retains its historical snapshot; measurement/fitting/policy limits carry forward.
 
 ## Project identity

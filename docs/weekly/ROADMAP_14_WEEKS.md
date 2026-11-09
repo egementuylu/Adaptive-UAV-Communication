@@ -54,3 +54,11 @@ No physical applicability claimed; Week10 not started by this closure.
 PR88 merged4611e24 addresses the combined Claude review's medium gaps; its
 MATLAB160/Python178 validation remains entry evidence. Corrected-head Claude
 follow-up is prepared, NOT RUN.
+
+Week10 is now ACTIVE/PENDING under [WEEK10_PLAN](WEEK10_PLAN.md),following
+mergedPR96 correction of Week9 Claude findings at1e9d6a5. Metric inventory and
+first receipt-continuity component validated(MATLAB181/Python197),see
+[report](WEEK10_CONTINUITY_REPORT.md). Filtering/normalization/composite/
+hysteresis/full LQE benchmark still pending. No Week10 gate PASS,measured
+calibration,predictor selection or new Studio compatibility claimed.
+Corrected-head Week9 Claude follow-up NOT RUN.

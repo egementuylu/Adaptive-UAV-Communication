@@ -9,3 +9,10 @@ Opened Week10 ACTIVE/PENDING; recorded inventory, suggested A/B tasks,exit
 criteria and frozen reception-continuity API/fixtures before implementation.
 No predictor selection, measured admission, LQE feature inference from tiny
 Week9 RF differences, policy approval or Studio pin change. Gate OPEN.
+
+First component source594ce96 clean MATLAB181/Python197 PASS,exit0;8 reception/
+22 decision rows separately audited,each repeated CSV byte-identical. Full
+evidence archived with source identity/hashes; earlier Week9 counts not
+relabeled. [Report](WEEK10_CONTINUITY_REPORT.md). Numerical filtering/
+normalization/composite/hysteresis and full benchmark pending;gate OPEN.
+No fresh Claude/Student/hardware/Studio run claimed.
