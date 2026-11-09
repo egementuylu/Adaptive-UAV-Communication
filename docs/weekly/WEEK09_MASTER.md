@@ -19,3 +19,12 @@ clean-source MATLAB165/Python178 PASS; logs and source hashes archived.
 No independent human review, Kalman, full export benchmark or Studio pin work.
 Week9 remains ACTIVE/PENDING. W9-3 full separate replay is still pending;
 MATLAB analytical tests do not replace it.
+
+## Separate analytical replay
+
+Previous W9-3 pending entry is historical. Design f5f1030 precedes source0699deb.
+Actual full MATLAB165 and Python185 PASS,exit0; two clean-source exports and
+separate Python field-by-field replay PASS for8 observations/17 decisions.
+Repeated CSVs byte-identical. [Report](WEEK09_REPLAY_REPORT.md) and evidence
+retain source identity, logs, all results and hashes. No Kalman/full integrated
+benchmark/Studio work or owner closure; Week9 ACTIVE/PENDING.

@@ -1,0 +1,9 @@
+caseID,index,measurementTime_s,arrivalTime_s,E,N,U
+hand,1,0,0.25,1000,200,100
+hand,2,1,1.25,1010,200,100
+hand,3,2,2.25,1020,200,100
+irregular,1,0,1,100,0,10
+irregular,2,2,4,106,-4,10
+irregular,3,5,8,115,-10,10
+stationary,1,0,0,3,4,5
+stationary,2,1,2,3,4,5
