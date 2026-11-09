@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "designID": "W9-PREDICTION-COMPARISON-V1",
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "duration_s": 20,
+  "measurementPeriod_s": 1,
+  "decisionPeriod_s": 0.2,
+  "outputPeriod_s": 0.1,
+  "kalman": {
+    "q_m2_s3": 1,
+    "R_m2": [[4, 0, 0], [0, 4, 0], [0, 0, 4]],
+    "initialPositionVariance_m2": 4,
+    "initialVelocityVariance_m2_s2": 25,
+    "initialVelocity_m_s": [0, 0, 0],
+    "covarianceSymmetryRelativeTolerance": 1e-12,
+    "covariancePsdRelativeTolerance": 1e-12,
+    "covarianceUpdate": "Joseph; symmetrize; reject significant negative eigenvalues; no jitter or clipping"
+  },
+  "tracker": {
+    "mode": "SLEW",
+    "initialPan_deg": 80,
+    "initialTilt_deg": 5,
+    "panRate_deg_s": 20,
+    "tiltRate_deg_s": 15,
+    "tiltMin_deg": -80,
+    "tiltMax_deg": 80,
+    "commandLatency_s": 0.25,
+    "keyholeElevation_deg": 85,
+    "backlash": {
+      "panHalfWidth_deg": 2,
+      "tiltHalfWidth_deg": 1,
+      "initialOutputPanUnwrapped_deg": 80,
+      "initialOutputTilt_deg": 5
+    }
+  },
+  "telemetry": {
+    "pattern": {"peakGain_dBi": 10, "beamwidthAz_deg": 30, "beamwidthEl_deg": 30, "maxAtten_dB": 30, "azOffset_deg": 0, "elOffset_deg": 0},
+    "rf": {"frequency_Hz": 900000000, "txPower_dBm": 20, "txFeedLoss_dB": 0, "txGain_dBi": 0, "rxFeedLoss_dB": 0, "otherLoss_dB": 0}
+  },
+  "video": {
+    "pattern": {"peakGain_dBi": 12, "beamwidthAz_deg": 20, "beamwidthEl_deg": 20, "maxAtten_dB": 30, "azOffset_deg": 5, "elOffset_deg": 0},
+    "rf": {"frequency_Hz": 5735000000, "txPower_dBm": 20, "txFeedLoss_dB": 0, "txGain_dBi": 0, "rxFeedLoss_dB": 0, "otherLoss_dB": 0}
+  }
+}

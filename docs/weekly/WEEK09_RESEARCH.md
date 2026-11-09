@@ -1,7 +1,10 @@
 # Week9 research and causal timing contract
 
-Status: design contract, not executed research/validation. Codex AI, 2026-11-09.
-Inputs will be ASSUMED and outputs DERIVED; no measured GNSS parameters.
+Status: design contract. Codex AI, 2026-11-09. Baseline execution/replay is
+recorded separately; no Kalman/benchmark execution. Inputs ASSUMED and outputs
+DERIVED; no measured GNSS parameters. The original candidate discussion below
+is superseded for numerical/API choices by [Kalman design](WEEK09_KALMAN_DESIGN.md)
+and [comparison design](WEEK09_COMPARISON_DESIGN.md).
 
 ## Clock and information contract
 
@@ -55,7 +58,7 @@ Use linear solves, not explicit matrix inversion; justify any regularization.
 Exact R=0 is outside the first API domain; noiseless observations can still
 test behavior using an explicitly positive assumed R.
 
-Initialization is not frozen yet: predeclare position/velocity prior and P0,
+Historical startup TODO, now resolved by WEEK09_KALMAN_DESIGN: predeclare position/velocity prior and P0,
 cold-start scoring and any warm-up before implementation. Never use true
 initial velocity to privilege one method unless a separate oracle experiment.
 
@@ -78,8 +81,8 @@ Do not mix actuator mode changes into predictor comparisons.
 For Week9 metrics keyholeActive means LOS region. It is not actual delayed
 actuator hold duration. IDEAL and SLEW keyhole semantics differ.
 Shared-oracle assumptions must be explicit; independent arithmetic is not
-physical accuracy or human review. Numerical constants and tolerances remain
-TODO until the frozen experiment design is committed.
+physical accuracy or human review. Numerical constants and tolerances are now
+frozen in the linked design; implementation and execution remain pending.
 
 ## Frozen hand case for the first causal baseline slice
 

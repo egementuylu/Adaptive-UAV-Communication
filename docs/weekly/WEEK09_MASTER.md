@@ -28,3 +28,14 @@ separate Python field-by-field replay PASS for8 observations/17 decisions.
 Repeated CSVs byte-identical. [Report](WEEK09_REPLAY_REPORT.md) and evidence
 retain source identity, logs, all results and hashes. No Kalman/full integrated
 benchmark/Studio work or owner closure; Week9 ACTIVE/PENDING.
+
+## Kalman and benchmark preimplementation freeze
+
+W9-PREDICTION-COMPARISON-V1 and numerical/API Kalman design committed before
+any Kalman code or scoring. Defaults q1,R4I,position variance4,velocity variance25,
+zero prior velocity; all ASSUMED. Four deterministic scenarios, common inputs,
+clocks/actuator/RF, raw-row and summary schemas, metrics and tolerances frozen.
+Exact rational single-axis Kalman hand case checked separately; JSON parsed,
+row-count arithmetic and whitespace checked. No new MATLAB/Python suite or
+predictor/benchmark execution claimed by this documentation/configuration change.
+PR91 remains pending; this design stacks on it, no merge or closure implied.
