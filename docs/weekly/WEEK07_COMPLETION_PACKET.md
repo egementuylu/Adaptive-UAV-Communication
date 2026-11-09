@@ -6,7 +6,9 @@ See ../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md. Criterion6 below is
 now satisfied by that separate owner decision; readiness checkpoint retained
 historically. Hardware applicability and scientific carry-forward remain open.
 
-Disposition: READY FOR OWNER DISPOSITION for the planned synthetic scope;
+## Historical pre-closure readiness checkpoint (superseded)
+
+Disposition at that checkpoint: READY FOR OWNER DISPOSITION for the planned synthetic scope;
 Week7 remains ACTIVE / PENDING. No owner closure or hardware PASS invented.
 PR80 is merged as `20b627d52acfc895804b26547608298b0cdefe7d`.
 Codex AI authored implementation and this checkpoint. Student A/B review
@@ -21,7 +23,7 @@ NOT DONE, optional under the approved owner preference; not a blocker.
 | 3 analytical/edge/invalid tests and oracle | Boresight/half-power/wrap/high elevation/vertical/combined offsets/cap; nonfinite pattern fields and direction rejected; separate Python arithmetic verifies94 rows; satisfied |
 | 4 link separation on common pose | New integration test changes video pattern, requires identical full telemetry result and mount pose; satisfied; no common-pointing optimization or new policy |
 | 5 actual validation | Clean source efc8d02, MATLAB148 PASS / 0 failed / 0 incomplete, Python166 PASS, fresh94-row export/arithmetic PASS, exit0; archived manifests; satisfied |
-| 6 completion and owner decision | This packet separates synthetic readiness from unavailable hardware applicability; explicit owner Week7 closure PENDING |
+| 6 completion and owner decision | APPROVED for bounded synthetic scope by the separate [owner decision](../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md), recorded in merged PR82; physical applicability remains unavailable |
 
 ## Additional findings corrected before readiness
 
@@ -57,8 +59,8 @@ execution; no tested MATLAB/Python function changes afterward.
 
 ## Remaining dispositions and limits
 
-Owner may explicitly close the bounded synthetic Week7 scope; this packet
-does not supply that decision. Hardware antenna pattern/roll/polarization,
+The separate owner decision above closes the bounded synthetic Week7 scope;
+this packet supplies test evidence, not the authorization itself. Hardware antenna pattern/roll/polarization,
 source-backed applicability/uncertainty, measured fitting/admission and
 actuation remain unavailable. Accepted measurements=0, fittingAuthorized=false,
 CP-L1-002 OPEN. Studio pin unchanged; new-pin compatibility, GUI, hardware,

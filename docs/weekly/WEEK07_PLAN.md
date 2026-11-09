@@ -5,15 +5,17 @@ Current authoritative status: CLOSED / PASS, bounded synthetic scope,
 Explicit owner disposition completes criterion6. Measured fitting BLOCKED,
 admitted measurements0, CP-L1-002 OPEN. Earlier checkpoints below are historical.
 
-Latest checkpoint: synthetic criteria1-5 verified; completion packet prepared,
-criterion6 explicit owner closure PENDING. See WEEK07_COMPLETION_PACKET.md.
-This current checkpoint supersedes historical startup states below.
+## Historical pre-closure readiness checkpoint (superseded)
+
+At this checkpoint, synthetic criteria1-5 were verified and criterion6 was
+pending. Criterion6 is now approved by the owner decision above. See
+[completion packet](WEEK07_COMPLETION_PACKET.md).
 
 Current increment: sweep/export and arithmetic audit executed; see
 WEEK07_EXPERIMENT_REPORT.md. The startup-state table below is historical;
-W7-3/W7-4 are now implemented and tested, gate disposition still pending.
+W7-3/W7-4 are now implemented and tested, gate disposition was still pending at that historical checkpoint.
 
-Status: ACTIVE / PENDING, 2026-11-09. This startup is documentation, baseline
+Historical startup status: ACTIVE / PENDING, 2026-11-09. This startup is documentation, baseline
 verification and experiment design; it does not pass Week7 or claim a new
 antenna implementation. Base main: `350c7ecea3f1af536c05607116e6f34e1a6cd1c4`.
 
