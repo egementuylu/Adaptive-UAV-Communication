@@ -1,0 +1,46 @@
+# Week11 owner-supplied video and radio settings
+
+2026-11-10 Codex AI;USER_RECORDED inputs,not calibrated measurements.
+Owner supplied Desktop/testvideo.h264 as a very short aircraft video and four
+screenshots,then explicitly confirmed the LAST TWO settings images with
+"asÄ±l ayarlar bunlar". Original inputs read-only;original video not uploaded
+or committed. Hash/size and actual decoder output in
+[inputs](../../evidence/week11-physical-inputs-20261110/inputs.json) and
+[decoder log](../../evidence/week11-physical-inputs-20261110/ffmpeg-decode.log).
+
+Confirmed configuration: LiteBeam AP/PtP15dBm,Bullet station/PtP21dBm,
+5735MHz,10MHz,Bullet configured custom antenna3dBi/cable loss2dB,
+automatic distance adjustment ON. LiteBeam screenshot shows23dBi and
+Flexible(legacy). This resolves owner-stated configuration,not RF calibration.
+UI entries do not prove actual antenna model,pattern,gain,feed attenuation or
+power at the connector. LED thresholds -94/-80/-73/-65dBm are LED settings,
+not receiver sensitivity or validated LQE thresholds. No hardware margin set.
+
+Earlier dashboard snapshot is SEPARATE:TX7/10dBm,reported300m,display capacity
+32.37/30.81Mbps,signal-46/-49dBm and noise-95/-94dBm. Do not combine with the
+confirmed15/21dBm configuration. Device clock NOT SYNCED;date and configuration
+association with aircraft video/competition session NOT_ESTABLISHED.
+UI capacity is vendor-displayed estimate,not an iperf/UDP goodput measurement.
+Raw H.264 elementary stream does not carry measured network transport counters.
+MATLAB VideoReader failed required-codec detection;FFmpeg diagnostic retained
+separately. Decode success does not establish source-reference PSNR/SSIM,
+transport packet loss,playability at the competition server or RF capacity.
+
+Physical model/fitting still BLOCKED:historical868 data cannot calibrate900
+or5GHz;no synchronized distance/orientation/config/time/throughput data and
+held-out physical validation set admitted. Existing RSSI RELATIVE_RAW_ONLY
+policy unchanged. Optional human review is not a substitute for those missing
+scientific prerequisites. No model fitted and no hardware PASS invented.
+
+Next physical capture:retain both radio config exports with timestamp/session
+identity,actual antenna/feed identity;paired local encoded and received stream,
+sender/receiver byte/packet counters and resets with synchronized clocks,
+range/orientation,channel/noise/load and explicit transport accounting layer.
+Use separate calibration and held-out sessions;do not infer loss from video
+decode artifacts or assign nominal3Mbps as actual bitrate. This is a capture
+specification,not a claim that capture has occurred.
+
+Actual FFmpeg decode exit0,130frames,1280x720 H264 High/yuv420p. Input probe
+reports25fps/60tbr,output null timeline30fps and4.33s. Raw duration/bitrate
+N/A;these inconsistent timebase hints do not establish acquisition FPS or
+measured bitrate. No source/received video pair,PSNR or network loss derived.
