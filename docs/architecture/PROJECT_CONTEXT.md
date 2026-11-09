@@ -14,8 +14,14 @@ patterns/backlash applicability NOT_ESTABLISHED and CP-L1-002 OPEN.
 Studio main5ad2b49 pins sciencec88e9bd; Week7/8 science is not integrated or
 compatibility-tested there. A Studio pin PR is conditional on a separately
 scoped integration and actual compatibility evidence, not a Week8 exit criterion.
-Week9 has not started: its benchmark remains no prediction / constant velocity /
-Kalman under D-014. See [closure audit](../weekly/WEEK08_CLOSURE_AUDIT.md).
+Week9 is now CLOSED/PASS for bounded synthetic hold/CV/Kalman and the frozen
+common-input tracker/RF comparison under D-014, per
+[explicit owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md).
+PR94 merged23d5a6f; actual sourcec917734 MATLAB174/Python194 PASS, all-row/
+summary/repeat/hash evidence in [completion packet](../weekly/WEEK09_COMPLETION_PACKET.md).
+This is not calibrated GNSS/hardware/policy or new Studio compatibility.
+Week10 not started here. Prior [Week8 audit](../weekly/WEEK08_CLOSURE_AUDIT.md)
+retains its historical snapshot; measurement/fitting/policy limits carry forward.
 
 ## Project identity
 

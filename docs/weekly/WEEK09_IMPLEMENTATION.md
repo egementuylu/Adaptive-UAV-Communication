@@ -2,7 +2,9 @@
 
 2026-11-09. Hold/CV and Kalman analytical components implemented and validated;
 full frozen tracker/RF benchmark now implemented and validated per the
-[comparison report](WEEK09_COMPARISON_REPORT.md). Week9 gate remains OPEN.
+[comparison report](WEEK09_COMPARISON_REPORT.md). Current Week9 CLOSED/PASS
+for bounded synthetic scope by [owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md).
+Later pending passages are historical implementation checkpoints.
 
 Reuse pure geometry (ecefDeltaToEnu, enuToAzEl, geodeticToAzEl) without adding
 prediction inside geometry. For local ENU fixtures use enuToAzEl directly.

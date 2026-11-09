@@ -18,7 +18,13 @@ no new architecture, policy, review approval or numerical parameter.
   CP-L1-002 OPEN, hardware applicability not established.
 - [Week8 closure audit](docs/weekly/WEEK08_CLOSURE_AUDIT.md) records source/CI
   evidence and carried prerequisites. Studio pin unchanged; new compatibility
-  NOT RUN. D-014 remains the future Week9 benchmark, not completed work.
+  NOT RUN. That audit's Week9-not-started snapshot is historical.
+- [Week9 closure](docs/reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md):
+  CLOSED/PASS for bounded synthetic causal hold/CV/Kalman and frozen D-014
+  comparison, PR94 merge23d5a6f. MATLAB174/Python194 and full replay/repeat
+  evidence in [completion packet](docs/weekly/WEEK09_COMPLETION_PACKET.md).
+  Measured fitting BLOCKED,measurements0,hardware applicability unestablished,
+  CP-L1-002 OPEN,Studio pin unchanged/new compatibility NOT RUN. No Week10 start.
 
 ## D-001 — Project title
 **Adaptive UAV Communication and Antenna Tracking System**

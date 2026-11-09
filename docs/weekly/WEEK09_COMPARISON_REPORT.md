@@ -1,7 +1,12 @@
 # Week9 frozen prediction / shared tracker / dual-link comparison
 
+Current disposition2026-11-09: Week9 CLOSED/PASS only for bounded synthetic
+scope by [separate owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md).
+Report below is the historical pre-approval execution checkpoint; its
+ACTIVE/PENDING/owner-open wording describes the original execution time.
+
 2026-11-09, Codex AI. Software/experiment validation PASS for bounded synthetic
-design W9-PREDICTION-COMPARISON-V1. Week9 ACTIVE/PENDING, owner closure OPEN.
+design W9-PREDICTION-COMPARISON-V1. Historical Week9 ACTIVE/PENDING, owner closure OPEN.
 No measured GNSS, calibrated hardware or universal predictor winner established.
 
 ## Actual execution and provenance

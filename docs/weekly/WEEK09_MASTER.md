@@ -60,3 +60,15 @@ isolation executed. No evaluation tuning. Stationary hold has best position
 RMSE; CV lower than Kalman in all four cases; RF does not preserve this ordering.
 [Report](WEEK09_COMPARISON_REPORT.md). Criteria1-5 evidenced;criterion6 owner
 closure pending; Week9 READY FOR OWNER DISPOSITION / ACTIVE PENDING.
+
+## Owner-approved bounded closure
+
+The pending status above is historical. On2026-11-09 owner answered exactly
+“devam” to the concrete PR94 merge/Week9-only synthetic CLOSED/PASS question.
+PR94 was already merged on reinspection at expected headdbd1403/merge23d5a6f;
+no duplicate merge or fabricated pre-merge review. Separate
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md) records
+scope and carry-forward. Current Week9 CLOSED/PASS for declared synthetic
+components/experiment only. Documentation-only recording, no new scientific
+run/source/config/evidence/pin/settings changes, no Week10 start. Existing
+fitting/measurement/hardware/policy/Studio/review limitations remain open.
