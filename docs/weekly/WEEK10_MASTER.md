@@ -24,3 +24,11 @@ weights,missing/expired-to-UNKNOWN and event-confirmed dwell. Fixed five cases,
 two independent links,three methods;290 inputs/3750 decisions/30 summaries.
 JSON/schema and hand arithmetic/state-transition/count validation only;no new
 MATLAB/Python suite,pipeline execution,hardware or LQE label calibration.
+
+2026-11-10 implemented design after PR98 merged8fb863f. Clean source7347c09
+MATLAB188/Python203 PASS,exit0;all290 observations/3750 decisions/30 summaries
+independently replayed;two CSV exports identical. Exact common-grid/link isolation
+and expired/missing/no-false-GOOD tests executed. Response tradeoff:telemetry
+jitter transitions29/27/0 for instant/filtered/hysteresis;recovery.15/3.15/6.15s.
+Not a physical-quality winner or empirical accuracy result. Report/criteria1-5
+evidence ready;criterion6 explicit owner closure pending. No Week11/12/Studio.

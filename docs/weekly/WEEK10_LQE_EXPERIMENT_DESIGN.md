@@ -1,5 +1,8 @@
 # Week10 frozen LQE response comparison
 
+Historical preimplementation freeze;later actual execution is recorded in
+[report](WEEK10_LQE_REPORT.md). Frozen inputs/metrics below are unchanged.
+
 W10-TRANSPARENT-LQE-V1,2026-11-10,Codex AI. Design only,NOT RUN.
 All counts/signal proxies/labels/times ASSUMED; no measured radio calibration.
 Consume config/week10_lqe_design.json and WEEK10_LQE_PIPELINE_DESIGN exactly.

@@ -21,7 +21,8 @@ in this branch;full LQE still pending):
 
 The now-frozen [pipeline design](WEEK10_LQE_PIPELINE_DESIGN.md) and
 [experiment design](WEEK10_LQE_EXPERIMENT_DESIGN.md) resolve numerical choices;
-implementation/execution are still pending. Original checklist follows:
+implementation/execution now recorded in [report](WEEK10_LQE_REPORT.md).
+These are synthetic rules,not measured radio-quality calibration. Original checklist follows:
 Within-week design must explicitly predeclare causal irregular-dt filter
 initialization/gaps/reset, normalization monotonicity and ranges, missing-metric
 coverage and weights, hysteresis thresholds/dwell/equalities. Missingness must

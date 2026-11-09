@@ -1,6 +1,8 @@
 # Week10 implementation inventory
 
-2026-11-10. First continuity component implemented/validated; API frozen in
+2026-11-10. Continuity and full frozen synthetic LQE now implemented/validated;
+see [full report](WEEK10_LQE_REPORT.md). Earlier pending notes below are historical.
+Continuity API frozen in
 [design](WEEK10_CONTINUITY_DESIGN.md). No composite/filter/normalization or
 hysteresis implementation claimed from existing folder names.
 Reuse existing startup and clean-source/exclusive export validation. Keep pure
@@ -20,3 +22,14 @@ hysteresis/recovery. Exact field schemas and five-case response comparison
 predeclared in config/week10_lqe_design.json,week10_lqe_schema.json and
 WEEK10_LQE_PIPELINE_DESIGN/WEEK10_LQE_EXPERIMENT_DESIGN. No pipeline code,
 experiment execution or new suite claimed by this design-only change.
+
+## Pipeline and full comparison executed
+
+transparentLinkQuality and arrival-only advanceLqeHysteresis implement the
+frozen contract. week10LqeSpec explicitly selects numerical fields;experiment
+never silently ignores extra API inputs. week10LqeExperiment/export_week10_lqe
+produce290/3750 rows;separate week10_lqe_audit uses closed-form exponential
+history and event/state reconstruction plus exclusive30-group summaries.
+Actual clean source7347c09 MATLAB188/Python203 PASS,exit0;two exports' three
+CSVs byte-identical. No parameter/tolerance tuning. [Completion packet](WEEK10_COMPLETION_PACKET.md)
+ready for separate owner disposition;gate OPEN,not CLOSED.

@@ -23,8 +23,10 @@ summary/repeat/hash evidence in [completion packet](../weekly/WEEK09_COMPLETION_
 This is not calibrated GNSS/hardware/policy or new Studio compatibility.
 That Week9 closure did not itself start Week10. Week10 is now ACTIVE/PENDING
 under [plan](../weekly/WEEK10_PLAN.md),after mergedPR96 Claude corrections.
-First receipt-freshness component validated(MATLAB181/Python197);remaining
-LQE pipeline/gate pending. No Week9 rankings/tiny RF differences promoted
+Initial receipt-freshness component validated(MATLAB181/Python197);full frozen
+synthetic LQE pipeline/comparison now validated(MATLAB188/Python203),see
+[completion packet](../weekly/WEEK10_COMPLETION_PACKET.md). Week10 gate awaits
+separate owner closure. No calibrated physical accuracy claimed. No Week9 rankings/tiny RF differences promoted
 into LQE feature/quality labels. Prior [Week8 audit](../weekly/WEEK08_CLOSURE_AUDIT.md)
 retains its historical snapshot; measurement/fitting/policy limits carry forward.
 

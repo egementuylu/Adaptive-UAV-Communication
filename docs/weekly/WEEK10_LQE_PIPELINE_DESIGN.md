@@ -1,5 +1,8 @@
 # Week10 transparent LQE pipeline design
 
+Frozen preimplementation record. Later implementation/actual execution is in
+[report](WEEK10_LQE_REPORT.md);numerical assumptions below unchanged.
+
 W10-TRANSPARENT-LQE-V1,2026-11-10,Codex AI. Preimplementation freeze;
 no new pipeline code,scoring or hardware-quality calibration. D-016/D-017.
 Numerical defaults are config/week10_lqe_design.json,all ASSUMED.

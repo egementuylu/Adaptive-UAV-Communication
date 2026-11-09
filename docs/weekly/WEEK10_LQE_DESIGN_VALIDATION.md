@@ -1,5 +1,9 @@
 # Week10 design validation checkpoint
 
+Historical preimplementation checkpoint;actual later execution is recorded in
+[report](WEEK10_LQE_REPORT.md). Original NOT RUN statements below describe
+this design-check date/stage,not current execution status.
+
 2026-11-10,Codex AI. Design arithmetic checks only,not pipeline execution.
 Both JSON records parsed;exact schemas have9/30/19 unique fields for input,
 decision and summary. Count arithmetic290 inputs,3750 decisions,30 groups

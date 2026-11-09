@@ -1,5 +1,9 @@
 # Week10 first reception continuity component
 
+Historical first-component checkpoint;later full LQE execution is recorded in
+[pipeline report](WEEK10_LQE_REPORT.md). Pending-pipeline passages below retain
+their original stage meaning;the188/203 run is not relabeled as this181/197 run.
+
 2026-11-10,Codex AI. PASS for W10-RECEIVE-CONTINUITY-V1 synthetic component,
 not complete LQE or Week10 gate. Week10 ACTIVE/PENDING.
 Preimplementation API/fixtures committed6e68fa7 before code594ce96.
