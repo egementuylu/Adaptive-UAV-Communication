@@ -1,5 +1,11 @@
 # Week10 bounded synthetic completion checkpoint
 
+Post-review corrections/limits:[Claude disposition](../reviews/WEEK10_CLAUDE_DISPOSITION.md).
+Original188/203 evidence below retains its source identity;new192/203 and
+unchanged CSV replay are separate verification. Binary equality and limited
+benchmark band coverage acknowledged;real count aggregation proposal OPEN,
+no physical-quality calibration or LQE-to-capacity inference authorized.
+
 2026-11-10,Codex AI. CLOSED / PASS for bounded synthetic scope,by separate
 [owner decision](../reviews/OWNER_DECISION_20261110_WEEK10_CLOSURE.md).
 PR99 mergedf21b445;criteria1–5 retain source7347c09 evidence;criterion6 approved.

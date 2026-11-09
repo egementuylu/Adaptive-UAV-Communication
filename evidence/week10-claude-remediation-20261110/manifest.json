@@ -1,0 +1,17 @@
+{
+  "files": {
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "claude-report.txt": "cbdf0e01ae44521ec4c779e8933a16438a626d10e0f98eb7af4cad11ee99ff48",
+    "decision.csv": "ed2f5e02a3d05c3676c226ad01c0fc3060f90fb030103c57c67b43426617acc0",
+    "diagnostics.json": "e0995fc80c61996486eba3e07723090704405f525d4c5242982d765210c5a7ab",
+    "execution.json": "7b8de455b06a419e3e4ce7eccd168c2613dd294a7ef1e9e70672075fade0113d",
+    "experiment.json": "8f67476b8d7d6560c9c5ffcc93d415edb5103b0e91ab53d482bc67d1d7f7c275",
+    "export-launch.log": "cb7f42df0d5eecf53d73c35d08a88439e3bce70eea1137a51e0ecb41629aec9f",
+    "matlab.log": "7017d458b43fc85472fc110fb1428690fdb0617935afa65d03e8ed980a8203e1",
+    "observations.csv": "6f320ad0f6f9e9d6b343ab4bc0c87f6e8f3a153af33d2da8eebc9d199bd82957",
+    "python.log": "5d8215515ab72ec200e5e0e99ece831db97cc4300f4dff78a7532d1e1fdf7327",
+    "registry-additions.json": "79f068586a0aa1c8aa7ef4bc6de4f22bc85936cf7075b4a05627649bd8b70b90",
+    "summary.csv": "89b2a1dad7c405307380a090afb4e89a980d376dd039a6e30961d49300ade8e9",
+    "test-results.csv": "0c4db3f3ee607d2dd37f57f1fbdf60f8d1596302d95c8d5766a557c786e2e003"
+  }
+}

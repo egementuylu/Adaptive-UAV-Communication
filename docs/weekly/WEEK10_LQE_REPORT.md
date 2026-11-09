@@ -1,5 +1,15 @@
 # Week10 transparent LQE implementation and frozen response comparison
 
+Post-review note2026-11-10:see [Claude disposition](../reviews/WEEK10_CLAUDE_DISPOSITION.md)
+for added coverage tests,literal binary timing limitation,interval-fraction vs
+pooled-count distinction and parameter provenance. Original five-case scores
+and source7347c09 below unchanged;new192/203 verification is separate evidence.
+This benchmark does not exercise all hysteresis-band cells;new analytical tests
+cover seedBAD and band retention,not a newly scored scenario. V1 fractions are
+not denominator-aware delivery probability. Real counter adapter blocked by
+[CP-LQE-001](../architecture/CHANGE_PROPOSAL_LQE_001.md). LQE scores must not
+feed capacity/bitrate without separate validated modeling.
+
 Current2026-11-10 disposition:CLOSED/PASS for bounded synthetic scope by
 [separate owner decision](../reviews/OWNER_DECISION_20261110_WEEK10_CLOSURE.md).
 Original pre-approval report below retains its historical ACTIVE/PENDING and

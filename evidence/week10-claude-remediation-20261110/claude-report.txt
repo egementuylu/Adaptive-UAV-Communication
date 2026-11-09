@@ -1,0 +1,298 @@
+Week 10 Retrospektif AI Teknik İncelemesi
+Adaptive UAV Communication: telemetri alım sürekliliği, şeffaf çok metrikli LQE ve histerezis. Ayrıca Week 9 düzeltmelerinin (PR #96) kontrolü. Tarih: 10 Kasım 2026.
+Bu bir retrospektif AI incelemesidir. Merge öncesi incelemenin ya da Student A/B veya owner imzasının yerine geçmez. Week 10 owner kararıyla zaten kapandı. Hiçbir dosya, PR, dal veya ayar değiştirilmedi; Week 11'e başlanmadı.
+MATLAB NOT RUN by reviewer (bu ortamda MATLAB yok). MATLAB sonuçları yalnızca arşivlenmiş kanıttan OKUNDU ve ayrıca etiketlendi.
+1. Özet karar
+Boyut
+Sonuç
+Yazılım ve deney doğruluğu
+PASS (sınırlı sentetik kapsam). Hesap hatası bulmadım. 3750 karar satırını ve 30 özet grubunu bağımsız bir uygulamayla yeniden hesapladım: her karar için baştan, tablo tabanlı durum makinesiyle. Alan uyuşmazlığı 0; en büyük sayısal fark 5.0e-14. Süreklilik bileşeninin 22 satırında uyuşmazlık 0.
+Kanıt bütünlüğü
+PASS. 3 kanıt paketinde (continuity, lqe, week09 remediation) 36/36 dosyanın hash'i manifest ve Git kaydıyla aynı.
+Kaynak blob'ları 172/172, 183/183 ve 166/166 eşleşti; beyan edilen tree'ler doğru.
+Tekrar digest'leri, arşiv baytlarının CRLF karşılığıyla birebir.
+7347c09 → 575e0f6 arasında docs/evidence dışında yalnızca PROJECT_DECISIONS.md değişti.
+Fiziksel uygulanabilirlik
+KURULMADI. Sinyal proxy'si, sayaçlar, eşikler, ağırlıklar ve tau değerleri ASSUMED. Etiketler radyo gerçeği değil; deneysel doğruluk UNKNOWN. Ölçülmüş fitting BLOCKED, kabul edilen ölçüm 0, CP-L1-002 OPEN.
+Week 9 düzeltmeleri (PR #96)
+Doğru.
+• dt=2 el hesabını bağımsız türettim.
+• Ölçeklenmiş simetri ve PSD sınırları cebirsel olarak eşdeğer.
+• Düzeltme sonrası 5 CSV, orijinal karşılaştırmayla bayt-özdeş.
+• Arşivdeki rapor dosyasının SHA-256'sı benim gönderdiğim Week 9 raporuyla aynı (değiştirilmemiş).
+Week 11'e hazırlık
+Koşullu. Kod tarafında engel yok. Gerçek sayaç veya RSSI verisi bağlanmadan önce F-03 (teslim oranının nasıl toplanacağı) dondurulmalı. LQE skorları kapasite veya bitrate girdisi olarak kullanılmamalı.
+Bulgu sayısı: P0 = 0, P1 = 0, P2 = 5, bilgi notu = 5.
+2. Kimlik, SHA ve erişim
+Öğe
+Değer
+İnceleyen
+Claude (Anthropic), Claude Code oturumu. Yapılandırılmış model kimliği claude-opus-5-5; hizmet veren model farklı olabilir.
+İncelenen SHA
+575e0f6fa9fdfefa7409d7fae7242d1e46206116 (tree 11ed5efd…). İnceleme anında canlı main tam olarak bu commit. Ayrık worktree /home/claude/wt-w10.
+Kapsam
+PR 96–100 (645fa8e..575e0f6). Kod farkı: 20 dosya, +967 / −4.
+Yürütülen kaynaklar (arşiv)
+LQE 7347c09 (tree a51b879). Continuity 594ce96 (tree 2200d7b). Week 9 remediation b4b8833 (tree ee61962). Üçü de GitHub'da mevcut.
+PR durumu
+PR 96–100 merge edilmiş; her birinde 0 review, merge eden hesap egementuylu. 575e0f6 check: week05_python success. CI MATLAB çalıştırmaz.
+Studio
+main 5ad2b49, pin c88e9bd (değişmemiş). LQE tüketicisi yok.
+Erişim sınırı
+İki repo da okunabildi. MATLAB yok.
+3. READ / ACTUALLY RUN / NOT RUN
+READ
+Dokümanlar: WEEK10 PLAN, RESEARCH, CONTINUITY_DESIGN, LQE_PIPELINE_DESIGN, LQE_EXPERIMENT_DESIGN, LQE_REPORT, CONTINUITY_REPORT, COMPLETION_PACKET; OWNER_DECISION_20261110_WEEK10_CLOSURE; WEEK09_CLAUDE_DISPOSITION.
+Yönetişim: PROJECT_DECISIONS (D-016, D-017), PROJECT_RULES, PARAMETER_REGISTRY.
+Config: config/week10_lqe_design.json, week10_lqe_schema.json.
+Kaynak (tamamı): transparentLinkQuality.m, advanceLqeHysteresis.m, telemetryContinuity.m, week10LqeExperiment.m, week10LqeSpec.m, week10ContinuityReplay.m, export_week10_lqe.m; causalKalmanPosition.m farkı.
+Testler: test_transparent_link_quality.m, test_week10_lqe_experiment.m, test_telemetry_continuity.m; Kalman testlerine yapılan eklemeler.
+Python: week10_lqe_audit.py ve week10_continuity_audit.py (tamamı).
+Kanıt: 3 paket.
+ACTUALLY RUN (reviewer)
+Ortam: Python 3.13.18, temiz venv, PYTHONDONTWRITEBYTECODE=1.
+Komut / kontrol
+Sonuç
+python -B -m unittest discover -s scripts -p 'test_*.py'
+203/203 OK, exit 0. Checkout önce ve sonra temiz.
+week10_continuity_audit.py evidence/week10-continuity-20261110
+PASS: 8 alım, 22 karar
+week10_lqe_audit.py evidence/week10-lqe-20261110
+PASS: 290 gözlem, 3750 karar, 30 özet
+week09_comparison_audit.py evidence/week09-comparison-20261109
+Hâlâ PASS (regresyon yok)
+Manifest ve blob
+36/36 dosya disk = manifest = Git blob. Hash'lenmeyen dosyalar yalnızca yönetişim, literatür ve legacy.
+Tekrar digest'leri
+LQE 3 CSV ve continuity 2 CSV: CRLF karşılığıyla birebir. Remediation paketinin 5 CSV'si orijinal Week 9 karşılaştırmasıyla cmp ile birebir.
+Arşiv MATLAB sonuçları (OKUNDU)
+LQE: 188 satır, 188 Passed, 0 Failed, 0 Incomplete; 11 Week 10 testi. Python log'u 203 OK.
+Bağımsız LQE (reviewer)
+Her karar için yalnız varışı ≤ d olan gözlemlerle filtre baştan özyinelemeli; 15 hücreli açık geçiş tablosu.
+3750 satır × 30 alanda string/bayrak uyuşmazlığı 0, sayısal en büyük fark 5.0e-14. 30 özette uyuşmazlık 0, fark 3.3e-16.
+Bağımsız süreklilik
+22 satır, uyuşmazlık 0. Sınır durumları: 2.25 → yaş 1 FRESH; 2.2501 → STALE; 1.2 → 0.5 FRESH.
+El hesapları
+EWMA: 20→−10, dt=2 ln2, tau=2 → 5, norm 0.375. Teslim: 1→0.7, dt=ln2 → 0.85, norm 0.5. Bileşik 0.425.
+11 adımlı durum makinesi fikstürü adım adım türetildi: M, M, G, M, B, B, B, M, M, M, G. Doğru.
+Week 9 düzeltmesi el hesabı
+P⁻ = [[320/3, 52], [52, 27]], S = 332/3, K = [80/83, 39/83].
+Sonuç: x = 100 + 1600/83, v = 780/83, P⁺ = [[320/83, 156/83], [156/83, 213/83]]. Testle aynı.
+Dal kapsamı (benchmark)
+15 tablo hücresinin 9'u çalışıyor; seed_BAD hiç çalışmıyor (bkz. F-01).
+Dwell yuvarlama probu
+Bkz. F-02.
+Oran ağırlıklandırma probu
+Bkz. F-03.
+NOT RUN
+Şunlar çalıştırılmadı:
+MATLAB suite ve iki export.
+MATLAB'ın j/8 ızgara ve video mutasyonu testlerinin kendisi; yalnızca kaynak ve arşiv sonuçları okundu.
+Gerçek RFD verisinin alınması, donanım, Studio ve kapasite/QoS.
+4. Bulgular
+ID
+Öncelik
+Konu
+Konum
+F-01
+P2
+Benchmark histerezis bantlarını ve seed-BAD'i çalıştırmıyor; bozulma adımı ayırt edici değil
+week10LqeExperiment.m:16-23; advanceLqeHysteresis.m:27-35
+F-02
+P2
+Dwell ve deadline eşitlikleri ikili kayan nokta farkına bağlı
+advanceLqeHysteresis.m:40; transparentLinkQuality.m:23, 45
+F-03
+P2
+Teslim oranı paydası yok sayılarak filtreleniyor (oranların zaman ağırlıklı ortalaması)
+transparentLinkQuality.m:25-36
+F-04
+P2
+Kapanış kaydı: PR99 sorudan önce merge edilmiş, yanıt 'devam edelim' (Week 9 F-05 tekrarı)
+OWNER_DECISION_20261110_WEEK10_CLOSURE.md:9-24
+F-05
+P2
+Week 7–10 sentetik parametreleri PARAMETER_REGISTRY'de yok
+PROJECT_RULES.md:34; config/week10_lqe_design.json
+F-06
+Bilgi
+Dwell varış saatiyle, filtre ölçüm saatiyle ölçülüyor
+advanceLqeHysteresis.m:40
+F-07
+Bilgi
+Python durum makinesi MATLAB dallarını aynalıyor
+week10_lqe_audit.py:58-69
+F-08
+Bilgi
+Jitter'de '0 geçiş' hiç GOOD'a girmeyerek elde ediliyor (raporda doğru yazılmış)
+summary.csv jitter/hysteresis
+F-09
+Bilgi
+Week 9 bulgularının durumu
+WEEK09_CLAUDE_DISPOSITION.md
+F-10
+Bilgi
+Studio ve öğrenci anlayışı
+Studio 5ad2b49; CLAUDE.md
+F-01 · P2 · Benchmark durum makinesinin önemli dallarını çalıştırmıyor
+Alan
+İçerik
+Konum
+experiments/week10LqeExperiment.m:16-23; src/lqe/advanceLqeHysteresis.m:27-35 (bu dosyada satır 180-193)
+Yeniden üretim
+Kendi tablo tabanlı uygulamamla, benchmark'taki tüm varış olaylarında hangi (durum, skor bandı) hücresinin kullanıldığını saydım:
+BAD:≤.35 18, BAD:[.45,.65) 2, BAD:[.65,.75) 2, BAD:≥.75 2, GOOD:≤.35 2, GOOD:≥.75 152, MARGINAL:[.45,.65) 2, MARGINAL:[.65,.75) 30, MARGINAL:≥.75 70, seed_MARGINAL 14.
+Hiç çalışmayanlar: GOOD:[.65,.75) (histerezisin GOOD'u koruduğu bant), GOOD:(.35,.65) (GOOD'dan MARGINAL'e düşüş), BAD:(.35,.45) (BAD'i koruyan bant), MARGINAL:≤.35, seed_BAD.
+Beklenen / gerçek
+Beklenen: histerezisin asıl amacı olan bant tutmalarını uçtan uca gösteren en az bir senaryo. Gerçek: degrade_recover, iki metriği aynı anda tabana indiriyor (skor 0). Bu yüzden üç yöntem de bozulmayı ilk kararda yakalıyor (0.15 / 0.05 s) ve tepkisellik karşılaştırması yalnızca toparlanmada ayırt edici. Bant eşitlikleri birim testinde kısmen var (.65 GOOD'u korur, .45 aday başlatır, .44 iptal eder); seed_BAD ise ne birim testinde ne benchmark'ta var.
+Etki
+Hesap hatası yok. Ancak 'histerezis kararlılık sağlar' sonucu yalnızca dwell'e ve goodEnter eşiğine dayanıyor; bant mekanizması uçtan uca kanıtlanmamış.
+En küçük düzeltme
+seed_BAD için bir birim testi (ilk kullanılabilir skor 0.30 → BAD). İleride ayrı ve önceden dondurulmuş bir tasarım sürümünde orta düzey bozulma senaryosu (skor .35 ile .65 arası). Mevcut deney ve puanlar değişmez, ayar yapılmaz.
+
+F-02 · P2 · Dwell ve deadline eşitlikleri kayan nokta farkına bağlı
+Alan
+İçerik
+Konum
+advanceLqeHysteresis.m:40 (arrival-since>=recoveryDwell_s); transparentLinkQuality.m:23 (a>deadline) ve :45 (a+1.5)
+Yeniden üretim
+Varış = i + δ olsun (MATLAB'daki t+.1 gibi), nominal dwell tam 2 s. 28.800 durumun 40'ında fark 2'den küçük çıkıyor. Örnek: since=2.1, varış=4.1 → 1.9999999999999996 < 2, yani terfi bir varış (1 s) gecikiyor.
+Benchmark etkilenmedi: 32 dwell kontrolünün hepsi tam 1.0 / 2.0 çıktı.
+Beklenen / gerçek
+Tasarım 'confirm after ≥2 s' diyor; süreklilik tasarımı ikili çıkarmayı açıkça kabul ediyor, LQE tasarımı ise bu konuda sessiz. Gerçek: aynı nominal zamanlama telemetri (i+.1) ve video (i+.2) için farklı sonuç verebilir.
+Etki
+Gelecekteki fikstürlerde veya gerçek zaman damgalarında toparlanma gecikmesinde ±1 olay periyodu yapay fark oluşabilir. Linkler arası karşılaştırmalar bunu fiziksel sanabilir.
+En küçük düzeltme
+Tasarıma 'ikili çıkarma, gizli tolerans yok' notu ekle; ya da CHANGE PROPOSAL ile tamsayı tick veya ulp ölçekli eşitlik. Mevcut sonuçlar değişmez.
+
+F-03 · P2 · Teslim oranı paydası yok sayılıyor
+Alan
+İçerik
+Konum
+transparentLinkQuality.m:25-36
+Yeniden üretim
+Aralık 1: 0/1. Aralık 2 (1 s sonra): 1000/1000. tau=1 ile filtrelenmiş oran 0.632; havuzlanmış oran 1000/1001 = 0.999.
+Beklenen / gerçek
+Benchmark'ta paydalar hep 100 olduğu için sonuç doğru. Gerçek RFD sayaçlarında paydalar değişken: az paketli bir aralık, çok paketli aralıkla eşit ağırlık alıyor.
+Etki
+Gerçek veride teslim metriği küçük örneklere aşırı duyarlı olur ve gereksiz BAD durumları üretebilir.
+En küçük düzeltme
+Gerçek veri adaptöründen önce toplama kuralını dondur: paydaların EWMA'sı (ratio-of-sums) ya da asgari payda kuralı. Tasarım kararıdır; CHANGE PROPOSAL gerekir.
+
+F-04 · P2 · Kapanış kaydının sıralaması
+Alan
+İçerik
+Konum
+docs/reviews/OWNER_DECISION_20261110_WEEK10_CLOSURE.md:9-24
+Gözlem
+Soru '#99'u birleştirip … kapatayım mı?' idi. PR99, kaydın kendi ifadesiyle soru tekrar kontrol edildiğinde zaten merge edilmişti (21:59:27Z). Yanıt 'devam edelim'. Week 9'daki F-05 ile aynı desen; kayıt bunu şeffafça yazıyor.
+Değerlendirme
+Owner'ın niyetini ben yargılayamam. İnsan incelemesi isteğe bağlı olduğu için bu kural ihlali değil; süreç kalitesi notu.
+En küçük düzeltme
+Kapanış PR'larında 'önce sor, sonra merge et' sırası ve açık evet/hayır yanıtı.
+
+F-05 · P2 · Sentetik parametreler PARAMETER_REGISTRY'de yok
+Alan
+İçerik
+Konum
+PROJECT_RULES.md:34 ('Keep the provenance class … in the registries'); PARAMETER_REGISTRY.csv (P-001..P-054)
+Gözlem
+Week 7–10'un önemli parametreleri (beamwidth, hız, backlash, q/R/P0, LQE tau/ağırlık/eşik/dwell) yalnızca config JSON'da ve toplu 'inputProvenance: ASSUMED' etiketiyle duruyor. Registry'de Week 7–10 satırı yok.
+Ayrıca registry'deki DATASHEET Yagi HPBW değerleri (P-016 60°, P-017 50°) ile deneylerdeki ASSUMED 30°/30° telemetri deseni arasındaki ilişki hiçbir yerde belirtilmemiş.
+Etki
+Parametre bazında köken ve doğrulama durumu (TO_BE_VERIFIED) izlenemiyor. Week 11'de gerçek değerlerle değiştirme zorlaşır.
+En küçük düzeltme
+Config anahtarlarına referans veren ASSUMED / TO_BE_VERIFIED registry satırları; 30°/60° farkı için tek satırlık bir not.
+
+F-06 · Bilgi · Dwell ve filtre farklı saatler kullanıyor
+Alan
+İçerik
+Not
+Dwell varış saatiyle, filtre ölçüm saatiyle ölçülüyor. Jitter'li varışlarda (i+.1+.1·mod(i,3)) etkili dwell 2.2–3.0 s oluyor. Tasarım bunu 'sampled-event dwell' olarak beyan ediyor; doğru ama gerçek gecikme dağılımlarında toparlanma süresini olay periyodu kadar oynatır.
+
+F-07 · Bilgi · Ortak oracle
+Alan
+İçerik
+Not
+Python filtresi kapalı form üstel açılım kullanıyor; bu, MATLAB'daki özyinelemeden bağımsız bir cebir. Durum makinesi ise MATLAB'ın if/elseif yapısının birebir aynası. Benim tablo tabanlı uygulamam üçüncü bir formülasyon ve tüm satırlarda uyuştu. Hiçbiri tasarım seçimlerinin fiziksel uygunluğunu sınamıyor.
+
+F-08 · Bilgi · Jitter kararlılığı
+Alan
+İçerik
+Not
+Histerezisin jitter senaryosundaki '0 geçiş' sonucu, filtrelenmiş skor [0.627, 0.761] aralığında kaldığı ve GOOD'a hiç girilmediği için ortaya çıkıyor (G=0, M=120). Rapor bunu doğru biçimde belirtiyor. Üstünlük iddiası yok.
+
+F-09 · Bilgi · Week 9 bulgularının durumu
+Alan
+İçerik
+Not
+Week 9 bulguları şu şekilde ele alınmış:
+• F-01 ve F-02: dokümanda açıklandı.
+• F-04: iki yeni test eklendi; bağımsız el hesabıyla doğrulandı.
+• F-06: etiketler eklendi.
+• F-07: ölçeklenmiş karşılaştırma eklendi; cebirsel eşdeğerliğini doğruladım.
+• F-03: semantik dokümana yazıldı, şema göçü ertelendi (kabul edilebilir).
+• F-05: yalnızca not olarak kaldı.
+• F-10: Studio sapması sürüyor.
+Week 9 dışı ve hâlâ açık: Week 8 incelemesinin F-05'i (çift pan akümülatörü). Remediation CSV'leri orijinalle bayt-özdeş.
+
+F-10 · Bilgi · Studio ve öğrenci anlayışı
+Alan
+İçerik
+Not
+Studio pin c88e9bd ve main 5ad2b49 değişmemiş; LQE tüketicisi yok. Bu, beyan edilen kapsamla tutarlı; yeni uyumluluk NOT RUN ve PASS sayılmaz. MERGE_GATE sapması sürüyor.
+Ayrıca Week 10 tasarımdan kapanışa yaklaşık 1,5 saatte Codex tarafından yapılmış. Student A'nın modeli açıkladığına dair kayıt yok. Bu bir gate hatası değil, ama CLAUDE.md'deki 'öğrenci her denklemi anlamalı' ilkesi açısından not edilmeli.
+
+5. Exit criterion değerlendirmesi
+S = kaynak okuma, A = arşiv yürütme (OKUNDU), R = reviewer koşusu. Owner kararı, test kanıtından ayrı tutuldu.
+Kriter
+S
+A
+R
+Sonuç
+1 Birim, kaynak, zaman, geçerlilik, köken
+Alım yaşı ile metrik yaşı ayrı; aralık sayaçları açık; ham↔dBm ve kümülatif sayaç dönüşümü yok
+—
+Şema 9/30/19 alan doğrulandı
+PASS (F-05 notu)
+2 Nedensel süreklilik ve düzensiz-dt filtreleme
+Ölçüm zamanlı EWMA, reset >3 s, eksik veri, sıfır payda, süresi dolmuş heartbeat
+181 (continuity), 188
+Süreklilik 22/0, LQE 3750/0; el hesapları doğru
+PASS
+3 Normalizasyon, bileşik skor, eksik veri, histerezis
+Önceden dondurulmuş; eksik metrik yeniden ağırlıklandırılmıyor; UNKNOWN geçidi; olayla onaylanan dwell
+188
+Tablo uygulaması birebir; dal kapsamı eksik (F-01); kayan nokta eşitliği (F-02)
+PASS (P2 notları)
+4 Puanlamadan önce dondurma
+Tasarım ve config 497e1a6 (00:33) → implementasyon 7347c09 (00:51); config sonra değişmedi; ayar yok
+—
+Girdiler bağımsız yeniden üretildi
+PASS
+5 Temiz kaynak suite, tekrar, hash
+7347c09: 188/0/0, Py 203
+Tekrar digest'leri, log, sonuç CSV'si
+Py 203; 3 denetim PASS; 36/36 manifest; MATLAB NOT RUN
+PASS (arşiv)
+6 Rapor, sınırlar, ayrı owner kapanışı
+Rapor ödünleşimleri ve UNKNOWN doğruluğu dürüstçe yazıyor
+—
+Owner kaydı var (F-04 notu)
+PASS (yönetişim)
+6. Week 11'den önce
+Zorunlu (önerilen asgari)
+F-03: Gerçek sayaç verisine bağlanmadan önce teslim oranının toplama kuralını dondur (CHANGE PROPOSAL).
+LQE skorlarını kapasite, bitrate veya video kontrol girdisi olarak kullanma. Week 11 kapasite modeli ayrı ve önceden dondurulmuş bir tasarımla başlamalı (D-017: iki link ayrı, ortak kapasite havuzu yok).
+Ertelenebilir
+F-01: seed_BAD testi ve orta düzey bozulma senaryosu.
+F-02: eşitlik semantiğinin belgelenmesi.
+F-05: registry satırları.
+F-04: süreç sırası.
+Week 8'den kalan F-05 ve Studio MERGE_GATE.
+7. Sınırlar
+MATLAB bu incelemede çalıştırılmadı; MATLAB testlerinin geçtiği arşivden okundu.
+Kendi hesaplarım arşiv CSV'lerinin aritmetiğini ve kurallara uygunluğunu doğruluyor; MATLAB'ın bugün aynı çıktıyı ürettiğini değil.
+Oran ve dwell probları reviewer tanılarıdır; proje sonucu ya da ayar değildir.
+Bulgu olmaması yalnızca incelenen kapsam için geçerlidir; mutlak doğruluk iddia edilmez.
+Bilimsel sınırlar değişmedi: ölçülmüş fitting BLOCKED, kabul edilen ölçüm 0, CP-L1-002 OPEN, fiziksel radyo kalitesi / GNSS / anten / backlash uygulanabilirliği kurulmadı, Studio yeni uyumluluğu NOT RUN.
