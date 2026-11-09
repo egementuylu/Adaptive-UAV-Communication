@@ -24,7 +24,9 @@ function out = simulateCommonTrackerLinks(t_s,losAz_deg,losEl_deg, ...
 % Output: Nx1 pan_deg, tilt_deg, geometryValid, keyholeActive,
 % commandAge_s, and separate telemetry/video power and loss arrays.
 % The model is ASSUMED / SYNTHETIC. No measured RF calibration or
-% real pan hard stop, cable wrap, acceleration, backlash, motor faults.
+% real pan hard stop, cable wrap, acceleration or motor faults.
+% Optional explicit trackerSpec.backlash adds ASSUMED scalar play after
+% motor rate/tilt limits; see WEEK08_INTEGRATED_DESIGN.md. No hardware model.
     arguments
         t_s double {mustBeReal}
         losAz_deg double {mustBeReal}
@@ -57,6 +59,8 @@ function out = simulateCommonTrackerLinks(t_s,losAz_deg,losEl_deg, ...
     keyhole=valid & abs(losEl_deg)>=trackerSpec.keyholeElevation_deg;
     pose=struct('pan_deg',mod(trackerSpec.initialPan_deg,360), ...
         'tilt_deg',trackerSpec.initialTilt_deg);
+    play=initializePlay(trackerSpec,mode);
+    motorPan=NaN(n,1); motorTilt=NaN(n,1); outputPan=NaN(n,1);
     pan=NaN(n,1);
     tilt=NaN(n,1);
     age=NaN(n,1);
@@ -89,7 +93,7 @@ function out = simulateCommonTrackerLinks(t_s,losAz_deg,losEl_deg, ...
             % independent of the integration output time step.
             while nextEvent<=m && arrival(nextEvent)<=stopTime
                 eventTime=max(currentTime,arrival(nextEvent));
-                pose=moveWithActive(pose,activeCommand,commandAz, ...
+                [pose,play]=moveWithActive(pose,play,activeCommand,commandAz, ...
                     commandEl,trackerSpec,eventTime-currentTime);
                 currentTime=eventTime;
                 if commandValid(nextEvent)
@@ -99,24 +103,31 @@ function out = simulateCommonTrackerLinks(t_s,losAz_deg,losEl_deg, ...
                 % With latency=0 and command times=output times, this
                 % makes SLEW reproduce the instantaneous IDEAL baseline.
                 if activeCommand>0
-                    pose=moveWithActive(pose,activeCommand,commandAz, ...
+                    [pose,play]=moveWithActive(pose,play,activeCommand,commandAz, ...
                         commandEl,trackerSpec,0);
                 end
                 nextEvent=nextEvent+1;
             end
-            pose=moveWithActive(pose,activeCommand,commandAz, ...
+            [pose,play]=moveWithActive(pose,play,activeCommand,commandAz, ...
                 commandEl,trackerSpec,stopTime-currentTime);
             currentTime=stopTime;
             if activeCommand>0
                 age(k)=t_s(k)-commandTime(activeCommand);
             end
         end
-        pan(k)=pose.pan_deg;
-        tilt(k)=pose.tilt_deg;
+        outputPose=pose;
+        if ~isempty(play)
+            motorPan(k)=play.pan.motor_deg; motorTilt(k)=play.tilt.motor_deg;
+            outputPan(k)=play.pan.output_deg;
+            outputPose=struct('pan_deg',mod(play.pan.output_deg,360), ...
+                'tilt_deg',play.tilt.output_deg);
+        end
+        pan(k)=outputPose.pan_deg;
+        tilt(k)=outputPose.tilt_deg;
         if valid(k)
-            tele=populateLink(tele,k,pose, ...
+            tele=populateLink(tele,k,outputPose, ...
                 losAz_deg(k),losEl_deg(k),range_m(k),telemetrySpec);
-            vid=populateLink(vid,k,pose, ...
+            vid=populateLink(vid,k,outputPose, ...
                 losAz_deg(k),losEl_deg(k),range_m(k),videoSpec);
         end
     end
@@ -125,6 +136,10 @@ function out = simulateCommonTrackerLinks(t_s,losAz_deg,losEl_deg, ...
         'geometryValid',valid,'keyholeActive',keyhole, ...
         'pan_deg',pan,'tilt_deg',tilt,'commandAge_s',age, ...
         'telemetry',tele,'video',vid);
+    if ~isempty(play)
+        out.motorPanUnwrapped_deg=motorPan; out.motorTilt_deg=motorTilt;
+        out.outputPanUnwrapped_deg=outputPan;
+    end
 end
 
 function v=isValidLos(az,el)
@@ -161,7 +176,7 @@ function [t,az,el]=commandSeries(spec,tOutput,azOutput,elOutput,valid)
     end
 end
 
-function pose=moveWithActive(pose,idx,az,el,spec,dt)
+function [pose,play]=moveWithActive(pose,play,idx,az,el,spec,dt)
     if idx<=0
         return
     end
@@ -171,7 +186,33 @@ function pose=moveWithActive(pose,idx,az,el,spec,dt)
         targetPan=az(idx);
     end
     target=struct('pan_deg',targetPan,'tilt_deg',el(idx));
+    delta=mod(targetPan-pose.pan_deg+180,360)-180;
+    if ~isinf(spec.panRate_deg_s)
+        delta=sign(delta)*min(abs(delta),spec.panRate_deg_s*dt);
+    end
     pose=advanceCommonTracker(pose,target,spec,dt);
+    if ~isempty(play)
+        play.pan=advanceScalarPlay(play.pan,play.pan.motor_deg+delta);
+        play.tilt=advanceScalarPlay(play.tilt,pose.tilt_deg);
+    end
+end
+
+function play=initializePlay(s,mode)
+    play=[];
+    if ~isfield(s,'backlash'), return; end
+    b=s.backlash;
+    keys={'panHalfWidth_deg','tiltHalfWidth_deg', ...
+        'initialOutputPanUnwrapped_deg','initialOutputTilt_deg'};
+    if mode~="SLEW" || ~isstruct(b) || ~isscalar(b) || ~all(isfield(b,keys))
+        error('tracker:InvalidPlay','Explicit backlash fields require SLEW mode.');
+    end
+    play.pan=initializeScalarPlay(s.initialPan_deg, ...
+        b.initialOutputPanUnwrapped_deg,b.panHalfWidth_deg);
+    play.tilt=initializeScalarPlay(s.initialTilt_deg, ...
+        b.initialOutputTilt_deg,b.tiltHalfWidth_deg);
+    if b.initialOutputTilt_deg<s.tiltMin_deg || b.initialOutputTilt_deg>s.tiltMax_deg
+        error('tracker:InvalidPlay','Initial output tilt outside limits.');
+    end
 end
 
 function t=clampTilt(t,s)
