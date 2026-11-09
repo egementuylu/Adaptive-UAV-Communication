@@ -76,7 +76,7 @@ function s=validateSpec(s)
     end
     R=s.R_m2;
     if ~isa(R,'double') || ~isreal(R) || ~isequal(size(R),[3 3]) || any(~isfinite(R),'all') || ...
-            norm(R-R','fro')>1e-12*max(1,norm(R,'fro'))
+            ~symmetricWithinTolerance(R)
         error('week09:InvalidSpec','Finite symmetric R required.');
     end
     R=R/2+R'/2; [~,bad]=chol(R);
@@ -90,11 +90,18 @@ function [x,P]=project(x,P,t,q)
     if any(~isfinite(x)), error('week09:NumericalFailure','Projection overflow.'); end
 end
 function P=checkCov(P)
-    if any(~isfinite(P),'all') || norm(P-P','fro')>1e-12*max(1,norm(P,'fro'))
+    if any(~isfinite(P),'all') || ~symmetricWithinTolerance(P)
         error('week09:NumericalFailure','Nonfinite/asymmetric covariance.');
     end
     P=P/2+P'/2;
-    if min(eig(P))< -1e-12*max(1,norm(P,2))
+    scale=max(1,max(abs(P),[],'all')); normalized=P/scale;
+    if min(eig(normalized))< -1e-12*max(1/scale,norm(normalized,2))
         error('week09:NumericalFailure','Covariance is not PSD.');
     end
+end
+function ok=symmetricWithinTolerance(P)
+% Algebraically identical absolute/relative bound without overflow in norms
+% or P-P'. Scaling >=1 also preserves the original small-matrix absolute floor.
+    scale=max(1,max(abs(P),[],'all')); normalized=P/scale;
+    ok=norm(normalized-normalized','fro')<=1e-12*max(1/scale,norm(normalized,'fro'));
 end
