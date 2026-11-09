@@ -1,0 +1,143 @@
+{
+  "originalDocxSHA256": "3f69dc5f18915c5dee5018daeaee50525753ed376f411a86b14630a31b8b365f",
+  "noiseSuccessiveDifferenceRms_m": [
+    0.9749461954781738,
+    0.28354546070379244,
+    0.10324259567912175
+  ],
+  "populationMatchedWhiteDifferenceRms_m": [
+    1.9914334435728966,
+    0.992368320883266,
+    0.49934922181204566
+  ],
+  "rfMeanAttenuationOrdering": {
+    "stationary/telemetry": [
+      [
+        "hold",
+        0.027490909623140904
+      ],
+      [
+        "cv",
+        0.027490909623140904
+      ],
+      [
+        "kalman",
+        0.027490909623140904
+      ]
+    ],
+    "stationary/video": [
+      [
+        "hold",
+        1.20297972693547
+      ],
+      [
+        "cv",
+        1.20297972693547
+      ],
+      [
+        "kalman",
+        1.20297972693547
+      ]
+    ],
+    "cv/telemetry": [
+      [
+        "cv",
+        0.02525705410932609
+      ],
+      [
+        "kalman",
+        0.025387704114409243
+      ],
+      [
+        "hold",
+        0.025848783069385258
+      ]
+    ],
+    "cv/video": [
+      [
+        "hold",
+        0.6154421590563304
+      ],
+      [
+        "kalman",
+        0.6168276810233209
+      ],
+      [
+        "cv",
+        0.6172412733404242
+      ]
+    ],
+    "maneuver/telemetry": [
+      [
+        "cv",
+        0.04244941618441056
+      ],
+      [
+        "kalman",
+        0.04318330706510846
+      ],
+      [
+        "hold",
+        0.048089965199858434
+      ]
+    ],
+    "maneuver/video": [
+      [
+        "hold",
+        0.5357350926800238
+      ],
+      [
+        "cv",
+        0.5428943903829924
+      ],
+      [
+        "kalman",
+        0.5429969165143809
+      ]
+    ],
+    "dropout/telemetry": [
+      [
+        "cv",
+        0.02525705410932609
+      ],
+      [
+        "kalman",
+        0.025384862958268955
+      ],
+      [
+        "hold",
+        0.025848783069385258
+      ]
+    ],
+    "dropout/video": [
+      [
+        "hold",
+        0.6154421590563304
+      ],
+      [
+        "kalman",
+        0.6168364947101952
+      ],
+      [
+        "cv",
+        0.6172412733404242
+      ]
+    ]
+  },
+  "rfMeanAttenuationSpread_dB": {
+    "stationary/telemetry": 0.0,
+    "stationary/video": 0.0,
+    "cv/telemetry": 0.0005917289600591673,
+    "cv/video": 0.00179911428409385,
+    "maneuver/telemetry": 0.005640549015447874,
+    "maneuver/video": 0.0072618238343570285,
+    "dropout/telemetry": 0.0005917289600591673,
+    "dropout/video": 0.00179911428409385
+  },
+  "dt2HandOracle": "K=[80/83,39/83],Pplus=[[320/83,156/83],[156/83,213/83]]",
+  "reviewerRuns": "Supplied Claude report claims; not authenticated or relabeled as Codex runs",
+  "notRun": [
+    "400-seed white-noise diagnostic",
+    "Week10"
+  ]
+}

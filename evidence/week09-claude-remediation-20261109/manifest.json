@@ -1,0 +1,21 @@
+{
+  "files": {
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "claude-report.txt": "5122ea21dbdcfef8bca06d553d0d4e6951d59c813ba15b39331c57aba66f3376",
+    "decision-summary.csv": "89de8220628563484d9cfa5b908a9fb42c97e5bc37d9a69bd29a5cbbc09d074a",
+    "decision.csv": "9f4e566faac9899e26416f3a52f9019705745b0539df73344c9a9a186dd8acbd",
+    "diagnostics.json": "c02407ca2487895879268cbcdd591f43513e512204365aee3804561e8acb241c",
+    "execution.json": "e1dfa0f8eb797ab5549098197da4ff9ee5c140d338bfc3d4cbfd7eebcdeca311",
+    "experiment.json": "358bbc0ca527c15cde64d75860d2102437ca7e981569a2f92a6f0f4df0b3776a",
+    "initial-harness-failed.log": "423870d3f1e27fb488178542a422262e92cdd6b4929f60ed6593bcec7a660b94",
+    "matlab.log": "4008c6fd3069ca1832ae3328e3ebce15607375de4c53ef531876ee379912b1ad",
+    "observations.csv": "9b5a48f875f25095e498af22aa7f023aff8fa3e61b0ad74363bc81a332583529",
+    "python.log": "5c22f72f5c8461562bb7f225855fe921bdf51c6fff261aedc7d8e6da9b7170fa",
+    "reproduction-export-launch.log": "3f44982f891783bc96fffa9c60126ede7a265a0399c772e3dfe502ed7d88bd99",
+    "reproduction.m.txt": "7a26dc056ee5b54e00686c649f25b8bbde019cefa65242b2844133296a3d4f81",
+    "RF-summary.csv": "b4537ecc24de7c11f818d26ce00c5c83dea8c5f4b98dba181a9cf6a20a30c912",
+    "second-harness-failed.log": "423870d3f1e27fb488178542a422262e92cdd6b4929f60ed6593bcec7a660b94",
+    "test-results.csv": "0bb1e686b93fc12c235b80753edb8fa4c6fc8976a8baf21cf6eab06c8b788f1b",
+    "tracker.csv": "871643709b34a436bb2720d4c5122d22c37f5d9deefa794b6b31c189f83e892e"
+  }
+}

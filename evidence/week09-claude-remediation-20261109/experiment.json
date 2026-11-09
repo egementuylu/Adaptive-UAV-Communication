@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "designID": "W9-PREDICTION-COMPARISON-V1",
+  "sourceSHA": "b4b8833c7b197f66c769fb7271414e1178ba3e81",
+  "sourceTree": "ee6196298d9e458ee7c952ccdc837162b9187bb7",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "observationRows": 80,
+  "decisionRows": 1212,
+  "trackerRows": 4824,
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "hardwareApplicability": "NOT_ESTABLISHED"
+}

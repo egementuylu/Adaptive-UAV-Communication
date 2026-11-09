@@ -6,6 +6,12 @@ full frozen tracker/RF benchmark now implemented and validated per the
 for bounded synthetic scope by [owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md).
 Later pending passages are historical implementation checkpoints.
 
+Observation identifier meanings differ by artifact; see
+[index semantics](WEEK09_OBSERVATION_INDEX_SEMANTICS.md) before joining streams.
+Post-Claude corrections and actual177/194 verification are recorded in
+[disposition](../reviews/WEEK09_CLAUDE_DISPOSITION.md); original execution
+counts below retain their historical source identities.
+
 Reuse pure geometry (ecefDeltaToEnu, enuToAzEl, geodeticToAzEl) without adding
 prediction inside geometry. For local ENU fixtures use enuToAzEl directly.
 Reuse advanceCommonTracker/simulateCommonTrackerLinks for common mount and RF.
@@ -56,12 +62,12 @@ true geometry drives evaluation only. Four cases/three methods,80 observations,
 fields and exclusively generates/audits12 decision+24 RF summaries. Actual
 sourcec917734: MATLAB174/Python194 PASS,two full exports identical;grid and
 link-isolation diagnostics PASS. [Completion packet](WEEK09_COMPLETION_PACKET.md)
-ready; explicit owner closure pending. No Week10 or Studio work.
+historically ready; at that checkpoint explicit owner closure was pending. No Week10 or Studio work.
 
 Actual clean source98ddedc/tree984745e: MATLAB165 PASS,0failed/incomplete,
 exit0; Python178 PASS,exit0. Initial restricted MATLAB startup failed before
 tests; normal-access retry succeeded. Full logs/results/source hashes in
 [evidence](../../evidence/week09-causal-baseline-20261109/execution.json).
 The reused validation runner prints a historical Week6 status line; it is
-not authoritative for Week9. Week9 ACTIVE/PENDING, gate OPEN. No new export,
+not authoritative for Week9. Historical checkpoint: Week9 ACTIVE/PENDING, gate OPEN. No new export,
 Kalman, benchmark, independent replay or Studio compatibility claimed.

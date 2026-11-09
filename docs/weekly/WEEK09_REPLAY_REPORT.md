@@ -1,4 +1,9 @@
-# Week9 causal baseline replay — 2026-11-09
+# Week9 causal baseline replay â€” 2026-11-09
+
+Historical checkpoint: original execution/design status below is preserved.
+Current Week9 bounded synthetic CLOSED/PASS is recorded in
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md);
+this document does not reopen that gate.
 
 PASS for W9-CAUSAL-REPLAY-V1 analytical fixtures only. Week9 ACTIVE/PENDING.
 Codex AI authored both implementations; separate Python arithmetic is not

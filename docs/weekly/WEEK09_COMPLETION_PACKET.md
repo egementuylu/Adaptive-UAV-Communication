@@ -21,6 +21,20 @@ establish Student A/B work/review. Human review optional and NOT DONE if absent.
 Criteria1-5 support bounded synthetic completion, not exhaustive correctness
 or physical applicability. tests/CI green cannot substitute for criterion6.
 
+Post-Claude interpretation boundary: CV's ranking is specific to temporally
+correlated deterministic disturbances; it is not a general comparison with
+white GNSS noise. The reversed RF ranking is video-offset-specific; unoffset
+telemetry mean attenuation follows CV<Kalman<Hold in the moving cases. Tiny
+RF differences do not establish a meaningful LQE signal or predictor choice.
+See updated WEEK09_COMPARISON_REPORT. Frozen inputs/scores and bounded closure
+are preserved; no new physical evidence or Week10 selection inferred.
+
+Post-Claude verification is a separate source/run: see
+[finding disposition](../reviews/WEEK09_CLAUDE_DISPOSITION.md), actual MATLAB177/
+Python194 and unchanged repeated frozen CSVs. Original criterion5 counts and
+sourcec917734 above are preserved, not relabeled. Corrected-head Claude review
+NOT RUN; this does not invent new owner approval or change the closed scope.
+
 Historical pre-approval disposition was READY FOR OWNER DISPOSITION /
 ACTIVE PENDING, gate OPEN; immutable execution metadata and original report
 retain that status at execution time and do not override this approval.

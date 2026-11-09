@@ -96,3 +96,29 @@ function testManeuverMismatchAndLargeFiniteCovariance(tc)
     r=causalKalmanPosition(0,0,[1 2 3],0,s);
     verifyTrue(tc,all(isfinite(r.covariance),'all'));
 end
+function testWrongVelocityPriorLowNoiseActuallyUpdates(tc)
+    s=defaults; s.q_m2_s3=0; s.R_m2=1e-6*eye(3);
+    s.initialPositionVariance_m2=1e-6; t=[0;1;2];
+    z=[100+10*t,200-2*t,30+.5*t];
+    r=causalKalmanPosition(t,t+.25,z,t+.25,s);
+    verifyEqual(tc,r.velocityEnu_m_s(1,:),[0 0 0]);
+    verifyEqual(tc,r.velocityEnu_m_s(2:end,:),repmat([10 -2 .5],2,1),'AbsTol',1e-5);
+    verifyEqual(tc,r.positionEnu_m(2:end,:), ...
+        [112.5 197.5 30.625;122.5 195.5 31.125],'AbsTol',1e-5);
+end
+function testDtTwoUpdateHandOracle(tc)
+    s=defaults; r=causalKalmanPosition([0;2],[0;2],[100 0 0;120 0 0],[0;2],s);
+    verifyEqual(tc,r.positionEnu_m(2,:),[100+1600/83 0 0],'AbsTol',1e-10);
+    verifyEqual(tc,r.velocityEnu_m_s(2,:),[780/83 0 0],'AbsTol',1e-10);
+    verifyEqual(tc,r.covariance(:,:,2), ...
+        [320/83*eye(3),156/83*eye(3);156/83*eye(3),213/83*eye(3)],'AbsTol',1e-10);
+end
+function testHugeAsymmetricRRejectedAndBoundaryPreserved(tc)
+    s=defaults; L=realmax*.6; s.R_m2=[L realmax*.1 0;0 L 0;0 0 L];
+    verifyError(tc,@()causalKalmanPosition(0,0,[1 2 3],0,s),'week09:InvalidSpec');
+    % Original absolute floor remains1e-12 for small matrices.
+    s=defaults; s.R_m2=[1e-4 1e-13 0;0 1e-4 0;0 0 1e-4];
+    r=causalKalmanPosition(0,0,[1 2 3],0,s); verifyTrue(tc,r.available);
+    s.R_m2(1,2)=1e-10;
+    verifyError(tc,@()causalKalmanPosition(0,0,[1 2 3],0,s),'week09:InvalidSpec');
+end

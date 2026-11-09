@@ -58,6 +58,15 @@ not a reason to retune q/R on evaluation. Deterministic bounded disturbances
 are NOT draws from R4I; model covariance is conditional assumed uncertainty,
 not measured GNSS error calibration or empirical coverage.
 
+Post-Claude clarification (F01,2026-11-09): the smooth sinusoidal disturbance
+is temporally correlated. Its successive-difference RMS is[0.974946,0.283545,
+0.103243]m, compared with[1.991433,0.992368,0.499349]m expected for independent
+zero-mean white disturbances with matched per-axis power. This suppresses
+finite-difference velocity noise and favors CV in THIS fixture. It is not a
+predictor selection result. Claude reports opposite rankings in a separate
+white-noise diagnostic; that diagnostic is reviewer-reported, NOT rerun here,
+not a new project score and not calibration/tuning. Frozen scores stay intact.
+
 Mean video attenuation in dB over all201 output samples, including acquisition:
 
 | Case | Hold | CV | Kalman |
@@ -67,14 +76,26 @@ Mean video attenuation in dB over all201 output samples, including acquisition:
 | maneuver | 0.535735 | 0.542894 | 0.542997 |
 | dropout | 0.615442 | 0.617241 | 0.616836 |
 
-Lower position RMSE does not imply lower antenna attenuation here: shared
-tracker play/latency and the fixed5deg video boresight offset affect pointing
-and link loss. Hold's lower mean video attenuation in the moving fixtures is
-not a general recommendation. The stationary commands stay within the frozen
+The reversal is link-specific: the unoffset TELEMETRY pattern preserves the
+moving-case position-error ordering CV<Kalman<Hold in mean attenuation.
+The VIDEO pattern has a fixed5deg azimuth offset; with increasing target
+azimuth, a lagging mount partly compensates that offset. Hold's lower video
+attenuation here is therefore not a general RF law or predictor recommendation.
+The stationary commands stay within the frozen
 play deadband, producing identical RF outcomes across methods. Max video loss
 is1.202980dB across all groups in these fixtures, not a hardware/QoS bound.
 Complete unrounded statistics for both links, including pose/Rx, are retained
 in raw CSV and decision-summary.csv/RF-summary.csv. Means are sample-weighted.
+
+Moving-case mean attenuation spreads across methods are at most0.005641dB
+for telemetry and0.007262dB for video (recomputed from archived CSVs). These
+small fixture differences, with shared play/latency/initial pose and assumed
+patterns, are not established as physically distinguishable or useful LQE
+signals. Do not promote Week9 method rankings or these RF differences into
+Week10 predictor selection, thresholds or quality labels. Such choices need
+a separate predeclared design/data justification; no Week10 work is done here.
+The common starting pose is already close to truth: the recorded initial
+transient does not validate general large-error acquisition performance.
 
 ## Reproduction and limits
 
