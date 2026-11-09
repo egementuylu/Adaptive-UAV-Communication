@@ -1,6 +1,23 @@
-# Week8 implementation inventory
+# Week8 implementation and reuse inventory
 
-Status: inventory DONE; new Week8 implementation NOT STARTED. Codex AI.
+Current checkpoint, 2026-11-09: W8-3/4/5 implemented and tested by Codex AI.
+- initializeScalarPlay / advanceScalarPlay: explicit finite scalar initialization
+  and persistent projection state, direct endpoint validation.
+- simulateCommonTrackerLinks: optional SLEW-only backlash, unwrapped motor/output
+  pan diagnostics, rate/clamp before play, RF from output; omitted field preserves
+  original API. No physical output stop/cable model.
+- week08TrackerExperiment / export_week08_tracker: frozen48 scalar/1944 link rows,
+  tracked clean-source checks, exclusive external outputs and source metadata.
+- week08_tracker_audit.py: separate branch arithmetic, full input/state/RF replay
+  and fail-closed schema/admission checks, including optimized Python.
+- MATLAB158/Python174 PASS at published source0607ce1; repeats identical.
+
+See WEEK08_EXPERIMENT_REPORT.md and WEEK08_COMPLETION_PACKET.md. Gate remains
+ACTIVE / PENDING pending owner disposition; hardware/Studio compatibility NOT RUN.
+
+## Historical startup inventory (superseded)
+
+Status at startup: inventory DONE; new implementation NOT STARTED. Codex AI.
 
 | Component | Reuse / current limitation |
 | --- | --- |

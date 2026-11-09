@@ -33,12 +33,14 @@ verification per WEEK06_REVIEW.md and
 measured calibration and hardware performance are not established. Human
 reviews are optional by explicit owner amendment; their absence is not a
 progress blocker and no review is invented. Remaining scientific prerequisites
-carry forward independently of that preference. Week7 is ACTIVE / PENDING under
+carry forward independently of that preference. Historical Week7 startup was ACTIVE / PENDING under
 [WEEK07_PLAN](WEEK07_PLAN.md): existing antenna inventory and predeclared static
 orientation design and sweep/export are implemented and tested. Week7 is now
 CLOSED / PASS for bounded synthetic software by the explicit
 [owner decision](../reviews/OWNER_DECISION_20261109_WEEK07_CLOSURE.md),
 following PR81 merge51faab3 and the [completion packet](WEEK07_COMPLETION_PACKET.md).
 Hardware-pattern validation is not established. Week8 is ACTIVE / PENDING under
-[WEEK08_PLAN](WEEK08_PLAN.md); tracker inventory and scalar play design recorded,
-new implementation/execution and Week8 gate still pending.
+[WEEK08_PLAN](WEEK08_PLAN.md); scalar play, event-time tracker integration and
+frozen comparison are implemented and validated (MATLAB158/Python174 PASS).
+See [completion packet](WEEK08_COMPLETION_PACKET.md): READY FOR OWNER
+DISPOSITION; Week8 closure remains pending. No hardware applicability claimed.

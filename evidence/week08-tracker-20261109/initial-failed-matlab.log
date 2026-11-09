@@ -1,0 +1,154 @@
+26.1.0.3346908 (R2026a) Update 5
+Release: 2026a
+Architecture: PCWIN64
+TESTED_SHA=81be36ee4609a0cf402253833b239caf1a1c13cd
+Project root: <WORKSPACE>\week08-tracker-20261109
+Added 9 of 9 project folders to the path.
+Running test_cp_l1_002_metric_envelope
+.......... ....
+Done test_cp_l1_002_metric_envelope
+__________
+
+Running test_cp_l1_002_overhead
+.....
+Done test_cp_l1_002_overhead
+__________
+
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+Running test_refined_convergence
+..
+Done test_refined_convergence
+__________
+
+Running test_shared_tracker_links
+.......... ....
+Done test_shared_tracker_links
+__________
+
+Running test_week05_comparison_experiment
+.
+Done test_week05_comparison_experiment
+__________
+
+Running test_week05_manifest
+.
+Done test_week05_manifest
+__________
+
+Running test_week06_experiment
+...
+Done test_week06_experiment
+__________
+
+Running test_week06_model_comparison
+......
+Done test_week06_model_comparison
+__________
+
+Running test_week06_robustness
+...
+Done test_week06_robustness
+__________
+
+Running test_week07_orientation
+..
+Done test_week07_orientation
+__________
+
+Running test_week08_tracker
+...
+================================================================================
+Error occurred in test_week08_tracker/testStopsKeyholeAndLinkIsolation and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'tracker:InvalidPlay'
+    --------------
+    Error Details:
+    --------------
+    Error using initializeScalarPlay (line 10)
+    Invalid width, numeric interval or initial separation.
+    
+    Error in advanceScalarPlay (line 13)
+        next=initializeScalarPlay(motor_deg,y,b);
+    
+    Error in simulateCommonTrackerLinks>moveWithActive (line 196)
+            play.tilt=advanceScalarPlay(play.tilt,pose.tilt_deg);
+    
+    Error in simulateCommonTrackerLinks (line 111)
+                [pose,play]=moveWithActive(pose,play,activeCommand,commandAz, ...
+    
+    Error in test_week08_tracker>run (line 62)
+        r=simulateCommonTrackerLinks(t,az,el,1000+0*t,s,a,b);
+    
+    Error in test_week08_tracker>testStopsKeyholeAndLinkIsolation (line 37)
+        r=run((0:0.1:8)',s,a,b);
+================================================================================
+..
+Done test_week08_tracker
+__________
+
+Running test_data_readiness
+.......
+Done test_data_readiness
+__________
+
+Running test_floating_intercept
+....
+Done test_floating_intercept
+__________
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+Running test_measurement_clock
+.....
+Done test_measurement_clock
+__________
+
+Running test_propagation_candidates
+.......... .
+Done test_propagation_candidates
+__________
+
+Running test_rf_baseline
+.......
+Done test_rf_baseline
+__________
+
+Running test_scalar_play
+....
+Done test_scalar_play
+__________
+
+Running test_shared_tracker
+.......... ....
+Done test_shared_tracker
+__________
+
+Running test_synthetic_fit
+.......
+Done test_synthetic_fit
+__________
+
+Running test_synthetic_holdout
+.........
+Done test_synthetic_holdout
+__________
+
+Running test_units
+........
+Done test_units
+__________
+
+Failure Summary:
+
+     Name                                                  Failed  Incomplete  Reason(s)
+    =====================================================================================
+     test_week08_tracker/testStopsKeyholeAndLinkIsolation    X         X       Errored.

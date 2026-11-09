@@ -1,6 +1,8 @@
 # Week8 first increment - scalar synthetic play contract
 
-Status: PREDECLARED / NOT IMPLEMENTED / NOT RUN. Codex AI, 2026-11-09.
+Current status: implemented and validated in the bounded synthetic scope;
+see WEEK08_EXPERIMENT_REPORT.md. Codex AI, 2026-11-09.
+Original predeclared contract below is retained; no post-scoring tuning.
 Design ID: W8-SCALAR-PLAY-V1. This is an ASSUMED mathematical hysteresis
 operator, not a cited hardware model or an empirical gear identification.
 No new external source, manufacturer parameter or literature claim is made.

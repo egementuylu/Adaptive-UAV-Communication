@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "designID": "W8-TRACKER-PLAY-V1",
+  "scalarDesignID": "W8-SCALAR-PLAY-V1",
+  "sourceSHA": "0607ce187a341f60bc06a22729453e88c00dc7f0",
+  "sourceTree": "622d82ad302b0c8ce138aa16397affc668480029",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "scalarRows": 48,
+  "trackerRows": 1944,
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "hardwareApplicability": "NOT_ESTABLISHED"
+}
