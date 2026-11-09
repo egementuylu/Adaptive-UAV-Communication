@@ -1,0 +1,53 @@
+{
+  "screenshots": [
+    {
+      "file": "screenshot-1.png",
+      "sha256": "be1310e67d811358e522e77d331d522e82a9a1a5b32098f6fadf63527d0f1185",
+      "bytes": 225235
+    },
+    {
+      "file": "screenshot-2.png",
+      "sha256": "5fcc36909d8723bfc143039f537873777f1bbee1dcc30c4ae2ed4272fa425a27",
+      "bytes": 260913
+    },
+    {
+      "file": "screenshot-3.png",
+      "sha256": "7f52c6309244bd913be4c43eeb3dc35fd667e7524b62a766100eff2a83454bee",
+      "bytes": 237129
+    },
+    {
+      "file": "screenshot-4.png",
+      "sha256": "a194a879cb0c8856073cf5f804e20e97f84bb40c08ad312a5544c782adecf2a6",
+      "bytes": 145674
+    }
+  ],
+  "video": {
+    "filename": "testvideo.h264",
+    "bytes": 2250867,
+    "sha256": "48b953faee75b4af959a1034a274934c2ab1c88c943c9a5650d19f96bebe55ce",
+    "ownerStatement": "Very short video shot from the aircraft",
+    "decodeExitCode": 0,
+    "ffmpegVersion": "9.0.2-essentials_build-www.gyan.dev",
+    "rawVideoCommitted": false,
+    "timeAssociation": "NOT_ESTABLISHED",
+    "rfMeasurement": false
+  },
+  "provenance": "USER_RECORDED / owner supplied;not calibrated physical measurements",
+  "ownerConfirmation": "as\u0131l ayarlar bunlar",
+  "actualConfiguration": {
+    "litebeamTx_dBm": 15,
+    "bulletTx_dBm": 21,
+    "frequency_MHz": 5735,
+    "channelWidth_MHz": 10,
+    "ptp": true,
+    "bulletConfiguredGain_dBi": 3,
+    "bulletConfiguredCableLoss_dB": 2
+  },
+  "limits": [
+    "UI gain/loss entries not measured antenna/feed values",
+    "Applied snapshot timestamp and association to video unknown",
+    "LED thresholds not sensitivity or packet-success threshold",
+    "Dashboard capacity not measured application goodput",
+    "Dashboard7/10dBm is separate snapshot;not pooled with owner-confirmed15/21dBm"
+  ]
+}
