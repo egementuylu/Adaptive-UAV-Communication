@@ -80,6 +80,8 @@ must actually execute before claiming criterion PASS.
 
 ## Disposition
 
+Historical preimplementation checkpoint (superseded only in execution status
+by WEEK09_COMPARISON_REPORT; frozen numerical design above unchanged):
 Design exists; implementation/benchmark NOT RUN. Baseline MATLAB165/Python185
 are prior entry evidence, never Kalman/benchmark PASS. Student roles suggested;
 no student signature or corrected-head Claude review invented. Week9 gate OPEN;
