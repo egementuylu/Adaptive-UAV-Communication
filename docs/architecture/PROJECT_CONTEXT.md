@@ -7,11 +7,12 @@ Week8 is CLOSED / PASS **only for bounded synthetic software** under the
 and [completion packet](../weekly/WEEK08_COMPLETION_PACKET.md).
 Communication PR84 supplied scalar play and event-time tracker validation;
 PR85 recorded closure. Actual tested source0607ce1 has MATLAB158/Python174
-archived PASS; later main changes are documentation/evidence, not new execution.
+archived PASS; the original Week8 closure changes were documentation/evidence.
+Later Week9 scientific execution is indexed separately below.
 
 Measured fitting remains BLOCKED, accepted measurements0, physical antenna
 patterns/backlash applicability NOT_ESTABLISHED and CP-L1-002 OPEN.
-Studio main5ad2b49 pins sciencec88e9bd; Week7/8 science is not integrated or
+Studio main5ad2b49 pins sciencec88e9bd; Week7/8/9 science is not integrated or
 compatibility-tested there. A Studio pin PR is conditional on a separately
 scoped integration and actual compatibility evidence, not a Week8 exit criterion.
 Week9 is now CLOSED/PASS for bounded synthetic hold/CV/Kalman and the frozen
