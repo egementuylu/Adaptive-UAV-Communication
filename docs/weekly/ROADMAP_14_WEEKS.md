@@ -70,3 +70,7 @@ Current status CLOSED/PASS only for bounded synthetic scope,per
 [distinct owner decision](../reviews/OWNER_DECISION_20261110_WEEK10_CLOSURE.md).
 PR99 mergedf21b445;earlier owner-pending notes historical. Synthetic rule
 conformance is not calibrated radio accuracy;Week11 not started here.
+
+## Current Week11 startup (2026-11-10)
+
+Week10 bounded closure retained after [audit](WEEK10_CLOSURE_AUDIT.md),including PR101 remediation. Earlier Week11-not-started snapshots above are historical. Week11 ACTIVE/PENDING under [plan](WEEK11_PLAN.md): fixed3Mbps baseline and explicit capacity/video budget; estimator and queue experiment pending. Week12 bitrate adaptation not started.

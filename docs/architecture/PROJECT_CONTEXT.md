@@ -138,3 +138,7 @@ Every subsystem should progress through:
 `Theory -> hand calculation -> MATLAB implementation -> unit test -> simulation -> calibration where data exists -> validation -> interpretation`
 
 Do not choose a more complex model unless it produces a justified benefit.
+
+## Week11 active (2026-11-10)
+
+Current owner request opens Week11 after the [Week10 audit](../weekly/WEEK10_CLOSURE_AUDIT.md). See [Week11 plan](../weekly/WEEK11_PLAN.md). Earlier Week11-not-started statements are historical. First explicit-capacity budget is isolated MATLAB work; no RF/LQE-to-capacity calibration,adaptive encoder or new Studio integration claimed. Week10 remediation source4eab901 has archived MATLAB192/Python203 PASS.
