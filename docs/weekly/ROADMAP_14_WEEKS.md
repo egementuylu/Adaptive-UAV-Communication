@@ -66,5 +66,7 @@ Corrected-head Week9 Claude follow-up NOT RUN.
 Week10 pipeline and frozen comparison now executed (source7347c09,
 MATLAB188/Python203 PASS). Earlier startup/pending stages above are historical.
 See [report](WEEK10_LQE_REPORT.md) and [completion packet](WEEK10_COMPLETION_PACKET.md).
-Current status READY FOR OWNER DISPOSITION / ACTIVE PENDING;explicit closure
-not given. Synthetic rule conformance is not calibrated radio accuracy.
+Current status CLOSED/PASS only for bounded synthetic scope,per
+[distinct owner decision](../reviews/OWNER_DECISION_20261110_WEEK10_CLOSURE.md).
+PR99 mergedf21b445;earlier owner-pending notes historical. Synthetic rule
+conformance is not calibrated radio accuracy;Week11 not started here.

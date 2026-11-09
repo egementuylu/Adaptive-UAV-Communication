@@ -1,6 +1,6 @@
 # Project Context
 
-## Verified progress and evidence boundaries (2026-11-09)
+## Verified progress and evidence boundaries (2026-11-10)
 
 Week8 is CLOSED / PASS **only for bounded synthetic software** under the
 [explicit owner decision](../reviews/OWNER_DECISION_20261109_WEEK08_CLOSURE.md)
@@ -21,12 +21,14 @@ common-input tracker/RF comparison under D-014, per
 PR94 merged23d5a6f; actual sourcec917734 MATLAB174/Python194 PASS, all-row/
 summary/repeat/hash evidence in [completion packet](../weekly/WEEK09_COMPLETION_PACKET.md).
 This is not calibrated GNSS/hardware/policy or new Studio compatibility.
-That Week9 closure did not itself start Week10. Week10 is now ACTIVE/PENDING
+That Week9 closure did not itself start Week10. Week10 is now CLOSED/PASS for
+bounded synthetic scope by [owner decision](../reviews/OWNER_DECISION_20261110_WEEK10_CLOSURE.md)
 under [plan](../weekly/WEEK10_PLAN.md),after mergedPR96 Claude corrections.
 Initial receipt-freshness component validated(MATLAB181/Python197);full frozen
 synthetic LQE pipeline/comparison now validated(MATLAB188/Python203),see
-[completion packet](../weekly/WEEK10_COMPLETION_PACKET.md). Week10 gate awaits
-separate owner closure. No calibrated physical accuracy claimed. No Week9 rankings/tiny RF differences promoted
+[completion packet](../weekly/WEEK10_COMPLETION_PACKET.md). PR99 mergedf21b445;
+explicit closure approved. No calibrated physical accuracy claimed;Week11 not
+started here. No Week9 rankings/tiny RF differences promoted
 into LQE feature/quality labels. Prior [Week8 audit](../weekly/WEEK08_CLOSURE_AUDIT.md)
 retains its historical snapshot; measurement/fitting/policy limits carry forward.
 

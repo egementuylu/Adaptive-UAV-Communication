@@ -1,8 +1,9 @@
 # Week10 gate checkpoint
 
-READY FOR OWNER DISPOSITION / ACTIVE PENDING,gate OPEN.
-See [completion packet](WEEK10_COMPLETION_PACKET.md);bounded synthetic
-criteria1-5 evidenced;criterion6 owner closure pending.
+CLOSED / PASS for bounded synthetic scope,2026-11-10.
+See [completion packet](WEEK10_COMPLETION_PACKET.md) and
+[distinct owner decision](../reviews/OWNER_DECISION_20261110_WEEK10_CLOSURE.md).
+Criteria1–5 retain actual execution evidence;criterion6 now approved.
 
 | Criterion | Current status |
 |---|---|
@@ -11,7 +12,7 @@ criteria1-5 evidenced;criterion6 owner closure pending.
 | 3 normalization/composite/hysteresis | Frozen missingness/score/state/dwell behavior implemented and tested PASS |
 | 4 frozen full LQE benchmark | Five-case/two-link/three-method experiment executed;no tuning or physical accuracy claim |
 | 5 clean suites/replay/repeats/hashes | MATLAB188/Python203 PASS,290/3750 rows+30 summaries PASS;two exports identical;source/hash evidence |
-| 6 report/review/separate owner closure | PENDING |
+| 6 report/review/separate owner closure | APPROVED by separate owner decision;scope/report/review limits retained |
 
 Human/student reviews optional and NOT DONE where absent; suggested roles not
 confirmed assignments. Measurements0,fitting BLOCKED,physical applicability

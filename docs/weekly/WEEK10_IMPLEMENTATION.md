@@ -1,7 +1,9 @@
 # Week10 implementation inventory
 
 2026-11-10. Continuity and full frozen synthetic LQE now implemented/validated;
-see [full report](WEEK10_LQE_REPORT.md). Earlier pending notes below are historical.
+see [full report](WEEK10_LQE_REPORT.md). Current Week10 CLOSED/PASS only for
+bounded synthetic scope by [owner decision](../reviews/OWNER_DECISION_20261110_WEEK10_CLOSURE.md).
+Earlier pending/open notes below are historical implementation checkpoints.
 Continuity API frozen in
 [design](WEEK10_CONTINUITY_DESIGN.md). No composite/filter/normalization or
 hysteresis implementation claimed from existing folder names.
