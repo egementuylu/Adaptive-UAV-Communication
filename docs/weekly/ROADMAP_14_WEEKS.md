@@ -44,9 +44,12 @@ Hardware-pattern validation is not established. Week8 is CLOSED / PASS for bound
 frozen comparison are implemented and validated (MATLAB158/Python174 PASS).
 See [completion packet](WEEK08_COMPLETION_PACKET.md): owner-approved closure recorded in
 [Week8 decision](../reviews/OWNER_DECISION_20261109_WEEK08_CLOSURE.md).
-No hardware applicability claimed. That Week8 closure did not start Week9. Week9 is now ACTIVE / PENDING at
-planning/inventory level under [WEEK09_PLAN](WEEK09_PLAN.md). No predictor
-implementation, experiment execution or Week9 gate PASS is claimed.
+No hardware applicability claimed. That Week8 closure did not start Week9.
+Week9 is now READY FOR OWNER DISPOSITION / ACTIVE PENDING under
+[WEEK09_PLAN](WEEK09_PLAN.md): hold/CV/Kalman and the frozen common-input
+tracker/RF comparison are implemented and validated (MATLAB174/Python194 PASS).
+See [completion packet](WEEK09_COMPLETION_PACKET.md); explicit Week9 closure
+is still PENDING. No physical applicability or Week9 gate PASS claimed.
 PR88 merged4611e24 addresses the combined Claude review's medium gaps; its
 MATLAB160/Python178 validation remains entry evidence. Corrected-head Claude
 follow-up is prepared, NOT RUN.

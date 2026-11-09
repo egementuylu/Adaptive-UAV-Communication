@@ -1,14 +1,16 @@
 # Week9 gate checkpoint
 
-Status: ACTIVE / PENDING, gate OPEN. Planning records do not pass this week.
+Status: READY FOR OWNER DISPOSITION / ACTIVE PENDING, gate OPEN.
+See [completion packet](WEEK09_COMPLETION_PACKET.md). Actual execution supports
+bounded synthetic criteria1-5; criterion6 requires separate owner closure.
 
 | Exit criterion | Current disposition |
 | --- | --- |
-| 1 clock/state/provenance contract | Initial contract and baseline API documented; Kalman numeric design TODO |
-| 2 causal no-prediction/CV | Hold/CV and separate frozen-fixture Python replay PASS; full noisy/integrated benchmark pending |
-| 3 Kalman state/covariance behavior | Analytical component implemented; MATLAB172/Python188 and17-row separate state/covariance replay PASS; full benchmark pending |
-| 4 frozen equal-input benchmark | W9-PREDICTION-COMPARISON-V1 frozen; execution NOT RUN |
-| 5 actual suites/replay/repeat/hashes | Component MATLAB172/Python188 PASS; two Kalman exports/replay/repeat/hashes PASS; full noisy tracker/RF benchmark pending |
+| 1 clock/state/provenance contract | Frozen contracts and implemented causality PASS |
+| 2 causal no-prediction/CV | Analytical/negative tests and full frozen comparison replay PASS |
+| 3 Kalman state/covariance behavior | Component tests and full benchmark state/covariance replay PASS, synthetic only |
+| 4 frozen equal-input benchmark | W9-PREDICTION-COMPARISON-V1 executed; no tuning or universal superiority claim |
+| 5 actual suites/replay/repeat/hashes | MATLAB174/Python194 PASS, all raw rows/36 summary groups PASS, two CSV exports identical, manifests/source hashes retained |
 | 6 report and separate owner closure | PENDING; no Week9 closure approval |
 
 Suggested student roles are not actual assignments/signatures.

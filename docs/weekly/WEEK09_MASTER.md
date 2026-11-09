@@ -49,3 +49,14 @@ PASS,exit0; two17-row exports/independent scalar covariance replays PASS,
 raw JSON identical. [Report](WEEK09_KALMAN_REPORT.md). Kalman component tested,
 full noisy/integrated comparison NOT RUN,Week9 ACTIVE/PENDING. No student,
 Claude, hardware, fitting, Studio acceptance or owner closure invented.
+
+## Frozen common-input comparison and completion checkpoint
+
+PR93 mergedmain0f9337e. Implemented precommitted four-case hold/CV/Kalman
+comparison and separate all-row/summary replay. Actual clean sourcec917734:
+MATLAB174/Python194 PASS,exit0; all80/1212/4824 raw rows and12+24 summary groups
+verified;two exports' five CSVs byte-identical. Grid-invariance and video
+isolation executed. No evaluation tuning. Stationary hold has best position
+RMSE; CV lower than Kalman in all four cases; RF does not preserve this ordering.
+[Report](WEEK09_COMPARISON_REPORT.md). Criteria1-5 evidenced;criterion6 owner
+closure pending; Week9 READY FOR OWNER DISPOSITION / ACTIVE PENDING.

@@ -1,7 +1,8 @@
 # Week9 implementation inventory
 
 2026-11-09. Hold/CV and Kalman analytical components implemented and validated;
-full noisy tracker/RF benchmark remains NOT IMPLEMENTED / NOT RUN.
+full frozen tracker/RF benchmark now implemented and validated per the
+[comparison report](WEEK09_COMPARISON_REPORT.md). Week9 gate remains OPEN.
 
 Reuse pure geometry (ecefDeltaToEnu, enuToAzEl, geodeticToAzEl) without adding
 prediction inside geometry. For local ENU fixtures use enuToAzEl directly.
@@ -43,6 +44,17 @@ MATLAB172/Python188 PASS, both17-row exports PASS and byte-identical.
 See [component report](WEEK09_KALMAN_REPORT.md). Prior NOT IMPLEMENTED entries
 are historical for this component. The full noisy tracker/RF benchmark and
 its summaries/replay are still pending; this does not satisfy all Week9 gates.
+
+## Full frozen comparison completed
+
+Prior pending entries are historical. week09PredictionComparison reuses pure
+geometry and unchanged common tracker/RF; causal estimates drive commands only,
+true geometry drives evaluation only. Four cases/three methods,80 observations,
+1212 decisions,4824 RF rows. Separate week09_comparison_audit.py checks all
+fields and exclusively generates/audits12 decision+24 RF summaries. Actual
+sourcec917734: MATLAB174/Python194 PASS,two full exports identical;grid and
+link-isolation diagnostics PASS. [Completion packet](WEEK09_COMPLETION_PACKET.md)
+ready; explicit owner closure pending. No Week10 or Studio work.
 
 Actual clean source98ddedc/tree984745e: MATLAB165 PASS,0failed/incomplete,
 exit0; Python178 PASS,exit0. Initial restricted MATLAB startup failed before
