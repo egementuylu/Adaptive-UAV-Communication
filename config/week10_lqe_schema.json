@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "designID": "W10-TRANSPARENT-LQE-V1",
+  "observations": ["caseID", "link", "originalSampleIndex", "intervalStart_s", "metricTime_s", "arrivalTime_s", "signalProxy_dB", "deliveredCount", "sentCount"],
+  "decisions": ["caseID", "link", "method", "decisionTime_s", "hasReception", "latestObservationIndex", "latestArrivalTime_s", "receiveAge_s", "signalMetricTime_s", "deliveryMetricTime_s", "signalAge_s", "deliveryAge_s", "signalValid", "deliveryValid", "rawSignalProxy_dB", "rawDeliveryFraction", "filteredSignalProxy_dB", "filteredDeliveryFraction", "rawSignalNorm", "rawDeliveryNorm", "filteredSignalNorm", "filteredDeliveryNorm", "coverage", "availability", "compositeLowerBound", "score", "state", "candidateState", "candidateSince_s", "filterUpdateCount"],
+  "summary": ["caseID", "link", "method", "totalRows", "usableRows", "unknownRows", "goodRows", "marginalRows", "badRows", "coverageMean", "usableScoreMean", "usableScoreMin", "qualityTransitionCount", "availabilityTransitionCount", "filterUpdateCount", "degradeLatency_s", "recoveryLatency_s", "degradeCensored", "recoveryCensored"]
+}

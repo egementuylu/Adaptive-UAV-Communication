@@ -1,6 +1,10 @@
 # Week10 telemetry continuity and transparent multi metric LQE
 
-Status: ACTIVE/PENDING,2026-11-10. Entry Week9 bounded synthetic CLOSED/PASS;
+Status: ACTIVE/PENDING,2026-11-10. Reception component implemented in merged
+PR97/main5a721e4. Pipeline/benchmark design now frozen in
+[pipeline](WEEK10_LQE_PIPELINE_DESIGN.md) and
+[experiment](WEEK10_LQE_EXPERIMENT_DESIGN.md);implementation NOT RUN.
+Entry Week9 bounded synthetic CLOSED/PASS;
 Claude retrospective report received and corrections mergedPR96/main1e9d6a5.
 Actual prior MATLAB177/Python194 and unchanged CSV replay are entry evidence,
 not Week10 execution. Corrected-head Claude follow-up NOT RUN. Human review
