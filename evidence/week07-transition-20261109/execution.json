@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-09",
+  "author": "Codex AI",
+  "sourceSHA": "619dea511490bfc1a9a745d840961aaf75de624a",
+  "treeSHA": "36b86502ac15811440512f5a441180d09dd80625",
+  "equivalentLiveMain": "350c7ecea3f1af536c05607116e6f34e1a6cd1c4",
+  "matlab": {
+    "version": "26.1.0.3346908 R2026a Update 5 PCWIN64",
+    "passed": 142,
+    "failed": 0,
+    "incomplete": 0,
+    "exitCode": 0,
+    "startup": "Restricted startup failed before tests; normal-access retry succeeded",
+    "cleanBeforeAndAfter": true
+  },
+  "python": {
+    "version": "3.11.1",
+    "passed": 155,
+    "failed": 0,
+    "exitCode": 0,
+    "environment": "existing qa-env"
+  },
+  "commands": [
+    "addpath('scripts'); run_week06_validation('NEW_EXTERNAL_OUTPUT')",
+    "python -B -m unittest discover -s scripts -p 'test_*.py' -v"
+  ],
+  "originalLogSHA256": {
+    "python.log": "c1741bdb8394d774b8fa1c79b91beebf7ca1c140beea77b15c8e0c452244e7cd",
+    "matlab.log": "2473489b78a01a5cee2f474d2ae7c1a6743eb11be8ead5a76a31e24df41b77c2"
+  },
+  "transformations": "UTF-8 with invalid bytes replaced; LF; trailing whitespace stripped; workspace/user-home paths redacted. CSV newlines normalized.",
+  "limits": [
+    "Baseline run before startup documents; no new Week7 sweep",
+    "Runner historical ACTIVE/PENDING banner is not gate authority",
+    "No hardware, raw BIN rerun, measured fit, Studio GUI or new-pin compatibility",
+    "No human/student review; optional per owner decision"
+  ]
+}
