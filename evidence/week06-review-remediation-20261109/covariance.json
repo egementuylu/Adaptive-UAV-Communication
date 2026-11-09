@@ -1,0 +1,44 @@
+{
+  "assumption": "sigma^2*rho^abs(i-j), stationary zero-mean AR(1), NOT MEASURED",
+  "rho": 0.9,
+  "sigma_dB": 2,
+  "firstHoldoutLag": 5,
+  "firstHoldoutCorrelation": 0.5904900000000001,
+  "efoldingSamples": 9.491221581029905,
+  "rows": [
+    {
+      "geometry": "correlated-noise",
+      "model": "fixed",
+      "iidPredictionMaxStd_dB": 0.8170064852675336,
+      "iidResidualMaxStd_dB": 2.160439676771654,
+      "assumedARPredictionMaxStd_dB": 2.555913998216451,
+      "assumedARResidualMaxStd_dB": 3.189383006243956
+    },
+    {
+      "geometry": "correlated-noise",
+      "model": "floating",
+      "iidPredictionMaxStd_dB": 3.8828431063120927,
+      "iidResidualMaxStd_dB": 4.367661913224894,
+      "assumedARPredictionMaxStd_dB": 6.690857547815406,
+      "assumedARResidualMaxStd_dB": 6.9132143307774845
+    },
+    {
+      "geometry": "narrow-calibration",
+      "model": "fixed",
+      "iidPredictionMaxStd_dB": 2258.6469794663312,
+      "iidResidualMaxStd_dB": 2258.647864952034,
+      "assumedARPredictionMaxStd_dB": 6487.051508284194,
+      "assumedARResidualMaxStd_dB": 6486.97014658372
+    },
+    {
+      "geometry": "narrow-calibration",
+      "model": "floating",
+      "iidPredictionMaxStd_dB": 4737.953417302755,
+      "iidResidualMaxStd_dB": 4737.953839425924,
+      "assumedARPredictionMaxStd_dB": 8003.645206221039,
+      "assumedARResidualMaxStd_dB": 8003.586881530862
+    }
+  ],
+  "residualFormula": "v^T Sigma v with calibration weights and -1 at held-out index; includes cross covariance",
+  "note": "AR columns for narrow geometry are counterfactual sensitivity only; that generator uses IID noise"
+}

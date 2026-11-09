@@ -1,5 +1,10 @@
 # Week 6 robustness study — executed results
 
+Review correction: prior fitted-parameter ranges are conditional on accepted
+positive slopes. AR(1) holdout is correlated with calibration across the guard.
+See WEEK06_CLAUDE_REVIEW_DISPOSITION.md for complete diagnostic distributions,
+assumed covariance and generator-preference limitations.
+
 AI-authored numerical stress study, not measured RF validation. Week6 ACTIVE/PENDING.
 
 ## Frozen experiment

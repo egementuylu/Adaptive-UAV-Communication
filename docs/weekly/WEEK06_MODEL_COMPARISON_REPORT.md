@@ -1,5 +1,11 @@
 # Week 6 fixed versus floating intercept — executed comparison
 
+Review correction: parameter summaries below describe the original successful
+subset, not all attempts. See WEEK06_CLAUDE_REVIEW_DISPOSITION.md for complete
+distributions, cross-guard dependence and generator preference. Narrow-case
+performance comparison is not evaluable for applicability; historical evidence
+is preserved unchanged.
+
 AI-authored synthetic experiment, not measured hardware validation. Read WEEK06_MODEL_COMPARISON_DESIGN.md for the design committed before execution. Seeds 101–120 are new relative to the earlier 1–20 cohort; both candidates were fixed before scoring, and no winner is selected. The same seven ASSUMED generators, time blocks and paired link/noise sequences remain in use. This is follow-up evidence prompted by prior holdout observations, not a blind physical validation.
 
 ## Paired results

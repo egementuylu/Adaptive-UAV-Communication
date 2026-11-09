@@ -107,3 +107,18 @@ WEEK06_MODEL_COMPARISON_REPORT gives paired-subset counts and conditional
 errors: a free intercept is not a general improvement and does not cure narrow
 support. No automatic selection, model freeze, measured admission or gate
 closure. Claude and Student A/B review remain pending.
+
+## 2026-11-09 Claude report and corrective increment
+
+Owner supplied Claude AI review on main 641d46b: CHANGES REQUIRED, equations
+and independent Python arithmetic verified, MATLAB NOT RUN by reviewer.
+WEEK06_CLAUDE_REVIEW_DISPOSITION maps every C/M/H finding to correction,
+explicit contract or unresolved human decision. Raw rejected diagnostics,
+serialized design, symmetric sensitivity, driver/boundary tests, canonical
+labels, atomic output/source guards and cross-guard covariance are addressed.
+All-attempt narrow-case medians are -67.8469 / 6.70964, not the prior
+five-survivor 198.1 / 114.3. No applicability comparison follows from that subset.
+MATLAB at 0e11da1: 141/141 PASS, zero failed/incomplete, two identical model
+exports plus robustness export. Python at ed0915b: 154/154 PASS. Historical
+evidence unchanged; new bundle evidence/week06-review-remediation-20261109.
+Corrected-head Claude/Student A/B review and owner disposition still PENDING.

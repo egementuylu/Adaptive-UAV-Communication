@@ -64,3 +64,11 @@ fixed/floating candidates, all rejections and paired conditional summaries.
 An extra intercept can worsen held-out errors and still fails on narrow
 support. There is no automatic winner, physical admission rule or universal
 calibration-quality threshold; scientific applicability remains unresolved.
+
+Claude AI review of 641d46b has now been received: CHANGES REQUIRED. It ran
+Python and independent arithmetic but not MATLAB. It does not approve the
+corrected head. See WEEK06_CLAUDE_REVIEW_DISPOSITION for finding-by-finding
+resolution and the corrected all-attempt interpretation. Synthetic exit gate 3
+is not accepted by an independent human; remaining Student A/B/owner decisions
+and measured blockers are unchanged. Retain this packet's earlier entries as
+history, not a current assertion that no AI review has occurred.

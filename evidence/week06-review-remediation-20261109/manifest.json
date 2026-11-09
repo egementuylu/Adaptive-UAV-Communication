@@ -1,0 +1,40 @@
+{
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "all-attempt-summary.json": "be627e4cb5ee5e67cc78d01356cbe31eed9d4da8068f7d0f257e7f2341741843",
+    "covariance.json": "880d45d677de4235decf3192f3da6e77325d3290cd20cf8e9b9fccf28340256c",
+    "execution.json": "4ffa0dd734621c2e460932a39418455ef0552894803348e823fb9e35beb37ec5",
+    "matlab.log": "dea36a1e26da3f9f83776a6cf7a2b3bf667c26fe14c5b3c796e5ed877e66c9dc",
+    "python.log": "d83ee88ddfc0a4c0bbec764cfa89eb523af63bdff586dd12ff1da2cf15d62048",
+    "test-results.csv": "5ea7d50b26311b9b420ab16cf6c18009b3c29b733081fc92bbd8dc22ae2ac81f",
+    "model-comparison/audit.json": "5cc58a60215acec355e068fcbf8c319a22979a93fd4c035d2742d7d0c700a048",
+    "model-comparison/experiment.json": "5802ed77d1194ea1a101070895b3d580754d8818989d7e1931d8d9a8b1ad181c",
+    "model-comparison/metrics.csv": "ef4c314f7a81472283cedd5f5788c2d8250b673c71198406d7340e787388215a",
+    "model-comparison/samples.csv": "09f40eb7b3bba733126912377a3478439a59a70a22e904e6fdc9fecf78ba2e41",
+    "robustness/audit.json": "9759606dc8f8127d441a4fbb3a33acd51a284e2c0f662541c141968020558926",
+    "robustness/experiment.json": "aa7ab41209f191a9882690b460aa255602bfa459a268037e91b6b5ab60c40d67",
+    "robustness/metrics.csv": "42c44fb2a476eb5c38bc473877266a5a94b1fb9d183e6b1f45118c7dc696d425",
+    "robustness/samples.csv": "bb61c6d07801d258272d7f446e289e7097b455d1af69092c89c20d0b749079ea"
+  },
+  "sourceGitBlobs": {
+    "config/week06_robustness_design.json": "811cfd0f23e89e736022fe4bbac7357b3f09f70e10178b234afc4ca569293899",
+    "experiments/week06CalibrationDiagnostics.m": "2151886187b1b222c20a8b92439d660e415c1e27e4c8ff48b90a565f55ce2aea",
+    "experiments/week06ModelComparison.m": "ca4772df2fd49fc58c3f453d8367fcedc52d1b7c5f1fb8300df68b739b5b54cc",
+    "experiments/week06RobustnessStudy.m": "ec3a2ad55a289819e2a503708570f50bbe50cece4bafdff1cdb6ce7db079569a",
+    "experiments/week06StudyDesign.m": "32b09e9f1d3075bf2aa71be2a4678124a271a170c3f67c3e0967d90f0fbecef4",
+    "scripts/export_week06_experiment.m": "ce07d2404f2c577b4cfa7c5d7fc98b3435a0d1e5a662a7c1c3917152dc7007d5",
+    "scripts/export_week06_model_comparison.m": "c31a22a5e339a4cb0b9fd75fb685b3e23e74c2244959b0ac771c5001cbecdb15",
+    "scripts/export_week06_robustness.m": "833d8d5ecb8e756bdbd3c790b3f93f2452a4019fe2fc8370131164cef90deaeb",
+    "scripts/run_week06_validation.m": "b2b3695995994c1a5721e671746b7a9245a08eaab358bcbda2313b863228bef5",
+    "scripts/test_week06_design.py": "dd1656aae99b07731fe7d65439dccc4a729d3d901b22416be192c86563645d38",
+    "scripts/week06ExclusiveDirectory.m": "2489e0e918ed49ba9bfd3a3f3a7c9dcb169b06ee2b2e2fc588ad62242f463273",
+    "scripts/week06SourceGuard.m": "a7ed1c46253efd8397e21fb408174d63aadee0a52451459dfda66f8a0806753b",
+    "scripts/week06_covariance_diagnostic.py": "3e948ef43a77d1c521a03fe05a8b681c42e1d68fa99cfc0316a7c7074e8ab3da",
+    "scripts/week06_design.py": "dc92b0d26fe620c3fe90f01ffe93f558eb1ad4fa5aac1a28d3d82b0c9f45a9c5",
+    "scripts/week06_model_audit.py": "d8562882efd4ad862c10ab7aae8c768d96f9fa5ea0bb65365a6939380f5ec7b7",
+    "scripts/week06_robustness_audit.py": "c05ff21f32cc4d50d1808f4c9c419ae957cdaf9d64b74f5f43238ca3c713e216",
+    "src/rf/evaluateSyntheticHoldout.m": "baff28338a8bc374d765256ca9dca38ddeb50e19ba861ad1e0ea6acf6b277ecc",
+    "src/rf/fitSyntheticCloseIn.m": "440e7c5251fa8154acc9f48aa7776af40df8d869a60d3e2c472ecb3c9a1e0325",
+    "tests/integration/test_week06_model_comparison.m": "5045cbdd92410e96455a8e79b4262bc944cc262a80dea4d930070d24a10a5847"
+  }
+}
