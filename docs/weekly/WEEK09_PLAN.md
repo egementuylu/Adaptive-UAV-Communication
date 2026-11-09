@@ -1,8 +1,10 @@
 # Week9 position age GPS uncertainty and prediction
 
-Status: ACTIVE / PENDING, 2026-11-09. Hold/CV and replay merged in PR90/91;
+Status: CLOSED / PASS for bounded synthetic scope,2026-11-09, per
+[owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md).
+Hold/CV and replay merged in PR90/91;
 Kalman component mergedPR93; frozen tracker/RF comparison now implemented
-and validated. READY FOR OWNER DISPOSITION, gate OPEN. See
+and validated; PR94 merged23d5a6f. Explicit bounded closure approved. See
 [completion packet](WEEK09_COMPLETION_PACKET.md). [Kalman design](WEEK09_KALMAN_DESIGN.md) and
 [comparison design](WEEK09_COMPARISON_DESIGN.md) now freeze numerical choices.
 Below entry evidence describes the original planning checkpoint, not new runs.

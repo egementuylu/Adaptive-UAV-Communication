@@ -1,8 +1,9 @@
 # Week9 gate checkpoint
 
-Status: READY FOR OWNER DISPOSITION / ACTIVE PENDING, gate OPEN.
-See [completion packet](WEEK09_COMPLETION_PACKET.md). Actual execution supports
-bounded synthetic criteria1-5; criterion6 requires separate owner closure.
+Status: CLOSED / PASS for bounded synthetic scope,2026-11-09.
+See [completion packet](WEEK09_COMPLETION_PACKET.md) and
+[explicit owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md).
+Criteria1-5 retain actual execution evidence; criterion6 now approved.
 
 | Exit criterion | Current disposition |
 | --- | --- |
@@ -11,7 +12,7 @@ bounded synthetic criteria1-5; criterion6 requires separate owner closure.
 | 3 Kalman state/covariance behavior | Component tests and full benchmark state/covariance replay PASS, synthetic only |
 | 4 frozen equal-input benchmark | W9-PREDICTION-COMPARISON-V1 executed; no tuning or universal superiority claim |
 | 5 actual suites/replay/repeat/hashes | MATLAB174/Python194 PASS, all raw rows/36 summary groups PASS, two CSV exports identical, manifests/source hashes retained |
-| 6 report and separate owner closure | PENDING; no Week9 closure approval |
+| 6 report and separate owner closure | APPROVED by separate owner decision; report and limitations retained |
 
 Suggested student roles are not actual assignments/signatures.
 Actual Week7/8 validation is entry evidence, never Week9 PASS.
