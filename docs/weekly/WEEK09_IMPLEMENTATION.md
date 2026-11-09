@@ -35,6 +35,15 @@ Actual source0699deb: MATLAB165/Python185 PASS;8 observations/17 decisions
 audited twice; repeated raw CSV bytes identical. See [report](WEEK09_REPLAY_REPORT.md).
 The later full Kalman/tracker/RF benchmark replay is still pending.
 
+## Causal Kalman component implemented
+
+causalKalmanPosition now implements the frozen numerical/API design. Seven
+MATLAB groups and three separate Python replay groups; actual source13992be
+MATLAB172/Python188 PASS, both17-row exports PASS and byte-identical.
+See [component report](WEEK09_KALMAN_REPORT.md). Prior NOT IMPLEMENTED entries
+are historical for this component. The full noisy tracker/RF benchmark and
+its summaries/replay are still pending; this does not satisfy all Week9 gates.
+
 Actual clean source98ddedc/tree984745e: MATLAB165 PASS,0failed/incomplete,
 exit0; Python178 PASS,exit0. Initial restricted MATLAB startup failed before
 tests; normal-access retry succeeded. Full logs/results/source hashes in
