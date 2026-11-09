@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "designID": "W9-KALMAN-ANALYTICAL-REPLAY-V1",
+  "sourceSHA": "13992beffa27edec50e813b8a356b673e82256be",
+  "sourceTree": "ddb91a6e039ca6de515a3419e1635789c6e1fc31",
+  "matlabVersion": "26.1.0.3346908 (R2026a) Update 5",
+  "decisionRows": 17,
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "fittingAuthorized": false,
+  "approvedMeasurements": 0,
+  "hardwareApplicability": "NOT_ESTABLISHED"
+}

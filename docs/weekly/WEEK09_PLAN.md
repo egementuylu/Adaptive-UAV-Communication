@@ -1,7 +1,10 @@
 # Week9 position age GPS uncertainty and prediction
 
-Status: ACTIVE / PENDING - planning and inventory only, 2026-11-09.
-No Week9 prediction implementation or execution is claimed.
+Status: ACTIVE / PENDING, 2026-11-09. Hold/CV and replay merged in PR90/91;
+Kalman analytical component implemented and validated in this branch;
+full noisy tracker/RF comparison NOT RUN. [Kalman design](WEEK09_KALMAN_DESIGN.md) and
+[comparison design](WEEK09_COMPARISON_DESIGN.md) now freeze numerical choices.
+Below entry evidence describes the original planning checkpoint, not new runs.
 Entry: Week7/8 bounded synthetic closures; combined Claude retrospective
 review of50f7bc3 received; corrective PR88 merged4611e24a4c545b34dbb7affcd3c1f883bc0ecc6a.
 F01-04 addressed, actual MATLAB160/Python178 PASS at matching published tree.
