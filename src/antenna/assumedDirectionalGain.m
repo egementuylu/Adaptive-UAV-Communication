@@ -10,8 +10,10 @@ function [gain_dBi,attenuation_dB,azError_deg,elError_deg, ...
 % unit vector even near zenith.
 %
 % ASSUMED quadratic, separable *local angular* attenuation:
-% A=min(maxAtten,12*(crossElevationError/HPBWaz)^2 +
+% A=min(maxAtten,12*(localAzimuthError/HPBWaz)^2 +
 %                12*(localElevationError/HPBWel)^2).
+% localAzimuthError=atan2(u dot rA,u dot boresight).
+% localElevationError=asin(u dot vA). These are distinct from cross-elevation.
 % This is NOT a measured 3D pattern, nor a calibrated hardware model.
 % Model unsuitable for physical actuation or paper performance claims
 % without independent antenna validation. Polarization is not modelled.

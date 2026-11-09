@@ -1,0 +1,312 @@
+Week 7 + Week 8 Birleşik AI Teknik İncelemesi
+Adaptive UAV Communication: anten yönelimi (Week 7), scalar play ve ortak tracker (Week 8). Tarih: 9 Kasım 2026.
+İsteyen: PR #87 handoff (docs/reviews/WEEK07_WEEK08_CLAUDE_HANDOFF.md). Bu bir AI incelemesidir. Student A, Student B, owner ya da insan imzası yerine geçmez.
+Haftalar owner kararıyla zaten kapandı; bu inceleme geriye dönüktür ve merge öncesi inceleme olarak etiketlenmemelidir. Hiçbir dosya, PR, dal veya ayar değiştirilmedi. Merge, onay ya da hafta kararı verilmedi.
+MATLAB NOT RUN by reviewer (bu ortamda MATLAB yok). MATLAB sonuçları yalnızca arşivlenmiş kanıttan OKUNDU; aşağıdaki sayılar ayrıca etiketlidir.
+1. Özet karar
+Yazılım kararı: PASS (sınırlı sentetik kapsam). Zorunlu bir düzeltme yok; Week 9 öncesi 2 orta düzey iyileştirme öneriliyor.
+Matematiksel bir hata bulmadım. Week 7'nin 94 satırını ve Week 8'in 48 scalar ile 1944 tracker/link satırını kendi formülasyonumla yeniden hesapladım. Fark yalnızca kayan nokta düzeyinde: en fazla 4.8e-13.
+Week 8 zamanlamasını iki yoldan doğruladım:
+MATLAB kodunun birebir Python portu: ızgara değişmezliği ve sıfır genişlik eşdeğerliği 1.4e-13 içinde.
+Yapısal olarak farklı, 1e-4 s alt adımlı kaba kuvvet simülatörü: arşiv CSV ile 2.3e-10° içinde.
+İki orta bulgu hata değil, test ve kanıt boşluğu:
+F-01: Testlerde, deneylerde ve iki Python oracle'ında her desen için beamwidthAz_deg == beamwidthEl_deg. Yükseklik beamwidth parametresi bu yüzden hiç bağımsız sınanmıyor.
+F-02: Week 8 summary.csv dosyasının izlenen bir üreticisi yok ve denetçi bu dosyayı okumuyor. Rapordaki tabloyu besleyen değer değiştirildiğinde denetim yine PASS veriyor.
+Bilimsel sınırlar değişmedi: fittingAuthorized=false, kabul edilen ölçüm 0, ölçülmüş fitting BLOCKED, CP-L1-002 OPEN. RSSI→dBm/PLR dönüşümü ya da RFD868x→RFD900x aktarımı yok. Studio pin c88e9bd değişmedi.
+2. Kimlik ve kapsam
+Öğe
+Değer
+İnceleyen
+Claude (Anthropic), Claude Code oturumu. Yapılandırılmış model kimliği claude-opus-5-5; hizmet veren model farklı olabilir. AI inceleme.
+İncelenen SHA
+50f7bc3d283e054527e32e1a41bd3968f8229db4. Bu, canlı main'in şu anki değeri. Çalışma kopyası PR87 head ae219123 üzerinde detached; 50f7bc3'ten tek farkı handoff dokümanı (+144 satır, kod değişikliği yok).
+Yürütülen kaynaklar
+Week 7: efc8d02 (gate) ve 3e036b5 (CSV). İkisi de GitHub'da çözümlenemiyor. Week 8: 0607ce1 (tree 622d82a), GitHub'da mevcut. 0607ce1 ile 50f7bc3 arasındaki doküman/kanıt dışı tek fark PROJECT_DECISIONS.md. Week 7 kodu 4816f38'den (PR81 head) 50f7bc3'e kadar değişmedi.
+READ
+PROJECT_RULES, PROJECT_DECISIONS, MERGE_GATE; WEEK07 PLAN/RESEARCH/IMPLEMENTATION/EXPERIMENT_REPORT/COMPLETION_PACKET/REVIEW; WEEK08 PLAN/RESEARCH/INTEGRATED_DESIGN/IMPLEMENTATION/EXPERIMENT_REPORT/COMPLETION_PACKET/REVIEW/CLOSURE_AUDIT; iki owner kararı ve handoff.
+Kaynak: assumedDirectionalGain, advanceCommonTracker, simulateCommonTrackerLinks, initializeScalarPlay, advanceScalarPlay; iki deney ve iki exporter; iki Python denetçisi ve testleri; beş MATLAB test dosyası.
+Kanıt: üç kanıt paketi (logs, manifest, execution, CSV, sonuç satırları, korunan ilk hata).
+RUN (reviewer)
+Python 3.13.18 (temiz venv: numpy 2.5.4, matplotlib 3.11.2, pymavlink 2.4.50) ile:
+• Python suite.
+• İki denetçi, arşiv kanıtı üzerinde.
+• -O davranışı.
+• Manifest ve kaynak blob doğrulaması.
+• Bağımsız numpy hesapları: rotasyon matrisi, scalar play, MATLAB portu, kaba kuvvet simülatörü, özet yeniden hesabı.
+• Endpoint roundoff'unun yeniden üretilmesi.
+• summary.csv kurcalama denemesi (repo dışı kopyada).
+• GitHub REST: PR ve review durumu, CI.
+NOT RUN
+MATLAB suite; taze Week 7/8 export ve tekrar; Studio uyumluluğu ve GUI; donanım; ham BIN; ölçülmüş fitting.
+3. Reviewer koşu sonuçları (RUN)
+Kontrol
+Sonuç
+python -B -m unittest discover -s scripts -p 'test_*.py'
+174 / 174 OK, exit 0. PYTHONDONTWRITEBYTECODE=1. Checkout önce ve sonra temiz.
+week08_tracker_audit.py evidence/week08-tracker-20261109
+PASS: 48 scalar ve 1944 tracker satırı, exit 0. -O ile de PASS (açık require kontrolleri korunuyor).
+week07_orientation_audit.py evidence/week07-orientation-20261109
+PASS: 94 satır, exit 0. -O ile tasarlandığı gibi RuntimeError verip reddediyor.
+Kanıt manifestleri (3 paket)
+26/26 dosya için disk SHA-256 = manifest = 50f7bc3'teki Git blob.
+sourceGitBlobSHA256
+Week 8: 49/49 hem 50f7bc3 hem 0607ce1 ile eşleşti.
+Week 7 gate: 5/5 50f7bc3 ile eşleşti; efc8d02 çözümlenemiyor.
+Week 7 orientation (eski): 3/5. Sonradan sertleştirilen iki betik farklı; bu beklenen tarihsel durum.
+Arşiv MATLAB sonuç satırları (OKUNDU)
+Week 8: 158/158 Passed. Week 7 gate: 148/148 Passed.
+İlk hata paketi: 157 test; testStopsKeyholeAndLinkIsolation 1 Failed ve 1 Incomplete, tracker:InvalidPlay @ initializeScalarPlay. Belgelenen roundoff hikâyesiyle tutarlı; başarı olarak yeniden sınıflandırılmamış.
+W7 bağımsız rotasyon matrisi
+Montaj M=Rz(pan)·Rx(tilt), anten A=M·Rz(azOff)·Rx(elOff). 94 MATLAB satırının hepsinde en büyük fark: kazanç 3.6e-14, sönüm 5.0e-14, yerel az 1.8e-14, yerel el 6.7e-15, ayrılma 5.3e-14.
+W7 elOffset≠0 (MATLAB kodunun portu, matrise karşı)
+20.000 rastgele durum, |azOff|,|elOff|≤20°, eşit olmayan beamwidth: en büyük fark 2.8e-12°. Çerçeve ortonormal ve sağ el (rA×b=vA cebirsel olarak da gösterildi).
+W8 scalar play
+48/48 satır max(x−b,min(x+b,y)) ile tam eşit; sekanslar arası zincir kırılması 0.
+W8 MATLAB portu ve CSV
+Pan/tilt 5.7e-14, motor/çıkış 2.8e-14, komut yaşı 1.2e-15.
+W8 ızgara değişmezliği (port)
+0.1 / 0.05 / 0.025 s ve varış anlarını içeren düzensiz ızgara. Sonlu hızda en fazla 1.4e-13; sonsuz hızda 0. Hem delayed hem play.
+W8 sıfır genişlik (port)
+Taban çizgiye göre en fazla 2.5e-14.
+W8 kaba kuvvet (h=1e-4 s, her alt adımda play)
+8 durum/mod, arşiv CSV ile en fazla 2.3e-10°. Segment-ucu projeksiyonunun hızdan bağımsızlığını yapısal olarak farklı bir yöntemle doğruluyor.
+W8 kazanç/RF/pozisyon hatası
+1944 satır, kendi formülasyonumla: kazanç 1.1e-13, yol kaybı 9.9e-14, Rx 4.5e-13, pozisyon hatası 4.8e-13. Ortak poz ihlali 0.
+W8 summary.csv
+24 grup yeniden hesaplandı, en büyük fark 1.8e-15. Değerler doğru, ama bkz. F-02.
+Roundoff yeniden üretimi
+x=0.2, y0=0.4, b=0.1 → y=0.30000000000000004. abs(x−y)>b reddeder (fark 0.10000000000000003); doğrudan uç karşılaştırması kabul eder. 4812 ondalık durumun 1862'sinde abs kuralı geçerli bir ucu reddediyor. Düzeltme toleransı genişletmiyor ve doğru.
+GitHub (REST)
+main = 50f7bc3. PR79–86 merge edilmiş, her birinde 0 review. PR87 açık ve draft. 50f7bc3 check: week05_python success (MATLAB içermiyor).
+4. Bulgular (öncelik sırasıyla)
+F-01 · ORTA · Yükseklik beamwidth'i hiçbir yerde bağımsız sınanmıyor
+Alan
+İçerik
+Konum
+experiments/week07StaticOrientation.m:13-16, experiments/week08TrackerExperiment.m:66-71, tests/unit/test_shared_tracker.m:111-115, tests/integration/test_week08_tracker.m:74-79, test_shared_tracker_links.m:205-206, scripts/week07_orientation_audit.py:50-51, scripts/week08_tracker_audit.py:102-103
+Yeniden üretim
+grep -rn beamwidth tests experiments scripts/*.py: her desen 30/30, 20/20 veya 60/60. Python oracle'ları tek bir width değişkeniyle (da/width)**2+(de/width)**2 kullanıyor.
+Beklenen / gerçek
+Beklenen: en az bir analitik test HPBWaz≠HPBWel ile saf yükseklik hatasında 3 dB üretsin. Gerçek: beamwidthAz ile beamwidthEl'in yer değiştirmesi ya da yanlış olanın kullanılması 158 MATLAB testini ve iki denetimi cebirsel olarak geçer. Ayrıca Week 7 'half-power' kontrolü yalnız yatay (±15°).
+Etki
+Bugünkü çıktılar doğru: kendi hesabım satır 70-71'in doğru eksenleri kullandığını gösteriyor. Ama Week 9 ve sonrasında Yagi/LiteBeam gibi asimetrik E/H-düzlem desenleri girildiğinde bu dal korumasız kalır.
+En küçük düzeltme
+test_shared_tracker.m'ye tek test: HPBWaz=30, HPBWel=10; LOS yükseklik hatası 5° → 3 dB; azimut 15° → 3 dB. İki Python oracle'ına eksen başına genişlik. Model değişikliği yok.
+
+F-02 · ORTA · Week 8 summary.csv izlenmiyor ve denetlenmiyor
+Alan
+İçerik
+Konum
+evidence/week08-tracker-20261109/summary.csv; scripts/week08_tracker_audit.py:193-209 (audit() yalnız scalar.csv ve tracker.csv'yi okuyor); repoda summary/meanPoseError üreten izlenen kod yok.
+Yeniden üretim
+Kanıt klasörünü repo dışına kopyala. summary.csv'de wrap_reversal/delayed/telemetry için meanPoseError 25.150050… → 5.0 yap. python -B scripts/week08_tracker_audit.py KOPYA → status PASS.
+Beklenen / gerçek
+Beklenen: rapordaki tabloyu besleyen özet ya izlenen kodla üretilsin ya da denetçi tarafından yeniden hesaplansın. Gerçek: execution.json yalnızca 'Summary derived from all rows' diyor; dosya manifestte, ama aritmetiği kontrol edilmiyor.
+Etki
+Bugünkü değerler doğru (yeniden hesap 1.8e-15). Ancak WEEK08_EXPERIMENT_REPORT'taki ortalama tablosunun yeniden üretilebilirlik zinciri eksik.
+En küçük düzeltme
+week08_tracker_audit.py içinde 24 grup için ortalama/maksimum yeniden hesabı ve bir negatif test; ya da özeti exporter'a taşı.
+
+F-03 · DÜŞÜK · assumedDirectionalGain docstring'i 'crossElevation' diyor; kod yerel azimut kullanıyor
+Alan
+İçerik
+Konum
+src/antenna/assumedDirectionalGain.m:13 ve :65
+Yeniden üretim
+Anten çerçevesinde LOS = [sin10°, ·, sin40°]: kod atan2(u·rA,u·b) = 13.10°; cross-elevation asin(u·rA) = 10.00°.
+Beklenen / gerçek
+HPBW 30° ile sönüm: kod 23.62 dB, docstring tanımı 22.67 dB (≈0.96 dB fark). WEEK07_IMPLEMENTATION 'local atan2/asin' diyor ve kodla tutarlı; yalnız fonksiyon başlığı yanlış.
+Etki
+İki tanım da ASSUMED. Küçük açılarda eşdeğer; büyük yükseklik hatasında ayrışıyor. 30 dB tavanı çoğu farkı gizliyor.
+En küçük düzeltme
+Docstring'i 'local azimuth error atan2(u·rA,u·b)' olarak düzelt (yalnız doküman).
+
+F-04 · DÜŞÜK · elOffset≠0 durumunda boresight dışı ayrıştırma test edilmiyor
+Alan
+İçerik
+Konum
+tests/unit/test_shared_tracker.m:117-129; sweep ve iki oracle elOffset=0 kabul ediyor (week07_orientation_audit.py:45-48, week08_tracker_audit.py:97-99).
+Yeniden üretim
+Tek elOffset testi (az 5, el −3, tilt 80) yalnızca LOS=boresight'ta 0 kayıp kontrol ediyor. rA/vA'nın boresight dışında doğruluğu hiçbir testte yok.
+Beklenen / gerçek
+Bağımsız matris formülasyonum 20.000 durumda kodun portuyla 2.8e-12° içinde uyuştu. Kusur yok; boşluk testte.
+Etki
+İleride elOffset işaret ya da sıra hatası yapılırsa yalnız boresight testi yakalar.
+En küçük düzeltme
+Boresight'tan +5° yerel yükseklikte bir LOS için azError≈0 ve elError=5 doğrulayan tek bir test.
+
+F-05 · DÜŞÜK · Pan adımı iki yerde hesaplanıyor; iki ayrı pan akümülatörü var
+Alan
+İçerik
+Konum
+src/tracker/simulateCommonTrackerLinks.m:189-195 ve src/tracker/advanceCommonTracker.m:26
+Yeniden üretim
+moveWithActive, advanceCommonTracker'ın formülünü kopyalayıp play.pan.motor_deg+delta biriktiriyor. pose.pan ise ayrıca mod(pan+step,360) ile tutuluyor. 2.000.000 adım (~3700 tur) sonunda |mod(motor)−pan| = 2.4e-5°.
+Beklenen / gerçek
+Tek kaynaklı durum bekleniyor. Bugün iki formül özdeş; dondurulmuş deneyde fark 0.
+Etki
+Biri değişip diğeri değişmezse play/motor ile pose ayrışır. Sıfır genişlik testi (1e-9) çok uzun koşularda yanlış alarm verebilir.
+En küçük düzeltme
+Play varken pose.pan'ı mod(play.pan.motor_deg,360) olarak türet, ya da advanceCommonTracker'ın adımı döndürmesini sağla.
+
+F-06 · DÜŞÜK · keyholeActive bayrağı LOS tabanlı; gerçek SLEW tutuşu komut tabanlı
+Alan
+İçerik
+Konum
+simulateCommonTrackerLinks.m:59 (bayrak LOS el) ve :183 (tutuş, aktif komut el). Tüketici: overheadDiagnosticMetrics.m:38-39 (keyholeDuration).
+Yeniden üretim
+Arşiv keyhole/delayed: LOS bayrağı 21 örnek (1.0–3.0 s); gerçek motor tutuşu 30 örnek (1.3–4.2 s, gecikme 0.25 s ve tutma nedeniyle). 15 örnekte uyuşmazlık.
+Beklenen / gerçek
+Bayrak 'LOS keyhole bölgesinde' demek; 'aktüatör tutuyor' demek değil. Adlandırma ve metrik bu ayrımı belirtmiyor.
+Etki
+Gecikmeli modlarda keyholeDuration, gerçek tutma süresini temsil etmez. Yalnız teşhis amaçlı; CP-L1-002 açık.
+En küçük düzeltme
+Ayrı bir actuatorKeyholeHold çıktısı ya da dokümantasyon notu.
+
+F-07 · DÜŞÜK · Week 7 yürütülen SHA'lar GitHub'da çözümlenemiyor
+Alan
+İçerik
+Konum
+evidence/week07-gate-readiness-20261109/execution.json (efc8d02, 5 blob); evidence/week07-orientation-20261109/experiment.json (3e036b5).
+Yeniden üretim
+git cat-file -t efc8d02… ve 3e036b5… → nesne yok. Gate kanıtı yalnız 5 dosyayı hash'liyor; assumedDirectionalGain.m ve week07StaticOrientation.m bunlar arasında değil.
+Beklenen / gerçek
+Hafifletici: bu dosyalar 4816f38'den 50f7bc3'e değişmedi. GitHub'da çözümlenebilen 0607ce1 tüm suite'i (Week 7 testleri dahil) koştu ve 49 blob'unda iki dosya da var. Week 7 CSV'si ise çözümlenebilir bir SHA'da yeniden export edilmedi. Bağımsız hesabım CSV ile 5e-14 içinde uyuştu.
+Etki
+Tarihsel izlenebilirlik zayıf; bugünkü kodla tutarlılık dolaylı olarak gösterilebiliyor.
+En küçük düzeltme
+Bir sonraki MATLAB koşusunda Week 7 export'unu çözümlenebilir SHA'da tekrarla ya da bu notu completion packet'e ekle.
+
+F-08 · BİLGİ · Week 7 exporter guard'ı Week 8 kadar sıkı değil
+Alan
+İçerik
+Konum
+scripts/export_week07_orientation.m:18 (which, -all değil) ve :27 (meta'da sourceTree ve desen parametreleri yok)
+Not
+Week 8 exporter which -all ve sourceTree kullanıyor. Week 7 denetçisi desenleri koda gömdüğü için desen değişikliği yine yakalanır. Pratik risk düşük.
+Öneri
+İsteğe bağlı: Week 7 meta'ya desen ve sourceTree ekle; schemaVersion'ı artır.
+
+F-09 · BİLGİ · Ortak oracle varsayımları
+Alan
+İçerik
+Konum
+scripts/week08_tracker_audit.py:23-28, 97-123; week07_orientation_audit.py
+Not
+Python denetçileri aynı AI yazarından. Tasarımı (oranlar, kelepçe, keyhole, gecikme, genişlikler, tek beamwidth, elOffset=0) koda gömüyor. Aynı konvansiyonları da paylaşıyor: −180 eşitliği negatif yöne, keyhole komut el'i ile, IDEAL çıktıdan örnekleniyor. Yani aritmetiği doğruluyorlar, spesifikasyon seçimlerini değil.
+Öneri
+Spesifikasyon seçimleri insan veya kaynak incelemesiyle ayrıca gerekçelendirilmeli. F-01/F-04 bu ortak kör noktaların somut örnekleri.
+
+F-10 · BİLGİ · Studio MERGE_GATE doküman sapması
+Alan
+İçerik
+Konum
+Studio main 5ad2b49, docs/MERGE_GATE.md:3-9
+Not
+Hâlâ 'independent reviewer … Record a distinct human decision' zorunluluğu ve eski rule 14 atfı var. Communication'daki onaylı değişiklik insan incelemesini isteğe bağlı yaptı ve Studio pin işini de kapsıyor. Bu bir doküman sapması; Week 8 hatası değil. Studio'da değişiklik yapılmadı.
+Öneri
+Bir sonraki kapsamlı Studio bakım veya pin PR'ında hizala.
+
+5. Week 7 kriter tablosu
+S = kaynak okuma, A = arşiv yürütme (OKUNDU), R = reviewer koşusu.
+Kriter
+S
+A
+R
+Sonuç
+1 Eksenler/denklemler/sıra/provenance
+ENU, saat yönü az, yerel yaw→el sırası açık; desenler ASSUMED. Docstring terimi hatalı (F-03)
+—
+Matris türetimi aynı sonucu verdi
+PASS
+2 Statik 3D sweep, tekrar
+47 poz / 94 satır, design ID
+Tekrar CSV'leri bayt-özdeş (3c47…); arşiv LF 443c…
+Denetim 94 PASS; bağımsız hesap 5e-14
+PASS
+3 Analitik/kenar/geçersiz testler, ayrı oracle
+Testler var. Half-power yalnız yatay; elOffset yalnız boresight; HPBWaz=HPBWel (F-01, F-04)
+148/148 (efc8d02)
+Python denetim testleri PASS; MATLAB NOT RUN
+PASS (kapsam boşluğu)
+4 Ortak pozda bağımsız link kazançları
+testVideoPatternChangeLeavesTelemetryUnchanged; link başına desen
+Geçti
+W8 CSV'de ortak poz ihlali 0
+PASS
+5 Temiz kaynakta gerçek koşu
+Komutlar belgeli
+148/0/0, Py 166, exit 0; SHA GitHub'da yok (F-07)
+Py 174 PASS (sonraki suite); MATLAB NOT RUN
+PASS (arşiv, provenance notu)
+6 Sentetik/donanım ayrımı ve owner kapanışı
+Owner kararı alıntılanmış; sınırlar korunmuş
+—
+PR 79–82 merge, 0 review (isteğe bağlı politikayla tutarlı)
+PASS (yönetişim kaydı)
+6. Week 8 kriter tablosu
+Kriter
+S
+A
+R
+Sonuç
+1 Birimler/başlangıç/durum/sıra
+Gecikme → tutulan komut → hız → tilt kelepçesi → play → çıktı → RF. Motor/çıkış ayrımı ve unwrapped pan açık
+—
+Port ve kaba kuvvet aynı sırayla CSV'yi üretti
+PASS
+2 Scalar play ve oracle
+Doğrudan uç kontrolü; geçersiz durum testleri
+48 satır
+48/48 tam eşit; roundoff yeniden üretildi
+PASS
+3 Sıfır genişlik, unwrap, zaman/ızgara
+Testler okundu (0.1/0.05, sonlu ve sonsuz hız)
+158/158
+Port: ızgara 1.4e-13, sıfır genişlik 2.5e-14; kaba kuvvet 2.3e-10
+PASS
+4 ideal/delayed/play karşılaştırması
+4×3×81×2 = 1944, tüm satırlar
+Özet tablosu
+Kazanç/RF 4.8e-13; özet 1.8e-15; özet denetlenmiyor (F-02)
+PASS (F-02 notu)
+5 Temiz kaynakta gerçek koşu
+0607ce1 GitHub'da, tree 622d82a
+158/0/0, Py 174, tekrar bayt-özdeş; ilk hata ve tırnak hatası korunmuş
+49/49 blob, 26/26 manifest; denetim PASS; MATLAB NOT RUN
+PASS (arşiv)
+6 Sentetik/fiziksel ayrım ve owner kapanışı
+Owner yanıtı 'evet kapalım' kayıtlı
+—
+PR 83–85 0 review
+PASS (yönetişim kaydı)
+7. Haftalar arası değerlendirme
+Konu
+Değerlendirme
+Yönelim × play × RF
+RF, play çıktı pozundan hesaplanıyor (motordan değil). 1944 satırda bağımsız hesapla doğrulandı. Video yaw ofseti (5°) her iki modda da doğru uygulanıyor.
+poseError tanımı
+Mekanik eksen ile LOS arasındaki açı; video boresight'ı değil. Video için gerçek işaret hatası 'attenuation' sütunundan okunmalı. Yorum notu.
+Keyhole tanımları
+IDEAL keyhole'u LOS el'den çıktı ızgarasında alıyor; SLEW aktif komut el'inden. Bu ikisi ve LOS tabanlı keyholeActive bayrağı (F-06) birbirinden farklı tanımlar. Mod karşılaştırması bu farkı da içeriyor.
+30 dB tavanı
+Pek çok delayed/play maksimumu 30 dB'de; ortalamalar tavanın altını göremiyor. Raporda belirtilmiş.
+Beamwidth asimetrisi
+F-01: Week 7 → Week 8 zinciri boyunca hiç sınanmamış ortak kör nokta.
+Eksik anlamlı testler
+HPBWaz≠HPBWel; elOffset boresight dışı; tam çıktı zamanında varış (MATLAB testinde 0.05 s ızgarayla dolaylı var; dondurulmuş 0.1 s deneyde yok); t_s(1)>0 ile başlayan ızgarada başlangıç öncesi komutlar (tasarım gereği çıkarılmıyor; testi yok).
+8. Bilimsel sınırlar ve Studio bağımlılığı
+Tüm girdiler ASSUMED, çıktılar DERIVED. Ölçülmüş anten deseni, backlash kalibrasyonu, ivme/esneklik, sert durdurucu/kablo sarma ve roll/polarizasyon yok.
+fittingAuthorized=false, kabul edilen ölçüm 0, ölçülmüş fitting BLOCKED. CP-L1-002 OPEN; overhead kontrol politikası onaylanmadı.
+RSSI→dBm/PLR dönüşümü yok. RFD868x verisinin RFD900x'e aktarımı yok.
+Studio pin c88e9bd değişmedi (Studio main 5ad2b49). Week 7/8 uyumluluğu NOT RUN ve planlara göre ertelenmiş; Studio PR'ının olmaması Week 8 hatası değil. Studio MERGE_GATE sapması F-10'da.
+9. Week 9 için devredilenler
+Week 9 kazanç zincirini kullanmadan önce F-01 (asimetrik beamwidth testi ve oracle) ile F-02'yi (özet denetimi) kapat.
+Tahmin karşılaştırması (yok / sabit hız / Kalman) için komut yaşı, gecikme ve belirsizlik tanımlarını uygulamadan önce dondur. Week 8 commandAge_s semantiğini yeniden kullan.
+Keyhole tanımını (F-06) Week 9 metriklerinde açıkça seç.
+Bir sonraki MATLAB koşusunda Week 7 export'unu çözümlenebilir SHA'da tekrarla (F-07). Doküman düzeltmeleri F-03 ve F-08 isteğe bağlı.
+Ölçüm, donanım, politika ve Studio sınırları aynen devam ediyor. Bu AI incelemesi hiçbirini kapatmıyor.
+10. Kalan riskler ve yürütme sınırları
+MATLAB bu incelemede çalıştırılmadı. MATLAB davranışına dair sonuçlar kaynak okuma, arşiv sonuç satırları ve benim Python portuma dayanıyor. Port, arşiv CSV ile 6e-14 içinde uyuşuyor; ancak MATLAB'ın mod, colon ve interp1 ayrıntıları birebir çalıştırılmadı.
+Bağımsız simülatörlerim spesifikasyondaki konvansiyonları (−180 eşitliği, keyhole komut el'i) bilinçli olarak paylaşıyor. Bu yüzden bu seçimlerin fiziksel doğruluğunu sınamıyorlar.
+Arşiv sayıları (148, 158, 166, 174) yürütücünün beyanıdır; 'RUN' bölümündeki sayılar ise benim gerçek koşularımdır. Python suite 174 sayısının arşivle eşleşmesi, aynı test kümesinin farklı bir Python sürümünde (3.13.18; arşiv 3.11.1) de geçtiğini gösterir.

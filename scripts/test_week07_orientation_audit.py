@@ -1,7 +1,11 @@
 import csv,json,pathlib,shutil,tempfile,unittest,subprocess,sys
-from week07_orientation_audit import audit
+from week07_orientation_audit import audit, angular_loss
 
 class OrientationAuditTests(unittest.TestCase):
+    def test_asymmetric_beamwidth_axes(self):
+        self.assertAlmostEqual(angular_loss(0,5,30,10),3)
+        self.assertAlmostEqual(angular_loss(15,0,30,10),3)
+        self.assertAlmostEqual(angular_loss(0,5,10,30),1/3)
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
         self.path=pathlib.Path(self.tmp.name)

@@ -147,3 +147,27 @@ function yes=rejects(call)
     yes=false;
     try; call(); catch; yes=true; end
 end
+
+function testAsymmetricBeamwidthIndependentAxes(tc)
+    p=patternFixture(); p.beamwidthAz_deg=30; p.beamwidthEl_deg=10;
+    [g,a,az,el]=assumedDirectionalGain(0,0,0,5,p);
+    verifyEqual(tc,[g,a,az,el],[7,3,0,5],'AbsTol',1e-10);
+    [g,a,az,el]=assumedDirectionalGain(0,0,15,0,p);
+    verifyEqual(tc,[g,a,az,el],[7,3,15,0],'AbsTol',1e-10);
+    p.beamwidthAz_deg=10; p.beamwidthEl_deg=30;
+    [~,a]=assumedDirectionalGain(0,0,0,5,p);
+    verifyEqual(tc,a,1/3,'AbsTol',1e-10);
+end
+
+function testCombinedOffsetsOffBoresightMatrix(tc)
+    p=patternFixture(); p.azOffset_deg=5; p.elOffset_deg=-3;
+    p.beamwidthAz_deg=30; p.beamwidthEl_deg=10;
+    % Independent rotations in [North,East,Up], then convert to ENU.
+    rz=@(a)[cosd(a),-sind(a),0;sind(a),cosd(a),0;0,0,1];
+    ry=@(a)[cosd(a),0,-sind(a);0,1,0;sind(a),0,cosd(a)];
+    frame=rz(37)*ry(80)*rz(5)*ry(-3);
+    local=[cosd(5);0;sind(5)]; neu=frame*local;
+    [g,a,az,el]=assumedDirectionalGain(37,80,atan2d(neu(2),neu(1)), ...
+        atan2d(neu(3),hypot(neu(1),neu(2))),p);
+    verifyEqual(tc,[g,a,az,el],[7,3,0,5],'AbsTol',1e-9);
+end

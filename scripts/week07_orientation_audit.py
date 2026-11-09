@@ -5,6 +5,9 @@ import csv, json, math, pathlib, re, sys
 if not __debug__:
     raise RuntimeError('Run this auditor without -O/-OO; validation is mandatory')
 
+def angular_loss(az, el, width_az, width_el, cap=30):
+    return min(cap, 12*((az/width_az)**2+(el/width_el)**2))
+
 def audit(folder):
     folder=pathlib.Path(folder)
     meta=json.loads((folder/'experiment.json').read_text())
@@ -47,8 +50,8 @@ def audit(folder):
         right=-sin(offset)*x+cos(offset)*y
         az=angle(math.atan2(right,along)); el=angle(math.asin(max(-1,min(1,z))))
         sep=angle(math.atan2(math.hypot(right,z),along))
-        width=20 if video else 30; peak=12 if video else 10
-        loss=min(30,12*((az/width)**2+(el/width)**2))
+        width_az,width_el=(20,20) if video else (30,30); peak=12 if video else 10
+        loss=angular_loss(az,el,width_az,width_el)
         for key,expected in [('gain_dBi',peak-loss),('attenuation_dB',loss),('localAz_deg',az),('localEl_deg',el),('separation_deg',sep)]:
             actual=float(row[key]); assert math.isfinite(actual),key
             # acos near 1 is ill-conditioned; predeclared endpoint tolerance.
