@@ -1,5 +1,15 @@
 # Week8 - synthetic tracker dynamics and control
 
+Authoritative disposition, 2026-11-09: **CLOSED / PASS for bounded synthetic scope**.
+Owner explicitly approved merging PR83/84 and closing synthetic Week8.
+See [owner decision](../reviews/OWNER_DECISION_20261109_WEEK08_CLOSURE.md).
+PR83 merge cf8e4cc; PR84 merge4863b20. Criteria1-5 are evidenced in the
+completion packet; criterion6 is now APPROVED. Human review NOT DONE where
+absent, optional. Measured fitting BLOCKED, admitted observations0,
+CP-L1-002 OPEN; Studio pin unchanged and new compatibility NOT RUN.
+
+## Historical pre-closure checkpoint (superseded by decision above)
+
 Current status: ACTIVE / PENDING; READY FOR OWNER DISPOSITION, 2026-11-09.
 Scalar play, integration and frozen comparison implemented and validated.
 See [completion packet](WEEK08_COMPLETION_PACKET.md) and
