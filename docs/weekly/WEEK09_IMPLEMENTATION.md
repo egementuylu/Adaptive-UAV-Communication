@@ -1,7 +1,7 @@
 # Week9 implementation inventory
 
-2026-11-09. First causal hold/CV slice implemented and validated; Kalman and
-full tracker/RF benchmark remain NOT IMPLEMENTED / NOT RUN.
+2026-11-09. Hold/CV and Kalman analytical components implemented and validated;
+full noisy tracker/RF benchmark remains NOT IMPLEMENTED / NOT RUN.
 
 Reuse pure geometry (ecefDeltaToEnu, enuToAzEl, geodeticToAzEl) without adding
 prediction inside geometry. For local ENU fixtures use enuToAzEl directly.

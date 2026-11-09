@@ -1,7 +1,8 @@
 # Week9 research and causal timing contract
 
 Status: design contract. Codex AI, 2026-11-09. Baseline execution/replay is
-recorded separately; no Kalman/benchmark execution. Inputs ASSUMED and outputs
+recorded separately; Kalman component now executed per
+[component report](WEEK09_KALMAN_REPORT.md), full benchmark NOT RUN. Inputs ASSUMED and outputs
 DERIVED; no measured GNSS parameters. The original candidate discussion below
 is superseded for numerical/API choices by [Kalman design](WEEK09_KALMAN_DESIGN.md)
 and [comparison design](WEEK09_COMPARISON_DESIGN.md).
