@@ -11,6 +11,7 @@ import re
 import sys
 
 SCALAR_HEADER = ['sequenceID', 'step', 'motor_deg', 'previousOutput_deg', 'output_deg', 'halfWidth_deg']
+SUMMARY_HEADER = ['caseID', 'mode', 'link', 'sampleCount', 'meanPoseError_deg', 'maxPoseError_deg', 'meanAttenuation_dB', 'maxAttenuation_dB']
 TRACKER_HEADER = ['caseID', 'mode', 'link', 'time_s', 'losAz_deg', 'losEl_deg', 'range_m',
                   'pan_deg', 'tilt_deg', 'motorPanUnwrapped_deg', 'motorTilt_deg',
                   'outputPanUnwrapped_deg', 'commandAge_s', 'poseError_deg',
@@ -88,6 +89,10 @@ def separation(a, b):
     return math.degrees(math.atan2(math.sqrt(dot(cross, cross)), dot(a, b)))
 
 
+def angular_loss(az, el, width_az, width_el, cap=30):
+    return min(cap, 12*((az/width_az)**2+(el/width_el)**2))
+
+
 def link_numbers(pan, tilt, az, el, video):
     u = direction(az, el)
     f = direction(pan, tilt)
@@ -99,8 +104,8 @@ def link_numbers(pan, tilt, az, el, video):
     lateral = -sin(offset)*x+cos(offset)*y
     da = math.degrees(math.atan2(lateral, along))
     de = math.degrees(math.asin(clamp(z, -1, 1)))
-    width, peak, frequency = (20, 12, 5.735e9) if video else (30, 10, 900e6)
-    loss = min(30, 12*((da/width)**2+(de/width)**2))
+    width_az, width_el, peak, frequency = (20, 20, 12, 5.735e9) if video else (30, 30, 10, 900e6)
+    loss = angular_loss(da, de, width_az, width_el)
     gain = peak-loss
     pathloss = 20*math.log10(4*math.pi*1000*frequency/299792458)
     return gain, loss, pathloss, 20+gain-pathloss
@@ -190,7 +195,24 @@ def compare(actual, expected, identity):
                         f'{k} {field}: {observed} != {value}')
 
 
-def audit(folder):
+
+def summarize(rows):
+    """All samples, including acquisition/reversal; no temporal weighting."""
+    groups = {}
+    for row in rows:
+        key = tuple(row[k] for k in ('caseID', 'mode', 'link'))
+        groups.setdefault(key, []).append(row)
+    result = []
+    for key, group in groups.items():
+        pose = [float(r['poseError_deg']) for r in group]
+        attenuation = [float(r['attenuation_dB']) for r in group]
+        result.append(dict(zip(SUMMARY_HEADER, [*key, len(group),
+            math.fsum(pose)/len(group), max(pose),
+            math.fsum(attenuation)/len(group), max(attenuation)])))
+    return result
+
+
+def audit(folder, write_summary=False):
     folder = pathlib.Path(folder)
     meta = json.loads((folder/'experiment.json').read_text(encoding='utf-8'))
     require(meta.get('schemaVersion') == 1 and meta.get('designID') == 'W8-TRACKER-PLAY-V1'
@@ -204,10 +226,22 @@ def audit(folder):
     scalar, tracker = scalar_expected(), tracker_expected()
     require(meta.get('scalarRows') == len(scalar) and meta.get('trackerRows') == len(tracker), 'Bad metadata count')
     compare(read_rows(folder/'scalar.csv', SCALAR_HEADER), scalar, ('sequenceID', 'step'))
-    compare(read_rows(folder/'tracker.csv', TRACKER_HEADER), tracker, ('caseID', 'mode', 'link', 'time_s'))
+    actual_tracker = read_rows(folder/'tracker.csv', TRACKER_HEADER)
+    compare(actual_tracker, tracker, ('caseID', 'mode', 'link', 'time_s'))
+    summary = summarize(actual_tracker)
+    if write_summary:
+        # Exclusive creation: never overwrite archived or existing summaries.
+        with (folder/'summary.csv').open('x', newline='', encoding='utf-8') as stream:
+            writer = csv.DictWriter(stream, fieldnames=SUMMARY_HEADER)
+            writer.writeheader()
+            writer.writerows(summary)
+    compare(read_rows(folder/'summary.csv', SUMMARY_HEADER), summary,
+            ('caseID', 'mode', 'link'))
     return dict(status='PASS', scalarRows=len(scalar), trackerRows=len(tracker), sourceSHA=meta['sourceSHA'],
                 scope='Synthetic arithmetic only; same AI author; no source authentication/hardware review')
 
 
 if __name__ == '__main__':
-    print(json.dumps(audit(sys.argv[1]), indent=2))
+    require(len(sys.argv) in (2, 3) and (len(sys.argv) == 2 or sys.argv[2] == '--write-summary'),
+            'Usage: week08_tracker_audit.py FOLDER [--write-summary]')
+    print(json.dumps(audit(sys.argv[1], write_summary=len(sys.argv) == 3), indent=2))

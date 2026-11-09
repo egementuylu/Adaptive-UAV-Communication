@@ -23,7 +23,8 @@ class Week08AuditTests(unittest.TestCase):
 
     def write(self):
         (self.folder/'experiment.json').write_text(json.dumps(self.meta))
-        for name, header, rows in [('scalar', a.SCALAR_HEADER, self.scalar), ('tracker', a.TRACKER_HEADER, self.tracker)]:
+        for name, header, rows in [('scalar', a.SCALAR_HEADER, self.scalar), ('tracker', a.TRACKER_HEADER, self.tracker),
+                                   ('summary', a.SUMMARY_HEADER, a.summarize(self.tracker))]:
             with (self.folder/(name+'.csv')).open('w', newline='') as stream:
                 writer = csv.DictWriter(stream, fieldnames=header)
                 writer.writeheader()
@@ -32,6 +33,44 @@ class Week08AuditTests(unittest.TestCase):
     def rejects(self):
         with self.assertRaises((ValueError, KeyError)):
             a.audit(self.folder)
+
+
+    def test_summary_generation_is_exclusive_and_audited(self):
+        file = self.folder/'summary.csv'
+        file.unlink()
+        self.assertEqual(a.audit(self.folder, write_summary=True)['status'], 'PASS')
+        original = file.read_bytes()
+        with self.assertRaises(FileExistsError):
+            a.audit(self.folder, write_summary=True)
+        self.assertEqual(file.read_bytes(), original)
+
+    def test_asymmetric_beamwidth_axes(self):
+        self.assertAlmostEqual(a.angular_loss(0, 5, 30, 10), 3)
+        self.assertAlmostEqual(a.angular_loss(15, 0, 30, 10), 3)
+        self.assertAlmostEqual(a.angular_loss(0, 5, 10, 30), 1/3)
+
+    def test_summary_tampering_and_schema_rejected(self):
+        file = self.folder/'summary.csv'
+        original = file.read_text()
+        rows = list(csv.DictReader(original.splitlines()))
+        for field in a.SUMMARY_HEADER[3:]:
+            changed = [dict(r) for r in rows]
+            changed[2][field] = str(float(changed[2][field])+1)
+            with file.open('w', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=a.SUMMARY_HEADER)
+                writer.writeheader()
+                writer.writerows(changed)
+            self.rejects()
+        for changed in (rows[:-1], rows+[rows[0]], rows[1:]+[rows[1]]):
+            with file.open('w', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=a.SUMMARY_HEADER)
+                writer.writeheader()
+                writer.writerows(changed)
+            self.rejects()
+        file.write_text(original.replace('meanPoseError_deg', 'wrongHeader', 1))
+        self.rejects()
+        file.write_text(original.replace(rows[0]['meanPoseError_deg'], 'nan', 1))
+        self.rejects()
 
     def test_valid_and_frozen_hand_oracle(self):
         self.assertEqual(a.audit(self.folder)['trackerRows'], 1944)
