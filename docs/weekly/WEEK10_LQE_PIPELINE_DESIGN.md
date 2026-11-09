@@ -88,6 +88,16 @@ because more decision samples were requested. This is sampled-event dwell,
 not guaranteed continuous-time response. Required tests add/remove decision
 timestamps and preserve common-time outputs including candidate/state.
 
+Post-review V1 timing clarification:all dwell,expiry/reset and age predicates
+use literal IEEE754 binary-double subtraction/addition and comparisons,no
+implicit epsilon or decimal snapping. Example4.1-2.1 is below2 in binary,
+so nominal decimal2s dwell can await one more confirming event. Deadlines
+formed by adding age limits have the same boundary sensitivity. Frozen V1
+results are unaffected,but this is not exact decimal/tick timing. Any integer
+tick or ULP-aware equality change needs a separately reviewed/versioned design
+and reruns,not a silent tolerance change. Do not interpret such link-to-link
+boundary differences as physical propagation or quality effects.
+
 Before processing arrival a,if a exceeds previous usable-until deadline,
 reset state UNKNOWN and cancel candidate (no credit over hidden stale gap).
 Previous deadline=min(previousArrival+1.5,lastValidSignalEpoch+2,
