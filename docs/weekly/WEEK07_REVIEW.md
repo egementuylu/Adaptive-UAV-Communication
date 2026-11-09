@@ -7,18 +7,28 @@ are evidenced in WEEK07_COMPLETION_PACKET.md; criterion6 owner closure is now
 APPROVED. All readiness/startup checkpoints below are historical and subordinate
 to this decision. No measured/hardware applicability or CP-L1-002 closure.
 
-Current disposition: READY FOR OWNER DISPOSITION for synthetic scope;
+## Historical pre-closure readiness checkpoint (superseded)
+
+Disposition at that checkpoint: READY FOR OWNER DISPOSITION for synthetic scope;
 ACTIVE / PENDING until explicit closure. See WEEK07_COMPLETION_PACKET.md for
 criterion-by-criterion results: MATLAB148/148, Python166/166 and fresh94-row
 arithmetic/export PASS. The earlier startup checkpoint below is historical.
 
-Current evidence supersedes the startup table below: W7-2/3/4 static experiment
+## Historical post-experiment checkpoint (superseded)
+
+At that checkpoint, experiment evidence superseded the startup table: W7-2/3/4 static experiment
 executed, 94 rows arithmetic-verified, repeats identical, MATLAB144/Python163
 PASS. See WEEK07_EXPERIMENT_REPORT.md for exact sources and limitations.
 Hardware applicability and explicit owner Week7 closure remain unavailable;
 no Student A/B review is claimed or required as a progression blocker.
 
-| Plan criterion | Current evidence/disposition |
+## Historical startup table (superseded)
+
+The following table records entry state only; it is not the final gate result.
+See WEEK07_COMPLETION_PACKET.md for the criterion mapping and the owner decision
+above for closure.
+
+| Plan criterion | Evidence/disposition at startup |
 | --- | --- |
 | 1 coordinate/provenance contract | Existing-code inventory and synthetic design recorded; hardware pattern sources not admitted |
 | 2 reproducible static sweep | NOT IMPLEMENTED / NOT RUN |
