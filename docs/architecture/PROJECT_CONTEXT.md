@@ -148,3 +148,12 @@ Week11 synthetic service-probe capacity estimator and fixed3Mbps queue experimen
 ## Week11 bounded closure (2026-11-10)
 
 Current status CLOSED/PASS for declared synthetic software and experiment under [owner decision](../reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md),following final evidence audit and owner instruction. Previous Week11-active/owner-pending stages above are historical. See [completion packet](../weekly/WEEK11_COMPLETION_PACKET.md). Physical fitting remains BLOCKED;capacity/UI integration and actual RF/video performance not established. Week12 NOT STARTED.
+
+## Week12 active (2026-11-10)
+
+Owner now requests Week12 startup and complete issue triage. Earlier Week12
+NOT STARTED notes are historical. [Plan](../weekly/WEEK12_PLAN.md) and
+[entry audit](../weekly/WEEK11_TO_WEEK12_AUDIT.md) preserve Week11 bounded
+closure. First pure bitrate recommendation validated MATLAB207/Python209;
+causal adapter,paired benchmark and actual codec/QoE still pending. No new
+Studio science-pin update or UI integration required by isolated startup.

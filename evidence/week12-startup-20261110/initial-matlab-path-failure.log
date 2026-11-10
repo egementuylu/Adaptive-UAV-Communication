@@ -1,0 +1,373 @@
+Project root: [WORKSPACE]\week12-start-work
+Added 9 of 9 project folders to the path.
+Running test_cp_l1_002_metric_envelope
+.......... ....
+Done test_cp_l1_002_metric_envelope
+__________
+
+Running test_cp_l1_002_overhead
+.....
+Done test_cp_l1_002_overhead
+__________
+
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+Running test_refined_convergence
+..
+Done test_refined_convergence
+__________
+
+Running test_shared_tracker_links
+.......... ....
+Done test_shared_tracker_links
+__________
+
+Running test_week05_comparison_experiment
+.
+Done test_week05_comparison_experiment
+__________
+
+Running test_week05_manifest
+.
+Done test_week05_manifest
+__________
+
+Running test_week06_experiment
+...
+Done test_week06_experiment
+__________
+
+Running test_week06_model_comparison
+......
+Done test_week06_model_comparison
+__________
+
+Running test_week06_robustness
+...
+Done test_week06_robustness
+__________
+
+Running test_week07_orientation
+..
+Done test_week07_orientation
+__________
+
+Running test_week08_tracker
+.....
+Done test_week08_tracker
+__________
+
+Running test_week09_prediction_comparison
+..
+Done test_week09_prediction_comparison
+__________
+
+Running test_week10_lqe_experiment
+.
+Done test_week10_lqe_experiment
+__________
+
+Running test_week11_capacity_experiment
+.
+Done test_week11_capacity_experiment
+__________
+
+Running test_bitrate_first
+....
+Done test_bitrate_first
+__________
+
+Running test_causal_kalman_position
+..........
+Done test_causal_kalman_position
+__________
+
+Running test_causal_position_baseline
+.....
+Done test_causal_position_baseline
+__________
+
+Running test_data_readiness
+.......
+Done test_data_readiness
+__________
+
+Running test_floating_intercept
+....
+Done test_floating_intercept
+__________
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+Running test_measurement_clock
+.....
+Done test_measurement_clock
+__________
+
+Running test_propagation_candidates
+.......... .
+Done test_propagation_candidates
+__________
+
+Running test_rf_baseline
+.......
+Done test_rf_baseline
+__________
+
+Running test_scalar_play
+.....
+Done test_scalar_play
+__________
+
+Running test_shared_tracker
+.......... ......
+Done test_shared_tracker
+__________
+
+Running test_synthetic_fit
+.......
+Done test_synthetic_fit
+__________
+
+Running test_synthetic_holdout
+.........
+Done test_synthetic_holdout
+__________
+
+Running test_telemetry_continuity
+....
+Done test_telemetry_continuity
+__________
+
+Running test_transparent_link_quality
+
+================================================================================
+Error occurred in test_transparent_link_quality/testHandEwmaNormalizationAndMeasurementClock and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testHandEwmaNormalizationAndMeasurementClock (line 13)
+        s=defaults; s.filterTau_s=[2 2]; t=[1;1+2*log(2)];
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testHandHysteresisEqualitiesAndCancellation and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testHandHysteresisEqualitiesAndCancellation (line 24)
+        s=defaults; m=struct('state',"UNKNOWN",'candidate',"NONE",'since',NaN);
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testMissingCountsCoverageAndExpiredHeartbeat and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testMissingCountsCoverageAndExpiredHeartbeat (line 37)
+        s=defaults; x=samples(1,5,0,0,1);
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testUnobservedStaleGapAndNoDecisionDrivenPromotion and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testUnobservedStaleGapAndNoDecisionDrivenPromotion (line 49)
+        s=defaults; t=[1;2;3;5]; x=samples(t,20+0*t,100+0*t,100+0*t,t);
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testResetBoundaryFutureAndEmpty and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testResetBoundaryFutureAndEmpty (line 64)
+        s=defaults; t=[1;4]; x=samples(t,[20;-10],[100;100],[100;100],t);
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testMalformedAndExtremeFiniteInputs and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testMalformedAndExtremeFiniteInputs (line 77)
+        s=defaults; x=samples(1,20,100,100,1);
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testSeedBadAndBandRetention and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testSeedBadAndBandRetention (line 94)
+        s=defaults; fresh=struct('state',"UNKNOWN",'candidate',"NONE",'since',NaN);
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testBandRetentionThroughPublicPipeline and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testBandRetentionThroughPublicPipeline (line 103)
+        s=defaults; s.filterTau_s=[1e-6 1e-6]; % analytical override,not scored benchmark
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testDocumentedBinaryDwellEquality and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testDocumentedBinaryDwellEquality (line 112)
+        s=defaults; s.maxReceiveAge_s=10; s.maxMetricAge_s=10;
+================================================================================
+.
+================================================================================
+Error occurred in test_transparent_link_quality/testIntervalFractionIsNotPooledDelivery and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'week10LqeSpec' for input arguments of type 'struct'.
+    
+    Error in test_transparent_link_quality>defaults (line 6)
+        cfg=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json'))); s=week10LqeSpec(cfg);
+    
+    Error in test_transparent_link_quality>testIntervalFractionIsNotPooledDelivery (line 120)
+        s=defaults; t=[1;2]; x=samples(t,[20;20],[0;1000],[1;1000],t);
+================================================================================
+.
+Done test_transparent_link_quality
+__________
+
+Running test_units
+........
+Done test_units
+__________
+
+Running test_video_capacity_budget
+....
+Done test_video_capacity_budget
+__________
+
+Running test_video_service_queue
+......
+Done test_video_service_queue
+__________
+
+Failure Summary:
+
+     Name                                                                              Failed  Incomplete  Reason(s)
+    =================================================================================================================
+     test_transparent_link_quality/testHandEwmaNormalizationAndMeasurementClock          X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testHandHysteresisEqualitiesAndCancellation           X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testMissingCountsCoverageAndExpiredHeartbeat          X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testUnobservedStaleGapAndNoDecisionDrivenPromotion    X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testResetBoundaryFutureAndEmpty                       X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testMalformedAndExtremeFiniteInputs                   X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testSeedBadAndBandRetention                           X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testBandRetentionThroughPublicPipeline                X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testDocumentedBinaryDwellEquality                     X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     test_transparent_link_quality/testIntervalFractionIsNotPooledDelivery               X         X       Errored.
+{Error using assert
+Assertion failed.
+} 
