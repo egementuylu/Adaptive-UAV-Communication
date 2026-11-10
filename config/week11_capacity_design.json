@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "designID": "W11-PROBE-FIXED-QUEUE-V1",
+  "inputProvenance": "ASSUMED",
+  "outputProvenance": "DERIVED",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "hardwareApplicability": "NOT_ESTABLISHED",
+  "target_bps": 3000000,
+  "wireExpansion": 1.2,
+  "utilization": 0.8,
+  "buffer_bits": 7200000,
+  "initialQueue_bits": 0,
+  "interval_s": 1,
+  "duration_s": 20,
+  "decisionStep_s": 0.25,
+  "decisionEnd_s": 21,
+  "probeDelay_s": 0.25,
+  "maxMetricAge_s": 2,
+  "maxReceiveAge_s": 1.5,
+  "healthyCapacity_bps": 6000000,
+  "bottleneckCapacity_bps": 2000000,
+  "probeFactors": [
+    0.9,
+    1,
+    1.1
+  ],
+  "cases": [
+    "healthy",
+    "bottleneck",
+    "outage_recovery",
+    "missing",
+    "stale",
+    "unsaturated"
+  ]
+}
