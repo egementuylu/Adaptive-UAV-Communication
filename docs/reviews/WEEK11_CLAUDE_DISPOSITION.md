@@ -25,3 +25,5 @@ owner quote repaired as UTF8. No Week12 work or automatic closure/merge.
 Measured fitting BLOCKED,admitted measurements0,CP-L1-002 OPEN,CP-LQE-001
 not accepted/implemented. New actual test execution is archived separately;
 corrected-head Claude follow-up NOT RUN. Week11 owner closure PENDING.
+
+Actual new clean source110bc91:MATLAB203 PASS/0failed/incomplete,Python209 PASS,exit0. Both115/510/120row+6summary audits PASS,fourCSV repeats and original frozen values unchanged.195scientific Git blobs identical to reviewed5b2e62c;append-only registry andSRC034 hash verified. Full logs/test rows/source hashes in execution.json beside report extraction.
