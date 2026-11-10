@@ -76,3 +76,7 @@ conformance is not calibrated radio accuracy;Week11 not started here.
 Week10 bounded closure retained after [audit](WEEK10_CLOSURE_AUDIT.md),including PR101 remediation. Earlier Week11-not-started snapshots above are historical. Week11 ACTIVE/PENDING under [plan](WEEK11_PLAN.md): fixed3Mbps baseline and explicit capacity/video budget; estimator and queue experiment pending. Week12 bitrate adaptation not started.
 
 Week11 capacity/queue stage now executed: [report](WEEK11_CAPACITY_QUEUE_REPORT.md),MATLAB203/Python209 and repeated all-field audit PASS for synthetic scope. Earlier pending implementation text is historical. Week11 remains ACTIVE/PENDING until separate owner closure;Week12 not started.
+
+## Current Week11 closure (2026-11-10)
+
+Week11 CLOSED/PASS ONLY for bounded synthetic baseline,probe estimator,budget and discrete queue experiment,by [owner decision](../reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md). All earlier ACTIVE/PENDING snapshots are historical. See [completion packet](WEEK11_COMPLETION_PACKET.md). Physical calibration/fitting BLOCKED,actual camera/network performance unverified;Week12 remains NOT STARTED.

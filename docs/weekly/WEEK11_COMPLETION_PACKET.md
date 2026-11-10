@@ -1,7 +1,9 @@
 # Week11 bounded synthetic completion packet
 
-2026-11-10 Codex AI. READY FOR OWNER DISPOSITION;Week11 remains ACTIVE/PENDING,
-gate OPEN. This packet does not supply the distinct owner closure decision.
+2026-11-10 Codex AI. CLOSED / PASS for bounded synthetic scope,under
+[distinct owner decision](../reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md).
+Earlier owner-pending snapshots are historical;the evidence retains its original
+tested identities. No physical applicability or Week12 approval implied.
 
 | Exit criterion | Actual bounded evidence |
 |---|---|
@@ -10,7 +12,7 @@ gate OPEN. This packet does not supply the distinct owner closure decision.
 | 3 fixed video budget | Equality,zero,unknown,invalid/overflow tests;explicit expansion/utilization;telemetry separate. |
 | 4 frozen network experiment | Six cases,120queue rows/6summaries,conservation/repeat PASS;F01 material discrete/continuous difference and F06 post-service peak semantics corrected before closure. |
 | 5 clean test/replay/source evidence | Sourceb08ec07 MATLAB203/Python209;corrected source110bc91 MATLAB203/Python209 PASS,zero failed/incomplete;all four CSVs unchanged;source/hash/append-only registry checks. |
-| 6 report/review/distinct owner closure | Reports and attributed Claude scope retained;Student human reviews optional/NOT DONE. Owner closure PENDING. |
+| 6 report/review/distinct owner closure | Reports and attributed Claude scope retained;Student human reviews optional/NOT DONE. Owner conditional instruction satisfied;closure APPROVED in linked decision. |
 
 Read [queue report](WEEK11_CAPACITY_QUEUE_REPORT.md),
 [Claude disposition](../reviews/WEEK11_CLAUDE_DISPOSITION.md) and
@@ -28,7 +30,7 @@ build/lint/contract PASS;13474package/1246workspace files verified. No current
 capacity/queue adapter or science-pin update claimed. PR21 is evidence,not owner
 weekly approval;its draft/merge state must be read live.
 
-Proposed closure scope ONLY:transparent synthetic service-probe estimation,
+Approved closure scope ONLY:transparent synthetic service-probe estimation,
 fixed3Mbps explicit video budget and declared discrete queue experiment plus
 source/test/repeat verification. Do not close original physical-calibration
 goals or convert configured UI/header values into measured performance.
@@ -40,6 +42,7 @@ or implemented. Actual camera cadence,saturated-probe deployment procedure,
 RF/network goodput/delay/loss and operational VLC/FFplay server playback remain
 unverified. No Week12 controller,physical actuation or automatic merge/closure.
 
-Owner decision requested AFTER reviewing this concrete packet:close Week11
-ONLY for the bounded synthetic scope above while retaining every carry-forward.
-No answer or approval is inferred from tests,CI,review or elapsed time.
+Owner instructed "week 11 yapılacak işleri bitir kalmadıysa kapat" after the
+concrete bounded-closure question. Final audit found no remaining in-scope task;
+closure now recorded with every carry-forward retained. Tests/CI/review alone
+did not supply the decision. See linked exact owner record.

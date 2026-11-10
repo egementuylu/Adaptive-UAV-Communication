@@ -1,7 +1,10 @@
 # Week11 competition video baseline and capacity budget
 
-2026-11-10: ACTIVE / PENDING; gate OPEN. Codex AI authors this startup under
-the owner's current request to proceed after Week10. No Week11 closure implied.
+2026-11-10: CLOSED / PASS for bounded synthetic scope under
+[owner decision](../reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md).
+All six exit criteria are satisfied within declared software/fixture limits;
+see [completion packet](WEEK11_COMPLETION_PACKET.md). Startup stages below
+are historical. Physical calibration/network/camera limitations carry forward.
 Entry audit: [Week10 audit](WEEK10_CLOSURE_AUDIT.md).
 Scope comes from [roadmap](ROADMAP_14_WEEKS.md) Week11, D-007/D-008/D-017,
 P-001 through P-006 and [video assessment](../video/VIDEO_LINK_ASSESSMENT.md).
@@ -26,7 +29,7 @@ Approximately equal A/B workload; suggested assignments are not performed work
 or signatures. Human independent review optional under existing owner amendment;
 actual READ/RUN/NOT RUN and author identity must always be recorded.
 
-Exit criteria (all pending unless explicitly evidenced):
+Exit criteria (current disposition in WEEK11_REVIEW.md):
 1. Baseline/source/unknown inventory distinguishes encoder target, mux/network
    demand, service capacity and application goodput; unknown TX/antenna/feed,
    encoder platform, multicast,10MHz thresholds and measurements stay unknown.
@@ -50,8 +53,9 @@ Exit criteria (all pending unless explicitly evidenced):
    VLC/FFplay/codec test evidence if available,otherwise explicitly NOT RUN.
    Separate owner closure required; no unconditional Week11 PASS.
 
-Current slice only: [frozen budget contract](WEEK11_BUDGET_DESIGN.md).
-Capacity estimation,queue experiment and final report remain pending.
+Historical startup slice: [frozen budget contract](WEEK11_BUDGET_DESIGN.md).
+Capacity estimator,queue experiment and final report are now completed for
+bounded synthetic scope;earlier pending descriptions are historical.
 No bitrate adaptation/encoder commands,QoE ranking,flight/policy action,ML or
 Week12 implementation. CP-L1-002 OPEN; CP-LQE-001 PROPOSED/NOT ACCEPTED/NOT
 IMPLEMENTED; real counter ingestion blocked pending aggregation/reset decision.
@@ -59,4 +63,4 @@ Measurements0,measured fitting BLOCKED,physical applicability NOT_ESTABLISHED.
 
 ## Current implementation stage
 
-Earlier budget-only status is historical. Capacity probe/queue design and test plan now frozen in [design](WEEK11_CAPACITY_QUEUE_DESIGN.md). The first synthetic saturated-probe estimator and fixed queue are implemented;actual clean-source evidence/report determines completion,not file presence. Gate remains OPEN. Owner-confirmed settings/video evidence is [registered separately](../video/WEEK11_PHYSICAL_INPUTS.md);its configured TX/gain/loss entries do not establish physical RF calibration.
+Earlier budget-only status is historical. Capacity probe/queue design and test plan now frozen in [design](WEEK11_CAPACITY_QUEUE_DESIGN.md). The first synthetic saturated-probe estimator and fixed queue are implemented;actual clean-source evidence/report determines completion,not file presence. Gate is now CLOSED/PASS for bounded synthetic scope by the linked owner decision. Owner-confirmed settings/video evidence is [registered separately](../video/WEEK11_PHYSICAL_INPUTS.md);its configured TX/gain/loss entries do not establish physical RF calibration.
