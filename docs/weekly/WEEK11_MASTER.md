@@ -9,3 +9,5 @@ inventory,balanced suggested A/B tasks,measurable exit criteria and first pure
 budget design before code. Full estimator/queue/benchmark remain pending.
 No Studio PR: existing pin/interface unchanged and new function not consumed.
 Actual startup execution is recorded in WEEK11_STARTUP_VALIDATION.md once run.
+
+2026-11-10 Codex AI: owner continuation opens capacity/queue slice. Freeze c3efa33 before code0d30fab. Initial MATLAB203 tests PASS but export stopped on dirty source as Python audit was being added;not counted complete run. Parameter source/hash records added before final clean run. Six synthetic cases predeclared;no result-based parameter tuning.

@@ -56,3 +56,7 @@ No bitrate adaptation/encoder commands,QoE ranking,flight/policy action,ML or
 Week12 implementation. CP-L1-002 OPEN; CP-LQE-001 PROPOSED/NOT ACCEPTED/NOT
 IMPLEMENTED; real counter ingestion blocked pending aggregation/reset decision.
 Measurements0,measured fitting BLOCKED,physical applicability NOT_ESTABLISHED.
+
+## Current implementation stage
+
+Earlier budget-only status is historical. Capacity probe/queue design and test plan now frozen in [design](WEEK11_CAPACITY_QUEUE_DESIGN.md). The first synthetic saturated-probe estimator and fixed queue are implemented;actual clean-source evidence/report determines completion,not file presence. Gate remains OPEN. Owner-confirmed settings/video evidence is [registered separately](../video/WEEK11_PHYSICAL_INPUTS.md);its configured TX/gain/loss entries do not establish physical RF calibration.
