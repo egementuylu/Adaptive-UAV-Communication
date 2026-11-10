@@ -61,3 +61,21 @@ created [shareable configuration transcription](WEEK11_SHAREABLE_CONFIGURATION.m
 for reports/presentations. It omits identifiers and desktop chrome;it is NOT
 a redacted pixel copy or primary evidence. Originals and prior manifests/history
 unchanged. Do not export original evidence screenshots as presentation assets.
+
+## FPS-01 header timing follow-up 2026-11-10
+
+PARTIALLY RESOLVED:actual read-only FFmpeg trace_headers on the same raw file
+SHA25648b953faee75b4af959a1034a274934c2ab1c88c943c9a5650d19f96bebe55ce
+reports timing_info_present_flag1,num_units_in_tick1,time_scale60,
+fixed_frame_rate_flag1,frame_mbs_only_flag1. Progressive nominal header rate
+60/(2*1)=30fps,consistent with competition30fps TARGET. Previous initial
+demux summary25fps is not accepted as camera-rate evidence. Frame/field timing
+interpretation follows [FFmpeg timing documentation](https://ffmpeg.org/doxygen/6.0/structAVCodecContext.html).
+
+[Trace/result](../../evidence/week11-h264-timing-20261110/result.json) and hashed
+source/DERIVED registry row preserve observed fields. No raw file modified or
+uploaded. Header declaration is not capture-clock measurement;actual cadence,
+drop/duplication,camera command and timestamps remain UNVERIFIED. FPS-01 stays
+OPEN for those acquisition questions;do not infer network bitrate from duration,
+claim physical calibration or change P-002 competition target. No new model,
+RF measurement,video QoE score or weekly closure is introduced.
