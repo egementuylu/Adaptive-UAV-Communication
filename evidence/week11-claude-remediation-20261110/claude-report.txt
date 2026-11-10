@@ -1,0 +1,339 @@
+Week 11 Ayrıntılı AI Teknik İncelemesi (İki Repo)
+Adaptive UAV Communication (PR #101–104) ve Adaptive UAV Studio (PR #18–19). Konular: video servis kapasitesi, sabit 3 Mbps kuyruk, fiziksel girdi kaydı ve Studio science pin güncellemesi. Tarih: 10 Kasım 2026.
+Bu bir AI incelemesidir. Student A/B veya owner imzasının yerine geçmez. Week 11 gate'i hâlâ OPEN, owner kapanışı bekliyor; dolayısıyla bu inceleme kapanış öncesi bir girdidir. Hiçbir dosya, PR, dal, pin veya ayar değiştirilmedi; Week 12'ye başlanmadı.
+MATLAB NOT RUN by reviewer (bu ortamda MATLAB yok). MATLAB ve paketlenmiş Windows sonuçları yalnızca arşivlenmiş kanıttan OKUNDU. Studio'nun Node testleri, lint ve build'i ise reviewer tarafından gerçekten çalıştırıldı.
+1. Özet karar
+Boyut
+Sonuç
+Communication yazılım/deney doğruluğu
+PASS (sınırlı sentetik kapsam). Hesap hatası yok. 115 gözlem, 510 karar, 120 kuyruk satırı ve 6 özeti bağımsız yeniden hesapladım; uyuşmazlık 0. Bütçe el hesabı ve eşitlik testleri doğru.
+Communication yorumu
+P1 – Week 11 kapanışından önce düzeltilmeli. Raporlanan 'Dropped' değerleri 1 s'lik 'önce varış, sonra servis' kuralının bir ürünü. Sürekli zaman karşılığının bottleneck'te 2.3 katı (6.4 → 2.8 Mbit), outage'da 1.3 katı (14.4 → 10.8 Mbit). Ayrıca 2.0 ve 3.6 Mbit kayıp, servisin talepten büyük olduğu toparlanma aralığında oluşuyor.
+Studio
+PASS (paket uyumluluğu, sentetik). Pin c88e9bd → 117b905; manifest ve gitlink tutarlı. Reviewer koşusu: Node 19 PASS / 1 SKIP, API 1 PASS, lint ve build PASS. Arşiv: MATLAB 196/0/0, paketlenmiş GUI işi PASS. Yönetişim notu: F-03.
+Kanıt bütünlüğü
+PASS. 7 Communication ve 2 Studio kanıt paketinde tüm dosyalar manifestle eşleşiyor. Kaynak blob'ları 195/195 eşleşti; tree'ler doğru. Registry blob hash'leri doğru. Tekrar digest'leri CRLF karşılığıyla birebir.
+Gizlilik/güvenlik
+P2. Commit'lenmiş airOS ekran görüntülerinde tam MAC adresleri, SSID, iç IP'ler, kişisel tarayıcı yer imleri, sekme başlıkları ve görev çubuğu görünüyor. Repo private olsa da raporlara veya jüriye aktarılırsa risk oluşturur (F-02).
+Week 12'ye hazırlık
+Koşullu. F-01 yorumu kapanmadan kuyruk 'drop' değeri uyarlamalı bitrate denetleyicisine sinyal olarak verilmemeli. Owner kapanışı ayrı bir karar.
+Bulgu sayısı: P0 = 0, P1 = 1, P2 = 5, bilgi notu = 6.
+2. Kimlik, SHA ve erişim
+Öğe
+Değer
+İnceleyen
+Claude (Anthropic), Claude Code oturumu. Yapılandırılmış model kimliği claude-opus-5-5; hizmet veren model farklı olabilir.
+Communication
+main = 5b2e62c9fcf093048f86eb79494febe2fabc75ba (inceleme anındaki canlı main). Worktree /home/claude/wt-w11. 575e0f6'dan bu yana: 85 dosya (16 kod/config, 612 satır).
+Studio
+main = a69dc4a4c4d73ec4008dcb4338a438bef0e46f8d. Worktree /home/claude/wt-s11. science-link ve gitlink = 117b9054… (PR102 merge'ü); bu, Communication main'inden iki PR geride (PR103 ve PR104 Studio'da yok).
+Yürütülen kaynaklar (arşiv)
+Capacity/queue b08ec07 (tree ff03181). Week 10 remediation 4eab901. Studio adapter 55f5682, runtime eaec5dc. Hepsi GitHub'da çözümlenebiliyor. b08ec07 → 5b2e62c arasında docs/evidence dışında değişiklik yok.
+PR durumu
+Communication 101–104 ve Studio 18–19 merge edilmiş; her birinde 0 review, merge eden hesap egementuylu. İki repo da private.
+Erişim sınırı
+İki repo da okundu. MATLAB ve Windows yok. Ham video (testvideo.h264) commit'lenmemiş; bu yüzden reviewer erişemedi ve decode etmedi.
+3. READ / ACTUALLY RUN / NOT RUN
+READ
+Communication dokümanları: WEEK11 PLAN, RESEARCH, BUDGET_DESIGN, CAPACITY_QUEUE_DESIGN, CAPACITY_QUEUE_REPORT, REVIEW, MASTER; WEEK11_PHYSICAL_INPUTS; WEEK10_CLAUDE_DISPOSITION.
+Config ve registry: week11_capacity_design.json ve şema; PARAMETER_REGISTRY (P-055..P-116); SOURCE_REGISTRY (SRC-029..033).
+Kaynak (tamamı): videoCapacityBudget.m, estimateVideoService.m, fixedVideoQueue.m, week11CapacityExperiment.m, exportWeek11Capacity.m.
+Testler: test_video_capacity_budget, test_video_service_queue, test_week11_capacity_experiment ve yeni LQE testleri.
+Python: week11_capacity_audit.py ve testi.
+Kanıt: physical-inputs paketi (4 ekran görüntüsü görsel olarak incelendi), capacity-queue, startup ve week10-remediation.
+Studio: WEEK11_COMPATIBILITY, WEEK11_PACKAGED_EXECUTION, MERGE_GATE, PR18 gövdesi; iki doğrulama paketi (packaged-restart.png görsel olarak incelendi).
+ACTUALLY RUN (reviewer)
+Komut / kontrol
+Sonuç
+Communication: python -B -m unittest discover -s scripts -p 'test_*.py'
+209/209 OK, exit 0. Checkout önce ve sonra temiz.
+week11_capacity_audit.py evidence/week11-capacity-queue-20261110
+PASS: 115 / 510 / 120 / 6
+week10_lqe_audit.py (orijinal ve remediation paketleri)
+İkisi de PASS: 290 / 3750 / 30
+Manifestler (iç içe dizinler dahil)
+capacity 15/15, physical 7/7, startup 11/11, remediation 13/13, LQE 10/10, continuity 9/9 eşleşti; listelenmemiş dosya yok.
+Kaynak blob, tree, registry
+b08ec07: 195/195 blob ve tree eşleşti. PARAMETER/SOURCE_REGISTRY Git blob SHA-256'ları doğru. Registry'de 115 benzersiz ID; yeni 62 satırın hepsi ASSUMED / TO_BE_VERIFIED.
+Bağımsız Week 11 yeniden hesabı
+Gözlem, karar (kapasite, bütçe, durum, truth, availability), kuyruk (7 alan) ve özet (9 alan): uyuşmazlık 0.
+Kuyruk ayrıklaştırma tanısı (reviewer, puan değil)
+Aynı kuralla dt = 1 / 0.1 / 0.01 s ve tam sürekli akışkan:
+• bottleneck: 6.4 / 3.16 / 2.836 / 2.8 Mbit
+• outage: 14.4 / 11.16 / 10.836 / 10.8 Mbit
+Servisin talebi aştığı aralıklardaki kayıp: 2.0 ve 3.6 Mbit.
+Week 10 remediation testleri (kaynak okuma)
+seed_BAD, bant tutma, 4.1−2.1 ikili eşitlik ve oran-havuz testleri adım adım türetildi; beklenen değerler doğru.
+Studio: npm ci --ignore-scripts, npm test
+20 test: 19 PASS, 0 FAIL, 1 SKIP (opt-in API). Pin commit'i yerel klondan gitlink yoluna yerleştirildi.
+Studio: npm run test:api, lint, build
+API 1/1 PASS; lint exit 0; build exit 0 (yalnız chunk boyutu uyarısı).
+Studio ekran görüntüsü aritmetiği
+t=0'da telemetri −73.55 dBm ve video −88.63 dBm. Bağımsız hesap: menzil 141.5 m, FSPL 74.55 / 90.64 dB, sönüm tavanı 25 / 30 dB → −73.55 / −88.64. Tutarlı.
+Studio karşılaştırma CSV'si
+18 FSPL / log-mesafe satırı bağımsız formülle doğrulandı.
+GitHub REST
+İki repo private; PR review sayıları 0; main SHA'ları yukarıda.
+NOT RUN
+MATLAB suite'leri (Communication 203, Studio adapter 196) ve iki export.
+Paketlenmiş Windows EXE ve GUI işi; FFmpeg decode.
+VLC/FFplay sunucu oynatımı, gerçek doymuş prob, fiziksel kapasite, paket kaybı veya QoE.
+Week 11 owner kapanışı (henüz verilmedi).
+4. Bulgular
+ID
+Öncelik
+Repo
+Konu
+Konum
+F-01
+P1
+Comm
+Kuyruk kaybı 1 s ayrıklaştırma ürünü; sürekli zamanın 2.3 / 1.3 katı ve toparlanma aralığında kayıp
+fixedVideoQueue.m:19-20; REPORT.md:22-30
+F-02
+P2
+Comm
+Ekran görüntülerinde MAC, SSID, iç IP, kişisel tarayıcı içeriği
+evidence/week11-physical-inputs/screenshot-1..4.png
+F-03
+P2
+Studio
+Pin PR'ı, Studio'nun kendi MERGE_GATE'ine rağmen review'suz merge edilmiş
+Studio docs/MERGE_GATE.md:3-5; PR #18
+F-04
+P2
+Studio
+Yeniden başlatmada geri yüklenen sonuç, formda görünen girdilerle eşleşmiyor
+packaged-restart.png; run/scenario.json
+F-05
+P2
+Comm
+Bullet ayarları (21 dBm, 3 dBi, 2 dB) registry'de yok; videodaki 25 fps ile P-002 (30 fps) farkı izlenmiyor
+PARAMETER_REGISTRY.csv; inputs.json; ffmpeg-decode.log
+F-06
+P2
+Comm
+Özette 'peak' yalnız servis sonrası kuyruğu gösteriyor; aralık içi tepe buffer dolu
+week11CapacityExperiment.m:37-38
+F-07
+Bilgi
+Comm
+Doymuş prob tahmincisi canlı video linkinde operasyonel olarak tanımsız
+estimateVideoService.m
+F-08
+Bilgi
+Comm
+LiteBeam 'Licensed' ülke modu, 23 dBi ve 15 dBm: mevzuat ve şartname uyumu değerlendirilmedi
+screenshot-3.png
+F-09
+Bilgi
+Studio
+5735 MHz Studio'da ASSUMED, registry'de USER_RECORDED (P-011)
+comparison.csv
+F-10
+Bilgi
+İki repo
+Studio, science main'den iki PR geride (capacity/queue yok)
+science-link.json
+F-11
+Bilgi
+Comm
+Ortak oracle; Python denetçisi tasarımı koda gömüyor
+week11_capacity_audit.py:7-42
+F-12
+Bilgi
+Comm
+Kodlama bozulması 'asÄ±l' ve öğrenci anlayışı kaydı yok
+WEEK11_PHYSICAL_INPUTS.md:6
+F-01 · P1 · Kuyruk kaybı ayrıklaştırma kuralından şişiyor
+Alan
+İçerik
+Konum
+src/network/fixedVideoQueue.m:19-20; docs/weekly/WEEK11_CAPACITY_QUEUE_REPORT.md:22-30 (tablo); tasarım WEEK11_CAPACITY_QUEUE_DESIGN.md:44
+Yeniden üretim
+Bottleneck (servis 1.6 Mbit/s, talep 3.6 Mbit/s, buffer 7.2 Mbit) adım adım:
+• Kuyruk 0 → 2.0 → 4.0 → 5.6 → 5.6 → 5.6 (kayıp 0.4 + 2.0 + 2.0).
+• Toparlanmanın ilk aralığında servis 4.8, talep 3.6: başlangıç 5.6 + 3.6 = 9.2 → 2.0 Mbit kayıp.
+• Toplam 6.4 Mbit.
+Sürekli akışkanda kuyruk 3.6 s'de dolar ve 1.4 s boyunca 2 Mbit/s kaybeder: toplam 2.8 Mbit, toparlanmada kayıp yok.
+Aynı kural dt=0.1 s ile 3.16 Mbit, dt=0.01 s ile 2.836 Mbit verir. Outage: 14.4 → 10.8 Mbit, toparlanmada 3.6 Mbit kayıp.
+Beklenen / gerçek
+Tasarım ve rapor kuralın zaman adımına bağlı olduğunu nitel olarak söylüyor. Ancak ana tablo 'Dropped Mbit 6.4 / 14.4' değerlerini büyüklük düzeltmesi olmadan veriyor. Ayrıca kaybın bir kısmının servisin yeterli olduğu aralıkta oluştuğu belirtilmiyor.
+Etki
+Buffer yalnızca 2 s'lik talep (7.2 Mbit) ve adım 1 s olduğu için hata büyük. Week 12'de bitrate denetleyicisi bu kaybı sinyal olarak kullanırsa toparlanmada gereksiz düşüş yapar; buffer boyutlandırma yorumları da yanıltıcı olur.
+En küçük düzeltme
+Doküman (kapanıştan önce): rapora büyüklük notu ve toparlanma aralığı kaybı. İsteğe bağlı: önceden dondurulmuş, ayrı bir dt-duyarlılık tablosu. Modelin değiştirilmesi (servis ve varışın aynı aralıkta birlikte işlenmesi veya küçük dt) ancak CHANGE PROPOSAL ve yeni tasarım sürümüyle yapılmalı; dondurulmuş sonuçlar ayar için değiştirilmemeli.
+
+F-02 · P2 · Ekran görüntülerinde hassas ağ ve kişisel içerik
+Alan
+İçerik
+Konum
+evidence/week11-physical-inputs-20261110/screenshot-1..4.png (commit ec839a0)
+Gözlem
+Görünenler:
+• İki cihazın tam MAC adresi ve SSID.
+• İç IP adresleri (192.168.1.20, 10.0.0.181/182).
+• Tarayıcı yer imleri, sekme başlıkları ve YouTube başlıkları.
+• Windows görev çubuğu (WhatsApp dahil) ile tarih ve saat.
+WPA anahtarı maskelenmiş. Repo private; ancak kanıtın bir rapora, sunuma veya dış paylaşıma kopyalanması bu bilgileri taşır.
+Etki
+Ağ hedefleme (SSID ve AP MAC kilidi bilgisi) ve kişisel bilgi sızıntısı riski.
+En küçük düzeltme
+Kırpılmış veya bulanıklaştırılmış kopyalar ekle ve manifesti yeni baytlara bağla. Orijinalleri geçmişten temizlemek history rewrite gerektirir; bu ayrı bir owner kararıdır. Bu incelemede hiçbir şey değiştirilmedi.
+
+F-03 · P2 · Studio pin güncellemesi kendi gate'ine aykırı
+Alan
+İçerik
+Konum
+Studio docs/MERGE_GATE.md:3-5; PR #18 (0 review, merge eden hesap egementuylu)
+Gözlem
+MERGE_GATE, 'science-pin updates stay draft until … independent reviewer … Record a distinct human decision' diyor. PR18 gövdesi ise 'Human reviews optional under owner amendment' diyor. Week 8 incelemesindeki doküman sapması (F-10) artık gerçek bir pin merge'ünde uygulanmış oldu.
+Teknik doğrulama gereksinimi (gerçek uyumluluk koşusu ve ayrı PR) karşılanmış.
+Etki
+İki repo arasında yönetişim metni çelişiyor; ileride hangi kuralın geçerli olduğu tartışmalı hale gelir.
+En küçük düzeltme
+Owner'ın Studio MERGE_GATE'ini amendment'a göre güncellemesi ya da pin PR'ı için açık bir owner kararı kaydı. İkisi de owner işi.
+
+F-04 · P2 · Studio: geri yüklenen sonuç ile görünen form farklı
+Alan
+İçerik
+Konum
+Studio docs/validation/20261110-packaged-week11/packaged-restart.png, run/scenario.json
+Yeniden üretim
+Çalıştırılan senaryoda End East = 150 m. Yeniden başlatmadan sonra ekran, bu sonucu (run 83acb244) gösterirken formda varsayılan End East = 100 m duruyor. Ekranda bu farkı belirten bir uyarı yok.
+Beklenen / gerçek
+Doküman 'draft form persistence not claimed' diyor; bu doğru. Ancak kullanıcı gösterilen sonucu formdaki girdilere ait sanabilir.
+Etki
+Raporlara ve sunumlara yanlış girdiyle sonuç aktarılması riski.
+En küçük düzeltme
+Geri yüklemede formu sonucun scenario.json'undan doldur ya da 'sonuç girdileri formdan farklı' rozeti göster. Studio UI değişikliği olduğu için ayrı PR.
+
+F-05 · P2 · Fiziksel girdilerin registry ve tutarlılık takibi
+Alan
+İçerik
+Konum
+PARAMETER_REGISTRY.csv; evidence/week11-physical-inputs-20261110/inputs.json, ffmpeg-decode.log
+Gözlem
+LiteBeam ayarları P-011..P-014'te kayıtlı. Bullet'ın 21 dBm TX, 3 dBi ve 2 dB kablo kaybı yalnız inputs.json'da; USER_RECORDED registry satırı yok.
+Ayrıca uçak videosunun SPS/VUI başlığı 25 fps ('60 tbr') gösterirken baseline P-002 30 fps. Doküman 'kaynak FPS kurulmadı' diyor, ama bu fark bir TO_BE_VERIFIED kaydına bağlanmamış.
+En küçük düzeltme
+Bullet için 3 adet USER_RECORDED / TO_BE_VERIFIED satırı ve encoder FPS ayarının (Jetson ya da RPi pipeline) doğrulanması için bir açık madde.
+
+F-06 · P2 · Özetteki 'peak' adı yanıltıcı
+Alan
+İçerik
+Konum
+experiments/week11CapacityExperiment.m:37-38 (max(q.queueEnd_bits))
+Gözlem
+Rapor bunu 'peak post-service queue' olarak doğru adlandırıyor: bottleneck 5.6 Mbit. Ancak aralık içinde buffer 7.2 Mbit'e ulaşıyor (kayıp zaten bu yüzden oluşuyor). Şemadaki peakQueue_bits adı bu ayrımı taşımıyor.
+En küçük düzeltme
+Şema ve doküman notu (ör. peakPostServiceQueue_bits); bir sonraki schemaVersion'da.
+
+F-07 · Bilgi · Doymuş prob operasyonel olarak tanımsız
+Alan
+İçerik
+Not
+Tahminci yalnız 'saturated' bayraklı problara güveniyor. Canlı video akışı sırasında linki doyurmak videonun kendisini bozar. Tasarım 'gerçek adaptör doygunluğu kanıtlamalı' diyor; Week 12 öncesi probun ne zaman ve nasıl yapılacağı (ayrı test penceresi ya da pasif tahmin) belirlenmeli.
+
+F-08 · Bilgi · Mevzuat ve şartname uyumu
+Alan
+İçerik
+Not
+LiteBeam ekranında ülke 'Licensed', anten 23 dBi ve çıkış 15 dBm görünüyor; bu, yüksek bir EIRP demek. Mevzuat, BTK ve şartname uyumunu değerlendirmedim; burada bir limit değeri de iddia etmiyorum. Saha kullanımından önce yarışma şartnamesindeki frekans ve güç kuralları ile ulusal sınırlara karşı kontrol edilmeli.
+
+F-09 · Bilgi · Provenance tutarsızlığı
+Alan
+İçerik
+Not
+Studio'nun karşılaştırma ve senaryo çıktılarında frequency_provenance = ASSUMED (5735 MHz); registry'de P-011 USER_RECORDED. Senaryo sentetik olduğu için savunulabilir, ancak etikette fark açıklanmalı.
+
+F-10 · Bilgi · Studio pin geride
+Alan
+İçerik
+Not
+Pin 117b905; Communication main'deki 5b2e62c, PR103 (fiziksel girdiler) ve PR104 (estimator/queue ile +7 MATLAB testi) içeriyor. Paket uyarısı 'src/network empty directory omitted' bununla tutarlı. Beyan edilen 'yeni Studio adaptörü gerekmiyor' kapsamıyla uyumlu; Week 11 capacity'nin Studio uyumluluğu NOT RUN ve PASS sayılmamalı.
+
+F-11 · Bilgi · Ortak oracle
+Alan
+İçerik
+Not
+Python denetçisi aynı AI yazarından ve 2e6/6e6, 7.2e6, 0.8, 1.2 değerlerini koda gömüyor. Kuyruk formülü cebirsel olarak farklı (min/max ile taşma önce). Benim yeniden hesabım MATLAB formunu ve sürekli akışkanı ayrıca kullandı. Hiçbiri fiziksel uygunluğu sınamıyor.
+
+F-12 · Bilgi · Küçük doküman notları
+Alan
+İçerik
+Not
+WEEK11_PHYSICAL_INPUTS.md:6'da 'asÄ±l' kodlama bozulması var (JSON'da doğru: as\u0131l).
+Week 11 tasarımdan son koşuya kadar birkaç saatte Codex tarafından yapılmış; Student A'nın kuyruk ve tahminci modellerini açıkladığına dair kayıt yok (CLAUDE.md ilkesi).
+
+5. Week 10 düzeltmelerinin kontrolü (PR #101)
+Week 10 bulgusu
+Durum
+F-01 dal kapsamı
+Kapatıldı. seed_BAD (0.30 → BAD), GOOD 0.70 tutma, 0.60 → MARGINAL, BAD 0.40 tutma ve public pipeline'da bant fikstürü (q = .8,.8,.8,.7,.6,.3,.4 → M,M,G,G,M,B,B). Benim türetimimle aynı. Benchmark değişmedi.
+F-02 ikili eşitlik
+Belgelendi ve testle sabitlendi (4.1−2.1 < 2 → bir olay gecikme). Semantik değişmedi; doğru tercih.
+F-03 oran toplama
+Belgelendi (0.632 ve 0.999 testi). CP-LQE-001 PROPOSED; gerçek sayaç adaptörü BLOCKED. Doğru sınırlama.
+F-04 süreç
+Not olarak kaldı.
+F-05 registry
+Kapatıldı. P-055..P-102 ASSUMED / TO_BE_VERIFIED; SRC-029..032 kaynak hash'leri doğru. 30°/30° ile 60°/50° ayrımı açıklandı.
+Remediation kanıtı
+192 / 0 / 0 (arşiv); iki LQE export orijinalle bayt-özdeş; denetim PASS (reviewer). Arşivdeki rapor SHA-256'sı (19d76d8f…) benim gönderdiğim Week 10 Word dosyası.
+6. Week 11 exit criterion değerlendirmesi
+S = kaynak okuma, A = arşiv yürütme (OKUNDU), R = reviewer koşusu.
+Kriter
+S
+A
+R
+Sonuç
+1 Baseline, kaynak ve bilinmeyen envanteri
+Hedef ≠ wire ≠ kapasite ≠ goodput ayrımı açık; bilinmeyenler listelenmiş
+FFmpeg 130 kare
+Ekranlar ve inputs.json okundu; 25 ile 30 fps farkı (F-05)
+PASS (sınırlı)
+2 Kapasite arayüzü ve tahminci
+Saat, yaş, birim, doygunluk, son-varış kuralı; geri düşüş yok; tüm olaylar doğrulanıyor
+203
+510 karar bağımsız; uyuşmazlık 0
+PASS (sentetik)
+3 Sabit hedef bütçe
+Eşitlik, sıfır, NaN, taşma; telemetri çıkarımı yok; LQE kullanılmıyor
+203
+Bütçe ve durum 510 satırda doğru
+PASS
+4 Önceden dondurulmuş ağ deneyi
+Tasarım c3efa33 → kod 0d30fab; korunum her satırda
+—
+Satırlar birebir; büyüklük yorumu eksik (F-01, F-06)
+PASS (koşullu, P1)
+5 Suite'ler, tekrar, hash
+b08ec07: 203/0/0, Py 209
+4 CSV tekrar, log, sonuçlar
+Py 209; denetim PASS; manifest ve blob'lar; MATLAB NOT RUN
+PASS (arşiv)
+6 Rapor, VLC/FFplay, ayrı owner kapanışı
+Sınırlar açık; VLC/FFplay NOT RUN açıkça yazılmış
+—
+—
+PENDING (owner)
+7. Kapanıştan ve Week 12'den önce
+Week 11 kapanışından önce (önerilen asgari)
+F-01: Rapora kayıp büyüklüğü ve toparlanma aralığı notunu ekle (doküman). Dondurulmuş sonuçlar ve parametreler değişmez.
+F-02: Ekran görüntülerinin redakte edilmiş kopyaları; history temizliği owner kararı.
+Owner'ın açık evet/hayır kapanış kararı; merge'ten önce sorulsun.
+Ertelenebilir
+F-03: Studio MERGE_GATE'inin hizalanması (owner).
+F-04: Studio formunu geri yükleme veya uyarı rozeti.
+F-05: Bullet registry satırları ve FPS doğrulaması.
+F-06: şema adı.
+F-07: prob stratejisi (Week 12 tasarımında).
+F-08: mevzuat kontrolü.
+F-10: capacity'nin Studio uyumluluğu ayrı bir pin PR'ı ile yapılmalı.
+8. Sınırlar
+MATLAB ve Windows paketi bu incelemede çalıştırılmadı; bu sonuçlar arşivden okundu.
+Studio Node/API/lint/build reviewer tarafından Linux'ta, pin commit'i yerel klondan yerleştirilerek koşuldu; MATLAB'lı Studio işleri koşulmadı.
+Kuyruk ayrıklaştırma ve FPS gözlemleri reviewer tanılarıdır; proje sonucu ya da ayar değildir.
+Bulgu olmaması yalnız incelenen kapsam için geçerlidir; mutlak doğruluk iddia edilmez.
+Bilimsel sınırlar değişmedi: kabul edilen ölçüm 0, ölçülmüş fitting BLOCKED, CP-L1-002 OPEN, CP-LQE-001 kabul edilmedi, fiziksel RF / kapasite / QoE uygulanabilirliği kurulmadı, VLC/FFplay NOT RUN.

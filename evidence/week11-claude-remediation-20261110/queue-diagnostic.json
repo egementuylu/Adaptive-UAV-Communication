@@ -1,0 +1,58 @@
+{
+  "bottleneck": {
+    "discrete": [
+      {
+        "dt_s": 1.0,
+        "drop_bits": 6400000.0,
+        "recoveryDrop_bits": 2000000.0,
+        "peakPreService_bits": 7200000.0,
+        "endQueue_bits": 0
+      },
+      {
+        "dt_s": 0.1,
+        "drop_bits": 3160000.0,
+        "recoveryDrop_bits": 200000.0,
+        "peakPreService_bits": 7200000.0,
+        "endQueue_bits": 0
+      },
+      {
+        "dt_s": 0.01,
+        "drop_bits": 2836000.0,
+        "recoveryDrop_bits": 20000.0,
+        "peakPreService_bits": 7200000.0,
+        "endQueue_bits": 0
+      }
+    ],
+    "continuousDrop_bits": 2800000.0,
+    "continuousDerivation": "max(0,(arrival-service)*5s-buffer);initial backlog0;recovery service>arrival so no continuous recovery loss",
+    "discreteToContinuousRatio": 2.2857142857142856
+  },
+  "outage_recovery": {
+    "discrete": [
+      {
+        "dt_s": 1.0,
+        "drop_bits": 14400000.0,
+        "recoveryDrop_bits": 3600000.0,
+        "peakPreService_bits": 7200000.0,
+        "endQueue_bits": 0
+      },
+      {
+        "dt_s": 0.1,
+        "drop_bits": 11160000.0,
+        "recoveryDrop_bits": 360000.0,
+        "peakPreService_bits": 7200000.0,
+        "endQueue_bits": 0
+      },
+      {
+        "dt_s": 0.01,
+        "drop_bits": 10836000.0,
+        "recoveryDrop_bits": 36000.0,
+        "peakPreService_bits": 7200000.0,
+        "endQueue_bits": 0
+      }
+    ],
+    "continuousDrop_bits": 10800000.0,
+    "continuousDerivation": "max(0,(arrival-service)*5s-buffer);initial backlog0;recovery service>arrival so no continuous recovery loss",
+    "discreteToContinuousRatio": 1.3333333333333333
+  }
+}

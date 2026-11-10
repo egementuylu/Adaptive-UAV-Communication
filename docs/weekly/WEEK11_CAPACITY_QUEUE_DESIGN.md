@@ -81,3 +81,5 @@ identity changes,field corruption and forged measurement metadata rejected.
 Full MATLAB/Python suites,source/evidence hashes and repeat exports required.
 Owner final weekly closure remains separate;human reviews optional/NOT DONE
 when absent,shared AI oracle limitations explicit. No unconditional Week11 PASS.
+
+Post-review clarification: frozen summary peakQueue_bits means max queueEnd_bits after service,not within-interval peak. Read F-01/F-06 in WEEK11_CAPACITY_QUEUE_REPORT.md before any policy interpretation. No schema/numbers changed.

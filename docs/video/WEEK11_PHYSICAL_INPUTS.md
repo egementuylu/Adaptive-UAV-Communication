@@ -3,7 +3,7 @@
 2026-11-10 Codex AI;USER_RECORDED inputs,not calibrated measurements.
 Owner supplied Desktop/testvideo.h264 as a very short aircraft video and four
 screenshots,then explicitly confirmed the LAST TWO settings images with
-"asÄ±l ayarlar bunlar". Original inputs read-only;original video not uploaded
+"asıl ayarlar bunlar". Original inputs read-only;original video not uploaded
 or committed. Hash/size and actual decoder output in
 [inputs](../../evidence/week11-physical-inputs-20261110/inputs.json) and
 [decoder log](../../evidence/week11-physical-inputs-20261110/ffmpeg-decode.log).
@@ -44,3 +44,20 @@ Actual FFmpeg decode exit0,130frames,1280x720 H264 High/yuv420p. Input probe
 reports25fps/60tbr,output null timeline30fps and4.33s. Raw duration/bitrate
 N/A;these inconsistent timebase hints do not establish acquisition FPS or
 measured bitrate. No source/received video pair,PSNR or network loss derived.
+
+## Review follow-up and shareable records
+
+F-05: owner-confirmed Bullet21dBm/3dBi/2dB UI entries now have append-only
+USER_RECORDED registry rows and a hashed source. They remain configuration,
+not measurements. FPS-01 OPEN/TO_BE_VERIFIED: aircraft raw H264 probe reports
+25fps/60tbr while competition target is30fps;output decoder timeline30fps is
+not capture-clock evidence. Obtain original recording command/configuration,
+SPS/VUI timing and capture timestamps before resolving acquisition FPS.
+Do not overwrite P-00230fps baseline or calculate measured bitrate from this
+raw file. Reviewer's earlier video access was NOT RUN (file local only).
+
+F-02: source screenshots contain network/browser identifiers. Use newly
+created [shareable configuration transcription](WEEK11_SHAREABLE_CONFIGURATION.md)
+for reports/presentations. It omits identifiers and desktop chrome;it is NOT
+a redacted pixel copy or primary evidence. Originals and prior manifests/history
+unchanged. Do not export original evidence screenshots as presentation assets.
