@@ -1,0 +1,175 @@
+26.1.0.3346908 (R2026a) Update 5
+Release: 2026a
+Architecture: PCWIN64
+TESTED_SHA=0d30fab61695d3de217fd5ba570d24b3751a490c
+Project root: [WORKSPACE]\week11-capacity-work
+Added 9 of 9 project folders to the path.
+Running test_cp_l1_002_metric_envelope
+.......... ....
+Done test_cp_l1_002_metric_envelope
+__________
+
+Running test_cp_l1_002_overhead
+.....
+Done test_cp_l1_002_overhead
+__________
+
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+Running test_refined_convergence
+..
+Done test_refined_convergence
+__________
+
+Running test_shared_tracker_links
+.......... ....
+Done test_shared_tracker_links
+__________
+
+Running test_week05_comparison_experiment
+.
+Done test_week05_comparison_experiment
+__________
+
+Running test_week05_manifest
+.
+Done test_week05_manifest
+__________
+
+Running test_week06_experiment
+...
+Done test_week06_experiment
+__________
+
+Running test_week06_model_comparison
+......
+Done test_week06_model_comparison
+__________
+
+Running test_week06_robustness
+...
+Done test_week06_robustness
+__________
+
+Running test_week07_orientation
+..
+Done test_week07_orientation
+__________
+
+Running test_week08_tracker
+.....
+Done test_week08_tracker
+__________
+
+Running test_week09_prediction_comparison
+..
+Done test_week09_prediction_comparison
+__________
+
+Running test_week10_lqe_experiment
+.
+Done test_week10_lqe_experiment
+__________
+
+Running test_week11_capacity_experiment
+.
+Done test_week11_capacity_experiment
+__________
+
+Running test_causal_kalman_position
+..........
+Done test_causal_kalman_position
+__________
+
+Running test_causal_position_baseline
+.....
+Done test_causal_position_baseline
+__________
+
+Running test_data_readiness
+.......
+Done test_data_readiness
+__________
+
+Running test_floating_intercept
+....
+Done test_floating_intercept
+__________
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+Running test_measurement_clock
+.....
+Done test_measurement_clock
+__________
+
+Running test_propagation_candidates
+.......... .
+Done test_propagation_candidates
+__________
+
+Running test_rf_baseline
+.......
+Done test_rf_baseline
+__________
+
+Running test_scalar_play
+.....
+Done test_scalar_play
+__________
+
+Running test_shared_tracker
+.......... ......
+Done test_shared_tracker
+__________
+
+Running test_synthetic_fit
+.......
+Done test_synthetic_fit
+__________
+
+Running test_synthetic_holdout
+.........
+Done test_synthetic_holdout
+__________
+
+Running test_telemetry_continuity
+....
+Done test_telemetry_continuity
+__________
+
+Running test_transparent_link_quality
+..........
+Done test_transparent_link_quality
+__________
+
+Running test_units
+........
+Done test_units
+__________
+
+Running test_video_capacity_budget
+....
+Done test_video_capacity_budget
+__________
+
+Running test_video_service_queue
+......
+Done test_video_service_queue
+__________
+
+COMPLETE: 203 PASS; Week6 ACTIVE/PENDING; measured fitting BLOCKED.
+{Error using assert
+Assertion failed.
+
+Error in exportWeek11Capacity (line 6)
+    week06SourceGuard(root);[ec,status]=system('git status --porcelain');assert(ec==0&&isempty(strtrim(status)));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+}
+ERROR: MATLAB error Exit Status: 0x00000001

@@ -1,0 +1,49 @@
+{
+  "observations": [
+    "caseID",
+    "originalIndex",
+    "intervalStart_s",
+    "metricTime_s",
+    "arrivalTime_s",
+    "served_bits",
+    "saturated"
+  ],
+  "decisions": [
+    "caseID",
+    "decisionTime_s",
+    "truth_bps",
+    "available",
+    "latestIndex",
+    "metricAge_s",
+    "receiveAge_s",
+    "capacity_bps",
+    "payloadBudget_bps",
+    "budgetStatus"
+  ],
+  "queue": [
+    "caseID",
+    "intervalStart_s",
+    "intervalEnd_s",
+    "truth_bps",
+    "service_bps",
+    "queueStart_bits",
+    "arrived_bits",
+    "admitted_bits",
+    "dropped_bits",
+    "served_bits",
+    "queueEnd_bits",
+    "clearanceTime_s"
+  ],
+  "summary": [
+    "caseID",
+    "availability",
+    "rmse_bps",
+    "arrived_bits",
+    "served_bits",
+    "dropped_bits",
+    "residual_bits",
+    "peakQueue_bits",
+    "meanEndQueue_bits",
+    "overloadDuration_s"
+  ]
+}
