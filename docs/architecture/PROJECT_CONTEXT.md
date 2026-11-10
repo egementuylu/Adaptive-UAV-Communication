@@ -144,3 +144,7 @@ Do not choose a more complex model unless it produces a justified benefit.
 Current owner request opens Week11 after the [Week10 audit](../weekly/WEEK10_CLOSURE_AUDIT.md). See [Week11 plan](../weekly/WEEK11_PLAN.md). Earlier Week11-not-started statements are historical. First explicit-capacity budget is isolated MATLAB work; no RF/LQE-to-capacity calibration,adaptive encoder or new Studio integration claimed. Week10 remediation source4eab901 has archived MATLAB192/Python203 PASS.
 
 Week11 synthetic service-probe capacity estimator and fixed3Mbps queue experiment executed; [report](../weekly/WEEK11_CAPACITY_QUEUE_REPORT.md) records MATLAB203/Python209,all-row/repeat/hash evidence. Real RF/throughput calibration remains unavailable;no LQE-to-Mbps mapping,Week12 controller or new Studio UI implied. Week11 owner closure pending.
+
+## Week11 bounded closure (2026-11-10)
+
+Current status CLOSED/PASS for declared synthetic software and experiment under [owner decision](../reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md),following final evidence audit and owner instruction. Previous Week11-active/owner-pending stages above are historical. See [completion packet](../weekly/WEEK11_COMPLETION_PACKET.md). Physical fitting remains BLOCKED;capacity/UI integration and actual RF/video performance not established. Week12 NOT STARTED.

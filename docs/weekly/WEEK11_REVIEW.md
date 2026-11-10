@@ -1,22 +1,24 @@
-# Week11 current gate checkpoint
+# Week11 final gate disposition
 
-2026-11-10 ACTIVE/PENDING;gate OPEN. Earlier startup-only state superseded by
-[capacity/queue report](WEEK11_CAPACITY_QUEUE_REPORT.md). No automatic closure.
+2026-11-10 CLOSED / PASS ONLY for bounded synthetic scope,by
+[distinct owner decision](../reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md).
+No remaining required implementation/validation task inside that scope.
 
-| Criterion | Evidence/status |
+| Criterion | Final bounded disposition |
 |---|---|
-| 1 baseline/source/unknown inventory | Existing P001..006 plus owner video/settings registered;target distinct from actual throughput. Physical applicability unknown. Bounded inventory PASS. |
-| 2 estimator contract | Frozen saturated-probe/clock/freshness/missingness,held-out synthetic truth;no RF/LQE conversion. PASS synthetic only;real adapter unavailable. |
-| 3 fixed-target budget | Hand/equality/zero/missing/invalid/overflow tests PASS;no telemetry subtraction. |
-| 4 precommitted fixed network experiment | Six cases executed,conservation/drop/censoring/clearance proxy reported. PASS declared discrete model;actual packet delay/QoE NOT ESTABLISHED. |
-| 5 full suites/replay/repeats/source evidence | Actual sourceb08ec07 MATLAB203/Python209 PASS,all115/510/120rows+6summaries audited,two4CSV repeats identical,hash evidence. |
-| 6 report/review/distinct owner closure | Report ready,limits/review scope explicit;owner closure PENDING. |
+| 1 baseline/source/unknown inventory | PASS;fixed target vs actual throughput separate,configured fields and header evidence sourced,capture unknown retained. |
+| 2 capacity estimator contract | PASS;predeclared saturated-probe/clock/freshness/missingness and synthetic truth replay;real RF adapter not established. |
+| 3 fixed-target budget | PASS;analytical/equality/zero/unknown/invalid/overflow tests,telemetry physically separate. |
+| 4 frozen network experiment | PASS declared discrete model;six cases/conservation/censoring/repeats,material F01/F06 interpretation corrected. Not actual packet delay/loss/QoE. |
+| 5 clean suites/replay/source/evidence | PASS;MATLAB203/Python209,all115/510/120rows+6summaries,repeated CSVs/source hashes;final79file/195source audit. |
+| 6 report/review/distinct owner closure | PASS;report limits/actual review scope retained,owner conditional closure instruction satisfied and recorded. |
 
-No Student A/B independent reviews performed or signatures invented;optional
-by owner amendment. New physical calibration/measured fitting remains BLOCKED.
-FFmpeg aircraft video decode130frames is separate from VLC/FFplay operational
-server playback,which is NOT RUN. Prior Studio pin+packaged201sample execution
-verified separately (StudioPR18/19 merged);no new Week11 capacity UI. Week12
-adaptation not started. Separate owner disposition required for bounded closure.
-
-F-01/F-06 interpretation corrected after independently reproduced diagnostic;see [Claude disposition](../reviews/WEEK11_CLAUDE_DISPOSITION.md). Criterion4 bounded synthetic interpretation now includes material discrete/continuous difference;owner closure remains PENDING.
+See [completion packet](WEEK11_COMPLETION_PACKET.md),
+[queue report](WEEK11_CAPACITY_QUEUE_REPORT.md) and
+[Claude disposition](../reviews/WEEK11_CLAUDE_DISPOSITION.md).
+Human Student reviews optional/NOT DONE;no signatures invented. Physical
+calibration/measured fitting BLOCKED,admitted measurements0,CP-L1-002 OPEN,
+CP-LQE-001 not accepted/implemented. Actual camera cadence and operational
+VLC/FFplay server playback unverified. Studio packaged warning lifecycle is
+verified separately at its original source/pin;no capacity UI claimed.
+Week12 NOT STARTED. This closure does not approve physical or policy claims.

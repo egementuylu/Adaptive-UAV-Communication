@@ -164,3 +164,7 @@ Major architecture changes require a written change proposal and approval before
 ## Week11 startup authorization (2026-11-10)
 
 Current owner request to inspect Week10 and proceed authorizes the [Week11 plan](docs/weekly/WEEK11_PLAN.md),branch,initial necessary changes and PR. Existing Week10 bounded closure remains per [audit](docs/weekly/WEEK10_CLOSURE_AUDIT.md). No Week11 closure,CP-LQE-001 acceptance or Week12 implementation inferred. Architecture D-007/D-008/D-017 unchanged.
+
+## Week11 bounded closure (2026-11-10)
+
+[Owner decision](docs/reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md) records exact conditional instruction and satisfied criteria. Week11 CLOSED/PASS for bounded synthetic service probe,budget and fixed3Mbps discrete queue/software verification. Physical calibration/camera/network evidence and CP-L1-002/CP-LQE-001 limits carry forward. No Week12 start or physical/policy approval.

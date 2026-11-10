@@ -1,0 +1,54 @@
+{
+  "auditedScienceMain": "2c479090bc10c053dafd5e070da4992ef0a7fc75",
+  "verifiedScientificFilesUnchangedFromTestedSource": 195,
+  "testedSource": "110bc91c09a82e91773c64f744594f3ea44adca8",
+  "historicalTestRowsVerified": 406,
+  "evidencePackages": [
+    {
+      "bundle": "evidence/week10-claude-remediation-20261110",
+      "files": 13
+    },
+    {
+      "bundle": "evidence/week10-continuity-20261110",
+      "files": 9
+    },
+    {
+      "bundle": "evidence/week10-lqe-20261110",
+      "files": 10
+    },
+    {
+      "bundle": "evidence/week11-capacity-queue-20261110",
+      "files": 15
+    },
+    {
+      "bundle": "evidence/week11-claude-remediation-20261110",
+      "files": 10
+    },
+    {
+      "bundle": "evidence/week11-h264-timing-20261110",
+      "files": 4
+    },
+    {
+      "bundle": "evidence/week11-physical-inputs-20261110",
+      "files": 7
+    },
+    {
+      "bundle": "evidence/week11-startup-20261110",
+      "files": 11
+    }
+  ],
+  "verifiedCommittedEvidenceFiles": 79,
+  "replays": [
+    {
+      "status": "PASS",
+      "observationRows": 115,
+      "decisionRows": 510,
+      "queueRows": 120,
+      "summaryRows": 6,
+      "sourceSHA": "b08ec07a304c160cb059db5f63c238518552c35f",
+      "scope": "Frozen synthetic probe arithmetic and discrete queue,not hardware throughput/loss/QoE or human review"
+    }
+  ],
+  "registryUniqueIDs": true,
+  "scope": "Closure audit,not a new MATLAB suite or physical calibration"
+}
