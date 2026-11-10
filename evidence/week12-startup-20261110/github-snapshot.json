@@ -1,0 +1,1882 @@
+{
+  "auditedAtUTC": "2026-11-10 07:56:38 UTC",
+  "repositories": {
+    "Adaptive-UAV-Communication": {
+      "issues": [
+        {
+          "number": 33,
+          "state": "open",
+          "title": "Independent Claude audit — CP-L1-002 overhead experiments and 39/39 MATLAB evidence",
+          "labels": [],
+          "milestone": null,
+          "assignees": []
+        }
+      ],
+      "branches": [
+        {
+          "name": "cleanup/week01-local",
+          "sha": "1433a8f43012da303484dcdf1c8a6cde93328fdc"
+        },
+        {
+          "name": "data/week5-rfd868x-field-config-20261108",
+          "sha": "414294ff2a60c7b8741916cf5049c8abdbc8faf2"
+        },
+        {
+          "name": "docs/research-architecture-update",
+          "sha": "9101d477e7b21fa7c66ed5bb685b02550e261665"
+        },
+        {
+          "name": "docs/review3-acceptance",
+          "sha": "19a56fa9922be56f142dd4e5b9ffebc86318189e"
+        },
+        {
+          "name": "docs/student-a-workflow",
+          "sha": "b92c5210c2df35127ada9b543820d9e71906daea"
+        },
+        {
+          "name": "docs/student-b-week01",
+          "sha": "357a6602569ee4add19b7a5603fd7bc1288e42f6"
+        },
+        {
+          "name": "docs/week01-tool-neutral-workflow",
+          "sha": "7011363d96b4df7445d74658a108324685a7fee8"
+        },
+        {
+          "name": "docs/week02-geodesy",
+          "sha": "4c7839eade75fbecdf639d0182122edc8eec763e"
+        },
+        {
+          "name": "docs/week03-data-inventory",
+          "sha": "7f22f82c3f3623627ce6562764fb993a4904c4bb"
+        },
+        {
+          "name": "docs/week03-gate-week04-preparation",
+          "sha": "f2b33ce7089d10b97d499bba1333a587c038491f"
+        },
+        {
+          "name": "docs/week04-matlab-verification",
+          "sha": "8b8fd97fc7c38c018896846bb5d5c9361ab7ad2a"
+        },
+        {
+          "name": "docs/week05-completion-evidence-20261109",
+          "sha": "38989826a75566585efe6e07c0aa85858f89a6d5"
+        },
+        {
+          "name": "docs/week05-owner-closure-20261109",
+          "sha": "d9684c5a523bce8aa77b78c1b769c0a5df967271"
+        },
+        {
+          "name": "docs/week06-owner-closure",
+          "sha": "619dea511490bfc1a9a745d840961aaf75de624a"
+        },
+        {
+          "name": "docs/week07-antenna-start-20261109",
+          "sha": "e2dbe3c8bb18edb5a884849c0cae8a21146b3524"
+        },
+        {
+          "name": "docs/week07-closure-week08-start",
+          "sha": "b5c3e96f94a1a4229e14aed318280b9c46ea1bea"
+        },
+        {
+          "name": "docs/week07-week08-audit-20261109",
+          "sha": "afcb9446482eb878b0cd96e7d89428782732b8a5"
+        },
+        {
+          "name": "docs/week07-week08-claude-handoff",
+          "sha": "ae219123c86d33891cdb8cbd76bc1cb8e8ab6376"
+        },
+        {
+          "name": "docs/week08-closure-audit-20261109",
+          "sha": "8e6572bd359683f019093d597e709c07239bb6bd"
+        },
+        {
+          "name": "docs/week08-owner-closure",
+          "sha": "4efd5d347f75414e602fd1560cc73cf38d0a1eb7"
+        },
+        {
+          "name": "docs/week09-causal-prediction-start",
+          "sha": "abe1abfada8f4fda89502a4dd29b9196233f1c1d"
+        },
+        {
+          "name": "docs/week09-kalman-benchmark-design",
+          "sha": "127c42e1b7081b6b30e41d7d4b94d7327e307f3d"
+        },
+        {
+          "name": "docs/week09-owner-closure",
+          "sha": "ecff97dcb2839a47356fc86db6a3bf02d4f1ac84"
+        },
+        {
+          "name": "docs/week10-lqe-pipeline-design",
+          "sha": "497e1a61e60cbc1021370998f42928df61913da6"
+        },
+        {
+          "name": "docs/week10-owner-closure",
+          "sha": "1afb04dc78f6a684272c923b8e8841eac9f839d0"
+        },
+        {
+          "name": "docs/week11-h264-timing",
+          "sha": "60df594ec626cb66778c5b50bee8d192c17ef4fc"
+        },
+        {
+          "name": "docs/week11-owner-closure",
+          "sha": "e209f0db850bd173d4bccb4904398433fa8a8dd7"
+        },
+        {
+          "name": "evidence/cp-l1-002-matlab-2026-11-07",
+          "sha": "7e5927ed8e177ea837c89cc7bfceaf696cea8fe0"
+        },
+        {
+          "name": "evidence/pr34-r2024b-20261107",
+          "sha": "5be0a71689f63db5c11296f72738ea622c72a6ce"
+        },
+        {
+          "name": "feat/s1-refined-convergence",
+          "sha": "6fc29d002ca2660327a9d83165301b73ff9de25d"
+        },
+        {
+          "name": "feat/week06-synthetic-validation-20261109",
+          "sha": "0aa7d636642bfec1757c38d5c92f2631538e46ed"
+        },
+        {
+          "name": "feature/cp-l1-002-overhead-experiments",
+          "sha": "8c2660aee051a61dea9af1ec455c1fb2581693d7"
+        },
+        {
+          "name": "feature/digital-twin-studio-mvp",
+          "sha": "a9fc06833efa663061466a2771a6d948fbf5c3b8"
+        },
+        {
+          "name": "feature/integrated-shared-tracker-l1",
+          "sha": "1a59a5bb041f0610b75ae4a3f15453523d1053e6"
+        },
+        {
+          "name": "feature/student-b-week03-qa-video-assessment",
+          "sha": "3c19ecb5bb7b2f2cb47f0110066c0c8c84259539"
+        },
+        {
+          "name": "feature/week01-foundation",
+          "sha": "ae81f317f9db77a3d623805ce8f71490f5dbb17a"
+        },
+        {
+          "name": "feature/week02-geometry",
+          "sha": "7c7087754b9b557e3bbc32c90a7268deb77ec3a6"
+        },
+        {
+          "name": "feature/week03-baseline",
+          "sha": "0041ad84284ada842cf35855f727349064cdc5d1"
+        },
+        {
+          "name": "feature/week04-ai-first-l0-slice",
+          "sha": "b7ab87685d4b4b7b0e21f0ff6dac101483ffd177"
+        },
+        {
+          "name": "feature/week04-link-budget",
+          "sha": "9c0fc52179c9513ce1a4fd349c63649ff3e4b838"
+        },
+        {
+          "name": "feature/week05-comparison-experiment",
+          "sha": "2ab48abda8e69dcd23414e654b996f66e498f0d8"
+        },
+        {
+          "name": "feature/week05-data-readiness",
+          "sha": "3fe51ee2207b81c17dac04437fd97b18f818c7cb"
+        },
+        {
+          "name": "feature/week05-measured-time-qa",
+          "sha": "c220dd79a20a25330c571f6fa3bf9faec222669e"
+        },
+        {
+          "name": "feature/week05-propagation-qa",
+          "sha": "3b847952cc6ac0d8064dd479559f1b89237f8280"
+        },
+        {
+          "name": "feature/week06-export-audit",
+          "sha": "5406e7e4ce7446382f421d2a3bec818729634f46"
+        },
+        {
+          "name": "feature/week06-model-comparison",
+          "sha": "f069f173828565aea6914aa8120d0ece86b8cecc"
+        },
+        {
+          "name": "feature/week06-reproducible-experiment",
+          "sha": "2526413301a2747cf9edad2ae64520ed0d308ad4"
+        },
+        {
+          "name": "feature/week06-robustness-study",
+          "sha": "b4d1b24f2c2b312e60b17d533ed57ca872a7fd49"
+        },
+        {
+          "name": "feature/week06-synthetic-fit",
+          "sha": "4fa17188a8abea6efa1c33a151bde8298775fd7b"
+        },
+        {
+          "name": "feature/week07-static-orientation",
+          "sha": "65aa7f65b1fdbcf3b320c7316ca6cdcdb3970853"
+        },
+        {
+          "name": "feature/week08-tracker-play",
+          "sha": "c45692085e416063bca696685fd5736372966eb1"
+        },
+        {
+          "name": "feature/week09-baseline-replay",
+          "sha": "de158b4cc2bc7d1979487a5e085a17109890634d"
+        },
+        {
+          "name": "feature/week09-causal-baselines",
+          "sha": "9eaaff370ccbc4c567b83127300adca0cf2442fc"
+        },
+        {
+          "name": "feature/week09-causal-kalman",
+          "sha": "ca7e8b1676340eb9d14ca99db33571b5f896bc2e"
+        },
+        {
+          "name": "feature/week09-prediction-comparison",
+          "sha": "dbd14037f6393cf618402f6e5d19a2af04f6e84d"
+        },
+        {
+          "name": "feature/week10-telemetry-continuity",
+          "sha": "0bc708ced616996a0b3e73208fb8100f6cad4a2e"
+        },
+        {
+          "name": "feature/week10-transparent-lqe",
+          "sha": "9ec86120920f65c7d9a0b2130ad9f3a22954d83d"
+        },
+        {
+          "name": "feature/week11-capacity-queue",
+          "sha": "63e882057051c01a53fc2f31c3b435513c6aef78"
+        },
+        {
+          "name": "feature/week11-video-budget",
+          "sha": "164eba310c3206f9232f598a229d67d5614555bd"
+        },
+        {
+          "name": "feature/windows-desktop-studio",
+          "sha": "280307929e5f2f80b6877df4ab1d6d385d8a29df"
+        },
+        {
+          "name": "fix/claude-n1-resolution-diagnostics",
+          "sha": "c7b09987935b39b6da7f32c99c672ff9e48c9985"
+        },
+        {
+          "name": "fix/claude-week05-provenance",
+          "sha": "ed5a25954b41aeed391feaa00dc75757fb12f0ac"
+        },
+        {
+          "name": "fix/cp-l1-002-metrics-and-envelope",
+          "sha": "87ddd035da5d968e9ff8ededdbbf9da7e399445f"
+        },
+        {
+          "name": "fix/pr25-claude-audit-critical",
+          "sha": "ae5eeeddb4afaa1c58492f768a07814d75eb04d0"
+        },
+        {
+          "name": "fix/pr26-claude-r01-r05",
+          "sha": "0f1f49c311f136642eb4c10084bbfe2411423214"
+        },
+        {
+          "name": "fix/pr34-los-observability",
+          "sha": "f2277b37063c725f0d3439bb63d75c806e051629"
+        },
+        {
+          "name": "fix/preserve-parser-evidence-bytes",
+          "sha": "aacaa0ee1d6a6945a217f1586b7ec7207e1ec636"
+        },
+        {
+          "name": "fix/review2-science",
+          "sha": "7e0ad9438b27e94e512fe81c843e09152e9c453d"
+        },
+        {
+          "name": "fix/week5-audit-remediation-20261109",
+          "sha": "e372ccddde335f0c6e4f06cce7dc8f1dbc4e2f5c"
+        },
+        {
+          "name": "fix/week5-diagnostic-review-r3-r9-20261108",
+          "sha": "608e9f857f20dda1a62ffa5c19ae76661ed3072f"
+        },
+        {
+          "name": "fix/week06-claude-review",
+          "sha": "4afbc666af7ccdaccf19ad2b167807f61f340a41"
+        },
+        {
+          "name": "fix/week06-review-followup",
+          "sha": "2f3e2e4078394649de4dce8f1c64c0900c7576a7"
+        },
+        {
+          "name": "fix/week07-validation-readiness",
+          "sha": "4816f381473b9eb91c51cd74dc14dbe9a2095fa6"
+        },
+        {
+          "name": "fix/week07-week08-claude-findings",
+          "sha": "c5a38cad86a3eae5a7b6037061dc720de3f29983"
+        },
+        {
+          "name": "fix/week09-claude-findings",
+          "sha": "e7e209278f1be97bb3ec90f0ae44d21c10c262df"
+        },
+        {
+          "name": "fix/week10-claude-findings",
+          "sha": "9b035029bc61ead5f12b29b884e93a3bc8d79152"
+        },
+        {
+          "name": "fix/week11-claude-findings",
+          "sha": "d29ff53c694ba96120f901eccb19131e7ea94924"
+        },
+        {
+          "name": "integration/pr35-pr36-main-20261107",
+          "sha": "5083aa81bb69bed8b85e9addf74653834e48b885"
+        },
+        {
+          "name": "main",
+          "sha": "4e3945a376ede479e02dc4b3c96f1c27c5de3176"
+        },
+        {
+          "name": "owner/week5-decisions-b0-schema-20261108",
+          "sha": "26a9f08c8e15da6639a08fd1159834ed178c44e6"
+        },
+        {
+          "name": "owner/week5-measurement-policy-20261109",
+          "sha": "b42899b4f25d07cd6ed22724dfdc0d4f726df9ba"
+        },
+        {
+          "name": "qa/week5-arm-sensitivity-20261108",
+          "sha": "6a9790aff0b3038971a24c38e78badddb62da237"
+        },
+        {
+          "name": "qa/week5-corroboration-pymavlink-20261108",
+          "sha": "5ff29635b2bcc644b5dd40fd02800e7801b1d06f"
+        },
+        {
+          "name": "qa/week5-normalized-rad-export-20261108",
+          "sha": "8051553ee84bc56b2daa10aecd3be3dd5646bb0f"
+        },
+        {
+          "name": "qa/week5-radio-field-semantics-20261108",
+          "sha": "d437111ff490f8a54d518edc10889144955cf2c8"
+        },
+        {
+          "name": "qa/week5-radio-status-source-audit-20261108",
+          "sha": "921ae7ead25a494546c29c274ac5c630a7607319"
+        },
+        {
+          "name": "qa/week5-raw-boundaries-20261108",
+          "sha": "c0b9844ccf2b673acee5e2443b2d93312c8cc936"
+        },
+        {
+          "name": "qa/week5-recovery-confidence-20261108",
+          "sha": "d921ad39264875612e8cd0fdeff018c7ea42e8dc"
+        },
+        {
+          "name": "qa/week5-recovery-corroboration-20261108",
+          "sha": "5ff29635b2bcc644b5dd40fd02800e7801b1d06f"
+        },
+        {
+          "name": "qa/week5-secondary-s1-corroboration-20261108",
+          "sha": "a39681d6da7d0bddf00cca3af9e9a011383c7727"
+        },
+        {
+          "name": "qa/week5-segment-diagnostics-20261108",
+          "sha": "6e2363fe7290532f12f8804d9ab73fa07705fc91"
+        },
+        {
+          "name": "student-b/s1-review",
+          "sha": "bb0cee0f897a615398d44aa01aa0293f94c6cbaa"
+        },
+        {
+          "name": "student-b/video-capacity",
+          "sha": "1c5bf62a4c6753165b4e9a7259095b8c7f7c1b4a"
+        },
+        {
+          "name": "student-b/week03-qa-to-main",
+          "sha": "923e4f53d1a61efbe3d994327a7022ba439f4d8e"
+        },
+        {
+          "name": "student-b/week04-record-correction",
+          "sha": "7f436ae2054549207ea0a50a87c50fe181eccad8"
+        },
+        {
+          "name": "test/week11-physical-readiness",
+          "sha": "e1f313191f2488740176821d99b638624588b475"
+        }
+      ],
+      "pullRequests": [
+        {
+          "number": 107,
+          "title": "Close Week11 bounded synthetic gate under explicit owner instruction",
+          "state": "closed",
+          "merged_at": "2026-11-10T07:47:40Z",
+          "head": "e209f0db850bd173d4bccb4904398433fa8a8dd7",
+          "branch": "docs/week11-owner-closure",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/107"
+        },
+        {
+          "number": 106,
+          "title": "Record aircraft H264 header timing without claiming measured capture FPS",
+          "state": "closed",
+          "merged_at": "2026-11-10T07:41:01Z",
+          "head": "60df594ec626cb66778c5b50bee8d192c17ef4fc",
+          "branch": "docs/week11-h264-timing",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/106"
+        },
+        {
+          "number": 105,
+          "title": "Address Week11 Claude queue interpretation and configuration provenance findings",
+          "state": "closed",
+          "merged_at": "2026-11-10T07:08:52Z",
+          "head": "d29ff53c694ba96120f901eccb19131e7ea94924",
+          "branch": "fix/week11-claude-findings",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/105"
+        },
+        {
+          "number": 104,
+          "title": "Implement Week11 synthetic service capacity estimator and fixed 3Mbps queue experiment",
+          "state": "closed",
+          "merged_at": "2026-11-10T06:45:40Z",
+          "head": "63e882057051c01a53fc2f31c3b435513c6aef78",
+          "branch": "feature/week11-capacity-queue",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/104"
+        },
+        {
+          "number": 103,
+          "title": "Register actual radio configuration and aircraft video evidence with calibration limits",
+          "state": "closed",
+          "merged_at": "2026-11-09T22:55:04Z",
+          "head": "e1f313191f2488740176821d99b638624588b475",
+          "branch": "test/week11-physical-readiness",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/103"
+        },
+        {
+          "number": 102,
+          "title": "Start Week11 fixed video baseline and explicit capacity budget after Week10 audit",
+          "state": "closed",
+          "merged_at": "2026-11-09T22:41:41Z",
+          "head": "164eba310c3206f9232f598a229d67d5614555bd",
+          "branch": "feature/week11-video-budget",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/102"
+        },
+        {
+          "number": 101,
+          "title": "Address Week10 Claude coverage timing and parameter provenance findings",
+          "state": "closed",
+          "merged_at": "2026-11-09T22:32:02Z",
+          "head": "9b035029bc61ead5f12b29b884e93a3bc8d79152",
+          "branch": "fix/week10-claude-findings",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/101"
+        },
+        {
+          "number": 100,
+          "title": "Record owner-approved Week10 bounded synthetic closure",
+          "state": "closed",
+          "merged_at": "2026-11-09T22:03:28Z",
+          "head": "1afb04dc78f6a684272c923b8e8841eac9f839d0",
+          "branch": "docs/week10-owner-closure",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/100"
+        },
+        {
+          "number": 99,
+          "title": "Week10: transparent LQE pipeline and full frozen response comparison",
+          "state": "closed",
+          "merged_at": "2026-11-09T21:59:27Z",
+          "head": "9ec86120920f65c7d9a0b2130ad9f3a22954d83d",
+          "branch": "feature/week10-transparent-lqe",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/99"
+        },
+        {
+          "number": 98,
+          "title": "Freeze Week10 transparent LQE filter coverage and event-confirmed hysteresis design",
+          "state": "closed",
+          "merged_at": "2026-11-09T21:43:36Z",
+          "head": "497e1a61e60cbc1021370998f42928df61913da6",
+          "branch": "docs/week10-lqe-pipeline-design",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/98"
+        },
+        {
+          "number": 97,
+          "title": "Start Week10 scope and validate causal telemetry reception continuity",
+          "state": "closed",
+          "merged_at": "2026-11-09T21:24:06Z",
+          "head": "0bc708ced616996a0b3e73208fb8100f6cad4a2e",
+          "branch": "feature/week10-telemetry-continuity",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/97"
+        },
+        {
+          "number": 96,
+          "title": "Address Week9 Claude interpretation findings and covariance validation limits",
+          "state": "closed",
+          "merged_at": "2026-11-09T20:59:27Z",
+          "head": "e7e209278f1be97bb3ec90f0ae44d21c10c262df",
+          "branch": "fix/week09-claude-findings",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/96"
+        },
+        {
+          "number": 95,
+          "title": "Record owner-approved Week9 bounded synthetic closure",
+          "state": "closed",
+          "merged_at": "2026-11-09T13:50:10Z",
+          "head": "ecff97dcb2839a47356fc86db6a3bf02d4f1ac84",
+          "branch": "docs/week09-owner-closure",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/95"
+        },
+        {
+          "number": 94,
+          "title": "Week9: frozen hold CV Kalman tracker/RF comparison and completion evidence",
+          "state": "closed",
+          "merged_at": "2026-11-09T13:46:05Z",
+          "head": "dbd14037f6393cf618402f6e5d19a2af04f6e84d",
+          "branch": "feature/week09-prediction-comparison",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/94"
+        },
+        {
+          "number": 93,
+          "title": "Week9: causal Kalman component with repeated state and covariance replay",
+          "state": "closed",
+          "merged_at": "2026-11-09T13:35:48Z",
+          "head": "ca7e8b1676340eb9d14ca99db33571b5f896bc2e",
+          "branch": "feature/week09-causal-kalman",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/93"
+        },
+        {
+          "number": 92,
+          "title": "Freeze Week9 Kalman numerical design and equal-input benchmark",
+          "state": "closed",
+          "merged_at": "2026-11-09T13:26:54Z",
+          "head": "127c42e1b7081b6b30e41d7d4b94d7327e307f3d",
+          "branch": "docs/week09-kalman-benchmark-design",
+          "base": "feature/week09-baseline-replay",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/92"
+        },
+        {
+          "number": 91,
+          "title": "Week9: repeated causal baseline exports and separate Python replay",
+          "state": "closed",
+          "merged_at": "2026-11-09T13:26:47Z",
+          "head": "768af85cf24d8c6568e12a83fb6d89908d738820",
+          "branch": "feature/week09-baseline-replay",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/91"
+        },
+        {
+          "number": 90,
+          "title": "Week9: causal hold and constant-velocity baseline with timing regressions",
+          "state": "closed",
+          "merged_at": "2026-11-09T13:16:31Z",
+          "head": "9eaaff370ccbc4c567b83127300adca0cf2442fc",
+          "branch": "feature/week09-causal-baselines",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/90"
+        },
+        {
+          "number": 89,
+          "title": "Start Week9 causal prediction planning after merged Claude corrections",
+          "state": "closed",
+          "merged_at": "2026-11-09T13:02:03Z",
+          "head": "abe1abfada8f4fda89502a4dd29b9196233f1c1d",
+          "branch": "docs/week09-causal-prediction-start",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/89"
+        },
+        {
+          "number": 88,
+          "title": "Address combined Claude review: asymmetric antenna tests and audited summaries",
+          "state": "closed",
+          "merged_at": "2026-11-09T12:56:33Z",
+          "head": "c5a38cad86a3eae5a7b6037061dc720de3f29983",
+          "branch": "fix/week07-week08-claude-findings",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/88"
+        },
+        {
+          "number": 87,
+          "title": "Prepare combined Week7 and Week8 Claude audit",
+          "state": "closed",
+          "merged_at": "2026-11-09T12:56:21Z",
+          "head": "ae219123c86d33891cdb8cbd76bc1cb8e8ab6376",
+          "branch": "docs/week07-week08-claude-handoff",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/87"
+        },
+        {
+          "number": 86,
+          "title": "Audit Week8 closure and index bounded status in project records",
+          "state": "closed",
+          "merged_at": "2026-11-09T12:30:00Z",
+          "head": "8e6572bd359683f019093d597e709c07239bb6bd",
+          "branch": "docs/week08-closure-audit-20261109",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/86"
+        },
+        {
+          "number": 85,
+          "title": "Record approved Week8 synthetic closure",
+          "state": "closed",
+          "merged_at": "2026-11-09T12:11:34Z",
+          "head": "4efd5d347f75414e602fd1560cc73cf38d0a1eb7",
+          "branch": "docs/week08-owner-closure",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/85"
+        },
+        {
+          "number": 84,
+          "title": "Week8: validate scalar backlash and event-time shared tracker dynamics",
+          "state": "closed",
+          "merged_at": "2026-11-09T12:09:34Z",
+          "head": "c45692085e416063bca696685fd5736372966eb1",
+          "branch": "feature/week08-tracker-play",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/84"
+        },
+        {
+          "number": 83,
+          "title": "Audit Week7 synthetic closure and Week8 entry; clarify historical gate states",
+          "state": "closed",
+          "merged_at": "2026-11-09T12:09:22Z",
+          "head": "afcb9446482eb878b0cd96e7d89428782732b8a5",
+          "branch": "docs/week07-week08-audit-20261109",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/83"
+        },
+        {
+          "number": 82,
+          "title": "Record owner-approved Week7 synthetic closure and start Week8 tracker plan",
+          "state": "closed",
+          "merged_at": "2026-11-09T11:50:51Z",
+          "head": "b5c3e96f94a1a4229e14aed318280b9c46ea1bea",
+          "branch": "docs/week07-closure-week08-start",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/82"
+        },
+        {
+          "number": 81,
+          "title": "Week7: harden validation and prepare synthetic completion disposition",
+          "state": "closed",
+          "merged_at": "2026-11-09T11:44:15Z",
+          "head": "4816f381473b9eb91c51cd74dc14dbe9a2095fa6",
+          "branch": "fix/week07-validation-readiness",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/81"
+        },
+        {
+          "number": 80,
+          "title": "Week7: reproducible 3D antenna orientation sweep and numerical audit",
+          "state": "closed",
+          "merged_at": "2026-11-09T11:01:14Z",
+          "head": "65aa7f65b1fdbcf3b320c7316ca6cdcdb3970853",
+          "branch": "feature/week07-static-orientation",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/80"
+        },
+        {
+          "number": 79,
+          "title": "Start Week7 antenna scope with verified Week6 entry evidence",
+          "state": "closed",
+          "merged_at": "2026-11-09T10:52:32Z",
+          "head": "e2dbe3c8bb18edb5a884849c0cae8a21146b3524",
+          "branch": "docs/week07-antenna-start-20261109",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/79"
+        },
+        {
+          "number": 78,
+          "title": "Record owner-directed Week6 closure and optional human review",
+          "state": "closed",
+          "merged_at": "2026-11-09T10:44:37Z",
+          "head": "619dea511490bfc1a9a745d840961aaf75de624a",
+          "branch": "docs/week06-owner-closure",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/78"
+        },
+        {
+          "number": 77,
+          "title": "Finish Week6 second-review numerical semantics and config provenance checks",
+          "state": "closed",
+          "merged_at": "2026-11-09T10:35:10Z",
+          "head": "2f3e2e4078394649de4dce8f1c64c0900c7576a7",
+          "branch": "fix/week06-review-followup",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/77"
+        },
+        {
+          "number": 76,
+          "title": "Resolve Week6 Claude findings with uncensored diagnostics and serialized design",
+          "state": "closed",
+          "merged_at": "2026-11-09T10:25:59Z",
+          "head": "4afbc666af7ccdaccf19ad2b167807f61f340a41",
+          "branch": "fix/week06-claude-review",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/76"
+        },
+        {
+          "number": 75,
+          "title": "Week 6: predeclared fresh-cohort fixed versus floating-intercept comparison",
+          "state": "closed",
+          "merged_at": "2026-11-09T09:48:29Z",
+          "head": "f069f173828565aea6914aa8120d0ece86b8cecc",
+          "branch": "feature/week06-model-comparison",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/75"
+        },
+        {
+          "number": 74,
+          "title": "Week 6: stress calibration assumptions with reproducible noise and misspecification study",
+          "state": "closed",
+          "merged_at": "2026-11-08T23:32:23Z",
+          "head": "b4d1b24f2c2b312e60b17d533ed57ca872a7fd49",
+          "branch": "feature/week06-robustness-study",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/74"
+        },
+        {
+          "number": 73,
+          "title": "Week 6: independent export arithmetic audit and completion review packet",
+          "state": "closed",
+          "merged_at": "2026-11-08T23:24:36Z",
+          "head": "5406e7e4ce7446382f421d2a3bec818729634f46",
+          "branch": "feature/week06-export-audit",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/73"
+        },
+        {
+          "number": 72,
+          "title": "Week 6: reproducible two-link synthetic calibration and holdout experiment",
+          "state": "closed",
+          "merged_at": "2026-11-08T23:19:42Z",
+          "head": "2526413301a2747cf9edad2ae64520ed0d308ad4",
+          "branch": "feature/week06-reproducible-experiment",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/72"
+        },
+        {
+          "number": 71,
+          "title": "Week 6: calibration-only synthetic close-in fit versus held-out FSPL baseline",
+          "state": "closed",
+          "merged_at": "2026-11-08T23:14:51Z",
+          "head": "4fa17188a8abea6efa1c33a151bde8298775fd7b",
+          "branch": "feature/week06-synthetic-fit",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/71"
+        },
+        {
+          "number": 70,
+          "title": "Start Week6 synthetic held-out validation with leakage checks and actual MATLAB evidence",
+          "state": "closed",
+          "merged_at": "2026-11-08T22:44:04Z",
+          "head": "0aa7d636642bfec1757c38d5c92f2631538e46ed",
+          "branch": "feat/week06-synthetic-validation-20261109",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/70"
+        },
+        {
+          "number": 69,
+          "title": "Record owner-directed Week5 closure with scientific prerequisites carried forward",
+          "state": "closed",
+          "merged_at": "2026-11-08T22:33:12Z",
+          "head": "d9684c5a523bce8aa77b78c1b769c0a5df967271",
+          "branch": "docs/week05-owner-closure-20261109",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/69"
+        },
+        {
+          "number": 68,
+          "title": "Prepare Week5 completion review with actual MATLAB and independent raw reproduction",
+          "state": "closed",
+          "merged_at": "2026-11-08T22:16:33Z",
+          "head": "38989826a75566585efe6e07c0aa85858f89a6d5",
+          "branch": "docs/week05-completion-evidence-20261109",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/68"
+        },
+        {
+          "number": 67,
+          "title": "Week 5 audit remediation: safe outputs, selection provenance, time order, azimuth model, CI (+ carries #66 to main)",
+          "state": "closed",
+          "merged_at": "2026-11-08T21:44:32Z",
+          "head": "e372ccddde335f0c6e4f06cce7dc8f1dbc4e2f5c",
+          "branch": "fix/week5-audit-remediation-20261109",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/67"
+        },
+        {
+          "number": 66,
+          "title": "Week 5: measurement policy v1 (owner decisions) + gate status map",
+          "state": "closed",
+          "merged_at": "2026-11-08T21:18:01Z",
+          "head": "b42899b4f25d07cd6ed22724dfdc0d4f726df9ba",
+          "branch": "owner/week5-measurement-policy-20261109",
+          "base": "qa/week5-radio-status-source-audit-20261108",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/66"
+        },
+        {
+          "number": 65,
+          "title": "Week 5: RADIO_STATUS audit, installation answers, ground-antenna and elevation references",
+          "state": "closed",
+          "merged_at": "2026-11-08T21:10:52Z",
+          "head": "1e7db202a5eaa50fcf9caff3c4e41a4970292097",
+          "branch": "qa/week5-radio-status-source-audit-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/65"
+        },
+        {
+          "number": 64,
+          "title": "Week 5: record owner-supplied RFD868x field configuration (SRC-026, P-035..P-048)",
+          "state": "closed",
+          "merged_at": "2026-11-08T20:08:59Z",
+          "head": "414294ff2a60c7b8741916cf5049c8abdbc8faf2",
+          "branch": "data/week5-rfd868x-field-config-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/64"
+        },
+        {
+          "number": 63,
+          "title": "Week 5: owner decisions 1B/2B (additive corroboration, right-censoring) + schema v0.1 ACTIVE",
+          "state": "closed",
+          "merged_at": "2026-11-08T20:02:00Z",
+          "head": "26a9f08c8e15da6639a08fd1159834ed178c44e6",
+          "branch": "owner/week5-decisions-b0-schema-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/63"
+        },
+        {
+          "number": 62,
+          "title": "Normalized RAD export, schema v0.1 PROPOSED (raw values, no selection, CSV local only)",
+          "state": "closed",
+          "merged_at": "2026-11-08T19:46:56Z",
+          "head": "8051553ee84bc56b2daa10aecd3be3dd5646bb0f",
+          "branch": "qa/week5-normalized-rad-export-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/62"
+        },
+        {
+          "number": 61,
+          "title": "Week5 RAD decoding evidence and raw-field QA (no dBm/PLR conversion, radioDecoding PENDING)",
+          "state": "closed",
+          "merged_at": "2026-11-08T19:39:37Z",
+          "head": "d437111ff490f8a54d518edc10889144955cf2c8",
+          "branch": "qa/week5-radio-field-semantics-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/61"
+        },
+        {
+          "number": 60,
+          "title": "S1 secondary-log corroboration under owner decision and B0 recovery decision draft (no acceptance)",
+          "state": "closed",
+          "merged_at": "2026-11-08T18:50:08Z",
+          "head": "a39681d6da7d0bddf00cca3af9e9a011383c7727",
+          "branch": "qa/week5-secondary-s1-corroboration-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/60"
+        },
+        {
+          "number": 59,
+          "title": "Fix Week5 diagnostic review findings R-2..R-9 (clock pauses, taint, redaction) without acceptance",
+          "state": "closed",
+          "merged_at": "2026-11-08T18:02:26Z",
+          "head": "608e9f857f20dda1a62ffa5c19ae76661ed3072f",
+          "branch": "fix/week5-diagnostic-review-r3-r9-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/59"
+        },
+        {
+          "number": 58,
+          "title": "Cross-check B0/B1 corroboration fields with pymavlink field decoder (no acceptance)",
+          "state": "closed",
+          "merged_at": "2026-11-08T18:02:13Z",
+          "head": "5ff29635b2bcc644b5dd40fd02800e7801b1d06f",
+          "branch": "qa/week5-corroboration-pymavlink-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/58"
+        },
+        {
+          "number": 57,
+          "title": "Corroborate B0 recovery with DSF byte accounting, GNSS clock and ARM/EV/STAT (no acceptance)",
+          "state": "closed",
+          "merged_at": "2026-11-08T17:55:57Z",
+          "head": "0693882ce0cca1e3e47d596dc807622f9704c2bf",
+          "branch": "qa/week5-recovery-corroboration-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/57"
+        },
+        {
+          "number": 56,
+          "title": "Diagnose recovery-chain confidence and EOF with independent canonical cross-parses",
+          "state": "closed",
+          "merged_at": "2026-11-08T17:25:07Z",
+          "head": "d921ad39264875612e8cd0fdeff018c7ea42e8dc",
+          "branch": "qa/week5-recovery-confidence-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/56"
+        },
+        {
+          "number": 55,
+          "title": "Audit canonical raw DataFlash boundaries without accepting open ARM endpoint",
+          "state": "closed",
+          "merged_at": "2026-11-08T17:08:18Z",
+          "head": "c0b9844ccf2b673acee5e2443b2d93312c8cc936",
+          "branch": "qa/week5-raw-boundaries-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/55"
+        },
+        {
+          "number": 54,
+          "title": "Quantify unverified open ARM endpoint sensitivity without authorizing measurements",
+          "state": "closed",
+          "merged_at": "2026-11-08T16:40:01Z",
+          "head": "6a9790aff0b3038971a24c38e78badddb62da237",
+          "branch": "qa/week5-arm-sensitivity-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/54"
+        },
+        {
+          "number": 53,
+          "title": "Prioritize open final ARM interval acceptance after third review",
+          "state": "closed",
+          "merged_at": "2026-11-08T16:21:01Z",
+          "head": "19a56fa9922be56f142dd4e5b9ffebc86318189e",
+          "branch": "docs/review3-acceptance",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/53"
+        },
+        {
+          "number": 52,
+          "title": "Add read-only Week 5 segment and GPS-age rejection diagnostics",
+          "state": "closed",
+          "merged_at": "2026-11-08T13:47:56Z",
+          "head": "6e2363fe7290532f12f8804d9ab73fa07705fc91",
+          "branch": "qa/week5-segment-diagnostics-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/52"
+        },
+        {
+          "number": 51,
+          "title": "Correct review findings: committed hashes, ARM candidates and configured link-role guards",
+          "state": "closed",
+          "merged_at": "2026-11-07T22:31:10Z",
+          "head": "7e0ad9438b27e94e512fe81c843e09152e9c453d",
+          "branch": "fix/review2-science",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/51"
+        },
+        {
+          "number": 50,
+          "title": "Preserve immutable parser evidence and record current-main MATLAB validation",
+          "state": "closed",
+          "merged_at": "2026-11-07T20:28:25Z",
+          "head": "aacaa0ee1d6a6945a217f1586b7ec7207e1ec636",
+          "branch": "fix/preserve-parser-evidence-bytes",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/50"
+        },
+        {
+          "number": 49,
+          "title": "Week5: audit measured clocks and expose blocked RAD/GPS evidence",
+          "state": "closed",
+          "merged_at": "2026-11-07T19:41:24Z",
+          "head": "c220dd79a20a25330c571f6fa3bf9faec222669e",
+          "branch": "feature/week05-measured-time-qa",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/49"
+        },
+        {
+          "number": 48,
+          "title": "review(s1): Student B diagnostics PASS with independent R2024b U10 rerun",
+          "state": "closed",
+          "merged_at": "2026-11-07T18:53:46Z",
+          "head": "bb0cee0f897a615398d44aa01aa0293f94c6cbaa",
+          "branch": "student-b/s1-review",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/48"
+        },
+        {
+          "number": 47,
+          "title": "Week5: explicit measurement-readiness blockers and Student B QA speed correction",
+          "state": "closed",
+          "merged_at": "2026-11-07T18:49:01Z",
+          "head": "3fe51ee2207b81c17dac04437fd97b18f818c7cb",
+          "branch": "feature/week05-data-readiness",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/47"
+        },
+        {
+          "number": 46,
+          "title": "docs(week04): add Student B Week4 contribution record to closure review",
+          "state": "closed",
+          "merged_at": "2026-11-07T18:23:11Z",
+          "head": "7f436ae2054549207ea0a50a87c50fe181eccad8",
+          "branch": "student-b/week04-record-correction",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/46"
+        },
+        {
+          "number": 45,
+          "title": "docs(student-b): Week 3 DataFlash QA, video link assessment, Student B MATLAB evidence (re-submit of #27 to main)",
+          "state": "closed",
+          "merged_at": "2026-11-07T18:16:47Z",
+          "head": "923e4f53d1a61efbe3d994327a7022ba439f4d8e",
+          "branch": "student-b/week03-qa-to-main",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/45"
+        },
+        {
+          "number": 44,
+          "title": "Fix Claude review: explicit channel provenance, comparison parameters and Week4 scope",
+          "state": "closed",
+          "merged_at": "2026-11-07T18:33:30Z",
+          "head": "ed5a25954b41aeed391feaa00dc75757fb12f0ac",
+          "branch": "fix/claude-week05-provenance",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/44"
+        },
+        {
+          "number": 43,
+          "title": "Week5: reproducible propagation comparison experiment and Claude handoff",
+          "state": "closed",
+          "merged_at": "2026-11-07T17:55:35Z",
+          "head": "0a2f19e436f882fcacb0bc64fc86c3f32350019d",
+          "branch": "feature/week05-comparison-experiment",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/43"
+        },
+        {
+          "number": 42,
+          "title": "Week5: synthetic propagation comparison and measurement QA gates",
+          "state": "closed",
+          "merged_at": "2026-11-07T17:26:43Z",
+          "head": "3b847952cc6ac0d8064dd479559f1b89237f8280",
+          "branch": "feature/week05-propagation-qa",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/42"
+        },
+        {
+          "number": 41,
+          "title": "feat(studio): Windows desktop application and isolated MATLAB video frames",
+          "state": "closed",
+          "merged_at": null,
+          "head": "280307929e5f2f80b6877df4ab1d6d385d8a29df",
+          "branch": "feature/windows-desktop-studio",
+          "base": "feature/digital-twin-studio-mvp",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/41"
+        },
+        {
+          "number": 40,
+          "title": "feat(studio): MATLAB-backed Digital Twin Studio MVP",
+          "state": "closed",
+          "merged_at": null,
+          "head": "a9fc06833efa663061466a2771a6d948fbf5c3b8",
+          "branch": "feature/digital-twin-studio-mvp",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/40"
+        },
+        {
+          "number": 39,
+          "title": "S1 refined convergence and owner-confirmed Week4 closure",
+          "state": "closed",
+          "merged_at": "2026-11-07T12:55:06Z",
+          "head": "6fc29d002ca2660327a9d83165301b73ff9de25d",
+          "branch": "feat/s1-refined-convergence",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/39"
+        },
+        {
+          "number": 38,
+          "title": "fix: flag unresolved zenith intervals and expose complete phase diagnostics",
+          "state": "closed",
+          "merged_at": "2026-11-07T12:12:15Z",
+          "head": "c7b09987935b39b6da7f32c99c672ff9e48c9985",
+          "branch": "fix/claude-n1-resolution-diagnostics",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/38"
+        },
+        {
+          "number": 37,
+          "title": "Integrate LOS observability fix and preserved R2024b evidence onto main",
+          "state": "closed",
+          "merged_at": "2026-11-07T11:16:13Z",
+          "head": "5083aa81bb69bed8b85e9addf74653834e48b885",
+          "branch": "integration/pr35-pr36-main-20261107",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/37"
+        },
+        {
+          "number": 36,
+          "title": "evidence(CP-L1-002): real Windows MATLAB 45/45 tests and 24-case diagnostics",
+          "state": "closed",
+          "merged_at": "2026-11-07T11:04:46Z",
+          "head": "5be0a71689f63db5c11296f72738ea622c72a6ce",
+          "branch": "evidence/pr34-r2024b-20261107",
+          "base": "fix/pr34-los-observability",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/36"
+        },
+        {
+          "number": 35,
+          "title": "fix(CP-L1-002): expose undefined zenith azimuth-rate intervals",
+          "state": "closed",
+          "merged_at": "2026-11-07T11:04:36Z",
+          "head": "355b1fb196d8101cbaadb3920954de86ffdbed0d",
+          "branch": "fix/pr34-los-observability",
+          "base": "fix/cp-l1-002-metrics-and-envelope",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/35"
+        },
+        {
+          "number": 34,
+          "title": "fix(CP-L1-002): phase-separated metrics, cap diagnostics and sampled pan-envelope estimates",
+          "state": "closed",
+          "merged_at": "2026-11-07T10:52:03Z",
+          "head": "e8ce1462b72d360c0694c0c0d462a8f8afa73ea8",
+          "branch": "fix/cp-l1-002-metrics-and-envelope",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/34"
+        },
+        {
+          "number": 32,
+          "title": "docs(evidence): CP-L1-002 actual MATLAB R2024b run — 39/39 PASS",
+          "state": "closed",
+          "merged_at": "2026-11-07T09:03:01Z",
+          "head": "7e5927ed8e177ea837c89cc7bfceaf696cea8fe0",
+          "branch": "evidence/cp-l1-002-matlab-2026-11-07",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/32"
+        },
+        {
+          "number": 31,
+          "title": "experiment(CP-L1-002): synthetic overhead/keyhole diagnostics and MATLAB regression suite",
+          "state": "closed",
+          "merged_at": "2026-11-07T08:43:57Z",
+          "head": "8c2660aee051a61dea9af1ec455c1fb2581693d7",
+          "branch": "feature/cp-l1-002-overhead-experiments",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/31"
+        },
+        {
+          "number": 30,
+          "title": "Record Week 4 Windows MATLAB verification",
+          "state": "closed",
+          "merged_at": "2026-11-06T21:02:09Z",
+          "head": "8b8fd97fc7c38c018896846bb5d5c9361ab7ad2a",
+          "branch": "docs/week04-matlab-verification",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/30"
+        },
+        {
+          "number": 29,
+          "title": "fix(l1): address Claude re-review R-01/R-05 and guard unresolved overhead",
+          "state": "closed",
+          "merged_at": "2026-11-06T20:47:17Z",
+          "head": "0f1f49c311f136642eb4c10084bbfe2411423214",
+          "branch": "fix/pr26-claude-r01-r05",
+          "base": "fix/pr25-claude-audit-critical",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/29"
+        },
+        {
+          "number": 28,
+          "title": "Fix/pr26 claude r01 r05",
+          "state": "closed",
+          "merged_at": "2026-11-06T20:47:03Z",
+          "head": "0f1f49c311f136642eb4c10084bbfe2411423214",
+          "branch": "fix/pr26-claude-r01-r05",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/28"
+        },
+        {
+          "number": 27,
+          "title": "docs(student-b): Week 3 DataFlash QA, PR #24 MATLAB evidence, video link assessment",
+          "state": "closed",
+          "merged_at": "2026-11-06T20:35:23Z",
+          "head": "3c19ecb5bb7b2f2cb47f0110066c0c8c84259539",
+          "branch": "feature/student-b-week03-qa-video-assessment",
+          "base": "feature/week04-ai-first-l0-slice",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/27"
+        },
+        {
+          "number": 26,
+          "title": "fix(tracker): address Claude audit F-01/F-03 — 3D gain, event latency, zenith",
+          "state": "closed",
+          "merged_at": "2026-11-06T20:35:11Z",
+          "head": "b6c16bcda19bb46f9389480b22230e89ab6f7365",
+          "branch": "fix/pr25-claude-audit-critical",
+          "base": "feature/integrated-shared-tracker-l1",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/26"
+        },
+        {
+          "number": 25,
+          "title": "feat(tracker): shared pan-tilt dual-link synthetic L1 digital-twin prototype",
+          "state": "closed",
+          "merged_at": "2026-11-06T20:34:55Z",
+          "head": "bea15af8a08547f586ec992b43cee98a4f5d8250",
+          "branch": "feature/integrated-shared-tracker-l1",
+          "base": "feature/week04-ai-first-l0-slice",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/25"
+        },
+        {
+          "number": 24,
+          "title": "feat(week04): AI-first L0 geometry-to-RF baseline + two-student workflow",
+          "state": "closed",
+          "merged_at": "2026-11-06T20:34:35Z",
+          "head": "e932b25014375b8b90bea5f5a612073828f93a47",
+          "branch": "feature/week04-ai-first-l0-slice",
+          "base": "docs/week03-gate-week04-preparation",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/24"
+        },
+        {
+          "number": 23,
+          "title": "docs: close Week 3 by user decision and start Week 4 research",
+          "state": "closed",
+          "merged_at": "2026-11-06T20:34:18Z",
+          "head": "9c0fc52179c9513ce1a4fd349c63649ff3e4b838",
+          "branch": "docs/week03-gate-week04-preparation",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/23"
+        },
+        {
+          "number": 22,
+          "title": "docs(week03): record DataFlash RAD inventory and quality findings",
+          "state": "closed",
+          "merged_at": "2026-10-20T11:48:13Z",
+          "head": "7f22f82c3f3623627ce6562764fb993a4904c4bb",
+          "branch": "docs/week03-data-inventory",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/22"
+        },
+        {
+          "number": 21,
+          "title": "docs(literature): organize literature folder and register papers/repo…",
+          "state": "closed",
+          "merged_at": "2026-10-20T10:24:01Z",
+          "head": "0041ad84284ada842cf35855f727349064cdc5d1",
+          "branch": "feature/week03-baseline",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/21"
+        },
+        {
+          "number": 20,
+          "title": "Feature/week02 geometry",
+          "state": "closed",
+          "merged_at": "2026-10-20T09:14:30Z",
+          "head": "7c7087754b9b557e3bbc32c90a7268deb77ec3a6",
+          "branch": "feature/week02-geometry",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/20"
+        },
+        {
+          "number": 19,
+          "title": "docs(week02): record Student B validation and RFD868x manual",
+          "state": "closed",
+          "merged_at": "2026-10-18T18:20:54Z",
+          "head": "4c7839eade75fbecdf639d0182122edc8eec763e",
+          "branch": "docs/week02-geodesy",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/19"
+        },
+        {
+          "number": 18,
+          "title": "Week 2: add geodeticToAzEl wrapper and end-to-end geometry tests",
+          "state": "closed",
+          "merged_at": "2026-10-14T15:41:52Z",
+          "head": "23cca73885be90507c63497f2932599c6d1f0281",
+          "branch": "feature/week02-geometry",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/18"
+        },
+        {
+          "number": 17,
+          "title": "feat(geometry): add Student B geodesy transforms and tests",
+          "state": "closed",
+          "merged_at": "2026-10-11T11:52:08Z",
+          "head": "89742d9770303c6b4d8338f05c13f4d5d60ad90a",
+          "branch": "docs/week02-geodesy",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/17"
+        },
+        {
+          "number": 16,
+          "title": "docs: add Student B geodesy research and materials",
+          "state": "closed",
+          "merged_at": "2026-10-09T23:04:31Z",
+          "head": "25cf059fcceabfac257ffc281cadcc9ec019a188",
+          "branch": "docs/week02-geodesy",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/16"
+        },
+        {
+          "number": 15,
+          "title": "Feature/week02 geometry",
+          "state": "closed",
+          "merged_at": "2026-10-09T08:48:42Z",
+          "head": "eba88e5286bc2552ae95ec202f9d4068d1938c82",
+          "branch": "feature/week02-geometry",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/15"
+        },
+        {
+          "number": 14,
+          "title": "docs: initialize Week 2 geometry work",
+          "state": "closed",
+          "merged_at": "2026-10-07T00:00:27Z",
+          "head": "a4dfaf0801cc8b265605c35817d0f9345b69f1f3",
+          "branch": "feature/week02-geometry",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/14"
+        },
+        {
+          "number": 13,
+          "title": "docs: close Week 1 gate and open Week 2",
+          "state": "closed",
+          "merged_at": "2026-10-06T23:57:35Z",
+          "head": "9101d477e7b21fa7c66ed5bb685b02550e261665",
+          "branch": "docs/research-architecture-update",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/13"
+        },
+        {
+          "number": 12,
+          "title": "docs: integrate research findings into project architecture",
+          "state": "closed",
+          "merged_at": "2026-10-06T19:54:02Z",
+          "head": "c1bbdc6b16082926be3c44947f118e7085db0ec6",
+          "branch": "docs/research-architecture-update",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/12"
+        },
+        {
+          "number": 11,
+          "title": "docs: Student B's independent Week 1 review",
+          "state": "closed",
+          "merged_at": "2026-10-03T02:55:59Z",
+          "head": "357a6602569ee4add19b7a5603fd7bc1288e42f6",
+          "branch": "docs/student-b-week01",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/11"
+        },
+        {
+          "number": 10,
+          "title": "Merge pull request #9 from egementuylu/docs/student-b-week01",
+          "state": "closed",
+          "merged_at": "2026-10-01T10:29:24Z",
+          "head": "4fa3dc9046f11b69017ec47cd4ac7595ca63446f",
+          "branch": "main",
+          "base": "docs/student-b-week01",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/10"
+        },
+        {
+          "number": 9,
+          "title": "Docs/student b week01",
+          "state": "closed",
+          "merged_at": "2026-10-01T10:24:45Z",
+          "head": "0e4106190449480573ed12cfc99bd3fcff147a30",
+          "branch": "docs/student-b-week01",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/9"
+        },
+        {
+          "number": 8,
+          "title": "docs: finalize Student A Week 1 records; keep project gate open",
+          "state": "closed",
+          "merged_at": "2026-09-30T11:36:10Z",
+          "head": "1433a8f43012da303484dcdf1c8a6cde93328fdc",
+          "branch": "cleanup/week01-local",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/8"
+        },
+        {
+          "number": 7,
+          "title": "Clean up Week 1 records and add independent conversion tests",
+          "state": "closed",
+          "merged_at": null,
+          "head": "c14b146c2b6165c18cef37b24b44ac1e567e0ab3",
+          "branch": "feature/week01-implementation",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/pull/7"
+        }
+      ],
+      "recentRuns": [
+        {
+          "id": 42777784597,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "4e3945a376ede479e02dc4b3c96f1c27c5de3176",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42777784597"
+        },
+        {
+          "id": 42777593457,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "e209f0db850bd173d4bccb4904398433fa8a8dd7",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42777593457"
+        },
+        {
+          "id": 42777000379,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "2c479090bc10c053dafd5e070da4992ef0a7fc75",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42777000379"
+        },
+        {
+          "id": 42776731997,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "60df594ec626cb66778c5b50bee8d192c17ef4fc",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42776731997"
+        },
+        {
+          "id": 42776197377,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "310cdc5439155d7ec2d8fd9275aaf4c6c30c2cb4",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42776197377"
+        },
+        {
+          "id": 42773260419,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "61f2c3a99fb9eb9243fd1474bf7797c953eaf191",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42773260419"
+        },
+        {
+          "id": 42772819758,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "d29ff53c694ba96120f901eccb19131e7ea94924",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42772819758"
+        },
+        {
+          "id": 42770680471,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "5b2e62c9fcf093048f86eb79494febe2fabc75ba",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42770680471"
+        },
+        {
+          "id": 42770525246,
+          "name": "Week 04 L0 numerical reference checks",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "63e882057051c01a53fc2f31c3b435513c6aef78",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42770525246"
+        },
+        {
+          "id": 42770525219,
+          "name": "Week 05 synthetic Python regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "63e882057051c01a53fc2f31c3b435513c6aef78",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Communication/actions/runs/42770525219"
+        }
+      ],
+      "milestones": [],
+      "labelPolicy": "Only default labels existed at initial audit; priority recorded in issue titles/triage."
+    },
+    "Adaptive-UAV-Studio": {
+      "issues": [],
+      "branches": [
+        {
+          "name": "docs/main-protection-preparation-20261108",
+          "sha": "2b0aa220d302b0c3e7222a05686e9cfb16f7d0b4"
+        },
+        {
+          "name": "docs/verified-desktop-evidence",
+          "sha": "c9e33d8661916a9d20800edbd9d1dbb46df9fd64"
+        },
+        {
+          "name": "feature/current-science-compatibility",
+          "sha": "f33de732d34af7de9e9f6a474607c86077832888"
+        },
+        {
+          "name": "feature/open-world-analytical-scenario",
+          "sha": "154418a6cd1c30a7b22209e00f36a5bdf5abae29"
+        },
+        {
+          "name": "feature/open-world-engineering-form",
+          "sha": "4bfa1443b8c71b3362159f18c1414f2ab15d5b73"
+        },
+        {
+          "name": "feature/review2-science-pin",
+          "sha": "9d910bbe7e32fd9c8dd43fd0b7f0bcf214282836"
+        },
+        {
+          "name": "feature/review-science-534f886",
+          "sha": "ab03e3fb87f3c7e545cc63285edb3ddf0ac1dbd7"
+        },
+        {
+          "name": "feature/two-mode-launcher",
+          "sha": "620e029e6627139da2e6506086e655321f888567"
+        },
+        {
+          "name": "feature/week05-science-compatibility",
+          "sha": "5eb552fa4d900d9775cbc39926c5cda0fd2c8df3"
+        },
+        {
+          "name": "feature/week11-science-compatibility",
+          "sha": "c98c9ac7411cb4132ee6d7fc5bc90890352e7614"
+        },
+        {
+          "name": "fix/clean-windows-package",
+          "sha": "b2ae11290cc2b5fc06d96e80a48077f33118d537"
+        },
+        {
+          "name": "fix/private-science-ci-review",
+          "sha": "6fe369d8590068ca8fa15672db76b96cdfd320b2"
+        },
+        {
+          "name": "fix/review2-studio",
+          "sha": "fe74c889683bec2083394e508adc2e24d2c01a0e"
+        },
+        {
+          "name": "fix/review3-config-input",
+          "sha": "26fff763bf4b8663612ea4a79e52e36b2465b519"
+        },
+        {
+          "name": "fix/review-provenance",
+          "sha": "4d4902ccb95837ed7f68a9eff95539d3a1c4514a"
+        },
+        {
+          "name": "fix/week11-review-state",
+          "sha": "6e3f1a79fff3ec0f609c862d6599ef9e89ab7bb0"
+        },
+        {
+          "name": "main",
+          "sha": "2350d23098b68e6eead48148672c64ce7900acfc"
+        },
+        {
+          "name": "review/merge-evidence-gate",
+          "sha": "71f57d6e7044b124132f76dc77179ac4af49f2bd"
+        },
+        {
+          "name": "student-b/video-panel",
+          "sha": "c1d2f448b20855979e75a22b49c7b2cb1df14283"
+        },
+        {
+          "name": "test/openworld-windows-runner",
+          "sha": "4e30205eca2bb2c2d0c529f0f50fd9dc1b2876b6"
+        },
+        {
+          "name": "test/packaged-openworld-lifecycle",
+          "sha": "fb39f421d02b345fe0adccd0e54e1aaec7d52ba5"
+        },
+        {
+          "name": "test/week11-packaged-execution",
+          "sha": "cc21dc6486301df4f3ef31393b5b4ac1afb34f05"
+        },
+        {
+          "name": "test/week11-packaged-warning",
+          "sha": "edc8cfc1742a805053fd2e9954eccb6dd0dc532c"
+        }
+      ],
+      "pullRequests": [
+        {
+          "number": 21,
+          "title": "Verify merged result-input warning in actual packaged Windows application",
+          "state": "closed",
+          "merged_at": "2026-11-10T07:40:50Z",
+          "head": "edc8cfc1742a805053fd2e9954eccb6dd0dc532c",
+          "branch": "test/week11-packaged-warning",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/21"
+        },
+        {
+          "number": 20,
+          "title": "Warn when saved results differ from current form and align review workflow",
+          "state": "closed",
+          "merged_at": "2026-11-10T07:09:03Z",
+          "head": "6e3f1a79fff3ec0f609c862d6599ef9e89ab7bb0",
+          "branch": "fix/week11-review-state",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/20"
+        },
+        {
+          "number": 19,
+          "title": "Verify actual packaged Week11 MATLAB form execution and restored result",
+          "state": "closed",
+          "merged_at": "2026-11-10T06:32:35Z",
+          "head": "cc21dc6486301df4f3ef31393b5b4ac1afb34f05",
+          "branch": "test/week11-packaged-execution",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/19"
+        },
+        {
+          "number": 18,
+          "title": "Validate Studio against Week11 scientific main and update science pin",
+          "state": "closed",
+          "merged_at": "2026-11-09T22:54:50Z",
+          "head": "c98c9ac7411cb4132ee6d7fc5bc90890352e7614",
+          "branch": "feature/week11-science-compatibility",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/18"
+        },
+        {
+          "number": 17,
+          "title": "Prepare independent main review rules without documentation PR check lockout",
+          "state": "closed",
+          "merged_at": "2026-11-08T16:39:51Z",
+          "head": "2b0aa220d302b0c3e7222a05686e9cfb16f7d0b4",
+          "branch": "docs/main-protection-preparation-20261108",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/17"
+        },
+        {
+          "number": 16,
+          "title": "Resolve third-review role-band duplication and fractional input comparison",
+          "state": "closed",
+          "merged_at": "2026-11-08T16:21:09Z",
+          "head": "26fff763bf4b8663612ea4a79e52e36b2465b519",
+          "branch": "fix/review3-config-input",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/16"
+        },
+        {
+          "number": 15,
+          "title": "Preserve packaged Windows evidence and make exact-head review gates actionable",
+          "state": "closed",
+          "merged_at": "2026-11-08T13:48:13Z",
+          "head": "71f57d6e7044b124132f76dc77179ac4af49f2bd",
+          "branch": "review/merge-evidence-gate",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/15"
+        },
+        {
+          "number": 14,
+          "title": "Run real packaged Open World MATLAB lifecycle on Windows",
+          "state": "closed",
+          "merged_at": "2026-11-08T13:26:53Z",
+          "head": "4e30205eca2bb2c2d0c529f0f50fd9dc1b2876b6",
+          "branch": "test/openworld-windows-runner",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/14"
+        },
+        {
+          "number": 13,
+          "title": "test(studio): verify new Open World MATLAB scenario in packaged Electron lifecycle",
+          "state": "closed",
+          "merged_at": "2026-11-08T12:14:02Z",
+          "head": "fb39f421d02b345fe0adccd0e54e1aaec7d52ba5",
+          "branch": "test/packaged-openworld-lifecycle",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/13"
+        },
+        {
+          "number": 12,
+          "title": "Build typed Open World engineering workspace with MATLAB replay",
+          "state": "closed",
+          "merged_at": "2026-11-08T11:37:02Z",
+          "head": "4bfa1443b8c71b3362159f18c1414f2ab15d5b73",
+          "branch": "feature/open-world-engineering-form",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/12"
+        },
+        {
+          "number": 11,
+          "title": "Execute safe declarative Open World trajectory and analytical dual-link RF",
+          "state": "closed",
+          "merged_at": "2026-11-07T23:12:16Z",
+          "head": "154418a6cd1c30a7b22209e00f36a5bdf5abae29",
+          "branch": "feature/open-world-analytical-scenario",
+          "base": "feature/current-science-compatibility",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/11"
+        },
+        {
+          "number": 10,
+          "title": "Pin current scientific main and validate Week5 compatibility",
+          "state": "closed",
+          "merged_at": "2026-11-07T23:12:05Z",
+          "head": "944923f52fe584d7a216ca533feb27f6747414e8",
+          "branch": "feature/current-science-compatibility",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/10"
+        },
+        {
+          "number": 9,
+          "title": "Prepare science 68c7104 pin with actual compatibility tests and fresh replay",
+          "state": "closed",
+          "merged_at": "2026-11-07T22:31:39Z",
+          "head": "9d910bbe7e32fd9c8dd43fd0b7f0bcf214282836",
+          "branch": "feature/review2-science-pin",
+          "base": "fix/review2-studio",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/9"
+        },
+        {
+          "number": 8,
+          "title": "Refresh real MATLAB replay and validate packaged MATLAB success across restart",
+          "state": "closed",
+          "merged_at": "2026-11-07T22:31:26Z",
+          "head": "098b61251f2700e1d2786aaac1c0c0b2b2d12ecd",
+          "branch": "fix/review2-studio",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/8"
+        },
+        {
+          "number": 7,
+          "title": "Prepare measured-QA science pin with explicit pending-review gate",
+          "state": "closed",
+          "merged_at": "2026-11-07T20:42:38Z",
+          "head": "ab03e3fb87f3c7e545cc63285edb3ddf0ac1dbd7",
+          "branch": "feature/review-science-534f886",
+          "base": "fix/clean-windows-package",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/7"
+        },
+        {
+          "number": 6,
+          "title": "Fix Windows evidence checkout without weakening package integrity",
+          "state": "closed",
+          "merged_at": "2026-11-07T20:28:52Z",
+          "head": "ca6dfd62c11ba0160df2d2f426ded93aa08f40cf",
+          "branch": "fix/clean-windows-package",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/6"
+        },
+        {
+          "number": 5,
+          "title": "Integrate reviewed Week5 science pin and real MATLAB jobs",
+          "state": "closed",
+          "merged_at": "2026-11-07T19:41:46Z",
+          "head": "5eb552fa4d900d9775cbc39926c5cda0fd2c8df3",
+          "branch": "feature/week05-science-compatibility",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/5"
+        },
+        {
+          "number": 4,
+          "title": "Fix Claude review: export identity, scientific phases and packaged provenance",
+          "state": "closed",
+          "merged_at": "2026-11-07T18:29:46Z",
+          "head": "4d4902ccb95837ed7f68a9eff95539d3a1c4514a",
+          "branch": "fix/review-provenance",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/4"
+        },
+        {
+          "number": 3,
+          "title": "Desktop startup: two simulation modes and open-world architecture",
+          "state": "closed",
+          "merged_at": "2026-11-07T17:55:24Z",
+          "head": "620e029e6627139da2e6506086e655321f888567",
+          "branch": "feature/two-mode-launcher",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/3"
+        },
+        {
+          "number": 2,
+          "title": "Record clean portable lifecycle evidence and verified private-science access",
+          "state": "closed",
+          "merged_at": "2026-11-07T17:26:04Z",
+          "head": "c9e33d8661916a9d20800edbd9d1dbb46df9fd64",
+          "branch": "docs/verified-desktop-evidence",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/2"
+        },
+        {
+          "number": 1,
+          "title": "Separate private-science CI gate and fix clean-clone replay packaging",
+          "state": "closed",
+          "merged_at": "2026-11-07T17:02:45Z",
+          "head": "389eef0f100a80e5c224607b3f381129aa11fa5a",
+          "branch": "fix/private-science-ci-review",
+          "base": "main",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/pull/1"
+        }
+      ],
+      "recentRuns": [
+        {
+          "id": 42776978203,
+          "name": "Review evidence integrity",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "2350d23098b68e6eead48148672c64ce7900acfc",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42776978203"
+        },
+        {
+          "id": 42776978159,
+          "name": "Studio desktop",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "2350d23098b68e6eead48148672c64ce7900acfc",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42776978159"
+        },
+        {
+          "id": 42776619484,
+          "name": "Studio desktop",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "edc8cfc1742a805053fd2e9954eccb6dd0dc532c",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42776619484"
+        },
+        {
+          "id": 42776619235,
+          "name": "Review evidence integrity",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "edc8cfc1742a805053fd2e9954eccb6dd0dc532c",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42776619235"
+        },
+        {
+          "id": 42776607895,
+          "name": "Review evidence integrity",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "edc8cfc1742a805053fd2e9954eccb6dd0dc532c",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42776607895"
+        },
+        {
+          "id": 42776607711,
+          "name": "Studio desktop",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "edc8cfc1742a805053fd2e9954eccb6dd0dc532c",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42776607711"
+        },
+        {
+          "id": 42773281183,
+          "name": "Review evidence integrity",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "2811e7539d4f86e8ea5322c6a2192b597b633489",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42773281183"
+        },
+        {
+          "id": 42773280860,
+          "name": "Studio desktop",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "2811e7539d4f86e8ea5322c6a2192b597b633489",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42773280860"
+        },
+        {
+          "id": 42772831001,
+          "name": "Review evidence integrity",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "6e3f1a79fff3ec0f609c862d6599ef9e89ab7bb0",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42772831001"
+        },
+        {
+          "id": 42772830872,
+          "name": "Studio desktop",
+          "status": "completed",
+          "conclusion": "success",
+          "sha": "6e3f1a79fff3ec0f609c862d6599ef9e89ab7bb0",
+          "url": "https://github.com/egementuylu/Adaptive-UAV-Studio/actions/runs/42772830872"
+        }
+      ],
+      "milestones": [],
+      "labelPolicy": "Only default labels existed at initial audit; priority recorded in issue titles/triage."
+    }
+  }
+}

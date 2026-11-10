@@ -1,0 +1,27 @@
+{
+  "sourceSHA": "e983fdbffba563e4ee87d3b89e5f56558090bca8",
+  "matlabVersion": "R2026a Update5",
+  "matlabPassed": 207,
+  "matlabFailed": 0,
+  "matlabIncomplete": 0,
+  "matlabExitCode": 0,
+  "pythonPassed": 209,
+  "pythonExitCode": 0,
+  "sourceSHA256": {
+    "src/video/bitrateFirstStep.m": "4bf3a80b8b8dbe443f5ce1be7732498431253f7d27c54ab5b876bc8d2e08cbc9",
+    "tests/unit/test_bitrate_first.m": "f905448ac413ce5263a5945d346f9e290bc7504f63cde6b71edfbda14e19287c",
+    "docs/weekly/WEEK12_BITRATE_DESIGN.md": "74c85c87e795e595ca3bed4be5ac439647fe38c33d8f9b3d61db19d21c9e3b94"
+  },
+  "scientificSourceUnchangedAfterTests": true,
+  "scope": "Synthetic pure recommendation startup only",
+  "notRun": [
+    "causal event adapter",
+    "fixed-vs-adaptive benchmark",
+    "codec/perceptual QoE",
+    "physical measurements",
+    "new Studio integration",
+    "Student A/B human review",
+    "corrected-head Claude review"
+  ],
+  "setupFailures": "Initial MATLAB filesystem launch/path and Python Windows alias/missing numpy; corrected environment, no source modification; original root logs retained"
+}

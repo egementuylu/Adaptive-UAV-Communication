@@ -80,3 +80,12 @@ Week11 capacity/queue stage now executed: [report](WEEK11_CAPACITY_QUEUE_REPORT.
 ## Current Week11 closure (2026-11-10)
 
 Week11 CLOSED/PASS ONLY for bounded synthetic baseline,probe estimator,budget and discrete queue experiment,by [owner decision](../reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md). All earlier ACTIVE/PENDING snapshots are historical. See [completion packet](WEEK11_COMPLETION_PACKET.md). Physical calibration/fitting BLOCKED,actual camera/network performance unverified;Week12 remains NOT STARTED.
+
+## Current Week12 startup (2026-11-10)
+
+Earlier NOT STARTED snapshots are historical. Week12 ACTIVE/PENDING under
+[plan](WEEK12_PLAN.md),following [entry audit](WEEK11_TO_WEEK12_AUDIT.md).
+Pure bitrate-only recommendation startup tested at e983fdb (MATLAB207/Python209
+PASS). Causal adapter/full fixed-adaptive benchmark/reference and actual QoE
+remain pending (#108/#109). No physical calibration,encoder deployment or
+Week12 closure inferred;Studio integration conditional on a real consumer.

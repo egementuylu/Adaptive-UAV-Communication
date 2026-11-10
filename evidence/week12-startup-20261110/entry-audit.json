@@ -1,0 +1,16 @@
+{
+  "auditedMain": "4e3945a376ede479e02dc4b3c96f1c27c5de3176",
+  "scope": "Read/hash/replay audit; not new physical measurements or human review",
+  "unchangedWeek11ScientificFiles": 195,
+  "verifiedHistoricalEvidenceFiles": 79,
+  "verifiedArchivedMatlabRows": 203,
+  "replay": {
+    "status": "PASS",
+    "observationRows": 115,
+    "decisionRows": 510,
+    "queueRows": 120,
+    "summaryRows": 6,
+    "sourceSHA": "b08ec07a304c160cb059db5f63c238518552c35f",
+    "scope": "Frozen synthetic probe arithmetic and discrete queue,not hardware throughput/loss/QoE or human review"
+  }
+}
