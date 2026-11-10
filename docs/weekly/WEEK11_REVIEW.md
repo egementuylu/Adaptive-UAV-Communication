@@ -18,3 +18,5 @@ FFmpeg aircraft video decode130frames is separate from VLC/FFplay operational
 server playback,which is NOT RUN. Prior Studio pin+packaged201sample execution
 verified separately (StudioPR18/19 merged);no new Week11 capacity UI. Week12
 adaptation not started. Separate owner disposition required for bounded closure.
+
+F-01/F-06 interpretation corrected after independently reproduced diagnostic;see [Claude disposition](../reviews/WEEK11_CLAUDE_DISPOSITION.md). Criterion4 bounded synthetic interpretation now includes material discrete/continuous difference;owner closure remains PENDING.

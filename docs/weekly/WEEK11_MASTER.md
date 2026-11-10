@@ -13,3 +13,5 @@ Actual startup execution is recorded in WEEK11_STARTUP_VALIDATION.md once run.
 2026-11-10 Codex AI: owner continuation opens capacity/queue slice. Freeze c3efa33 before code0d30fab. Initial MATLAB203 tests PASS but export stopped on dirty source as Python audit was being added;not counted complete run. Parameter source/hash records added before final clean run. Six synthetic cases predeclared;no result-based parameter tuning.
 
 Final clean b08ec07 executed MATLAB203/Python209 PASS. Both exports115/510/120rows+6summaries independently audited,fourCSVs identical. Report and gate updated;owner closure pending. Three exporter precondition/Windows issues corrected;failed logs retained. No physical applicability claim.
+
+2026-11-10 owner supplied Claude review of5b2e62c/a69dc4a. Independently reproduced timestep/recovery/continuous queue differences;report corrected without changing scored data. Added configured Bullet provenance,FPS-01 and shareable transcription. Studio mismatch/process changes separately validated;no new physical admission.

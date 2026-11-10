@@ -28,6 +28,25 @@ original registry Git bytes preserved,IDs unique,source hash resolves.
 | stale | 63/85 | 495695.759226 | 72 | 72 | 0 | 0 |
 | unsaturated | 64/85 | 474341.649025 | 72 | 72 | 0 | 0 |
 
+**F-01 interpretation correction before Week11 closure:** the table's
+6.4/14.4Mbit figures are **discrete arrival-first dropped bits**,not measured
+packet loss. With identical piecewise rates and7.2Mbit buffer,the exact
+continuous-fluid losses are2.8/10.8Mbit. The1s convention overstates those by
+3.6Mbit each (2.286x/1.333x);2.0/3.6Mbit of discrete loss occurs during recovery
+even though service then exceeds demand. The buffer holds2s of offered demand
+and the step is1s,so the batching artifact is material. Diagnostic dt1/.1/.01s
+drops are6.4/3.16/2.836Mbit and14.4/11.16/10.836Mbit. These are diagnostics,
+not replacement benchmark scores or a changed design. Do not feed raw discrete
+drop into a future Week12 bitrate controller as physical loss or validated
+congestion feedback;first declare and validate the intended queue semantics.
+See [independent calculation](../../evidence/week11-claude-remediation-20261110/queue-diagnostic.json).
+
+**F-06 naming clarification:** peakQueue_bits in the unchanged frozen CSV is
+maximum **post-service/end-of-interval backlog** (bottleneck5.6Mbit),not the
+within-interval peak. The maximum after admission/before service is7.2Mbit
+for both bottleneck and outage. meanEndQueue_bits likewise samples interval
+ends;neither field is a continuous-time queue occupancy extremum/integral.
+
 Full precision [summary](../../evidence/week11-capacity-queue-20261110/summary.csv).
 Unavailable RMSE samples excluded EXPLICITLY;coverage reported,not silently
 imputed. Lower RMSE in missing case does not establish a better estimator:
