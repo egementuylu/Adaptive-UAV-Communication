@@ -8,9 +8,14 @@ Scope: kernel-level replay of the precommitted cases. NOT the W12-4 fixed
 versus adaptive result, not hardware throughput, loss or QoE, not human review.
 
 Usage:
-  python scripts/week12_kernel_preview_audit.py FOLDER             audit only
-  python scripts/week12_kernel_preview_audit.py FOLDER --manifest  audit, then
-      write FOLDER/manifest.json with SHA-256 of every file (only on PASS)
+  python scripts/week12_kernel_preview_audit.py FOLDER             audit an
+      archived pack: rows, the existing manifest.json and the source identity
+  python scripts/week12_kernel_preview_audit.py FOLDER --manifest  audit rows
+      and source identity, then write FOLDER/manifest.json (only on PASS)
+
+Source identity: sourceSHA must resolve to a commit object in this repository
+and that commit's tree must equal sourceTree. A shallow clone that lacks the
+commit fails closed; fetch it first (git fetch --depth=1 origin SHA).
 """
 import csv
 import hashlib
@@ -18,6 +23,7 @@ import json
 import math
 import pathlib
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -83,6 +89,36 @@ def audit(folder):
                       "not hardware throughput/loss/QoE or human review")
 
 
+def verify_manifest(folder):
+    """The stored manifest must list exactly the pack's files and every SHA-256 must match."""
+    folder = pathlib.Path(folder)
+    path = folder / "manifest.json"
+    require(path.is_file(), "manifest missing")
+    stored = json.loads(path.read_text(encoding="utf-8")).get("files")
+    require(isinstance(stored, dict) and stored, "manifest format")
+    present = sorted(p.name for p in folder.iterdir() if p.is_file() and p.name != "manifest.json")
+    require(sorted(stored) == present, "manifest file set")
+    for name in present:
+        require(hashlib.sha256((folder / name).read_bytes()).hexdigest() == stored[name], "manifest hash " + name)
+    return stored
+
+
+def verify_identity(folder, repo=ROOT):
+    """sourceSHA must be a commit in repo whose tree is sourceTree (fails closed if git cannot tell)."""
+    m = json.loads((pathlib.Path(folder) / "experiment.json").read_text(encoding="utf-8"))
+    sha, tree = m.get("sourceSHA"), m.get("sourceTree")
+    for value in (sha, tree):
+        require(isinstance(value, str) and re.fullmatch("[a-f0-9]{40}", value), "identity")
+
+    def git(*args):
+        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+
+    require(git("cat-file", "-t", sha) == "commit", "sourceSHA is not a commit in this repository")
+    require(git("rev-parse", sha + "^{tree}") == tree, "sourceTree does not match sourceSHA")
+    return dict(sourceSHA=sha, sourceTree=tree)
+
+
 def write_manifest(folder):
     """Pin every file by SHA-256 after converting CRLF to LF (content otherwise unchanged).
 
@@ -108,6 +144,11 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     require(len(args) in (1, 2) and (len(args) == 1 or args[1] == "--manifest"), "Usage: FOLDER [--manifest]")
     result = audit(args[0])
+    verify_identity(args[0])
+    result["identity"] = "COMMIT_TREE_MATCH"
     if len(args) == 2:
         result["manifest"] = write_manifest(args[0])
+    else:
+        verify_manifest(args[0])
+        result["manifest"] = "VERIFIED"
     print(json.dumps(result, indent=2))
