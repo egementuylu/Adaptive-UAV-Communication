@@ -152,6 +152,9 @@ real `videoCapacityBudget` and `bitrateFirstStep` and returns three tables
 `scripts/exportWeek12KernelPreview.m` writes the pack from a clean committed
 tree. `scripts/week12_kernel_preview_audit.py` recomputes every row in Python
 and, only on PASS, writes `manifest.json` (SHA-256 per file, LF line endings).
+Run without `--manifest` on an archived pack, it also requires the stored
+manifest to match every file and `sourceSHA` to be a commit in this repository
+whose tree is `sourceTree`; a shallow clone without that commit fails closed.
 
 Scope: `KERNEL_LEVEL_PREVIEW_NO_ADAPTER_NOT_W12_4`. It shows the precommitted
 kernel events for the Adaptive UAV Studio. It has no adapter freshness logic,
