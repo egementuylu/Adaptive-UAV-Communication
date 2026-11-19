@@ -157,10 +157,26 @@ Scope: `KERNEL_LEVEL_PREVIEW_NO_ADAPTER_NOT_W12_4`. It shows the precommitted
 kernel events for the Adaptive UAV Studio. It has no adapter freshness logic,
 no queue, and no fixed versus adaptive score; W12-4 replaces it after W12-2.
 
-## Pending, not part of this freeze
+## Registry
 
-- PARAMETER_REGISTRY.csv / SOURCE_REGISTRY.csv rows for the new values (ladder
-  reuse, case boundaries, oscillation levels, refinement steps, tolerances)
-  after the config is committed, because the source row records the committed
-  blob hash.
-- Human review of this freeze (independent review rule).
+`SRC-036` pins the committed config blob (`cc0e468`, 4163 bytes, SHA-256
+`6ee071fd…0f4ec8`, LF bytes). `P-121`…`P-138` record every value this freeze
+adds: ladder and recovery count (W12-1 fixture reused), both policies, the
+scoring horizon, the truth segments of the bottleneck, outage, recovery and
+oscillatory cases, the fault windows of the missing, stale and unsaturated
+cases, the queue refinement steps and convergence limits, and the
+conservation tolerances. All are `ASSUMED / TO_BE_VERIFIED`. Inherited Week 11
+values keep their rows `P-103`…`P-116`; the target keeps `P-003`.
+`scripts/test_week12_registry.py` checks that each row equals the config value
+it points to, that `SRC-036` matches the config bytes, that every precommitted
+setting has a row, and that inherited values still equal the Week 11 rows.
+
+## Status
+
+W12-3 deliverables are in place: frozen design, independent Python
+expectations, kernel-level golden events, preview pack (audit PASS) and
+registry rows. Still open, outside W12-3:
+
+- Human review of this freeze (independent review rule, PROJECT_RULES 14).
+- The three findings above, for W12-2.
+- W12-4 scoring, which depends on W12-2.
