@@ -1,0 +1,5 @@
+{
+  "truth": ["caseID", "segment", "start_s", "end_s", "truth_bps"],
+  "probes": ["caseID", "probeIndex", "intervalStart_s", "metricTime_s", "arrivalTime_s", "served_bits", "saturated", "arrived", "fault"],
+  "decisions": ["caseID", "probeIndex", "arrivalTime_s", "capacity_bps", "payloadBudget_bps", "budgetStatus", "previous_bps", "recoveryCountBefore", "bitrate_bps", "recoveryCount", "status", "afterHorizon"]
+}

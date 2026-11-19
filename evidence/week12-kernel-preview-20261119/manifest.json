@@ -1,0 +1,9 @@
+{
+  "files": {
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "decisions.csv": "6220f8c5aaa433205f16c470cba355f0810b66b4da2399de0018de4f96d54ec1",
+    "experiment.json": "4e8c9fee0d275b9a1395355d170af45bcefcf7441abd4ccffb9ffaf56bd34c06",
+    "probes.csv": "37680c95208f5304f38ad32ea942efd2217b59bee3a61c9493566b0d947dcf96",
+    "truth.csv": "72753e3250ed922c5604c09ceb7e85ec2401becf0cf85247c064257f86091093"
+  }
+}
