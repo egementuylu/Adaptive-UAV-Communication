@@ -51,4 +51,78 @@ For each of the eight cases and each policy:
 
 ## Results
 
-Appended after the run.
+Run: MATLAB R2024b Update 9 (Windows), clean clone of `e089a68`
+(tree `d56ee4e`). Evidence pack:
+[`evidence/week12-fixed-vs-adaptive-20261124`](../../evidence/week12-fixed-vs-adaptive-20261124/),
+164 events, 644 reference segments, 16 summaries, 64 convergence rows.
+Two exports are byte-identical. The independent Python audit
+(`scripts/week12_benchmark_audit.py`, no MATLAB code) recomputes every row and
+passes; the manifest and the source commit-tree identity verify.
+
+### Criterion 4: the Week11 queue artifact is resolved
+
+All 16 case/policy pairs converge (finest pair within 0.1 % of offered bits;
+backlog within 1 % of the reference where the reference is non-zero; 8 rows
+are NOT_APPLICABLE_REFERENCE_ZERO because no queue ever forms). Only the
+fixed policy drops bits, so only those rows show the artifact:
+
+| Case | Policy | Dropped, 1 s step [Mbit] | Dropped, 0.001 s [Mbit] | Dropped, exact reference [Mbit] | Backlog check | Verdict |
+|---|---|---|---|---|---|---|
+| bottleneck | fixed | 2.720 | 1.2836 | 1.2800 | CHECKED | CONVERGED |
+| outage | fixed | 38.520 | 38.5200 | 38.5200 | CHECKED | CONVERGED |
+| recovery | fixed | 8.400 | 6.2436 | 6.2400 | CHECKED | CONVERGED |
+| oscillatory_threshold | fixed | 2.640 | 0.3036 | 0.3000 | CHECKED | CONVERGED |
+
+The 1 s step overstates drops by 2.1x (bottleneck), 1.3x (recovery) and
+8.8x (oscillatory threshold); outage is exact because the link is at 0. All
+numbers below therefore come from the exact reference, never from a grid.
+
+### Fixed 3 Mbit/s versus adaptive, every metric (exact reference)
+
+Delivered payload = served wire bits / 1.2. "censored" = the policy is not
+back at 3 Mbit/s by 20 s.
+
+| Case | Policy | Offered payload [Mbit] | Delivered payload [Mbit] | Dropped wire [Mbit] | Residual [Mbit] | Backlog [Mbit·s] | Peak [Mbit] | Overload [s] | Switches (down/up) | Suspended [s] | Unknown [s] | Recovery delay [s] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| healthy | fixed | 60.00 | 60.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 (0/0) | 0.00 | 0.00 | – |
+| healthy | adaptive | 60.00 | 60.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 (0/0) | 0.00 | 0.00 | – |
+| bottleneck | fixed | 60.00 | 58.93 | 1.28 | 0.00 | 32.76 | 7.20 | 5.30 | 0 (0/0) | 0.00 | 0.00 | 0.00 |
+| bottleneck | adaptive | 44.00 | 44.00 | 0.00 | 0.00 | 4.75 | 1.92 | 1.95 | 4 (2/2) | 0.00 | 0.00 | 5.65 |
+| outage | fixed | 60.00 | 21.90 | 38.52 | 7.20 | 84.24 | 7.20 | 12.70 | 0 (0/0) | 0.00 | 0.00 | censored |
+| outage | adaptive | 25.75 | 21.90 | 0.00 | 4.62 | 55.31 | 4.62 | 1.95 | 2 (2/0) | 10.75 | 0.00 | censored |
+| recovery | fixed | 60.00 | 54.80 | 6.24 | 0.00 | 55.08 | 7.20 | 8.40 | 0 (0/0) | 0.00 | 0.00 | 0.00 |
+| recovery | adaptive | 37.00 | 37.00 | 0.00 | 0.00 | 3.75 | 2.00 | 1.25 | 3 (1/2) | 0.00 | 0.00 | 5.85 |
+| missing | fixed | 60.00 | 60.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 (0/0) | 0.00 | 0.00 | 0.00 |
+| missing | adaptive | 29.00 | 29.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 3 (1/2) | 2.00 | 4.00 | censored |
+| stale | fixed | 60.00 | 60.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 (0/0) | 0.00 | 0.00 | 0.00 |
+| stale | adaptive | 29.50 | 29.50 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 3 (1/2) | 2.00 | 4.50 | censored |
+| unsaturated | fixed | 60.00 | 60.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 (0/0) | 0.00 | 0.00 | 0.00 |
+| unsaturated | adaptive | 29.00 | 29.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 3 (1/2) | 2.00 | 4.00 | censored |
+| oscillatory_threshold | fixed | 60.00 | 59.75 | 0.30 | 0.00 | 56.28 | 7.20 | 12.00 | 0 (0/0) | 0.00 | 0.00 | 0.00 |
+| oscillatory_threshold | adaptive | 33.25 | 33.25 | 0.00 | 0.00 | 1.29 | 1.03 | 1.15 | 3 (2/1) | 0.00 | 0.00 | censored |
+
+### What this shows (and does not)
+
+1. **Real link degradation (bottleneck, outage, recovery, oscillatory):** the
+   adaptive policy never drops a bit and keeps the queue small (bottleneck
+   backlog 4.75 vs 32.76 Mbit·s, peak 1.92 vs 7.20 Mbit). The price is less
+   payload: bottleneck delivers 44.0 vs 58.9 Mbit, recovery 37.0 vs 54.8,
+   oscillatory 33.3 vs 59.8. In outage both deliver the same 21.9 Mbit.
+2. **Recovery is slow by design:** one ladder step per three qualifying
+   probes gives 5.65 s (bottleneck) and 5.85 s (recovery) to return to
+   3 Mbit/s; oscillatory threshold is still at 2 Mbit/s at 20 s (censored).
+3. **Observation faults with a healthy link (missing, stale, unsaturated):**
+   the fixed policy loses nothing, while the adaptive policy halves the
+   offered payload (29.0 to 29.5 vs 60 Mbit) and is still at 1 Mbit/s at 20 s.
+   This is the frozen W12-1 rule "unknown resets to 0" (finding 1), not a
+   tuning choice. It is the main weakness of the current adaptive design.
+4. **No winner is declared.** Fixed delivers more payload in 6 of 8 cases;
+   adaptive avoids queue overflow in the 4 cases where the link really
+   degrades. Which matters more depends on video quality, which is NOT
+   modelled: a dropped wire bit in an H.264 stream (I-frame period 15) can
+   corrupt many frames, while a lower bitrate degrades every frame a little.
+   Converting these service metrics into perceptual quality needs the codec
+   evidence of #109 (see [QoE limitations](WEEK12_QOE_LIMITATIONS.md)).
+
+Scope: synthetic service proxy only. Inputs ASSUMED, outputs DERIVED,
+approved measurements 0, hardware applicability NOT ESTABLISHED.
