@@ -67,8 +67,11 @@ function [track,peak,id]=loadWindow(dirName,item,w)
     tag=extractBefore(string(item.id),"_");
     S=jsondecode(fileread(fullfile(dirName,tag+"_summary.json")));
     T=readtable(fullfile(dirName,tag+"_track.csv"));
-    win=S.windows.(item.window); s=win.start_s;
-    k=T.time_s>=s-1e-9 & T.time_s<=s+w+0.5;
+    win=S.windows.(item.window);
+    % the CSV stores times to 1e-6 s: start at the first sample of the window
+    s=T.time_s(find(T.time_s>=win.start_s-1e-5,1));
+    k=T.time_s>=s & T.time_s<=s+w+0.5;
+    assert(T.time_s(find(k,1,'last'))>=s+w,'week13:ShortWindow','Track does not cover the window.');
     track=struct('t_s',T.time_s(k)-s,'E_m',T.E_m(k),'N_m',T.N_m(k),'U_m',T.U_m(k));
     az=T.az_deg(k); t=track.t_s; rngM=T.range_m(k);
     d=abs(mod(diff(az)+180,360)-180)./diff(t); d(rngM(2:end)<=30 | rngM(1:end-1)<=30)=0;
