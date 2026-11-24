@@ -1,0 +1,17 @@
+caseID,policy,offeredPayload_bits,deliveredPayload_bits,dropped_bits,residualQueue_bits,integratedBacklog_bit_s,peakQueue_bits,overloadDuration_s,bitrateSwitchCount,decreaseCount,increaseCount,timeAt_0_bps_s,timeAt_500000_bps_s,timeAt_1000000_bps_s,timeAt_2000000_bps_s,timeAt_3000000_bps_s,suspendedDuration_s,unknownDuration_s,restoration_s,recoveryDelay_s,censored,horizon_s
+healthy,fixed,60000000,60000000,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,NaN,NaN,0,20
+healthy,adaptive,60000000,60000000,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,NaN,NaN,0,20
+bottleneck,fixed,60000000,58933333.3333333,1280000,0,32760000,7200000,5.3,0,0,0,0,0,0,0,20,0,0,12.6,0,0,20
+bottleneck,adaptive,44000000,44000000,0,0,4746000,1920000,1.95,4,2,2,0,0,6,4,10,0,0,12.6,5.65,0,20
+outage,fixed,60000000,21900000,38520000,7200000,84240000,7200000,12.7,0,0,0,0,0,0,0,20,0,0,7.3,NaN,1,20
+outage,adaptive,25750000,21900000,0,4620000,55309500,4620000,1.95,2,2,0,10.75,0,1,0,8.25,10.75,0,7.3,NaN,1,20
+recovery,fixed,60000000,54800000,6240000,0,55080000,7200000,8.4,0,0,0,0,0,0,0,20,0,0,8.4,0,0,20
+recovery,adaptive,37000000,37000000,0,0,3750000,2000000,1.25,3,1,2,0,0,10,3,7,0,0,8.4,5.85,0,20
+missing,fixed,60000000,60000000,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,11.6,0,0,20
+missing,adaptive,29000000,29000000,0,0,0,0,0,3,1,2,6,3,2.75,0,8.25,2,4,11.6,NaN,1,20
+stale,fixed,60000000,60000000,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,12.6,0,0,20
+stale,adaptive,29500000,29500000,0,0,0,0,0,3,1,2,6.5,3,1.75,0,8.75,2,4.5,12.6,NaN,1,20
+unsaturated,fixed,60000000,60000000,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,11.6,0,0,20
+unsaturated,adaptive,29000000,29000000,0,0,0,0,0,3,1,2,6,3,2.75,0,8.25,2,4,11.6,NaN,1,20
+oscillatory_threshold,fixed,60000000,59750000,299999.999999999,0,56284000,7200000,12,0,0,0,0,0,0,0,20,0,0,16.1,0,0,20
+oscillatory_threshold,adaptive,33250000,33250000,0,0,1291500,1035000,1.15,3,2,1,0,0,12,2.75,5.25,0,0,16.1,NaN,1,20

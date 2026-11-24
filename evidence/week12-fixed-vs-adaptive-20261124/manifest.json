@@ -1,0 +1,11 @@
+{
+  "files": {
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "convergence.csv": "00946c0d469bebe89c2b71660cfa4d7c082621f2aabd9d187274fbee5c92e48e",
+    "convergence_verdict.csv": "717111a0b6a9a803c338f5c9b76ae0b1198b2bcd8ea12af891491f9cd2e5d07e",
+    "events.csv": "539664f8e56dc1210449bb6451890ab6d306a2f61327598fc9e577efb22f20d9",
+    "experiment.json": "2f1e0e1705a947867b515c6e34a76b5257a209981217520778d9bfe932aab846",
+    "segments.csv": "a8c5168b5b55a35f39fd5e81702d758a7f23eaf9c6e538bf2214830133ec628f",
+    "summary.csv": "ce117d4066d8aee18bb685fcca3fb1015c9ddb526d1413c82667daf84407350b"
+  }
+}
