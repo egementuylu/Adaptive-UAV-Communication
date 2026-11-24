@@ -1,4 +1,4 @@
-name: Week 05 synthetic Python regressions
+name: Python regressions (synthetic, all weeks)
 
 # Runs on every pull request and push to main (no path filter), so a required
 # check can never stay pending on documentation-only pull requests.
