@@ -1,6 +1,7 @@
 # Week13: telemetry → tracker → video interaction, Monte Carlo and sensitivity
 
-2026-11-24. ACTIVE. Scope from the accepted
+2026-11-24. ACTIVE; 2026-11-25 CLOSED / PASS for the bounded simulated scope on
+owner merge ([result](WEEK13_RESULT.md), [packet](WEEK13_COMPLETION_PACKET.md)). Scope from the accepted
 [CP W13 001](../architecture/CHANGE_PROPOSAL_W13_001.md) (owner: accepted,
 capacity option A, real trajectories yes). AI-authored (Claude); human review
 NOT RECORDED. Inputs ASSUMED / DATASHEET / USER_RECORDED as labelled; approved
