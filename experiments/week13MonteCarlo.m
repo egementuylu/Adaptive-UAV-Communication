@@ -33,8 +33,11 @@ function M=week13MonteCarlo(trackDir,runsPerCell)
         if isempty(gcp('nocreate')), parpool; end
         workers=Inf;
     end
+    % load and check every window BEFORE any run, so a bad input fails at once
+    W=cell(numel(items),3);
+    for it=1:numel(items), [W{it,1},W{it,2},W{it,3}]=loadWindow(trackDir,items(it),w); end
     for it=1:numel(items)
-        [track,peak,id]=loadWindow(trackDir,items(it),w);
+        [track,peak,id]=W{it,:};
         tracks(end+1,:)={string(items(it).id),id.log,id.track,id.start_s}; %#ok<AGROW>
         for D=durations
             for pr=preds
@@ -75,8 +78,10 @@ function [track,peak,id]=loadWindow(dirName,item,w)
     S=jsondecode(fileread(fullfile(dirName,tag+"_summary.json")));
     T=readtable(fullfile(dirName,tag+"_track.csv"));
     win=S.windows.(item.window);
-    % the CSV stores times to 1e-6 s: start at the first sample of the window
-    s=T.time_s(find(T.time_s>=win.start_s-1e-5,1));
+    % start on a stored sample: the latest one at or before the rule's start
+    % (the closest-pass rule can shift a window to end at the track end, which
+    % is not always a sample time; flooring keeps the full 120 s covered)
+    s=T.time_s(find(T.time_s<=win.start_s+1e-5,1,'last'));
     k=T.time_s>=s & T.time_s<=s+w+0.5;
     assert(T.time_s(find(k,1,'last'))>=s+w-1e-6,'week13:ShortWindow','Track does not cover the window.');
     track=struct('t_s',T.time_s(k)-s,'E_m',T.E_m(k),'N_m',T.N_m(k),'U_m',T.U_m(k));
