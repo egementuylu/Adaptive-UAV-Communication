@@ -177,3 +177,20 @@ tests and PR after both-repository audit and complete issue triage. See
 slow recovery,separate RF links. Startup is isolated synthetic recommendation;
 no physical control,measured admission,CP-L1-002/CP-LQE-001 acceptance or Week12
 closure. Existing Week11 closure remains unchanged;full experiment tracked #108.
+
+## Open question K2: 868 vs 900 MHz telemetry (2026-11-24)
+
+Recorded on the owner's instruction after the 2026-11-16 project review. The
+repository has no written technical rationale for moving from the measured
+RFD868x to the proposed RFD900x, and the legality of 902–928 MHz operation in
+Turkey (BTK short-range device technical criteria, overlap with GSM-900) and
+the 30 dBm 868 MHz setting are TO_BE_VERIFIED. D-004 is NOT changed. Until the
+owner decides, every RFD900x result stays SIMULATED / DATASHEET-BASED and the
+historical RFD868x data cannot calibrate it.
+
+## Week13 proposal (2026-11-24)
+
+[CP W13 001](docs/architecture/CHANGE_PROPOSAL_W13_001.md) proposes the review's
+K3 (datasheet antenna parameters) and K4 (end-to-end telemetry → tracker →
+video interaction study with Monte Carlo). PROPOSED; not implemented before
+owner acceptance.
