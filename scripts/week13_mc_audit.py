@@ -40,10 +40,11 @@ def require(ok, what):
         raise ValueError(what)
 
 
-def close(a, b, tol=1e-9):
+def close(a, b, tol=1e-9, scale=1.0):
+    """Relative match; scale sets the floor (the size of the numbers rounded)."""
     if math.isnan(a) or math.isnan(b):
         return math.isnan(a) and math.isnan(b)
-    return abs(a - b) <= tol * max(1.0, abs(a), abs(b))
+    return abs(a - b) <= tol * max(scale, abs(a), abs(b))
 
 
 def draws(seed, outage_s, rule, peak_s):
@@ -108,7 +109,12 @@ def audit(folder):
         for metric in METRICS:
             s = summarise([float(r[metric]) for r in rows])
             for stat, val in s.items():
-                require(close(float(c[f"{metric}_{stat}"]), val), f"cell {k} {metric}_{stat}: {c[f'{metric}_{stat}']} != {val}")
+                # a standard error is a difference of batch means: its rounding
+                # noise scales with the metric's size, not with the SE itself
+                # (a constant metric gives MATLAB ~1e-8 where Python gives 0)
+                scale = max(1.0, abs(s["mean"])) if stat == "se" else 1.0
+                require(close(float(c[f"{metric}_{stat}"]), val, scale=scale),
+                        f"cell {k} {metric}_{stat}: {c[f'{metric}_{stat}']} != {val}")
     meta = json.loads((pathlib.Path(folder) / "experiment.json").read_text(encoding="utf-8"))
     require(meta.get("designID") == "W13-INTERACTION-V1" and meta.get("approvedMeasurements") == 0, "meta")
     require(meta.get("runRows") == len(runs) and meta.get("cellRows") == len(cells), "row counts")
