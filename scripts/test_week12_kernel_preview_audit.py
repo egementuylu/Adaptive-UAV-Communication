@@ -3,6 +3,7 @@ import csv
 import json
 import math
 import pathlib
+import subprocess
 import tempfile
 import unittest
 
@@ -98,6 +99,66 @@ class KernelPreviewAuditTests(unittest.TestCase):
         a.write_manifest(self.p)
         self.assertNotIn(b"\r\n", p.read_bytes())
         self.assertEqual(a.audit(self.p)["status"], "PASS")
+
+    def testManifestDetectsTamperedIdentity(self):
+        # Regression: editing sourceSHA/sourceTree after archiving used to PASS.
+        a.write_manifest(self.p)
+        a.verify_manifest(self.p)
+        self.meta["sourceSHA"], self.meta["sourceTree"] = "0" * 40, "f" * 40
+        self.save()
+        self.assertEqual(a.audit(self.p)["status"], "PASS")  # row content alone cannot see it
+        with self.assertRaises(ValueError):
+            a.verify_manifest(self.p)
+
+    def testManifestFileSetEnforced(self):
+        a.write_manifest(self.p)
+        (self.p / "extra.csv").write_text("x\n")
+        with self.assertRaises(ValueError):
+            a.verify_manifest(self.p)
+        (self.p / "extra.csv").unlink()
+        (self.p / "truth.csv").unlink()
+        with self.assertRaises(ValueError):
+            a.verify_manifest(self.p)
+
+    def testMissingManifestRejected(self):
+        with self.assertRaises(ValueError):
+            a.verify_manifest(self.p)
+
+    def testIdentityMustMatchGitCommitTree(self):
+        repo = pathlib.Path(self.temp.name) / "repo"
+        repo.mkdir()
+        git = lambda *x: subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", *x],
+                                        check=True, capture_output=True, text=True).stdout.strip()
+        git("init", "-q")
+        (repo / "f.txt").write_text("x\n")
+        git("add", "f.txt")
+        git("commit", "-q", "-m", "c")
+        sha, tree = git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}")
+        self.meta["sourceSHA"], self.meta["sourceTree"] = sha, tree
+        self.save()
+        self.assertEqual(a.verify_identity(self.p, repo)["sourceTree"], tree)
+        for bad in (dict(sourceTree="f" * 40), dict(sourceSHA="0" * 40), dict(sourceSHA=tree)):
+            meta = dict(self.meta, **bad)
+            (self.p / "experiment.json").write_text(json.dumps(meta))
+            with self.assertRaises(ValueError):
+                a.verify_identity(self.p, repo)
+
+
+class ArchivedPackTests(unittest.TestCase):
+    """The committed W12-3 pack must still verify against its own manifest and the expected rows."""
+    PACK = a.ROOT / "evidence" / "week12-kernel-preview-20261119"
+
+    def testArchivedPackContentAndManifest(self):
+        self.assertEqual(a.audit(self.PACK)["status"], "PASS")
+        self.assertEqual(len(a.verify_manifest(self.PACK)), 5)
+
+    def testArchivedPackIdentity(self):
+        sha = json.loads((self.PACK / "experiment.json").read_text(encoding="utf-8"))["sourceSHA"]
+        known = subprocess.run(["git", "-C", str(a.ROOT), "cat-file", "-e", sha + "^{commit}"],
+                               capture_output=True).returncode == 0
+        if not known:
+            self.skipTest("source commit not in this (shallow) clone; CLI audit fails closed instead")
+        a.verify_identity(self.PACK)
 
 
 if __name__ == "__main__":
