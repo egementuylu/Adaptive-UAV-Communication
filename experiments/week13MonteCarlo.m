@@ -26,6 +26,13 @@ function M=week13MonteCarlo(trackDir,runsPerCell)
     durations=cfg.telemetryOutage.durations_s(:)'; preds=string(cfg.predictors(:)');
     rules=string(cfg.telemetryOutage.startRules(:)');
     names=fieldnames(metricTemplate()); rows={}; cellRows={}; tracks={}; c=0;
+    % Parallel pool when the Parallel Computing Toolbox is licensed; results do
+    % not depend on it because every run has its own seed.
+    workers=0;
+    if license('test','Distrib_Computing_Toolbox') && ~isempty(ver('parallel'))
+        if isempty(gcp('nocreate')), parpool; end
+        workers=Inf;
+    end
     for it=1:numel(items)
         [track,peak,id]=loadWindow(trackDir,items(it),w);
         tracks(end+1,:)={string(items(it).id),id.log,id.track,id.start_s}; %#ok<AGROW>
@@ -33,9 +40,9 @@ function M=week13MonteCarlo(trackDir,runsPerCell)
             for pr=preds
                 for rule=rules
                     c=c+1; X=zeros(runsPerCell,numel(names)); F=zeros(runsPerCell,9);
-                    for r=1:runsPerCell
-                        seed=cfg.monteCarlo.seedBase+100000*c+r;
-                        [o,f]=drawOptions(cfg,seed,pr,D,rule,peak,w);
+                    seed0=cfg.monteCarlo.seedBase+100000*c;
+                    parfor (r=1:runsPerCell,workers)   % serial when no pool is available
+                        [o,f]=drawOptions(cfg,seed0+r,pr,D,rule,peak,w);
                         R=week13InteractionRun(track,cfg,o);
                         X(r,:)=cellfun(@(n)R.summary.(n),names)'; F(r,:)=f;
                     end
@@ -71,7 +78,7 @@ function [track,peak,id]=loadWindow(dirName,item,w)
     % the CSV stores times to 1e-6 s: start at the first sample of the window
     s=T.time_s(find(T.time_s>=win.start_s-1e-5,1));
     k=T.time_s>=s & T.time_s<=s+w+0.5;
-    assert(T.time_s(find(k,1,'last'))>=s+w,'week13:ShortWindow','Track does not cover the window.');
+    assert(T.time_s(find(k,1,'last'))>=s+w-1e-6,'week13:ShortWindow','Track does not cover the window.');
     track=struct('t_s',T.time_s(k)-s,'E_m',T.E_m(k),'N_m',T.N_m(k),'U_m',T.U_m(k));
     az=T.az_deg(k); t=track.t_s; rngM=T.range_m(k);
     d=abs(mod(diff(az)+180,360)-180)./diff(t); d(rngM(2:end)<=30 | rngM(1:end-1)<=30)=0;

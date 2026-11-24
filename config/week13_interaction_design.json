@@ -87,7 +87,8 @@
       "class": "ASSUMED; only the pointing attenuation is reported, no telemetry margin claim"}
   },
   "monteCarlo": {
-    "runsPerCell": 1000,
+    "runsPerCell": 200,
+    "runsPerCellDeviation": "Reduced from 1000 before any cell result was inspected: one run takes about 1.1 s in MATLAB R2024b, so 120 cells x 1000 runs would take about 37 h. Convergence is judged from the batch-mean standard error.",
     "seedBase": 20261124,
     "cells": "trajectory x outage duration x predictor x start rule",
     "convergence": "report batch-mean standard error of every summary mean (10 batches)",

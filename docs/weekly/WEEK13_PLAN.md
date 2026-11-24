@@ -50,7 +50,8 @@ quantities (range, azimuth, elevation, losses, rates) and summaries.
   azimuth rate (worst case) and at a uniformly random time (Monte Carlo).
 - **Predictors:** hold, constant velocity, Kalman (Week09 functions, frozen
   parameters).
-- **Monte Carlo:** ≥ 1000 seeded runs per (trajectory, D, predictor) over
+- **Monte Carlo:** 200 seeded runs per cell (reduced from the planned
+  ≥ 1000 before any result was seen: ~1.1 s per run, 120 cells; see config) over
   HPBW, mount boresight offset, position noise, command latency, MAC
   efficiency, sensitivity tolerance and outage start; mean and 5/50/95 %
   quantiles with batch-mean convergence check.
