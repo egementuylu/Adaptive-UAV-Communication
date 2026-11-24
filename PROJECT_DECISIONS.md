@@ -192,5 +192,6 @@ historical RFD868x data cannot calibrate it.
 
 [CP W13 001](docs/architecture/CHANGE_PROPOSAL_W13_001.md) proposes the review's
 K3 (datasheet antenna parameters) and K4 (end-to-end telemetry → tracker →
-video interaction study with Monte Carlo). PROPOSED; not implemented before
-owner acceptance.
+video interaction study with Monte Carlo). ACCEPTED by the owner on
+2026-11-24 with capacity option A (modulation table) and real B0/B1
+trajectories; Week13 implements it.

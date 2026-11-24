@@ -1,9 +1,9 @@
 # CP W13 001: datasheet antenna parameters and the end-to-end interaction study
 
-2026-11-24. **PROPOSED / NOT ACCEPTED / NOT IMPLEMENTED.** Written by Claude
-(AI) from the owner-adopted recommendations K3 and K4 of the 2026-11-16
-project review. Implementation starts only after the owner accepts this
-proposal (and the options marked OWNER CHOICE).
+2026-11-24. **ACCEPTED BY OWNER, 2026-11-24** (chat decision: "Kabul,
+uygula"; capacity mapping **option A**, modulation table; real B0/B1
+trajectories **yes**). Written by Claude (AI) from the owner-adopted
+recommendations K3 and K4 of the 2026-11-16 project review.
 
 ## 1. Current approach
 
