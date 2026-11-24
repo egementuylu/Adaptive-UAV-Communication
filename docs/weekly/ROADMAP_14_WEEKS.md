@@ -89,3 +89,12 @@ Pure bitrate-only recommendation startup tested at e983fdb (MATLAB207/Python209
 PASS). Causal adapter/full fixed-adaptive benchmark/reference and actual QoE
 remain pending (#108/#109). No physical calibration,encoder deployment or
 Week12 closure inferred;Studio integration conditional on a real consumer.
+
+## Current Week12 closure (2026-11-24)
+
+Week12 CLOSED / PASS for the bounded synthetic scope (adapter, exact queue
+reference, fixed-vs-adaptive comparison, QoE NOT RUN) on owner merge; see the
+[completion packet](WEEK12_COMPLETION_PACKET.md). Earlier Week12 snapshots
+above are historical. Week13 starts next with a change proposal for the
+2026-11-16 review recommendations K3 and K4.
+

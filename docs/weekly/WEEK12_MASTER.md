@@ -20,3 +20,22 @@ test_week12_benchmark_design (14) and test_week12_kernel_preview (6): 20 PASS,
 9 PASS. Registry P-121..P-138 / SRC-036 with scripts/test_week12_registry.py.
 See [precommit](WEEK12_BENCHMARK_PRECOMMIT.md). Human review NOT RECORDED;
 W12-4 not started (depends on W12-2).
+
+2026-11-24 Claude (AI), branch feature/week12-causal-adapter, on the owner's
+instruction to finish the remaining weeks (including Student B's W12 tasks):
+
+- W12-2 causal adapter frozen ([design](WEEK12_ADAPTER_DESIGN.md)) and
+  implemented; only `stale` differs from the kernel-level table (8.75 s
+  expiry of probe 7). MATLAB 10/10, independent Python replay 5/5.
+- Exact fluid queue reference `fluidVideoQueue` (6 tests). Refinement study:
+  16/16 converge; the Week11 1 s step overstated drops up to 8.8x.
+- W12-4 run and export on the owner's PC (MATLAB R2024b Update 9), two
+  byte-identical exports, Python all-row audit PASS, archived with manifest
+  in `evidence/week12-fixed-vs-adaptive-20261124`. [Results](WEEK12_W4_RESULT.md).
+- W12-6 [QoE limitations](WEEK12_QOE_LIMITATIONS.md): QoE NOT RUN.
+- Full suites at `312eb36`: MATLAB 250 PASS, Python 239 OK
+  (`evidence/week12-closure-20261124`).
+- W12-7 [completion packet](WEEK12_COMPLETION_PACKET.md) and
+  [owner decision](../reviews/OWNER_DECISION_20261124_WEEK12_CLOSURE.md).
+  Human review NOT RECORDED.
+

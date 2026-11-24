@@ -1,5 +1,10 @@
 # Week12: bitrate-first adaptive video and QoE
 
+**Current status (2026-11-24):** all W12-1..W12-7 work done; bounded
+synthetic closure recorded in the [completion packet](WEEK12_COMPLETION_PACKET.md),
+effective on owner merge. The ACTIVE/PENDING text below is historical.
+
+
 2026-11-10 ACTIVE / PENDING. Owner's current request authorizes entry audit,
 triage, startup branch, necessary first implementation/tests and PR. It does
 not close Week12 or admit measurements. Roadmap Week12 and D-017 control scope.
