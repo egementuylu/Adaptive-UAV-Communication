@@ -1,0 +1,155 @@
+function R=week13InteractionRun(track,cfg,opt)
+%WEEK13INTERACTIONRUN One run of the telemetry -> tracker -> video chain (W13-3).
+%
+% Purpose
+%   The project's central cross-layer chain (D-012, CP W13 001) in one call:
+%   telemetry outage -> position age -> prediction -> common tracker ->
+%   pointing loss on BOTH antennas -> 5 GHz received power -> capacity ->
+%   fixed 3 Mbit/s and Week12 adaptive video through the exact fluid queue.
+%
+% Inputs
+%   track  struct of columns, station-relative truth at GPS samples:
+%          t_s (window-relative, starts at 0), E_m, N_m, U_m
+%   cfg    decoded config/week13_interaction_design.json, plus field
+%          cfg.week12 = decoded config/week12_benchmark_design.json
+%   opt    struct: predictor ("hold"|"cv"|"kalman"), outageStart_s,
+%          outageDuration_s, beamwidth_deg, mountOffsetAz_deg,
+%          mountOffsetEl_deg, noiseSigma_m, observationLatency_s,
+%          commandLatency_s, macEfficiency, sensitivityTolerance_dB, seed
+%
+% Output R: struct with time series (t_s, positionAge_s, video/telemetry
+%   attenuation, rxPower, capacity, adaptive rate) and summary metrics.
+%
+% Assumptions: everything SIMULATED; truth between GPS fixes is linear
+%   interpolation; the ground station is the arming point; video probes are
+%   saturated probes of the modelled capacity. See the config for classes.
+% Validation: tests/unit/test_week13_interaction.m.
+    T=cfg.timing; w=cfg.timing.windowDuration_s;
+    tOut=(0:T.outputPeriod_s:w)'; tDec=(0:T.decisionPeriod_s:w)';
+
+    % ---- 1. Truth on the output grid (linear between 5 Hz fixes) ----------
+    P=[track.E_m track.N_m track.U_m];
+    truth=interp1(track.t_s,P,tOut,'linear');
+    [az,el,rng]=losOf(truth);
+
+    % ---- 2. Telemetry observations: noisy fixes, none during the outage ---
+    rs=RandStream('mt19937ar','Seed',opt.seed);
+    keep=~(track.t_s>=opt.outageStart_s & track.t_s<opt.outageStart_s+opt.outageDuration_s);
+    mt=track.t_s(keep); z=P(keep,:)+opt.noiseSigma_m*randn(rs,numel(mt),3);
+    at=mt+opt.observationLatency_s;
+
+    % ---- 3. Causal position estimate at every decision time (Week09) ------
+    switch opt.predictor
+        case "kalman"
+            o=causalKalmanPosition(mt,at,z,tDec,kalmanSpec(cfg)); est=o.positionEnu_m;
+        case "cv"
+            o=causalPositionBaseline(mt,at,z,tDec); est=o.cvEnu_m;
+        case "hold"
+            o=causalPositionBaseline(mt,at,z,tDec); est=o.heldEnu_m;
+        otherwise, error('week13:InvalidInput','Unknown predictor.');
+    end
+    ok=o.available; [cAz,cEl]=losOf(est(ok,:));
+    age=interp1(tDec,o.positionAge_s,tOut,'previous','extrap');
+
+    % ---- 4. Common tracker carrying both antennas (Week08 SLEW) -----------
+    tr=cfg.tracker;
+    trk=struct('mode',tr.mode,'initialPan_deg',az(1),'initialTilt_deg',el(1), ...
+        'panRate_deg_s',tr.panRate_deg_s,'tiltRate_deg_s',tr.tiltRate_deg_s, ...
+        'tiltMin_deg',tr.tiltMin_deg,'tiltMax_deg',tr.tiltMax_deg, ...
+        'commandLatency_s',opt.commandLatency_s,'keyholeElevation_deg',tr.keyholeElevation_deg, ...
+        'backlash',struct('panHalfWidth_deg',tr.backlash.panHalfWidth_deg, ...
+            'tiltHalfWidth_deg',tr.backlash.tiltHalfWidth_deg, ...
+            'initialOutputPanUnwrapped_deg',az(1),'initialOutputTilt_deg',el(1)), ...
+        'commandTime_s',tDec(ok),'commandAz_deg',cAz,'commandEl_deg',cEl);
+    v=cfg.video; g=v.groundPattern;
+    vidSpec=struct('pattern',struct('peakGain_dBi',g.peakGain_dBi, ...
+            'beamwidthAz_deg',opt.beamwidth_deg,'beamwidthEl_deg',opt.beamwidth_deg, ...
+            'maxAtten_dB',g.maxAtten_dB,'azOffset_deg',opt.mountOffsetAz_deg, ...
+            'elOffset_deg',opt.mountOffsetEl_deg), ...
+        'rf',rfSpec(v.rf));
+    t=cfg.telemetry; tg=t.groundPattern;
+    telSpec=struct('pattern',struct('peakGain_dBi',tg.peakGain_dBi,'beamwidthAz_deg',tg.beamwidthAz_deg, ...
+            'beamwidthEl_deg',tg.beamwidthEl_deg,'maxAtten_dB',tg.maxAtten_dB, ...
+            'azOffset_deg',0,'elOffset_deg',0),'rf',rfSpec(t.rf));
+    S=simulateCommonTrackerLinks(tOut,az,el,rng,trk,telSpec,vidSpec);
+
+    % ---- 5. Received power -> modulation -> capacity (option A) -----------
+    m=v.modulation;
+    cap=modulationCapacity(S.video.rxPower_dBm,struct('sensitivity_dBm',m.sensitivity_dBm(:), ...
+        'phyRate_bps',m.phyRate_bps(:),'sensitivityOffset_dB',m.sensitivityOffset_dB+opt.sensitivityTolerance_dB, ...
+        'macEfficiency',opt.macEfficiency));
+    mu=cap.capacity_bps(1:end-1);                     % piecewise constant per output step
+    mu(isnan(mu))=0;                                  % no valid geometry: nothing carried
+
+    % ---- 6. Video: fixed 3 Mbit/s and Week12 adaptive, exact fluid queue --
+    q=cfg.week12; X=q.inherited.wireExpansion; B=q.inherited.buffer_bits;
+    fixed=fluidVideoQueue(tOut,repmat(q.policies.fixed.payload_bps*X,numel(mu),1),mu,B,0);
+    [events,edges,rate]=adaptiveSchedule(tOut,mu,q,v.policy.probeFactor);
+    muA=mu(discretize((edges(1:end-1)+edges(2:end))/2,tOut));
+    adapt=fluidVideoQueue(edges,rate*X,muA,B,0);
+
+    % ---- 7. Summary --------------------------------------------------------
+    att=S.video.attenuation_dB; top=numel(m.sensitivity_dBm);
+    dt=diff(tOut); inner=@(x)x(1:end-1);
+    R=struct();
+    R.series=struct('t_s',tOut,'positionAge_s',age,'videoAttenuation_dB',att, ...
+        'telemetryAttenuation_dB',S.telemetry.attenuation_dB,'videoRxPower_dBm',S.video.rxPower_dBm, ...
+        'capacity_bps',cap.capacity_bps,'modulationIndex',cap.modulationIndex);
+    R.events=events;
+    R.summary=struct( ...
+        'videoPointingLossMean_dB',mean(att,'omitnan'), ...
+        'videoPointingLossP95_dB',p95(att), ...
+        'timeBelowTopModulation_s',sum(dt(inner(cap.modulationIndex)<top)), ...
+        'timeVideoOut_s',sum(dt(inner(cap.capacity_bps)==0 | isnan(inner(cap.capacity_bps)))), ...
+        'capacityMean_bps',sum(mu.*dt)/sum(dt), ...
+        'deliveredFixed_bits',sum(fixed.served_bits)/X,'droppedFixed_bits',sum(fixed.dropped_bits), ...
+        'deliveredAdaptive_bits',sum(adapt.served_bits)/X,'droppedAdaptive_bits',sum(adapt.dropped_bits), ...
+        'telemetryPointingLossP95_dB',p95(S.telemetry.attenuation_dB), ...
+        'maxPositionAge_s',max(age));
+end
+
+function v=p95(x)
+    % nearest-rank 95th percentile, NaN ignored (no toolbox needed)
+    x=sort(x(~isnan(x))); if isempty(x), v=NaN; return; end
+    v=x(max(1,ceil(0.95*numel(x))));
+end
+
+function [az,el,rng]=losOf(P)
+    n=size(P,1); az=zeros(n,1); el=az; rng=az;
+    for k=1:n, [az(k),el(k),~,rng(k)]=enuToAzEl(P(k,1),P(k,2),P(k,3)); end
+end
+
+function s=rfSpec(r)
+    s=struct('frequency_Hz',r.frequency_Hz,'txPower_dBm',r.txPower_dBm,'txFeedLoss_dB',r.txFeedLoss_dB, ...
+        'txGain_dBi',r.txGain_dBi,'rxFeedLoss_dB',r.rxFeedLoss_dB,'otherLoss_dB',r.otherLoss_dB);
+end
+
+function k=kalmanSpec(cfg)
+    k=rmfield(cfg.position.kalman,'class');
+end
+
+function [events,edges,rate]=adaptiveSchedule(tOut,mu,q,factor)
+    % Saturated 1 s probes of the modelled capacity -> Week12 causal adapter.
+    p=q.inherited; w=tOut(end); n=floor(w/p.interval_s);
+    t0=((0:n-1)*p.interval_s)'; t1=t0+p.interval_s;
+    served=zeros(n,1);
+    for i=1:n   % exact integral of the piecewise-constant capacity over [t0,t1)
+        k=tOut(1:end-1)<t1(i) & tOut(2:end)>t0(i);
+        overlap=min(tOut(2:end),t1(i))-max(tOut(1:end-1),t0(i));
+        served(i)=factor*sum(mu(k).*overlap(k));
+    end
+    s=struct('intervalStart_s',t0,'metricTime_s',t1,'arrivalTime_s',t1+p.probeDelay_s, ...
+        'served_bits',served,'saturated',true(n,1));
+    a=struct('maxMetricAge_s',p.maxMetricAge_s,'maxReceiveAge_s',p.maxReceiveAge_s, ...
+        'wireExpansion',p.wireExpansion,'utilization',p.utilization,'target_bps',p.target_bps, ...
+        'ladder_bps',q.ladder_bps(:),'requiredRecoveryEvents',q.requiredRecoveryEvents, ...
+        'initial_bps',q.policies.adaptive.initialPayload_bps, ...
+        'initialRecoveryCount',q.policies.adaptive.initialRecoveryCount);
+    events=causalBitrateAdapter(s,a);
+    act=events.time_s(events.time_s<w);
+    edges=unique([tOut;act]); edges=edges([true;diff(edges)>1e-9]);
+    mid=(edges(1:end-1)+edges(2:end))/2; rate=repmat(a.initial_bps,numel(mid),1);
+    for k=1:numel(mid)
+        j=find(events.time_s<=mid(k),1,'last'); if ~isempty(j), rate(k)=events.rate_bps(j); end
+    end
+end
