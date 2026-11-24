@@ -42,7 +42,7 @@ function testOutageAgesPosition(tc)
     verifyLessThan(tc,R0.summary.maxPositionAge_s,0.6);
 end
 
-function testHoldLosesMoreThanPredictionDuringOutage(tc)
+function testHoldLosesMoreThanKalmanDuringOutage(tc)
     % during a 10 s outage the held position falls 150 m behind (~28 deg):
     % the narrow video beam loses far more than the wide telemetry beam.
     % (the peak lasts ~4.6 s < 5 % of 120 s, so compare maxima, not p95)
@@ -50,8 +50,12 @@ function testHoldLosesMoreThanPredictionDuringOutage(tc)
     hv=max(H.series.videoAttenuation_dB); ht=max(H.series.telemetryAttenuation_dB);
     verifyGreaterThan(tc,hv,20);       % 12*(28.6/12)^2 capped at 30 dB
     verifyLessThan(tc,ht,5);           % 12*(28.6/60)^2 = 2.7 dB on the Yagi
-    C=week13InteractionRun(tc.TestData.track,tc.TestData.cfg,opts('outageDuration_s',10,'predictor',"cv"));
-    verifyLessThan(tc,max(C.series.videoAttenuation_dB),hv);
+    % Kalman filters velocity and extrapolates along the tangent (~2 deg off
+    % after 10 s). Naive CV is NOT expected to help: its velocity is the
+    % difference of the last two noisy fixes (1.5 m at 0.2 s -> ~10.6 m/s
+    % noise), which over 10 s is ~100 m (finding recorded in the report).
+    K=week13InteractionRun(tc.TestData.track,tc.TestData.cfg,opts('outageDuration_s',10,'predictor',"kalman"));
+    verifyLessThan(tc,max(K.series.videoAttenuation_dB),hv);
 end
 
 function testReproducibleWithSeed(tc)
