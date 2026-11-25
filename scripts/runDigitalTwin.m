@@ -1,11 +1,17 @@
-function result=runDigitalTwin(out,trackDir,only)
+function result=runDigitalTwin(out,trackDir,only,design)
 %RUNDIGITALTWIN Single command for the integrated digital twin (W14-TWIN-V1).
 %
 %   runDigitalTwin('E:\twin-out')                    synthetic scenarios only
 %   runDigitalTwin('E:\twin-out','E:\...\week13-tracks')   all scenarios
 %   runDigitalTwin(out,trackDir,["SYN_orbit_hold_out10"])  a subset
+%   runDigitalTwin(out,trackDir,[],'week14_twin_design.json')  the frozen V1
 %
-% For every scenario of config/week14_twin_design.json it runs
+% The default design is config/week14_twin_design_v2.json (W14-TWIN-V2,
+% CP W14 002): the eight V1 scenarios unchanged plus the old competition
+% system ("legacy") and a 3 km stress pass. Each scenario names its system
+% configuration; twinConfiguration applies it before the run.
+%
+% For every scenario of the design file it runs
 % digitalTwinRun (telemetry -> prediction -> tracker -> both antennas ->
 % telemetry margin, video capacity -> fixed/adaptive video -> LQE) and writes
 % into the NEW folder `out` (outside the repository):
@@ -18,6 +24,8 @@ function result=runDigitalTwin(out,trackDir,only)
 % Same guards as the Week12/13 exports: clean committed source, exclusive
 % new output folder. Everything SIMULATED; approved measurements 0.
     if nargin<2, trackDir=""; end
+    if nargin<3, only=[]; end
+    if nargin<4 || isempty(design), design='week14_twin_design_v2.json'; end
     root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');
@@ -31,11 +39,14 @@ function result=runDigitalTwin(out,trackDir,only)
     % ---- frozen designs ------------------------------------------------------
     cfg=jsondecode(fileread(fullfile(root,'config','week13_interaction_design.json')));
     cfg.week12=jsondecode(fileread(fullfile(root,'config','week12_benchmark_design.json')));
-    twin=jsondecode(fileread(fullfile(root,'config','week14_twin_design.json')));
+    twin=jsondecode(fileread(fullfile(root,'config',design)));
     twin.lqe=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json')));
     w=cfg.timing.windowDuration_s;
     sc=twin.scenarios;
-    if nargin>=3, sc=sc(ismember(string({sc.id}),string(only))); end
+    % jsondecode returns a cell array when scenario objects differ in field
+    % order; make it a struct array with one field order
+    if iscell(sc), sc=cellfun(@orderfields,sc); end
+    if ~isempty(only), sc=sc(ismember(string({sc.id}),string(only))); end
     if strlength(string(trackDir))==0       % no coordinate tables: synthetic only
         sc=sc(startsWith(string({sc.window}),"SYN_"));
     end
@@ -53,17 +64,19 @@ function result=runDigitalTwin(out,trackDir,only)
         else
             o.outageStart_s=s.outageStart;                    % synthetic: fixed time [s]
         end
-        T=digitalTwinRun(track,cfg,twin,o);
+        conf="proposed"; if isfield(s,'configuration'), conf=string(s.configuration); end
+        [cfgS,twinS,o]=twinConfiguration(cfg,twin,conf,o);   % legacy or proposed system
+        T=digitalTwinRun(track,cfgS,twinS,o);
         writetable(T.timeline,fullfile(out,s.id+"_timeline.csv"));
         plotTwinScenario(T,s,fullfile(out,s.id+".png"));
         m=T.summary;
         rows(end+1,:)=[{string(s.id),string(s.window),string(s.predictor),s.outage_s,o.outageStart_s, ...
-            id.log,id.track,id.start_s,string(s.story)},struct2cell(m)']; %#ok<AGROW>
+            id.log,id.track,id.start_s,string(s.story),conf},struct2cell(m)']; %#ok<AGROW>
         fprintf('TWIN %-26s video P95 loss %5.1f dB, below top %5.1f s, telemetry LQE bad %4.1f %%\n', ...
             s.id,m.videoPointingLossP95_dB,m.timeBelowTopModulation_s,100*m.telemetryLqeBadShare);
     end
     names=[{'scenario','window','predictor','outage_s','outageStart_s','logSha256','trackSha256', ...
-        'windowStart_s','story'},fieldnames(m)'];
+        'windowStart_s','story','configuration'},fieldnames(m)'];
     result=cell2table(rows,'VariableNames',names);
     writetable(result,fullfile(out,'scenarios.csv'));
     [ec,sha]=system([git 'rev-parse HEAD']);assert(ec==0);[ec,tree]=system([git 'rev-parse "HEAD^{tree}"']);assert(ec==0);
