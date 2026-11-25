@@ -33,7 +33,8 @@ function T=digitalTwinRun(track,cfg,twin,opt)
 %   first-order filters and hysteresis                       (Week10)
 %
 % Assumptions: everything SIMULATED; LQE input mappings are ASSUMED (see
-%   config lqeInputs); the LQE only observes, it does not steer the adapter.
+%   config lqeInputs); up to V6 the LQE only observes; from V7 the video LQE
+%   (radio-level inputs) gates the bitrate controller (CP TWIN 004 item 2e).
 % Validation: tests/unit/test_digital_twin.m (synthetic tracks): equality
 %   with week13InteractionRun, L0 consistency, LQE behaviour in an outage.
 
@@ -46,6 +47,10 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     if isfield(twin,'telemetryLoop')                            % V6+: closed telemetry loop
         cfg.telemetryLoop=twin.telemetryLoop;
         cfg.telemetryLoop.receiverThreshold_dBm=L.receiverThreshold_dBm;
+    end
+    if isfield(twin,'videoController')                          % V7+: LQE drives the adapter
+        cfg.videoController=twin.videoController;
+        cfg.videoController.lqe=videoLqeSpec(twin,cfg);
     end
     R=week13InteractionRun(track,cfg,opt);
     C=R.chain; S=C.tracker; t=R.series.t_s; n=numel(t);
@@ -97,7 +102,14 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     end
     spec=week10LqeSpec(twin.lqe);
     telQ=transparentLinkQuality(telReports,t,spec);
-    vidQ=transparentLinkQuality(vidReports,t,spec);
+    if isfield(C,'videoController')
+        % V7: the video LQE is the one the controller used (radio-level
+        % inputs, rescaled signal range), shown on the 0.1 s grid
+        vidReports=C.videoController.reports;
+        vidQ=transparentLinkQuality(vidReports,t,cfg.videoController.lqe);
+    else
+        vidQ=transparentLinkQuality(vidReports,t,spec);
+    end
 
     % ---- 6. L0 cross-check: rx power + attenuation (+ channel loss, V5+)
     %         = closed-form free-space budget -------------------------------
@@ -156,6 +168,15 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     T.telemetryReports=telReports; T.videoReports=vidReports;
     T.telemetryReceivedTime_s=C.receivedTime_s;   % log times of the fixes that reached the GCS
     T.outage=[opt.outageStart_s opt.outageDuration_s];
+end
+
+function s=videoLqeSpec(twin,cfg)
+    % W10 LQE with the video signal range rescaled to the modulation ladder
+    % (V7, CP TWIN 004 item 2e): 0 at the lowest threshold, 1 at the top one,
+    % so the score moves where the capacity moves instead of saturating.
+    s=week10LqeSpec(twin.lqe);
+    m=cfg.video.modulation;
+    s.signalProxyRange_dB=[0 m.sensitivity_dBm(end)-m.sensitivity_dBm(1)];
 end
 
 function r=emptyReports()

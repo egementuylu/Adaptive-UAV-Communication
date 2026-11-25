@@ -112,7 +112,13 @@ function R=week13InteractionRun(track,cfg,opt)
     % ---- 6. Video: fixed 3 Mbit/s and Week12 adaptive, exact fluid queue --
     q=cfg.week12; X=q.inherited.wireExpansion; B=q.inherited.buffer_bits;
     fixed=fluidVideoQueue(tOut,repmat(q.policies.fixed.payload_bps*X,numel(mu),1),mu,B,0);
-    [events,edges,rate]=adaptiveSchedule(tOut,mu,q,v.policy.probeFactor);
+    hasController=isfield(cfg,'videoController') && ~isempty(cfg.videoController) && cfg.videoController.enabled;
+    if hasController     % twin V7 (CP TWIN 004 item 2e): radio reports + LQE drive the adapter
+        lowest=m.sensitivity_dBm(1)+m.sensitivityOffset_dB+opt.sensitivityTolerance_dB;
+        [events,edges,rate,ctl]=controllerSchedule(tOut,mu,S.video.rxPower_dBm-lowest,q,cfg.videoController,opt.seed);
+    else
+        [events,edges,rate]=adaptiveSchedule(tOut,mu,q,v.policy.probeFactor);
+    end
     muA=mu(discretize((edges(1:end-1)+edges(2:end))/2,tOut));
     adapt=fluidVideoQueue(edges,rate*X,muA,B,0);
 
@@ -147,6 +153,10 @@ function R=week13InteractionRun(track,cfg,opt)
         R.chain.channel=struct('telemetry',telCh,'video',vidCh);
         R.summary.telemetryChannelLossP95_dB=p95(telCh.total_dB);
         R.summary.videoChannelLossP95_dB=p95(vidCh.total_dB);
+    end
+    if hasController
+        R.chain.videoController=ctl;                          % CP TWIN 004 item 2e
+        R.summary.adaptiveRateChanges=nnz(ctl.decisions.action~="HOLD");
     end
     if isfield(cfg,'telemetryLoop') && ~isempty(cfg.telemetryLoop) && cfg.telemetryLoop.enabled
         R.summary.telemetryFixesLostToMargin=lostToMargin;   % CP TWIN 004 item 2d
@@ -265,6 +275,50 @@ end
 
 function k=kalmanSpec(cfg)
     k=rmfield(cfg.position.kalman,'class');
+end
+
+function [events,edges,rate,ctl]=controllerSchedule(tOut,mu,margin,q,c,seed)
+    % Twin V7: what the ground station can read once per report period
+    %   capacity  the radio's capacity at the metric time (snapshot of the
+    %             piecewise-constant capacity), x 10^(n/10), n ~ N(0, sigma) dB
+    %   LQE       W10 LQE of the video link with radio-level inputs only:
+    %             signal = mean margin over the lowest modulation threshold,
+    %             normalised over the lowest-to-top threshold span;
+    %             delivery = share of the 0.1 s steps with capacity > 0
+    %             (independent of the adapter: no feedback loop)
+    % then lqeBitrateController; a decision takes effect after the encoder lag.
+    p=q.inherited; P=c.reportPeriod_s; w=tOut(end); K=floor(w/P);
+    metric=(1:K)'*P; arrival=metric+p.probeDelay_s;
+    k=discretize(min(metric,w-1e-9),tOut); snap=mu(k);
+    rs=RandStream('mt19937ar','Seed',seed+c.noiseSeedOffset);
+    reported=snap.*10.^(c.capacityNoise_dB*randn(rs,K,1)/10);
+    z=zeros(K,1); rep=struct('intervalStart_s',metric-P,'metricTime_s',metric,'arrivalTime_s',arrival, ...
+        'signalProxy_dB',z,'deliveredCount',z,'sentCount',z);
+    bin=floor(tOut(1:end-1)/P+1e-9)+1;              % report second of each 0.1 s step
+    for i=1:K
+        in=bin==i;
+        sig=mean(margin(in),'omitnan'); if isnan(sig), sig=-1e6; end   % no valid geometry: worst
+        rep.signalProxy_dB(i)=sig; rep.deliveredCount(i)=nnz(mu(in)>0); rep.sentCount(i)=nnz(in);
+    end
+    lqe=transparentLinkQuality(rep,arrival,c.lqe);
+    a=struct('ladder_bps',q.ladder_bps(:),'utilization',p.utilization,'wireExpansion',p.wireExpansion, ...
+        'target_bps',p.target_bps,'initial_bps',q.policies.adaptive.initialPayload_bps, ...
+        'upMargin',c.upMargin,'upHold_s',c.upHold_s,'holdDown_s',c.holdDown_s, ...
+        'staleAsBad_s',c.staleAsBad_s,'encoderLag_s',c.encoderLag_s);
+    st=lqe.hysteresisState; valid=lqe.availability=="VALID";
+    if isfield(c,'lqeGateOff') && c.lqeGateOff       % study variant only: no LQE gate
+        st(:)="GOOD"; valid(:)=true;
+    end
+    d=lqeBitrateController(struct('arrival_s',arrival,'capacity_bps',reported, ...
+        'lqeState',st,'lqeValid',valid),a);
+    ch=d.rate_bps~=d.rateBefore_bps & d.effectiveTime_s<w;
+    events=struct('time_s',d.effectiveTime_s(ch),'rate_bps',d.rate_bps(ch));
+    edges=unique([tOut;events.time_s]); edges=edges([true;diff(edges)>1e-9]);
+    mid=(edges(1:end-1)+edges(2:end))/2; rate=repmat(a.initial_bps,numel(mid),1);
+    for i=1:numel(mid)
+        j=find(events.time_s<=mid(i),1,'last'); if ~isempty(j), rate(i)=events.rate_bps(j); end
+    end
+    ctl=struct('reports',rep,'reportedCapacity_bps',reported,'lqe',lqe,'decisions',d);
 end
 
 function [events,edges,rate]=adaptiveSchedule(tOut,mu,q,factor)

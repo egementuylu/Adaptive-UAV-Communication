@@ -1,6 +1,6 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
-> **Reading guide (added 2026-11-25).** This report has six parts. The main
+> **Reading guide (added 2026-11-25).** This report has seven parts. The main
 > body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
 > adds the old system and a video-degradation case (13 scenarios). The
 > [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
@@ -11,8 +11,10 @@
 > [V5 appendix](#appendix-twin-v5-a-channel-beyond-free-space-cp-twin-004-stage-2a2c)
 > adds two-ray ground reflection and Rician fading (Stage 2a–2c). The
 > [V6 appendix](#appendix-twin-v6-a-closed-telemetry-loop-cp-twin-004-item-2d)
-> lets the telemetry margin decide which position fixes arrive (item 2d);
-> V6 is what `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
+> lets the telemetry margin decide which position fixes arrive (item 2d). The
+> [V7 appendix](#appendix-twin-v7-the-lqe-drives-the-video-bitrate-cp-twin-004-item-2e)
+> decides the video bitrate from the radio's report and the LQE instead of
+> an oracle (item 2e); V7 is what `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
 > are listed under [Limitations](#limitations), each marked with what V4
 > corrected.
 
@@ -533,3 +535,97 @@ width, not the RFD900x PER curve; one draw per fix (no retransmission,
 no MAVLink sequence/burst model); the threshold is the datasheet value
 for 200 kbit/s; the eye-aimed operators ignore telemetry by construction.
 Everything SIMULATED / DATASHEET-BASED; RFD868x measurements are not used.
+
+## Appendix: twin V7, the LQE drives the video bitrate (CP TWIN 004 item 2e)
+
+2026-11-26. Design `W14-TWIN-V7` frozen before any V7 output
+(`config/week14_twin_design_v7.json`). V6 is kept unchanged (scenarios,
+channel, telemetry loop, fixed 3 Mbit/s stream); V7 changes **what the
+adaptive stream is decided from**. Up to V6 the Week12 adapter read a
+saturated probe that measured the modelled capacity exactly over each
+second: an oracle no ground station has. V7 uses only what the ground
+station can read, once per second (`src/video/lqeBitrateController.m`,
+step `controllerSchedule` of `week13InteractionRun`):
+
+| Input / rule | Model | Value (class) |
+|---|---|---|
+| capacity report | the radio's capacity at the report instant (snapshot), × 10^(n/10), n ~ N(0, σ); arrives 0.25 s later | σ = 1 dB (ASSUMED, P-187) |
+| video LQE, signal | mean margin over the lowest modulation threshold, normalised over the **27 dB ladder span** (was the W10 fixture −10…30 dB) | DERIVED from the LBE-5AC-Gen2 table (P-193) |
+| video LQE, delivery | share of the 0.1 s steps of the second with capacity > 0: a radio quantity, **independent of the adapter**, so no feedback loop | ASSUMED mapping |
+| down step | at once, to the highest rung ≤ budget (budget = report × 0.8 / 1.2, Week11) | inherited |
+| up step | one rung, only if LQE = GOOD, budget ≥ 1.15 × next rung for 3 s, and ≥ 4 s since the last down step | 15 % and 4 s: OpenIPC adaptive-link (LITERATURE/open source, SRC-047, P-188/190); 3 s ASSUMED (P-189) |
+| LQE gate | BAD → rate capped at 500 kbit/s; no VALID LQE for ≥ 2 s counts as BAD (the V6 finding); MARGINAL/UNKNOWN → no up step | ASSUMED (P-191) |
+| encoder | applies a decision 1.5 s after it | ASSUMED inside the owner-reported 1–2 s, TO_BE_VERIFIED on the competition pipeline (P-192) |
+
+Tests: `tests/unit/test_lqe_bitrate_controller.m` 8/8 PASS: hand sequences
+(down at once and lagged, up after margin + hold + hold-down, 15 % margin
+blocks a close pair, BAD cap, stale-as-BAD after 2 s, zero below the lowest
+rung, input checks); V7 keeps every V6 block; in the twin the pointing,
+powers, capacity and fixed stream equal V6 and the rate changes only at
+report + lag; under heavy loss the video LQE reaches BAD (it never did up
+to V6). The audit now also checks that every rate change sits on a
+decision time.
+
+**Pack** [evidence/week14-twin-v7-20261126](../../evidence/week14-twin-v7-20261126):
+source `dc5bccf`, 16 scenarios in 30 s, audit **PASS** (COMMIT_TREE_MATCH).
+In 14 scenarios the adaptive stream delivers exactly what it did in V6
+(it stays at 3 Mbit/s; only the video LQE columns differ, because its
+inputs changed). The two where it acts:
+
+| Scenario | Adaptive delivered, V6 oracle → V7 [Mbit] | Dropped | Video LQE BAD share | Rate changes |
+|---|---|---|---|---|
+| 3 km hold, 60 s outage | 257.5 → 225.0 | 0 → 0 | 0 → 0.25 | 7 |
+| hand operator, 3 km pass | 295.0 → 160.2 | 0 → 0 | 0 → 0.17 | 12 |
+
+**Controller study** ([evidence/week14-v7-controller-sweep-20261126](../../evidence/week14-v7-controller-sweep-20261126),
+`runTwinChannelSweep(...,'controller')`, 16 scenarios × 11 variants = 176
+runs). Totals over the 16 scenarios:
+
+| Variant | Adaptive delivered [Mbit] | Adaptive dropped [Mbit] | Time below 3 Mbit/s [s] | Rate changes | Worst adaptive queue [Mbit] |
+|---|---|---|---|---|---|
+| Week12 oracle, 0 dB (= V6) | 5592.5 | 0 | 78.0 | 24 | 3.77 |
+| V7, 0 dB | 5425.3 | 0 | 130.2 | 18 | 4.98 |
+| Week12 oracle, +20 dB | 4434.1 | 0 | 520.5 | 64 | 4.06 |
+| **V7, +20 dB** | **3979.4** | **0** | 723.0 | 34 | 7.06 |
+| V7 +20 dB, encoder lag 0 / 3 s | 3958.1 / 3996.0 | 0 / **5.3** | 731.2 / 715.5 | 35 / 34 | 3.24 / 7.20 |
+| V7 +20 dB, report noise 0 / 3 dB | 4000.6 / **3450.7** | 0 / 0 | 717.0 / 971.0 | 30 / **99** | 7.06 / 3.40 |
+| V7 +20 dB, hold-down 2 / 10 s | 3979.4 / 3973.4 | 0 / 0 | 723.0 / 728.0 | 34 / 34 | 7.06 / 7.06 |
+| V7 +20 dB, no LQE gate | 4196.1 | 0 | 598.0 | 59 | 7.06 |
+
+The fixed 3 Mbit/s stream is the same in every row: 84.8 Mbit dropped at
+0 dB, 1262.5 Mbit at +20 dB. The buffer is 7.2 Mbit.
+
+Reading:
+1. **Realism costs throughput, not bits.** Without the oracle the adaptive
+   stream still drops nothing at the nominal values, but it delivers 3 %
+   less at 0 dB and 10 % less at +20 dB than the oracle did. The V6
+   adaptive numbers were therefore an upper bound.
+2. **Report noise matters most.** 3 dB of noise triples the rate changes
+   (34 → 99) and costs 13 % of the delivered bits. Hold-down (2–10 s)
+   hardly matters.
+3. **Encoder lag costs latency first, then bits.** With 1.5 s lag the
+   worst queue reaches 7.06 of 7.2 Mbit (lag 0: 3.24). That is seconds of
+   video delay before any bit is dropped; at 3 s lag the queue overflows
+   (5.3 Mbit dropped). The queue is the price of lag; the twin does not
+   yet report latency as such.
+4. **The LQE gate, as frozen, is too strict.** Without it V7 delivers 5 %
+   more at +20 dB and drops nothing either. The cost comes from MARGINAL
+   blocking up steps: with the W10 thresholds (GOOD ≥ 0.75) and the
+   rescaled range the video LQE is GOOD only above about 64QAM, so after a
+   dip the rate stays low although 3 Mbit/s fits (2 km hold: 241.5 Mbit
+   with the gate, 341.5 without; hand operator on the landing: 134.9 vs
+   171.4). The BAD cap itself acts where it should (3 km cases, BAD share
+   0.83). A possible next change is to gate only on BAD/STALE; that would
+   be a new frozen design, not an edit of V7.
+5. The video LQE now reaches BAD where the link really fails, for the
+   first time in the twin.
+
+**Tests**: MATLAB R2024b full suite on a clean clone of `dc5bccf`,
+**309 PASS / 0 / 0** (301 + the 8 of `test_lqe_bitrate_controller.m`);
+Python suite 311 PASS (incl. `scripts/test_week14_v7.py`)
+([logs](../../evidence/week14-v7-closure-20261126/)).
+
+**Limits**: the radio report model (snapshot + log-normal noise) is not the
+airOS estimator; the encoder is a pure delay (no rate-control transient,
+no I-frame burst); the LQE thresholds are the Week10 fixture values;
+latency is visible only as queue content. Everything SIMULATED.

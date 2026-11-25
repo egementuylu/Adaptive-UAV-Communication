@@ -1,8 +1,14 @@
-function result=runTwinChannelSweep(out,trackDir,design)
+function result=runTwinChannelSweep(out,trackDir,design,variantSet)
 %RUNTWINCHANNELSWEEP When does the channel make the adaptive half act? (CP TWIN 004, 2a-2c)
 %
 %   runTwinChannelSweep('E:\channel-sweep','E:\...\week13-tracks')
 %   runTwinChannelSweep(out,trackDir,'week14_twin_design_v6.json')  closed loop (V6)
+%   runTwinChannelSweep(out,trackDir,'week14_twin_design_v7.json','controller')
+%       V7 controller study (CP TWIN 004 item 2e), 11 variants at 0 and
+%       +20 dB extra loss: "w12oracle_*" = the Week12 saturated-probe adapter
+%       (V6 behaviour), "v7_*" = the V7 controller, and one-at-a-time
+%       changes of encoder lag (0/3 s), report noise (0/3 dB), hold-down
+%       (2/10 s) and the LQE gate (off = every state treated as GOOD)
 %
 % Runs every scenario of W14-TWIN-V5 (config/week14_twin_design_v5.json)
 % under 13 channel variants, everything else frozen:
@@ -22,6 +28,8 @@ function result=runTwinChannelSweep(out,trackDir,design)
 % Everything SIMULATED; approved measurements 0.
     if nargin<2, trackDir=""; end
     if nargin<3 || isempty(design), design='week14_twin_design_v5.json'; end
+    if nargin<4 || isempty(variantSet), variantSet="channel"; end
+    variantSet=string(variantSet); assert(ismember(variantSet,["channel","controller"]),'Unknown variant set.');
     root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');
@@ -40,17 +48,37 @@ function result=runTwinChannelSweep(out,trackDir,design)
 
     % ---- the variants ------------------------------------------------------
     grounds={'dry',4,0.001;'medium',15,0.005;'wet',25,0.02};
-    V=struct('name',{},'channel',{});
-    V(end+1)=struct('name',"freeSpace",'channel',[]);
-    for g=1:size(grounds,1)
-        c=twin.channel; c.groundReflection.epsR=grounds{g,2}; c.groundReflection.sigma_S_m=grounds{g,3};
-        V(end+1)=struct('name',"ground_"+grounds{g,1}+"_V",'channel',c); %#ok<AGROW>
-    end
-    c=twin.channel; c.telemetry.polarization='H'; c.video.polarization='H';
-    V(end+1)=struct('name',"ground_medium_H",'channel',c);
-    for x=5:5:40
-        c=twin.channel; c.telemetry.extraLoss_dB=x; c.video.extraLoss_dB=x;
-        V(end+1)=struct('name',"extra_"+x+"dB",'channel',c); %#ok<AGROW>
+    V=struct('name',{},'channel',{},'controller',{});
+    keep="keep";                                       % the design's own controller (if any)
+    if variantSet=="channel"
+        V(end+1)=struct('name',"freeSpace",'channel',[],'controller',keep);
+        for g=1:size(grounds,1)
+            c=twin.channel; c.groundReflection.epsR=grounds{g,2}; c.groundReflection.sigma_S_m=grounds{g,3};
+            V(end+1)=struct('name',"ground_"+grounds{g,1}+"_V",'channel',c,'controller',keep); %#ok<AGROW>
+        end
+        c=twin.channel; c.telemetry.polarization='H'; c.video.polarization='H';
+        V(end+1)=struct('name',"ground_medium_H",'channel',c,'controller',keep);
+        for x=5:5:40
+            c=twin.channel; c.telemetry.extraLoss_dB=x; c.video.extraLoss_dB=x;
+            V(end+1)=struct('name',"extra_"+x+"dB",'channel',c,'controller',keep); %#ok<AGROW>
+        end
+    else
+        assert(isfield(twin,'videoController'),'The controller study needs a V7+ design.');
+        k0=twin.videoController;
+        for x=[0 20]
+            c=twin.channel; c.telemetry.extraLoss_dB=x; c.video.extraLoss_dB=x; s=x+"dB";
+            V(end+1)=struct('name',"w12oracle_"+s,'channel',c,'controller',"none"); %#ok<AGROW>
+            V(end+1)=struct('name',"v7_"+s,'channel',c,'controller',k0); %#ok<AGROW>
+        end
+        c=twin.channel; c.telemetry.extraLoss_dB=20; c.video.extraLoss_dB=20;
+        mods={'lag0','encoderLag_s',0;'lag3','encoderLag_s',3;'noise0','capacityNoise_dB',0; ...
+            'noise3','capacityNoise_dB',3;'hold2','holdDown_s',2;'hold10','holdDown_s',10};
+        for i=1:size(mods,1)
+            k=k0; k.(mods{i,2})=mods{i,3};
+            V(end+1)=struct('name',"v7_20dB_"+mods{i,1},'channel',c,'controller',k); %#ok<AGROW>
+        end
+        k=k0; k.lqeGateOff=true;
+        V(end+1)=struct('name',"v7_20dB_noGate",'channel',c,'controller',k);
     end
 
     metrics={'videoPointingLossP95_dB','timeBelowTopModulation_s','timeVideoOut_s','capacityMean_bps', ...
@@ -70,6 +98,9 @@ function result=runTwinChannelSweep(out,trackDir,design)
             else
                 tw.channel=V(v).channel;
             end
+            ctl=V(v).controller;
+            if isstring(ctl) && ctl=="none", tw=rmfield(tw,'videoController');
+            elseif isstruct(ctl), tw.videoController=ctl; end
             o=rmfield(twin.nominal,'class');
             o.predictor=string(s.predictor); o.outageDuration_s=s.outage_s;
             if ischar(s.outageStart) || isstring(s.outageStart), o.outageStart_s=min(peak,w-s.outage_s);
@@ -84,18 +115,21 @@ function result=runTwinChannelSweep(out,trackDir,design)
             if isfield(T.summary,'videoChannelLossP95_dB')
                 chV=T.summary.videoChannelLossP95_dB; chT=T.summary.telemetryChannelLossP95_dB;
             end
+            changes=nnz(diff(r)~=0); qMax=max(T.timeline.adaptiveQueue_bits);
             rows(end+1,:)=[{string(s.id),conf,V(v).name},num2cell(m), ...
-                {chV,chT,min(r),sum(dt(r<target)),lost}]; %#ok<AGROW>
+                {chV,chT,min(r),sum(dt(r<target)),lost,changes,qMax}]; %#ok<AGROW>
         end
         fprintf('CHANNEL %-26s %d variants (%.0f s)\n',s.id,numel(V),toc(t0));
     end
     result=cell2table(rows,'VariableNames',[{'scenario','configuration','variant'},metrics, ...
         {'videoChannelLossP95_dB','telemetryChannelLossP95_dB','adaptiveRateMin_bps','timeAdaptiveBelowTarget_s', ...
-        'telemetryFixesLostToMargin'}]);
-    writetable(result,fullfile(out,'channel-sweep.csv'));
+        'telemetryFixesLostToMargin','adaptiveRateChanges','adaptiveQueueMax_bits'}]);
+    csvName='channel-sweep.csv'; if variantSet=="controller", csvName='controller-sweep.csv'; end
+    writetable(result,fullfile(out,csvName));
 
     [ec,sha]=system([git 'rev-parse HEAD']);assert(ec==0);[ec,tree]=system([git 'rev-parse "HEAD^{tree}"']);assert(ec==0);
-    meta=struct('schemaVersion',1,'designID',twin.designID,'study','CP_TWIN_004_CHANNEL_SWEEP', ...
+    study='CP_TWIN_004_CHANNEL_SWEEP'; if variantSet=="controller", study='CP_TWIN_004_CONTROLLER_SWEEP'; end
+    meta=struct('schemaVersion',1,'designID',twin.designID,'study',study, ...
         'scope','SIMULATED_INTEGRATED_TWIN_NO_HARDWARE','sourceSHA',strtrim(sha),'sourceTree',strtrim(tree), ...
         'outputProvenance','SIMULATED','approvedMeasurements',0,'fittingAuthorized',false, ...
         'hardwareApplicability','NOT_ESTABLISHED','matlabRelease',version('-release'), ...
