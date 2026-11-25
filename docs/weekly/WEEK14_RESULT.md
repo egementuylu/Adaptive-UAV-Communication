@@ -1,0 +1,91 @@
+# W14: integrated digital twin, one command (SIMULATED)
+
+2026-11-25. Design `W14-TWIN-V1` frozen before any output
+([plan](WEEK14_PLAN.md), `config/week14_twin_design.json`). AI-authored
+(Claude); human review NOT RECORDED. Every value SIMULATED; approved RF
+measurements 0; real trajectories USER_RECORDED, station ASSUMED.
+
+## How to run
+
+```matlab
+% from a clean checkout; the output folder must be new and outside the repo
+addpath('scripts');
+runDigitalTwin('C:\path\twin-out')                          % 3 synthetic scenarios
+runDigitalTwin('C:\path\twin-out','C:\path\week13-tracks')   % all 8 (needs the coordinate tables)
+```
+```
+python scripts/week14_twin_audit.py <output folder>          # independent check
+```
+
+One run of all eight scenarios takes about 45 s.
+
+## Pack
+
+[evidence/week14-twin-20261125](../../evidence/week14-twin-20261125): source
+`b02d035`, eight 0.1 s timelines (22 columns, station-relative only), eight
+four-panel figures, `scenarios.csv`, `experiment.json`, manifest. The same
+numbers came out of two earlier runs at `59cd7d5` and `a5e5c4a` (only the
+figure styling changed). Independent Python audit: **PASS**: both link budgets
+re-derived from range at every sample (|error| < 1e-6 dB), modulation and
+capacity re-derived from the received power, every timeline-based summary
+metric recomputed, ladder and buffer bounds, the peak-start rule, manifest and
+commit-tree identity.
+
+## Results
+
+| Scenario | Range [m] | Max position age [s] | Video P95 loss [dB] | Below top [s] | Capacity mean [Mbit/s] | Dropped (fixed / adaptive) [bit] | Telemetry margin min [dB] | Telemetry LQE GOOD / UNKNOWN |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| B0_fast_hold_out5 | 81–309 | 5.4 | 30.0 | 8.4 | 46.3 | 0 / 0 | 48.4 | 91 % / 4 % |
+| B0_fast_kalman_out5 | 81–309 | 5.4 | 4.6 | 0.0 | 46.8 | 0 / 0 | 52.4 | 91 % / 4 % |
+| B0_closepass_kalman | 22–432 | 0.2 | 30.0 | 0.0 | 46.8 | 0 / 0 | 49.5 | 97 % / 1 % |
+| B1_landing_hold_out10 | 32–921 | 10.2 | 30.0 | 0.0 | 46.8 | 0 / 0 | 38.1 | 90 % / 8 % |
+| B1_landing_kalman_out10 | 32–921 | 10.2 | 3.0 | 0.0 | 46.8 | 0 / 0 | 43.0 | 90 % / 8 % |
+| SYN_orbit_hold_out10 | 306 | 10.2 | 25.3 | 6.9 | 46.0 | 0 / 0 | 49.3 | 88 % / 9 % |
+| SYN_overhead_kalman | 60–1201 | 0.2 | 30.0 | 4.7 | 46.5 | 0 / 0 | 37.3 | 97 % / 1 % |
+| SYN_far_hold_out10 | 2004–2335 | 10.2 | 1.8 | 3.1 | 46.6 | 0 / 0 | 34.9 | 88 % / 9 % |
+
+"Below top" = seconds of the 120 s window with capacity below the top
+modulation step. No scenario had a capacity of 0 or a dropped bit, and the
+adaptive policy stayed at 3 Mbit/s in all eight; as in Week13, the
+adaptation was not exercised.
+
+## What the twin shows that the separate weeks did not
+
+1. **The cost of an outage outlasts it.** In `B0_fast_hold_out5` the dish
+   stays at the 30 dB cap for 8.7 s although telemetry was lost for 5 s
+   (72.8–77.8 s); pointing is back under 3 dB only at 83.5 s, because the
+   tracker then slews at 20°/s to the new line of sight. With Kalman the same
+   outage costs 4.6 dB (P95) and recovers by 80.7 s.
+2. **The link-quality estimate sees the outage, not the pointing loss.**
+   Telemetry LQE goes UNKNOWN 1.5 s after the last report (W10 receive-age
+   rule), passes MARGINAL on the partly received seconds at the outage edges,
+   and is GOOD again 3.1–4.3 s after the outage. It is never BAD: the
+   telemetry margin stays ≥ 34.9 dB in every scenario, even where the Yagi
+   itself reaches its 30 dB cap (B1 landing, hold) or 25.8 dB (overhead pass).
+   The video LQE score never falls below 0.82 (GOOD threshold 0.75) even when
+   the dish is at the cap, because its signal proxy (margin over the BPSK ½
+   threshold) sits above the W10 normalisation ceiling of 30 dB at these
+   ranges. With the frozen W10 ranges the LQE is therefore an availability
+   detector for these links, not a pointing-quality detector.
+3. **Short range hides pointing loss.** B0's close pass and B1's landing
+   sit at the cap for 6–7 s and still never leave the top modulation;
+   the 2 km synthetic pass loses only 1.8 dB (P95) yet spends 3.1 s below top.
+   Range sets the margin; pointing spends it.
+4. **Consistency.** The video chain equals the Week13 chain exactly
+   (test), and every sample satisfies rx power + pointing loss = closed-form
+   free-space budget (L0 check < 1e-9 dB in MATLAB, < 1e-6 dB from the CSV in
+   Python).
+
+## Limitations
+
+- Same model limits as Week13: ASSUMED attenuation shape and 30 dB cap, free
+  space only, imposed (not caused) telemetry outage, ground station at the
+  arming point, no hardware measurement.
+- Telemetry RF: 30 dBm and 2 dBi are ASSUMED (P-155, P-156); −96 dBm is the
+  datasheet sensitivity at the recorded 200 kbit/s air rate (P-157). The
+  margins are therefore model values, not field values.
+- LQE input mappings are ASSUMED (config `lqeInputs`) and observational; the
+  W10 normalisation range was not changed (finding 2 is a property of that
+  frozen design, a candidate for a change proposal).
+- Eight scenarios, one seed each: illustrations of the chain, not
+  statistics (those are the Week13 Monte Carlo).

@@ -1,6 +1,7 @@
 # Week14: integrated digital twin, one command
 
-2026-11-25. ACTIVE. Scope chosen by the owner on 2026-11-25: **option A only**
+2026-11-25. ACTIVE; same day CLOSED / PASS for the bounded simulated scope on
+owner merge ([result](WEEK14_RESULT.md), [packet](WEEK14_COMPLETION_PACKET.md)). Scope chosen by the owner on 2026-11-25: **option A only**
 (one command that runs the integrated chain). Not in scope this week: the
 Simulink tracker-axis model (B), the paper-figure script (C) and the Week13
 follow-ups (closed-loop outage, no 30 dB cap) (D); for B the owner prefers
