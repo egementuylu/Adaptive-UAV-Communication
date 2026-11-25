@@ -6,7 +6,7 @@ function result=runTwinChannelSweep(out,trackDir,design,variantSet)
 %   runTwinChannelSweep(out,trackDir,'week14_twin_design_v7.json','controller')
 %       V7 controller study (CP TWIN 004 item 2e), 11 variants at 0 and
 %       +20 dB extra loss: "w12oracle_*" = the Week12 saturated-probe adapter
-%       (V6 behaviour), "v7_*" = the V7 controller, and one-at-a-time
+%       (V6 behaviour), "v7_*" (or "v7.1_*") = the design's controller, and one-at-a-time
 %       changes of encoder lag (0/3 s), report noise (0/3 dB), hold-down
 %       (2/10 s) and the LQE gate (off = every state treated as GOOD)
 %
@@ -65,20 +65,21 @@ function result=runTwinChannelSweep(out,trackDir,design,variantSet)
     else
         assert(isfield(twin,'videoController'),'The controller study needs a V7+ design.');
         k0=twin.videoController;
+        tag=lower(erase(string(twin.designID),"W14-TWIN-"));     % "v7", "v7.1": names say which controller
         for x=[0 20]
             c=twin.channel; c.telemetry.extraLoss_dB=x; c.video.extraLoss_dB=x; s=x+"dB";
             V(end+1)=struct('name',"w12oracle_"+s,'channel',c,'controller',"none"); %#ok<AGROW>
-            V(end+1)=struct('name',"v7_"+s,'channel',c,'controller',k0); %#ok<AGROW>
+            V(end+1)=struct('name',tag+"_"+s,'channel',c,'controller',k0); %#ok<AGROW>
         end
         c=twin.channel; c.telemetry.extraLoss_dB=20; c.video.extraLoss_dB=20;
         mods={'lag0','encoderLag_s',0;'lag3','encoderLag_s',3;'noise0','capacityNoise_dB',0; ...
             'noise3','capacityNoise_dB',3;'hold2','holdDown_s',2;'hold10','holdDown_s',10};
         for i=1:size(mods,1)
             k=k0; k.(mods{i,2})=mods{i,3};
-            V(end+1)=struct('name',"v7_20dB_"+mods{i,1},'channel',c,'controller',k); %#ok<AGROW>
+            V(end+1)=struct('name',tag+"_20dB_"+mods{i,1},'channel',c,'controller',k); %#ok<AGROW>
         end
         k=k0; k.lqeGateOff=true;
-        V(end+1)=struct('name',"v7_20dB_noGate",'channel',c,'controller',k);
+        V(end+1)=struct('name',tag+"_20dB_noGate",'channel',c,'controller',k);
     end
 
     metrics={'videoPointingLossP95_dB','timeBelowTopModulation_s','timeVideoOut_s','capacityMean_bps', ...

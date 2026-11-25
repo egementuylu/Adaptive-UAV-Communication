@@ -305,6 +305,7 @@ function [events,edges,rate,ctl]=controllerSchedule(tOut,mu,margin,q,c,seed)
         'target_bps',p.target_bps,'initial_bps',q.policies.adaptive.initialPayload_bps, ...
         'upMargin',c.upMargin,'upHold_s',c.upHold_s,'holdDown_s',c.holdDown_s, ...
         'staleAsBad_s',c.staleAsBad_s,'encoderLag_s',c.encoderLag_s);
+    if isfield(c,'upGate'), a.upGate=c.upGate; end            % V7.1: BAD-only gate
     st=lqe.hysteresisState; valid=lqe.availability=="VALID";
     if isfield(c,'lqeGateOff') && c.lqeGateOff       % study variant only: no LQE gate
         st(:)="GOOD"; valid(:)=true;
