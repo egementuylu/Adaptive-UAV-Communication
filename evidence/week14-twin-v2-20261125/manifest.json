@@ -1,0 +1,33 @@
+{
+  "files": {
+    ".gitattributes": "c089985639038cc07dc37c07a8d0d543df7ddf9b1873a948000494a6e230530d",
+    "B0_closepass_kalman.png": "391a5004f1304f8e24e77d4078e90c72293e3d7d453afd034322d1b62e4f8819",
+    "B0_closepass_kalman_timeline.csv": "6f61bc2e95894b2caee95393e953f41505641ba826a4d5cdb5eda8530143e62b",
+    "B0_fast_hold_out5.png": "04619fc1d3fd46be4aaafea4391e550d03c8e39171bb2112909503f45a7eed37",
+    "B0_fast_hold_out5_timeline.csv": "c8c82bdf2bd01d0b08083581b7ea558a2b87cdd97b5ea3663f27d5b257e781a2",
+    "B0_fast_kalman_out5.png": "0f1a943fd2336d40830156dba27d979377e9eb37c139ecfe7159c0dfa182ab33",
+    "B0_fast_kalman_out5_timeline.csv": "674ee14213ef06e8f0e49dd24abb9342e4001027c3fdc407494b33684725bfb5",
+    "B1_landing_hold_out10.png": "87bb76669a96f4c9cbf8271e8c56befed37a95d14b5e46f234c56aca85c2f7b2",
+    "B1_landing_hold_out10_timeline.csv": "f77080df9b85ac0d2e0d82d4522895333dc274be3e5ee1bed15d1a67730f9c92",
+    "B1_landing_kalman_out10.png": "1e6b844da9267662225a261b3141a2230a0e8508c36cb5ad834cbfac06f7b9f0",
+    "B1_landing_kalman_out10_timeline.csv": "f0c2b11803e29edf98e17c764b2dd3edf6135d19c4092a45d7bf5a5246ee62e6",
+    "LEGACY_B0_fast.png": "26bf539dea63f20e81fce147cc70f176fa57d8bd658f6c27abae329e033765e4",
+    "LEGACY_B0_fast_timeline.csv": "c11189b199e9afddca06e2c9a7471d52ca0904f32a691b24b673215ad9e1b85d",
+    "LEGACY_B1_landing.png": "adec314f1cac5aa3e1d33a19c782666dd12a8b8d62e72f9344a3ebb4e7e4e12f",
+    "LEGACY_B1_landing_timeline.csv": "9ad221de88efd676aa54098ce6b84a6f2d56d04ee50efbee9ac7e3a5b387c28b",
+    "LEGACY_SYN_far3km.png": "b66d7c7c4ad3148d132726a118f30fc85cc1ce4bb0f70cfec965314c0cbfb660",
+    "LEGACY_SYN_far3km_timeline.csv": "e6eaaed355e7f11e7185a4e8d275dcb792c39bda58897d1593dbd0db25367487",
+    "SYN_far3km_hold_out60.png": "67d9562ecb8535aee94fe899732d1738da6add4ed4ae5be85961f9b68a455b7b",
+    "SYN_far3km_hold_out60_timeline.csv": "469e870f8d6dd836f04b955714c2749ada8f811a74671b43f622cd5ad092a514",
+    "SYN_far3km_kalman_out60.png": "c5ea6a179ea22e27957f4ac0b60672be1101bceda4534cb22d196207779f5c20",
+    "SYN_far3km_kalman_out60_timeline.csv": "7cb2ea1b74f5e28617a494e0a95cf2a7d37c4e6452fc9bbfbe109cb074da6f82",
+    "SYN_far_hold_out10.png": "de467012410b6d5f5a545d3127d5cb69c0cf571739c607f0e43564478c8bcf42",
+    "SYN_far_hold_out10_timeline.csv": "595b5bc814901f35c44df3d84edd229942ef494f5d67ded742d00a9b6918dc0d",
+    "SYN_orbit_hold_out10.png": "595da52b266da5cc875507d82804534f663ffe21589bda45cdadc89fbd44b63c",
+    "SYN_orbit_hold_out10_timeline.csv": "5b6a95187ce47f716438446f9361aaeaa107a765dc1243a4625dc93b7e3d9835",
+    "SYN_overhead_kalman.png": "35fe1ace9fc0a9a4c64913a0b1bc3ad3b89e134abb39fc1331aeda2287bb2a86",
+    "SYN_overhead_kalman_timeline.csv": "475adeb4b9a2436b2893e1f8d05aa32c9c2ed6c03df8fccc1f21d0438e202410",
+    "experiment.json": "195b3549e261acaa836780225d71a388216f14602e9197b82fb9f7145a945b6a",
+    "scenarios.csv": "5af9d9650ce0109b52e5074d69a03279aaf46a65fa2149e2aef7535ee19f6e39"
+  }
+}

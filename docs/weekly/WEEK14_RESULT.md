@@ -89,3 +89,61 @@ adaptation was not exercised.
   frozen design, a candidate for a change proposal).
 - Eight scenarios, one seed each: illustrations of the chain, not
   statistics (those are the Week13 Monte Carlo).
+
+## Appendix: twin V2, the old system and a video-degradation case (CP W14 002)
+
+2026-11-25. Accepted by the owner the same day. Design `W14-TWIN-V2` was
+frozen before any V2 output ([CP](../architecture/CHANGE_PROPOSAL_W14_002.md),
+`config/week14_twin_design_v2.json`, P-160..P-167, SRC-042). The default of
+`runDigitalTwin` is now V2. Pack
+[evidence/week14-twin-v2-20261125](../../evidence/week14-twin-v2-20261125):
+source `212b0a0`, 13 scenarios. The audit is **PASS** and applies the legacy
+gains and frequency to the budgets. The eight V1 timelines are
+byte-identical to the V1 pack.
+
+The **legacy** configuration uses the old competition system as the owner
+described it:
+- RFD868x stock antennas on both ends: omni, 2 dBi, no pointing loss.
+- A LiteBeam turned by hand: an ASSUMED operator with a 1.0 s reaction
+  time, 30°/s pan and 10°/s tilt, following the UAV by eye.
+- A Bullet AC with a Foxeer Lollipop of 2.6 dBi.
+
+Circular-to-linear polarisation loss is not modelled, by owner choice.
+
+| Scenario | System | Video P95 loss [dB] | Below top [s] | Video out [s] | Dropped wire bits (fixed / adaptive) | Telemetry margin min [dB] |
+| --- | --- | --- | --- | --- | --- | --- |
+| LEGACY_B1_landing | legacy | 3.5 | 0.0 | 0.0 | 0 / 0 | 39.5 |
+| LEGACY_B0_fast | legacy | 15.4 | 0.0 | 0.0 | 0 / 0 | 49.0 |
+| LEGACY_SYN_far3km | legacy | 0.0 | 120.0 | 0.0 | 0 / 0 | 28.6 |
+| SYN_far3km_hold_out60 | proposed | 30.0 | 120.0 | 19.0 | 61 Mbit / 0 | 30.5 |
+| SYN_far3km_kalman_out60 | proposed | 0.6 | 120.0 | 0.0 | 0 / 0 | 32.1 |
+
+At 3 km even a perfectly pointed dish sits one step below the top
+modulation (39 Mbit/s), so "below top" is 120 s in all three 3 km rows.
+
+Findings (SIMULATED):
+
+1. **The old system on the logged flights closes both links in free space.**
+   - The hand-turned dish lags the fast B0 pass (15.4 dB P95) but never
+     leaves the top modulation.
+   - The omni telemetry keeps ≥ 39.5 dB of margin on the logged flights.
+   - So pointing and free-space loss cannot explain the competition
+     problems. The likelier causes, interference in a dense RF
+     environment, multipath and polarisation, are outside the model.
+2. **Video can be starved, but only by a long outage at long range.**
+   - On the 3 km line, a 60 s hold sweeps the dish off the UAV. The video
+     is out for 19 s, and the fixed 3 Mbit/s stream drops 61 Mbit.
+   - The Week12 adapter steps down and drops nothing. It delivered
+     282 Mbit of the 360 Mbit offered.
+   - This is the first scenario in which the adaptation acts.
+   - Kalman prediction of the straight line keeps the dish on target
+     (0.6 dB P95), with no outage and no drop.
+3. **The dependency loop limits itself in free space.** Where the angular
+   error grows fast (close in), the link margin is large; where the margin
+   is small (far out), the angular error grows slowly. The amended CP shows
+   the hand calculation: 10 s gives 1.2 dB, 30 s gives 10.9 dB, and 60 s
+   gives the 30 dB cap.
+
+Limitations: the legacy antenna gains, the operator model and the 3 km
+geometry are partly ASSUMED (registry). Polarisation and interference are
+not modelled. One seed per scenario.

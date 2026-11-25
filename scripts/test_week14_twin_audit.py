@@ -15,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import week14_twin_audit as a  # noqa: E402
 
 PACK = a.ROOT / "evidence" / "week14-twin-20261125"
+PACK_V2 = a.ROOT / "evidence" / "week14-twin-v2-20261125"
 
 
 class Helpers(unittest.TestCase):
@@ -38,6 +39,17 @@ class ArchivedPack(unittest.TestCase):
         r = a.audit(PACK)
         self.assertEqual((r["status"], r["scenarios"]), ("PASS", 8))
         self.assertEqual(len(a.verify_manifest(PACK)), 19)
+
+    def test_v2_pack(self):
+        # V2 (CP W14 002): legacy budgets use the legacy gains/frequency
+        r = a.audit(PACK_V2)
+        self.assertEqual((r["status"], r["scenarios"]), ("PASS", 13))
+        self.assertEqual(len(a.verify_manifest(PACK_V2)), 29)
+
+    def test_v2_keeps_v1_timelines(self):
+        for name in ("B0_fast_hold_out5", "SYN_orbit_hold_out10", "SYN_far_hold_out10"):
+            self.assertEqual((PACK / f"{name}_timeline.csv").read_bytes(),
+                             (PACK_V2 / f"{name}_timeline.csv").read_bytes(), name)
 
     def test_identity(self):
         sha = json.loads((PACK / "experiment.json").read_text(encoding="utf-8"))["sourceSHA"]
