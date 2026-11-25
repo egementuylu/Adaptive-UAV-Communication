@@ -241,6 +241,10 @@ Findings (SIMULATED):
    and Kalman prediction gives 3.0 dB P95, against 20.3 dB for the hand
    operator with no outage at all.
 
+Tests: MATLAB R2024b full suite at `f69c9cd`, **278 PASS / 0 / 0** (incl.
+`test_manual_operator`, `test_twin_v3`); Python suite OK
+([logs](../../evidence/week14-v3-closure-20261125/)).
+
 **Limitations**
 - The verbal delay, callout interval, rounding steps and wobble are
   ASSUMED. The visual range is a recollection.
