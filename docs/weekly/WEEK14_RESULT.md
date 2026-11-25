@@ -1,6 +1,6 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
-> **Reading guide (added 2026-11-25).** This report has seven parts. The main
+> **Reading guide (added 2026-11-25).** This report has eight parts. The main
 > body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
 > adds the old system and a video-degradation case (13 scenarios). The
 > [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
@@ -14,7 +14,10 @@
 > lets the telemetry margin decide which position fixes arrive (item 2d). The
 > [V7 appendix](#appendix-twin-v7-the-lqe-drives-the-video-bitrate-cp-twin-004-item-2e)
 > decides the video bitrate from the radio's report and the LQE instead of
-> an oracle (item 2e); V7 is what `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
+> an oracle (item 2e). The
+> [V7.1 appendix](#appendix-twin-v71-the-lqe-gate-on-bad-only-owner-decision-after-the-v7-study)
+> relaxes its LQE gate to BAD only; V7.1 is what `runDigitalTwin` runs by
+> default now. The limits found by the 2026-11-25 project analysis
 > are listed under [Limitations](#limitations), each marked with what V4
 > corrected.
 
@@ -629,3 +632,47 @@ Python suite 311 PASS (incl. `scripts/test_week14_v7.py`)
 airOS estimator; the encoder is a pure delay (no rate-control transient,
 no I-frame burst); the LQE thresholds are the Week10 fixture values;
 latency is visible only as queue content. Everything SIMULATED.
+
+## Appendix: twin V7.1, the LQE gate on BAD only (owner decision after the V7 study)
+
+2026-11-26. Design `W14-TWIN-V7.1` frozen before any V7.1 output
+(`config/week14_twin_design_v7_1.json`). V7 is kept in full except one
+rule: an up step is blocked only when the video LQE is **BAD** (or has had
+no VALID estimate for ≥ 2 s). MARGINAL and a short UNKNOWN no longer block
+recovery (`videoController.upGate = NOT_BAD`, P-194 ASSUMED; V7 required
+GOOD). Reason: reading 4 of the V7 study. The BAD cap at 500 kbit/s is
+unchanged. `tests/unit/test_lqe_bitrate_controller.m` 10/10 PASS (+2: the
+MARGINAL sequence that keeps V7 at 1 Mbit/s recovers at 8.25 s and
+12.25 s, BAD and stale still cap; V7.1 differs from V7 only in the gate).
+
+**Pack** [evidence/week14-twin-v7-1-20261126](../../evidence/week14-twin-v7-1-20261126):
+source `e96ba52`, audit **PASS**. Adaptive delivered on the two scenarios
+where the adapter acts (V6 oracle / V7 / V7.1, Mbit): 3 km hold
+257.5 / 225.0 / 234.0; hand operator 3 km pass 295.0 / 160.2 / 207.5.
+Nothing dropped in either.
+
+**Controller study, V7.1**
+([evidence/week14-v7-1-controller-sweep-20261126](../../evidence/week14-v7-1-controller-sweep-20261126)),
+totals over 16 scenarios:
+
+| Variant | Adaptive delivered [Mbit] | V7 [Mbit] | Dropped | Time below 3 Mbit/s [s] | Rate changes |
+|---|---|---|---|---|---|
+| Week12 oracle, 0 dB | 5592.5 | | 0 | 78.0 | 24 |
+| V7.1, 0 dB | 5481.5 | 5425.3 | 0 | 113.0 | 23 |
+| Week12 oracle, +20 dB | 4434.1 | | 0 | 520.5 | 64 |
+| **V7.1, +20 dB** | **4141.4** | 3979.4 | 0 | 602.0 | 47 |
+| V7.1 +20 dB, lag 0 / 3 s | 4121.2 / 4158.0 | | 0 / 5.3 | 610.2 / 594.5 | 51 / 47 |
+| V7.1 +20 dB, noise 0 / 3 dB | 4155.6 / 3606.2 | | 0 / 0 | 598.0 / 932.0 | 43 / 132 |
+| V7.1 +20 dB, hold-down 2 / 10 s | 4151.4 / 4104.9 | | 0 / 0 | 598.0 / 621.0 | 47 / 40 |
+| no gate at all, +20 dB | 4196.1 | 4196.1 | 0 | 598.0 | 59 |
+
+Reading: the BAD-only gate recovers most of what the V7 gate cost (+4 % at
++20 dB, now within 1.3 % of no gate) while keeping the BAD cap where the
+link fails. The remaining gap to the oracle (2 % at 0 dB, 7 % at +20 dB)
+is the price of a late, noisy report; noise is still the biggest lever
+(3 dB: 132 rate changes, −13 %). Encoder lag ≥ 3 s still overflows the
+queue. V7.1 is now the default of `runDigitalTwin`.
+
+**Tests**: MATLAB R2024b full suite on a clean clone of `e96ba52`,
+**311 PASS / 0 / 0**; Python 315 PASS
+([logs](../../evidence/week14-v7-1-closure-20261126/)).

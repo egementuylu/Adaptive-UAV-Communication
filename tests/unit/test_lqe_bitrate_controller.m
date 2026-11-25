@@ -13,6 +13,8 @@ function setupOnce(tc)
     lqe=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json')));
     v6=jsondecode(fileread(fullfile(root,'config','week14_twin_design_v6.json'))); v6.lqe=lqe;
     v7=jsondecode(fileread(fullfile(root,'config','week14_twin_design_v7.json'))); v7.lqe=lqe;
+    v71=jsondecode(fileread(fullfile(root,'config','week14_twin_design_v7_1.json'))); v71.lqe=lqe;
+    tc.TestData.v71=v71;
     tc.TestData.cfg=twinDesignOverrides(cfg,v7); tc.TestData.v6=v6; tc.TestData.v7=v7;
     o=rmfield(v7.nominal,'class'); o.predictor="hold"; o.outageStart_s=30; o.outageDuration_s=10;
     tc.TestData.opt=o;
@@ -75,6 +77,30 @@ function testLqeGate(tc)
     % budget below the lowest non-zero rung: zero (suspension)
     d=lqeBitrateController(reports(6e5,"GOOD",1),p);          % budget 0.4 Mbit/s
     verifyEqual(tc,d.rate_bps,0);
+end
+
+function testNotBadGateAllowsRecoveryWhenMarginal(tc)
+    % V7.1: the same MARGINAL sequence that keeps V7 at 1 Mbit/s recovers;
+    % BAD still blocks and caps
+    p=tc.TestData.p; p.upGate="NOT_BAD";
+    cap=[1.6e6 6e6*ones(1,11)];
+    d=lqeBitrateController(reports(cap,["GOOD" repmat("MARGINAL",1,11)],true(1,12)),p);
+    verifyEqual(tc,d.time_s(d.action=="UP"),[8.25;12.25],'AbsTol',1e-12);
+    d=lqeBitrateController(reports(cap,["GOOD" repmat("BAD",1,11)],true(1,12)),p);
+    verifyEqual(tc,d.rate_bps(2:end),5e5*ones(11,1));
+    d=lqeBitrateController(reports(cap,["GOOD" repmat("UNKNOWN",1,11)],false(1,12)),p);
+    verifyEqual(tc,max(d.rate_bps(2:end)),1e6);                % stale after 2 s -> BAD
+    p.upGate="ANY"; verifyError(tc,@()lqeBitrateController(reports(1e6,"GOOD",1),p),'twin7:InvalidInput');
+end
+
+function testV71ChangesOnlyTheGate(tc)
+    d=tc.TestData; a=d.v7; b=d.v71;
+    verifyEqual(tc,b.videoController.upGate,'NOT_BAD');
+    c=rmfield(b.videoController,{'upGate','upGateClass'}); c.lqeGate=a.videoController.lqeGate;
+    verifyEqual(tc,c,a.videoController);
+    for f=setdiff(fieldnames(a),{'designID','status','scope','videoController'})'
+        verifyEqual(tc,b.(f{1}),a.(f{1}),f{1});
+    end
 end
 
 function testInvalidInputs(tc)

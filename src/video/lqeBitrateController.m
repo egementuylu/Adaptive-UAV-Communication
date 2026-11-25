@@ -15,6 +15,8 @@ function out=lqeBitrateController(r,p)
 %   LQE     state q_j; a report whose LQE is not VALID for >= staleAsBad_s
 %           counts as BAD (no data is not good news)
 %   q = BAD       -> r_b is capped at the lowest non-zero rung
+%   up gate       upGate "GOOD" (V7): an up step needs q = GOOD;
+%                 upGate "NOT_BAD" (V7.1): any state except BAD
 %   r_b < rate    -> step DOWN to r_b at once (asymmetric: down is fast)
 %   otherwise     -> step UP one rung only if q = GOOD, b >= (1+upMargin) x
 %                    next rung has held for >= upHold_s, and >= holdDown_s
@@ -28,7 +30,8 @@ function out=lqeBitrateController(r,p)
 %      UNKNOWN), lqeValid (logical: LQE availability VALID at t_j)
 %   p  struct: ladder_bps (column, ascending, first 0) [bit/s];
 %      utilization, wireExpansion [-]; target_bps, initial_bps [bit/s];
-%      upMargin [-]; upHold_s, holdDown_s, staleAsBad_s, encoderLag_s [s]
+%      upMargin [-]; upHold_s, holdDown_s, staleAsBad_s, encoderLag_s [s];
+%      optional upGate "GOOD" (default) or "NOT_BAD"
 %
 % Outputs
 %   out  struct of column vectors, one row per report:
@@ -50,6 +53,10 @@ function out=lqeBitrateController(r,p)
     L=p.ladder_bps(:);
     if L(1)~=0 || any(diff(L)<=0) || ~any(L==p.initial_bps) || ~any(L==p.target_bps)
         error('twin7:InvalidInput','Ladder must start at 0, ascend and contain initial and target.');
+    end
+    upGate="GOOD"; if isfield(p,'upGate'), upGate=string(p.upGate); end
+    if ~isscalar(upGate) || ~ismember(upGate,["GOOD","NOT_BAD"])
+        error('twin7:InvalidInput','upGate must be GOOD or NOT_BAD.');
     end
     a=r.arrival_s(:); n=numel(a);
     if any(~isfinite(a)) || any(diff(a)<=0), error('twin7:InvalidInput','Arrivals must increase.'); end
@@ -76,7 +83,8 @@ function out=lqeBitrateController(r,p)
             rate=rb; lastDown=t; upSince=NaN; action="DOWN";
         elseif rate<p.target_bps
             next=L(find(L>rate,1,'first'));
-            ok=q=="GOOD" && b>=(1+p.upMargin)*next && t-lastDown>=p.holdDown_s;
+            gateOk=q=="GOOD" || (upGate=="NOT_BAD" && q~="BAD");
+            ok=gateOk && b>=(1+p.upMargin)*next && t-lastDown>=p.holdDown_s;
             if ~ok, upSince=NaN;
             else
                 if isnan(upSince), upSince=t; end
