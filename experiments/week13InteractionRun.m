@@ -19,6 +19,10 @@ function R=week13InteractionRun(track,cfg,opt)
 %          optional opt.operator (CP W14 003, old system only): the dish is
 %          aimed by hand; see manualOperatorObservations / gaussMarkovWobble.
 %          Without it the function is unchanged (Week13/14 V1-V2 results).
+%          optional cfg.channel (twin V5+, CP TWIN 004 2a/2b) and
+%          cfg.telemetryLoop (twin V6+, item 2d: enabled, receiverThreshold_dBm,
+%          perWidth_dB, seedOffset, maxIterations). A fix then reaches the
+%          GCS with probability 1/(1+exp(-margin/perWidth)) at its send time.
 %
 % Output R: struct with time series (t_s, positionAge_s, video/telemetry
 %   attenuation, rxPower, capacity, adaptive rate) and summary metrics.
@@ -40,7 +44,7 @@ function R=week13InteractionRun(track,cfg,opt)
     keep=~(track.t_s>=opt.outageStart_s & track.t_s<opt.outageStart_s+opt.outageDuration_s);
     mt=track.t_s(keep); z=P(keep,:)+opt.noiseSigma_m*randn(rs,numel(mt),3);
     at=mt+opt.observationLatency_s;
-    telReceived_s=mt; telArrival_s=at;              % telemetry packets at the GCS
+    telReceived_s=mt; telArrival_s=at; zTel=z;      % telemetry packets at the GCS
     hasOperator=isfield(opt,'operator') && ~isempty(opt.operator);
     if hasOperator
         % CP W14 003: a person aims the dish (by eye while the UAV is
@@ -51,6 +55,123 @@ function R=week13InteractionRun(track,cfg,opt)
         mt=Mop.measurementTime_s; at=Mop.arrivalTime_s; z=Mop.positionEnu_m;
     end
 
+    % ---- 3-4b. Pointing chain (estimate -> tracker -> links -> channel) ---
+    % Wrapped in pointingChain so that the closed telemetry loop (CP TWIN 004
+    % item 2d, twin V6) can re-run it with the fixes that actually arrived.
+    if ~hasOperator, op=struct(); end
+    [S,age,telCh,vidCh,telSpec,vidSpec,hasChannel]=pointingChain(cfg,opt,tOut,tDec,truth,az,el,rng,mt,at,z,hasOperator,op);
+
+    % ---- 4c. Closed telemetry loop (twin V6+): a fix reaches the GCS only
+    % if the telemetry link closes at its send time. The decision depends
+    % on the pointing, which depends on earlier fixes; it is solved by
+    % fixed-point iteration, which reproduces the causal (step-by-step)
+    % solution because every decision depends only on fixes sent at least
+    % observationLatency + commandLatency - outputPeriod earlier (so the
+    % correct prefix grows each pass). Without cfg.telemetryLoop nothing
+    % changes (V1-V5).
+    loopIterations=0; lostToMargin=0;
+    if isfield(cfg,'telemetryLoop') && ~isempty(cfg.telemetryLoop) && cfg.telemetryLoop.enabled
+        Lp=cfg.telemetryLoop;
+        mt0=telReceived_s; at0=telArrival_s; z0=zTel;       % fixes that survived the imposed outage
+        us=RandStream('mt19937ar','Seed',opt.seed+Lp.seedOffset);
+        u=rand(us,numel(mt0),1);                            % one fixed draw per fix
+        d=true(numel(mt0),1);
+        % the received power exists only on the output window [0, w]; a fix
+        % sent outside it (a real track can run past the window) is not
+        % decided by the loop and keeps its open-loop state (delivered).
+        % Extrapolating P_rx past the window would turn the last fading
+        % slope into an arbitrary margin.
+        inWindow=mt0>=tOut(1) & mt0<=tOut(end);
+        for it=1:Lp.maxIterations
+            pOk=ones(numel(mt0),1);
+            margin=interp1(tOut,S.telemetry.rxPower_dBm-Lp.receiverThreshold_dBm,mt0(inWindow),'linear');
+            pOk(inWindow)=telemetryDeliveryProbability(margin,Lp.perWidth_dB);
+            dNew=u<pOk; loopIterations=it;
+            if isequal(dNew,d), break; end
+            assert(it<Lp.maxIterations,'week13:LoopNotConverged','Telemetry loop did not converge.');
+            d=dNew;
+            % a person aiming by eye (V2 ideal operator, V3 hand operator)
+            % does not use telemetry: only the telemetry reception changes
+            byEye=hasOperator || (isfield(opt,'pointingSource') && string(opt.pointingSource)=="EYE");
+            if byEye, continue; end
+            [S,age,telCh,vidCh,telSpec,vidSpec,hasChannel]=pointingChain(cfg,opt,tOut,tDec,truth,az,el,rng, ...
+                mt0(d),at0(d),z0(d,:),hasOperator,op);
+        end
+        lostToMargin=nnz(~d);
+        telReceived_s=mt0(d); telArrival_s=at0(d);
+    end
+
+    % ---- 5. Received power -> modulation -> capacity (option A) -----------
+    v=cfg.video; m=v.modulation;
+    cap=modulationCapacity(S.video.rxPower_dBm,struct('sensitivity_dBm',m.sensitivity_dBm(:), ...
+        'phyRate_bps',m.phyRate_bps(:),'sensitivityOffset_dB',m.sensitivityOffset_dB+opt.sensitivityTolerance_dB, ...
+        'macEfficiency',opt.macEfficiency));
+    mu=cap.capacity_bps(1:end-1);                     % piecewise constant per output step
+    mu(isnan(mu))=0;                                  % no valid geometry: nothing carried
+
+    % ---- 6. Video: fixed 3 Mbit/s and Week12 adaptive, exact fluid queue --
+    q=cfg.week12; X=q.inherited.wireExpansion; B=q.inherited.buffer_bits;
+    fixed=fluidVideoQueue(tOut,repmat(q.policies.fixed.payload_bps*X,numel(mu),1),mu,B,0);
+    [events,edges,rate]=adaptiveSchedule(tOut,mu,q,v.policy.probeFactor);
+    muA=mu(discretize((edges(1:end-1)+edges(2:end))/2,tOut));
+    adapt=fluidVideoQueue(edges,rate*X,muA,B,0);
+
+    % ---- 7. Summary --------------------------------------------------------
+    att=S.video.attenuation_dB; top=numel(m.sensitivity_dBm);
+    dt=diff(tOut); inner=@(x)x(1:end-1);
+    R=struct();
+    R.series=struct('t_s',tOut,'positionAge_s',age,'videoAttenuation_dB',att, ...
+        'telemetryAttenuation_dB',S.telemetry.attenuation_dB,'videoRxPower_dBm',S.video.rxPower_dBm, ...
+        'capacity_bps',cap.capacity_bps,'modulationIndex',cap.modulationIndex);
+    R.events=events;
+    R.summary=struct( ...
+        'videoPointingLossMean_dB',mean(att,'omitnan'), ...
+        'videoPointingLossP95_dB',p95(att), ...
+        'timeBelowTopModulation_s',sum(dt(inner(cap.modulationIndex)<top)), ...
+        'timeVideoOut_s',sum(dt(inner(cap.capacity_bps)==0 | isnan(inner(cap.capacity_bps)))), ...
+        'capacityMean_bps',sum(mu.*dt)/sum(dt), ...
+        'deliveredFixed_bits',sum(fixed.served_bits)/X,'droppedFixed_bits',sum(fixed.dropped_bits), ...
+        'deliveredAdaptive_bits',sum(adapt.served_bits)/X,'droppedAdaptive_bits',sum(adapt.dropped_bits), ...
+        'telemetryPointingLossP95_dB',p95(S.telemetry.attenuation_dB), ...
+        'maxPositionAge_s',max(age));
+    % ---- 8. Intermediate chain state for the Week14 twin (additive only;
+    %         no value above depends on it) --------------------------------
+    R.chain=struct('trueAz_deg',az,'trueEl_deg',el,'range_m',rng,'tracker',S, ...
+        'loggedTime_s',track.t_s,'receivedTime_s',telReceived_s,'arrivalTime_s',telArrival_s, ...
+        'fixedQueue',fixed,'adaptiveQueue',adapt,'adaptiveEdges_s',edges, ...
+        'adaptiveRate_bps',rate,'videoPattern',vidSpec.pattern, ...
+        'lowestThreshold_dBm',m.sensitivity_dBm(1)+m.sensitivityOffset_dB+opt.sensitivityTolerance_dB);
+    if hasChannel    % channel loss per link, total and parts (CP TWIN 004)
+        R.series.telemetryChannelLoss_dB=telCh.total_dB;
+        R.series.videoChannelLoss_dB=vidCh.total_dB;
+        R.chain.channel=struct('telemetry',telCh,'video',vidCh);
+        R.summary.telemetryChannelLossP95_dB=p95(telCh.total_dB);
+        R.summary.videoChannelLossP95_dB=p95(vidCh.total_dB);
+    end
+    if isfield(cfg,'telemetryLoop') && ~isempty(cfg.telemetryLoop) && cfg.telemetryLoop.enabled
+        R.summary.telemetryFixesLostToMargin=lostToMargin;   % CP TWIN 004 item 2d
+        R.summary.telemetryLoopIterations=loopIterations;
+    end
+    if hasOperator   % who aims the dish at each output instant (CP W14 003)
+        R.chain.operatorVisible=rng<=op.visualRange_m;
+        R.chain.operatorObservations=Mop;
+    end
+end
+
+function v=p95(x)
+    % nearest-rank 95th percentile, NaN ignored (no toolbox needed)
+    x=sort(x(~isnan(x))); if isempty(x), v=NaN; return; end
+    v=x(max(1,ceil(0.95*numel(x))));
+end
+
+function [az,el,rng]=losOf(P)
+    n=size(P,1); az=zeros(n,1); el=az; rng=az;
+    for k=1:n, [az(k),el(k),~,rng(k)]=enuToAzEl(P(k,1),P(k,2),P(k,3)); end
+end
+
+function [S,age,telCh,vidCh,telSpec,vidSpec,hasChannel]=pointingChain(cfg,opt,tOut,tDec,truth,az,el,rng,mt,at,z,hasOperator,op)
+    % Steps 3-4b of the chain for one set of pointing observations.
+    telCh=[]; vidCh=[];
     % ---- 3. Causal position estimate at every decision time (Week09) ------
     switch opt.predictor
         case "kalman"
@@ -105,68 +226,6 @@ function R=week13InteractionRun(track,cfg,opt)
         S.video.rxPower_dBm=S.video.rxPower_dBm-vidCh.total_dB;
     end
 
-    % ---- 5. Received power -> modulation -> capacity (option A) -----------
-    m=v.modulation;
-    cap=modulationCapacity(S.video.rxPower_dBm,struct('sensitivity_dBm',m.sensitivity_dBm(:), ...
-        'phyRate_bps',m.phyRate_bps(:),'sensitivityOffset_dB',m.sensitivityOffset_dB+opt.sensitivityTolerance_dB, ...
-        'macEfficiency',opt.macEfficiency));
-    mu=cap.capacity_bps(1:end-1);                     % piecewise constant per output step
-    mu(isnan(mu))=0;                                  % no valid geometry: nothing carried
-
-    % ---- 6. Video: fixed 3 Mbit/s and Week12 adaptive, exact fluid queue --
-    q=cfg.week12; X=q.inherited.wireExpansion; B=q.inherited.buffer_bits;
-    fixed=fluidVideoQueue(tOut,repmat(q.policies.fixed.payload_bps*X,numel(mu),1),mu,B,0);
-    [events,edges,rate]=adaptiveSchedule(tOut,mu,q,v.policy.probeFactor);
-    muA=mu(discretize((edges(1:end-1)+edges(2:end))/2,tOut));
-    adapt=fluidVideoQueue(edges,rate*X,muA,B,0);
-
-    % ---- 7. Summary --------------------------------------------------------
-    att=S.video.attenuation_dB; top=numel(m.sensitivity_dBm);
-    dt=diff(tOut); inner=@(x)x(1:end-1);
-    R=struct();
-    R.series=struct('t_s',tOut,'positionAge_s',age,'videoAttenuation_dB',att, ...
-        'telemetryAttenuation_dB',S.telemetry.attenuation_dB,'videoRxPower_dBm',S.video.rxPower_dBm, ...
-        'capacity_bps',cap.capacity_bps,'modulationIndex',cap.modulationIndex);
-    R.events=events;
-    R.summary=struct( ...
-        'videoPointingLossMean_dB',mean(att,'omitnan'), ...
-        'videoPointingLossP95_dB',p95(att), ...
-        'timeBelowTopModulation_s',sum(dt(inner(cap.modulationIndex)<top)), ...
-        'timeVideoOut_s',sum(dt(inner(cap.capacity_bps)==0 | isnan(inner(cap.capacity_bps)))), ...
-        'capacityMean_bps',sum(mu.*dt)/sum(dt), ...
-        'deliveredFixed_bits',sum(fixed.served_bits)/X,'droppedFixed_bits',sum(fixed.dropped_bits), ...
-        'deliveredAdaptive_bits',sum(adapt.served_bits)/X,'droppedAdaptive_bits',sum(adapt.dropped_bits), ...
-        'telemetryPointingLossP95_dB',p95(S.telemetry.attenuation_dB), ...
-        'maxPositionAge_s',max(age));
-    % ---- 8. Intermediate chain state for the Week14 twin (additive only;
-    %         no value above depends on it) --------------------------------
-    R.chain=struct('trueAz_deg',az,'trueEl_deg',el,'range_m',rng,'tracker',S, ...
-        'loggedTime_s',track.t_s,'receivedTime_s',telReceived_s,'arrivalTime_s',telArrival_s, ...
-        'fixedQueue',fixed,'adaptiveQueue',adapt,'adaptiveEdges_s',edges, ...
-        'adaptiveRate_bps',rate,'videoPattern',vidSpec.pattern, ...
-        'lowestThreshold_dBm',m.sensitivity_dBm(1)+m.sensitivityOffset_dB+opt.sensitivityTolerance_dB);
-    if hasChannel    % channel loss per link, total and parts (CP TWIN 004)
-        R.series.telemetryChannelLoss_dB=telCh.total_dB;
-        R.series.videoChannelLoss_dB=vidCh.total_dB;
-        R.chain.channel=struct('telemetry',telCh,'video',vidCh);
-        R.summary.telemetryChannelLossP95_dB=p95(telCh.total_dB);
-        R.summary.videoChannelLossP95_dB=p95(vidCh.total_dB);
-    end
-    if hasOperator   % who aims the dish at each output instant (CP W14 003)
-        R.chain.operatorVisible=rng<=op.visualRange_m;
-        R.chain.operatorObservations=Mop;
-    end
-end
-
-function v=p95(x)
-    % nearest-rank 95th percentile, NaN ignored (no toolbox needed)
-    x=sort(x(~isnan(x))); if isempty(x), v=NaN; return; end
-    v=x(max(1,ceil(0.95*numel(x))));
-end
-
-function [az,el,rng]=losOf(P)
-    n=size(P,1); az=zeros(n,1); el=az; rng=az;
-    for k=1:n, [az(k),el(k),~,rng(k)]=enuToAzEl(P(k,1),P(k,2),P(k,3)); end
 end
 
 function [tel,vid]=channelLoss(ch,t,truth,az,S,telSpec,vidSpec,seed)

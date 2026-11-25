@@ -1,7 +1,8 @@
-function result=runTwinChannelSweep(out,trackDir)
+function result=runTwinChannelSweep(out,trackDir,design)
 %RUNTWINCHANNELSWEEP When does the channel make the adaptive half act? (CP TWIN 004, 2a-2c)
 %
 %   runTwinChannelSweep('E:\channel-sweep','E:\...\week13-tracks')
+%   runTwinChannelSweep(out,trackDir,'week14_twin_design_v6.json')  closed loop (V6)
 %
 % Runs every scenario of W14-TWIN-V5 (config/week14_twin_design_v5.json)
 % under 13 channel variants, everything else frozen:
@@ -20,6 +21,7 @@ function result=runTwinChannelSweep(out,trackDir)
 %   experiment.json    design ID, source commit/tree, provenance labels
 % Everything SIMULATED; approved measurements 0.
     if nargin<2, trackDir=""; end
+    if nargin<3 || isempty(design), design='week14_twin_design_v5.json'; end
     root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');
@@ -30,7 +32,7 @@ function result=runTwinChannelSweep(out,trackDir)
 
     cfg=jsondecode(fileread(fullfile(root,'config','week13_interaction_design.json')));
     cfg.week12=jsondecode(fileread(fullfile(root,'config','week12_benchmark_design.json')));
-    twin=jsondecode(fileread(fullfile(root,'config','week14_twin_design_v5.json')));
+    twin=jsondecode(fileread(fullfile(root,'config',design)));
     twin.lqe=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json')));
     cfg=twinDesignOverrides(cfg,twin);
     w=cfg.timing.windowDuration_s;
@@ -53,7 +55,7 @@ function result=runTwinChannelSweep(out,trackDir)
 
     metrics={'videoPointingLossP95_dB','timeBelowTopModulation_s','timeVideoOut_s','capacityMean_bps', ...
         'deliveredFixed_bits','droppedFixed_bits','deliveredAdaptive_bits','droppedAdaptive_bits', ...
-        'telemetryMarginMin_dB','videoLqeBadShare','telemetryLqeBadShare'};
+        'telemetryMarginMin_dB','videoLqeBadShare','telemetryLqeBadShare','maxPositionAge_s'};
     sc=twin.scenarios; if iscell(sc), sc=cellfun(@orderfields,sc); end
     if strlength(string(trackDir))==0, sc=sc(startsWith(string({sc.window}),"SYN_")); end
     rows={}; t0=tic;
@@ -77,17 +79,19 @@ function result=runTwinChannelSweep(out,trackDir)
             T=digitalTwinRun(track,cS,tS,o);
             m=cellfun(@(f)T.summary.(f),metrics);
             r=T.timeline.adaptiveRate_bps; dt=[diff(T.timeline.t_s);0];
-            chV=NaN; chT=NaN;
+            chV=NaN; chT=NaN; lost=NaN;
+            if isfield(T.summary,'telemetryFixesLostToMargin'), lost=T.summary.telemetryFixesLostToMargin; end
             if isfield(T.summary,'videoChannelLossP95_dB')
                 chV=T.summary.videoChannelLossP95_dB; chT=T.summary.telemetryChannelLossP95_dB;
             end
             rows(end+1,:)=[{string(s.id),conf,V(v).name},num2cell(m), ...
-                {chV,chT,min(r),sum(dt(r<target))}]; %#ok<AGROW>
+                {chV,chT,min(r),sum(dt(r<target)),lost}]; %#ok<AGROW>
         end
         fprintf('CHANNEL %-26s %d variants (%.0f s)\n',s.id,numel(V),toc(t0));
     end
     result=cell2table(rows,'VariableNames',[{'scenario','configuration','variant'},metrics, ...
-        {'videoChannelLossP95_dB','telemetryChannelLossP95_dB','adaptiveRateMin_bps','timeAdaptiveBelowTarget_s'}]);
+        {'videoChannelLossP95_dB','telemetryChannelLossP95_dB','adaptiveRateMin_bps','timeAdaptiveBelowTarget_s', ...
+        'telemetryFixesLostToMargin'}]);
     writetable(result,fullfile(out,'channel-sweep.csv'));
 
     [ec,sha]=system([git 'rev-parse HEAD']);assert(ec==0);[ec,tree]=system([git 'rev-parse "HEAD^{tree}"']);assert(ec==0);
