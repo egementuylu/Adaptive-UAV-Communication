@@ -87,8 +87,10 @@ function testWeakLinkIsAFixedPointOfTheCausalRule(tc)
     tr=d.orbit; keep=~(tr.t_s>=d.opt.outageStart_s & tr.t_s<d.opt.outageStart_s+d.opt.outageDuration_s);
     mt=tr.t_s(keep);
     u=rand(RandStream('mt19937ar','Seed',d.opt.seed+tw.telemetryLoop.seedOffset),numel(mt),1);
-    margin=interp1(B.timeline.t_s,B.timeline.telemetryMargin_dB,mt,'linear','extrap');
-    want=u<telemetryDeliveryProbability(margin,tw.telemetryLoop.perWidth_dB);
+    t=B.timeline.t_s; in=mt>=t(1) & mt<=t(end);          % outside the window: not judged
+    p=ones(numel(mt),1);
+    p(in)=telemetryDeliveryProbability(interp1(t,B.timeline.telemetryMargin_dB,mt(in),'linear'),tw.telemetryLoop.perWidth_dB);
+    want=u<p;
     verifyEqual(tc,B.telemetryReceivedTime_s,mt(want));
     verifyEqual(tc,nnz(want),numel(mt)-B.summary.telemetryFixesLostToMargin);
     rt=B.telemetryReports;   % reports exist only for seconds with a received fix
