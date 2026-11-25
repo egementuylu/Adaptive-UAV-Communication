@@ -117,5 +117,9 @@ script, closed-loop outage (owner did not select them for Week14).
 The twin was later extended to V2 (13 scenarios, CP W14 002) and V3
 (16 scenarios, CP W14 003) and, after the 14-week plan, to V4 (three
 corrected inputs, CP TWIN 004 Stage 1), V5 (two-ray + fading, Stage 2a–2c), V6 (closed telemetry loop, item 2d) V7 (LQE-driven bitrate controller, item 2e) and V7.1 (its LQE gate on BAD only), all 2026-11-26; V7.1 is the default.
+CP TWIN 004 Stage 3 (relative RSSI slope per RFD868x flight, FITTED (RFD868x),
+never transferred to the RFD900x) is reported in
+[STAGE3_RSSI_SLOPE_RESULT.md](STAGE3_RSSI_SLOPE_RESULT.md): the sign is right,
+distance explains 3–19 % of the variance, no stable exponent.
 Known model limits found on 2026-11-25 are listed in the WEEK14_RESULT
 "Limitations" section.
