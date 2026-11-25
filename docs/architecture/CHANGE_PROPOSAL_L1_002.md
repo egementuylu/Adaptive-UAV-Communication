@@ -8,8 +8,9 @@ Scope: mechanical pointing under overhead crossing only.
 > **Interim use (noted 2026-11-25).** The Week13 and Week14 designs use a
 > fixed pan-hold at |elevation| ≥ 85° (`keyholeElevation_deg`, ASSUMED) with a
 > tilt limit of ±80° (`config/week13_interaction_design.json`). That interim
-> choice is an experiment parameter, **not** an acceptance of this proposal;
-> the policy decision is still open.
+> choice is an experiment parameter, **not** an acceptance of this proposal.
+> (Superseded on 2026-11-26: the owner closed the proposal with the 80° hold,
+> see the status line; V4 uses it.)
 
 ## Failure mechanism
 A fixed keyhole pan-hold threshold (e.g. 85deg) avoids chasing noisy
