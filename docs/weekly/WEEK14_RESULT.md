@@ -430,6 +430,12 @@ Reading:
    frozen in Week10. Item 2e (LQE drives the adapter, rescaled range) is
    the next step.
 
+**Tests**: MATLAB R2024b full suite on a clean clone of `0d1b40b`,
+**295 PASS / 0 / 0** (285 + the 10 of `test_two_ray_channel.m`); Python
+suite 301 PASS (incl. `scripts/test_week14_v5.py`: design, registry rows
+P-178..P-185 / SRC-045 / LIT-012, V5 pack, sweep pack)
+([logs](../../evidence/week14-v5-closure-20261126/)).
+
 **Limits**: flat smooth ground, no Earth curvature, one reflection, the air
 antenna gain taken equal toward the station and its image, polarisation
 ASSUMED identical at both ends; K from a high-altitude campaign; Tc is a
