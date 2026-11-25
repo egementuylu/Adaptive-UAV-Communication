@@ -175,8 +175,8 @@
       "predictor": "hold",
       "outage_s": 0,
       "outageStart": 0,
-      "configuration": "legacy",
-      "story": "Old system on the real competition landing approach: stock RFD868x antennas, LiteBeam turned by hand"
+      "story": "Old system on the real competition landing approach: stock RFD868x antennas, LiteBeam turned by hand",
+      "configuration": "legacy"
     },
     {
       "id": "LEGACY_B0_fast",
@@ -184,8 +184,8 @@
       "predictor": "hold",
       "outage_s": 0,
       "outageStart": 0,
-      "configuration": "legacy",
-      "story": "Old system on the fast real pass: can a hand-turned dish keep up?"
+      "story": "Old system on the fast real pass: can a hand-turned dish keep up?",
+      "configuration": "legacy"
     },
     {
       "id": "LEGACY_SYN_far3km",
@@ -193,8 +193,8 @@
       "predictor": "hold",
       "outage_s": 0,
       "outageStart": 0,
-      "configuration": "legacy",
-      "story": "Old system on a 3 km stress pass"
+      "story": "Old system on a 3 km stress pass",
+      "configuration": "legacy"
     },
     {
       "id": "SYN_far3km_hold_out60",
@@ -202,8 +202,8 @@
       "predictor": "hold",
       "outage_s": 60,
       "outageStart": 30,
-      "configuration": "proposed",
-      "story": "Proposed system, 3 km stress pass, telemetry lost for 60 s, hold: the dish slowly loses the UAV, capacity falls step by step and the video drops out"
+      "story": "Proposed system, 3 km stress pass, telemetry lost for 60 s, hold: the dish slowly loses the UAV, capacity falls step by step and the video drops out",
+      "configuration": "proposed"
     },
     {
       "id": "SYN_far3km_kalman_out60",
@@ -211,8 +211,8 @@
       "predictor": "kalman",
       "outage_s": 60,
       "outageStart": 30,
-      "configuration": "proposed",
-      "story": "Same 3 km pass and 60 s outage with Kalman prediction: the straight line is predicted and the dish stays on target"
+      "story": "Same 3 km pass and 60 s outage with Kalman prediction: the straight line is predicted and the dish stays on target",
+      "configuration": "proposed"
     }
   ],
   "timeline": [

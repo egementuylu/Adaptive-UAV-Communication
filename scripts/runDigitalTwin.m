@@ -43,6 +43,9 @@ function result=runDigitalTwin(out,trackDir,only,design)
     twin.lqe=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json')));
     w=cfg.timing.windowDuration_s;
     sc=twin.scenarios;
+    % jsondecode returns a cell array when scenario objects differ in field
+    % order; make it a struct array with one field order
+    if iscell(sc), sc=cellfun(@orderfields,sc); end
     if ~isempty(only), sc=sc(ismember(string({sc.id}),string(only))); end
     if strlength(string(trackDir))==0       % no coordinate tables: synthetic only
         sc=sc(startsWith(string({sc.window}),"SYN_"));
