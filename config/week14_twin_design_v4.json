@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "designID": "W14-TWIN-V4",
+  "status": "FROZEN 2026-11-26 before any V4 output was seen; CP TWIN 004 Stage 1 accepted by the owner 2026-11-26 (keyhole option a)",
+  "scope": "V3 (all 16 scenarios, same inputs and configurations) with the three Stage 1 parameter corrections of CP TWIN 004 applied to every configuration through 'overrides': one spatial stream for the single-connector Bullet AC, the ground Yagi pattern floor from its datasheet front/back ratio, and the keyhole pan-hold at the tilt limit (closes CP-L1-002). No model equation changes; the LiteBeam floor stays 30 dB ASSUMED (swept by scripts/runTwinFloorSensitivity.m).",
+  "inputProvenance": "USER_RECORDED trajectories + DATASHEET/ASSUMED parameters as labelled",
+  "outputProvenance": "SIMULATED",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "hardwareApplicability": "NOT_ESTABLISHED",
+  "inherits": {
+    "interaction": "config/week13_interaction_design.json (timing, position, tracker, video, modulation, telemetry pattern)",
+    "bitrate": "config/week12_benchmark_design.json (adapter, queue)",
+    "lqe": "config/week10_lqe_design.json (W10-TRANSPARENT-LQE-V1, unchanged)"
+  },
+  "overrides": {
+    "description": "Applied to the inherited Week13 interaction design before any configuration (twinDesignOverrides); a configuration may still replace a value (legacy: omni telemetry antenna, maxAtten 0)",
+    "video": {
+      "modulation": {
+        "phyRate_bps": [
+          3250000,
+          6500000,
+          9750000,
+          13000000,
+          19500000,
+          26000000,
+          29250000,
+          32500000,
+          39000000
+        ],
+        "phyRateClass": "LITERATURE IEEE 802.11ac VHT MCS0-8, 1 spatial stream, 800 ns GI, 10 MHz (= half of the 20 MHz 1 SS rates) + DATASHEET SRC-012 Bullet AC single N-type antenna connector (one RF chain, one stream); CP TWIN 004 item 1a"
+      }
+    },
+    "telemetry": {
+      "groundPattern": {
+        "maxAtten_dB": 13,
+        "maxAttenClass": "DATASHEET lower bound: 900 MHz 3-element Yagi front/back ratio > 13 dB (SRC-015, ANT-900-YAGI-3EL-6dBi); swept 13/20/30 dB; CP TWIN 004 item 1b"
+      }
+    },
+    "tracker": {
+      "keyholeElevation_deg": 80,
+      "keyholeClass": "ASSUMED policy, owner decision 2026-11-26 (CP TWIN 004 item 1c option a, closes CP-L1-002): pan-hold from the tilt limit (+-80 deg)"
+    }
+  },
+  "telemetryLink": {
+    "frequency_Hz": 915000000,
+    "txPower_dBm": 30,
+    "txPowerClass": "ASSUMED: the 30 dBm setting of the competition flight (P-008, RFD868x) carried to the proposed RFD900x",
+    "txGain_dBi": 2,
+    "txGainClass": "ASSUMED; air antenna not selected (SRC-014 gain TO_BE_VERIFIED)",
+    "txFeedLoss_dB": 0,
+    "rxFeedLoss_dB": 0,
+    "otherLoss_dB": 0,
+    "receiverThreshold_dBm": -96,
+    "receiverThresholdClass": "DATASHEET SRC-006 p.32: 200 kbit/s air rate, 1e-5 BER; 200 kbit/s is the recorded air speed (P-037)",
+    "note": "Ground gain and pointing attenuation come from the Week13 Yagi pattern on the common tracker."
+  },
+  "lqeInputs": {
+    "reportPeriod_s": 1,
+    "telemetrySignalProxy": "mean link margin (rx power - receiver threshold) at the logged times of the fixes received in the report second [dB]",
+    "telemetryDelivery": "fixes received / fixes logged in the report second [k, k+1) of logged time (sequence-number count)",
+    "telemetryReportRule": "a report exists only if at least one fix of that second was received; metric time k+1, arrival k+1 + observation latency (the last fix of the second has arrived by then)",
+    "videoSignalProxy": "mean video rx power - lowest modulation threshold over the probe second [dB]",
+    "videoDelivery": "1 - dropped/arrived wire bits of the adaptive queue in the probe second, segments apportioned by time overlap (1 when nothing arrived)",
+    "videoReportArrival": "probe arrival time (metric time + Week12 probe delay)",
+    "class": "ASSUMED mappings from modelled quantities to the frozen W10 inputs; the LQE is observational and does not drive the adapter (W12 design unchanged)"
+  },
+  "nominal": {
+    "beamwidth_deg": 12,
+    "mountOffsetAz_deg": 0,
+    "mountOffsetEl_deg": 0,
+    "noiseSigma_m": 1.5,
+    "observationLatency_s": 0.1,
+    "commandLatency_s": 0.25,
+    "macEfficiency": 0.6,
+    "sensitivityTolerance_dB": 0,
+    "seed": 20261125,
+    "class": "Week13 nominal values (P-139..P-154); one seed for every scenario"
+  },
+  "windows": {
+    "B0_maxRate": {
+      "log": "B0",
+      "start_s": 36.603369,
+      "peakAzRate_s": 72.796851
+    },
+    "B0_closestPass": {
+      "log": "B0",
+      "start_s": 162.379971,
+      "peakAzRate_s": 115.599893
+    },
+    "B1_landing": {
+      "log": "B1",
+      "start_s": 653.160456,
+      "peakAzRate_s": 117.223569
+    },
+    "class": "DERIVED from the archived Week13 pack (tracks.csv windowStart_s; outageStart_s of the D=0 peakRate runs); window-relative peak times"
+  },
+  "synthetic": {
+    "SYN_orbit": {
+      "type": "orbit",
+      "radius_m": 300,
+      "height_m": 60,
+      "speed_m_s": 15
+    },
+    "SYN_overhead": {
+      "type": "line",
+      "offset_m": 0,
+      "height_m": 60,
+      "speed_m_s": 20,
+      "start_m": -1200
+    },
+    "SYN_far": {
+      "type": "line",
+      "offset_m": 2000,
+      "height_m": 120,
+      "speed_m_s": 20,
+      "start_m": -1200
+    },
+    "class": "ASSUMED synthetic geometry (station-relative ENU, 5 Hz fixes); SYN_far (2 km) and SYN_far3km (3 km, CP W14 002) are stress geometries beyond the logged flights, not competition claims",
+    "SYN_far3km": {
+      "type": "line",
+      "offset_m": 3000,
+      "height_m": 120,
+      "speed_m_s": 20,
+      "start_m": -1200
+    }
+  },
+  "scenarios": [
+    {
+      "id": "B0_fast_hold_out5",
+      "window": "B0_maxRate",
+      "predictor": "hold",
+      "outage_s": 5,
+      "outageStart": "peak",
+      "story": "Fast real pass; telemetry lost for 5 s at the peak turn rate; tracker holds the last position",
+      "configuration": "proposed"
+    },
+    {
+      "id": "B0_fast_kalman_out5",
+      "window": "B0_maxRate",
+      "predictor": "kalman",
+      "outage_s": 5,
+      "outageStart": "peak",
+      "story": "Same outage, Kalman prediction keeps pointing",
+      "configuration": "proposed"
+    },
+    {
+      "id": "B0_closepass_kalman",
+      "window": "B0_closestPass",
+      "predictor": "kalman",
+      "outage_s": 0,
+      "outageStart": "peak",
+      "story": "Closest real pass (down to 22 m): the line of sight turns faster than the 20 deg/s pan",
+      "configuration": "proposed"
+    },
+    {
+      "id": "B1_landing_hold_out10",
+      "window": "B1_landing",
+      "predictor": "hold",
+      "outage_s": 10,
+      "outageStart": "peak",
+      "story": "Competition flight landing approach; 10 s outage; hold",
+      "configuration": "proposed"
+    },
+    {
+      "id": "B1_landing_kalman_out10",
+      "window": "B1_landing",
+      "predictor": "kalman",
+      "outage_s": 10,
+      "outageStart": "peak",
+      "story": "Same with Kalman",
+      "configuration": "proposed"
+    },
+    {
+      "id": "SYN_orbit_hold_out10",
+      "window": "SYN_orbit",
+      "predictor": "hold",
+      "outage_s": 10,
+      "outageStart": 40,
+      "story": "Synthetic 300 m orbit, 10 s outage, hold",
+      "configuration": "proposed"
+    },
+    {
+      "id": "SYN_overhead_kalman",
+      "window": "SYN_overhead",
+      "predictor": "kalman",
+      "outage_s": 0,
+      "outageStart": 0,
+      "story": "Synthetic pass straight over the station at 60 m (keyhole)",
+      "configuration": "proposed"
+    },
+    {
+      "id": "SYN_far_hold_out10",
+      "window": "SYN_far",
+      "predictor": "hold",
+      "outage_s": 10,
+      "outageStart": 55,
+      "story": "Synthetic 2 km pass, 10 s outage, hold: smaller margin",
+      "configuration": "proposed"
+    },
+    {
+      "id": "LEGACY_B1_landing",
+      "window": "B1_landing",
+      "predictor": "hold",
+      "outage_s": 0,
+      "outageStart": 0,
+      "story": "Old system on the real competition landing approach: stock RFD868x antennas, LiteBeam turned by hand",
+      "configuration": "legacy"
+    },
+    {
+      "id": "LEGACY_B0_fast",
+      "window": "B0_maxRate",
+      "predictor": "hold",
+      "outage_s": 0,
+      "outageStart": 0,
+      "story": "Old system on the fast real pass: can a hand-turned dish keep up?",
+      "configuration": "legacy"
+    },
+    {
+      "id": "LEGACY_SYN_far3km",
+      "window": "SYN_far3km",
+      "predictor": "hold",
+      "outage_s": 0,
+      "outageStart": 0,
+      "story": "Old system on a 3 km stress pass",
+      "configuration": "legacy"
+    },
+    {
+      "id": "SYN_far3km_hold_out60",
+      "window": "SYN_far3km",
+      "predictor": "hold",
+      "outage_s": 60,
+      "outageStart": 30,
+      "story": "Proposed system, 3 km stress pass, telemetry lost for 60 s, hold: the dish slowly loses the UAV, capacity falls step by step and the video drops out",
+      "configuration": "proposed"
+    },
+    {
+      "id": "SYN_far3km_kalman_out60",
+      "window": "SYN_far3km",
+      "predictor": "kalman",
+      "outage_s": 60,
+      "outageStart": 30,
+      "story": "Same 3 km pass and 60 s outage with Kalman prediction: the straight line is predicted and the dish stays on target",
+      "configuration": "proposed"
+    },
+    {
+      "id": "MANUAL_B1_landing",
+      "window": "B1_landing",
+      "predictor": "hold",
+      "outage_s": 0,
+      "outageStart": 0,
+      "story": "Old system with a real hand operator on the competition landing approach: the UAV goes out to 921 m, is lost from sight beyond ~650 m and the dish is then turned on spoken directions from the ground station",
+      "configuration": "legacy_manual"
+    },
+    {
+      "id": "MANUAL_B0_fast",
+      "window": "B0_maxRate",
+      "predictor": "hold",
+      "outage_s": 0,
+      "outageStart": 0,
+      "story": "Old system with a real hand operator on the fast pass: always in sight (max 309 m), only the hand wobble and reaction time",
+      "configuration": "legacy_manual"
+    },
+    {
+      "id": "MANUAL_SYN_far3km",
+      "window": "SYN_far3km",
+      "predictor": "hold",
+      "outage_s": 0,
+      "outageStart": 0,
+      "story": "Old system with a real hand operator on the 3 km pass: never in sight, the dish follows spoken directions only",
+      "configuration": "legacy_manual"
+    }
+  ],
+  "timeline": [
+    "t_s",
+    "trueAz_deg",
+    "trueEl_deg",
+    "range_m",
+    "positionAge_s",
+    "trackerPan_deg",
+    "trackerTilt_deg",
+    "videoPointingError_deg",
+    "videoAttenuation_dB",
+    "telemetryAttenuation_dB",
+    "telemetryRxPower_dBm",
+    "telemetryMargin_dB",
+    "telemetryLqeScore",
+    "telemetryLqeState",
+    "videoRxPower_dBm",
+    "modulationIndex",
+    "capacity_bps",
+    "adaptiveRate_bps",
+    "fixedQueue_bits",
+    "adaptiveQueue_bits",
+    "videoLqeScore",
+    "videoLqeState",
+    "operatorMode"
+  ],
+  "configurations": {
+    "proposed": {
+      "description": "Proposed system exactly as W14-TWIN-V1: RFD900x + 6 dBi Yagi and 23 dBi LiteBeam on the common tracker"
+    },
+    "legacy": {
+      "description": "Old competition system (owner 2026-11-25): RFD868x stock antennas both ends, LiteBeam on the ground turned by hand during flight, Bullet AC + Foxeer Lollipop 2.6 dBi in the air; no tracker, no telemetry-based pointing",
+      "telemetryLink": {
+        "frequency_Hz": 868000000,
+        "frequencyClass": "USER_RECORDED P-039 (RFD868x band edge setting); 868 MHz used as the carrier",
+        "txGain_dBi": 2,
+        "txGainClass": "ASSUMED: air stock right-angle stub (owner photo), gain not stated"
+      },
+      "telemetryGroundPattern": {
+        "peakGain_dBi": 2,
+        "maxAtten_dB": 0,
+        "class": "Stock straight antenna (owner photo; P-051): 2 dBi monopole listed in SRC-006 8.3 (model TO_BE_VERIFIED); omni = no pointing loss (maxAtten 0)"
+      },
+      "videoRf": {
+        "txGain_dBi": 2.6,
+        "class": "USER_RECORDED owner 2026-11-25: Foxeer Lollipop 5.8 GHz 2.6 dBi; circular-to-linear polarisation loss NOT modelled (owner choice, limitation)"
+      },
+      "tracker": {
+        "panRate_deg_s": 30,
+        "tiltRate_deg_s": 10,
+        "panHalfWidth_deg": 0,
+        "tiltHalfWidth_deg": 0,
+        "class": "ASSUMED human operator turning the LiteBeam by hand (owner: 'elle çevriliyordu'); rates, reaction time and no backlash all ASSUMED"
+      },
+      "options": {
+        "predictor": "hold",
+        "noiseSigma_m": 0,
+        "observationLatency_s": 1.0,
+        "commandLatency_s": 0,
+        "outageDuration_s": 0,
+        "outageStart_s": 0,
+        "class": "ASSUMED: the operator follows the UAV by eye (true position, no GPS noise, no telemetry outage effect on pointing) with a 1.0 s reaction time",
+        "pointingSource": "EYE",
+        "pointingSourceClass": "Label only (V3 operatorMode column): the ideal operator always sees the UAV; changes no number"
+      }
+    },
+    "legacy_manual": {
+      "description": "Old competition system with a realistic hand operator (owner 2026-11-25): the dish could not be held as steadily as a tracker, and the UAV was lost from sight when it was far (small in the sky); out of sight, the dish was aimed on directions given from the ground station",
+      "base": "legacy",
+      "operator": {
+        "visualRange_m": 650,
+        "visualRangeClass": "USER_RECORDED owner 2026-11-25: lost from sight at about 500-800 m; nominal = midpoint; swept 500/650/800 (scripts/runManualOperatorSensitivity.m)",
+        "verbalLatency_s": 3.0,
+        "verbalLatencyClass": "ASSUMED: GCS operator reads the map, speaks, hand operator reacts",
+        "calloutInterval_s": 3.0,
+        "calloutIntervalClass": "ASSUMED: one spoken direction every 3 s while the UAV is out of sight",
+        "azQuant_deg": 15,
+        "elQuant_deg": 5,
+        "quantClass": "ASSUMED: a spoken direction is coarse (azimuth to 15 deg, elevation to 5 deg)",
+        "wobbleSigma_deg": 4,
+        "wobbleTau_s": 1.0,
+        "wobbleSeedOffset": 1,
+        "wobbleClass": "ASSUMED: hand wobble, first-order Gauss-Markov, independent pan/tilt; sigma swept 2/4/6 deg (owner choice 2026-11-25: ASSUMED range); seed = nominal seed + offset"
+      }
+    }
+  }
+}

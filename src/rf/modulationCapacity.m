@@ -27,7 +27,9 @@ function out=modulationCapacity(rxPower_dBm,table)
 % Assumptions (config/week13_interaction_design.json)
 %   Sensitivities DATASHEET (LBE-5AC-Gen2, +-2 dB, channel width not stated);
 %   offset -3 dB for the 10 MHz channel ASSUMED; PHY rates LITERATURE
-%   (IEEE 802.11ac VHT 20 MHz, 1 SS, 800 ns GI, equal to 10 MHz x 2 SS);
+%   (IEEE 802.11ac VHT 20 MHz, 1 SS, 800 ns GI, equal to 10 MHz x 2 SS;
+%   from twin V4, CP TWIN 004, the table is 10 MHz x 1 SS because the
+%   Bullet AC has a single antenna connector, see week14_twin_design_v4);
 %   MAC efficiency ASSUMED. Not validated against airOS capacity readings.
 % Validation: tests/unit/test_modulation_capacity.m and the Python replay.
     s=table.sensitivity_dBm; r=table.phyRate_bps;
