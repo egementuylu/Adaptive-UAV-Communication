@@ -42,7 +42,7 @@ chose not to do it now.
 | README describes Week 1 | **DONE** | README status table, run commands (PR #115, Week14) |
 | `figures/` and `results/` empty; no figure script | **PARTLY DONE / OUT OF SCOPE** | Week14 writes per-scenario figures; `make_paper_figures` not selected for Week14 |
 | Week-specific names (`run_week06_validation`, CI week04/week05) | **DONE** | `scripts/run_full_validation.m` wrapper and CI display names (PR #115) |
-| LICENSE, CITATION.cff; licensed PDFs in history | **OPEN** (owner decision) | Needs the owners' licence choice and a history rewrite decision |
+| LICENSE, CITATION.cff; licensed PDFs in history | **DONE** (owner decision 2026-11-25) | LICENSE: all rights reserved; CITATION.cff added; third-party PDFs kept in the private repository and listed in NOTICE (not redistributed); history NOT rewritten, so commit SHAs, evidence identity and the Studio pin stay valid |
 | Literature registry only 11 sources | **OPEN** | |
 | `tests/unit/test_units.asv` committed | **DONE** | Not tracked any more; `*.asv` is in `.gitignore` |
 | Studio pinned to Week11; outputs missing | **OPEN (next phase)** | Studio phase after the week corrections |
