@@ -48,6 +48,21 @@ function testHealthyLinkReproducesV5(tc)
     verifyEqual(tc,B.summary.telemetryLoopIterations,1);
 end
 
+function testOperatorPointingIgnoresTheLoop(tc)
+    % the old system's operator aims by eye: losing telemetry fixes must
+    % not move the dish (only the telemetry reception changes)
+    d=tc.TestData;
+    for conf=["legacy","legacy_manual"]
+        tw=d.v6; [c,t,o]=twinConfiguration(d.cfg,tw,conf,d.opt);
+        A=digitalTwinRun(d.orbit,c,t,o);
+        t.channel.telemetry.extraLoss_dB=60;                   % far below the threshold
+        B=digitalTwinRun(d.orbit,c,t,o);
+        verifyEqual(tc,B.timeline.trackerPan_deg,A.timeline.trackerPan_deg,conf);
+        verifyEqual(tc,B.timeline.videoAttenuation_dB,A.timeline.videoAttenuation_dB,conf);
+        verifyGreaterThan(tc,B.summary.telemetryFixesLostToMargin,0,conf);
+    end
+end
+
 function testWeakLinkIsAFixedPointOfTheCausalRule(tc)
     % 45 dB extra loss on the telemetry link: fixes are lost; the delivered
     % set must equal the rule applied to the FINAL margins (fixed point)

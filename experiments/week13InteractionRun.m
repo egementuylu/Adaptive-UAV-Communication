@@ -83,7 +83,10 @@ function R=week13InteractionRun(track,cfg,opt)
             if isequal(dNew,d), break; end
             assert(it<Lp.maxIterations,'week13:LoopNotConverged','Telemetry loop did not converge.');
             d=dNew;
-            if hasOperator, continue; end                   % the operator does not use telemetry
+            % a person aiming by eye (V2 ideal operator, V3 hand operator)
+            % does not use telemetry: only the telemetry reception changes
+            byEye=hasOperator || (isfield(opt,'pointingSource') && string(opt.pointingSource)=="EYE");
+            if byEye, continue; end
             [S,age,telCh,vidCh,telSpec,vidSpec,hasChannel]=pointingChain(cfg,opt,tOut,tDec,truth,az,el,rng, ...
                 mt0(d),at0(d),z0(d,:),hasOperator,op);
         end
