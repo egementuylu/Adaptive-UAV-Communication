@@ -139,8 +139,9 @@ def summary_of(rows, t):
         "timeVideoOut_s": sum(d for d, c in zip(dt, cap) if c == 0 or math.isnan(c)),
         "capacityMean_bps": sum((0.0 if math.isnan(c) else c) * d for d, c in zip(dt, cap)) / sum(dt[:-1]),
         "telemetryPointingLossP95_dB": p95([num(r["telemetryAttenuation_dB"]) for r in rows]),
-        "maxPositionAge_s": max(num(r["positionAge_s"]) for r in rows),
-        "telemetryMarginMin_dB": min(num(r["telemetryMargin_dB"]) for r in rows),
+        # MATLAB max/min ignore NaN (no fix yet at the window start)
+        "maxPositionAge_s": max(v for v in (num(r["positionAge_s"]) for r in rows) if not math.isnan(v)),
+        "telemetryMarginMin_dB": min(v for v in (num(r["telemetryMargin_dB"]) for r in rows) if not math.isnan(v)),
         "telemetryLqeGoodShare": share("telemetryLqeState", "GOOD"),
         "telemetryLqeBadShare": share("telemetryLqeState", "BAD"),
         "telemetryLqeUnknownShare": share("telemetryLqeState", "UNKNOWN"),
