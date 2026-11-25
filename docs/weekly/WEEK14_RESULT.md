@@ -1,14 +1,16 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
-> **Reading guide (added 2026-11-25).** This report has four parts. The main
+> **Reading guide (added 2026-11-25).** This report has five parts. The main
 > body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
 > adds the old system and a video-degradation case (13 scenarios). The
 > [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
 > adds a modelled hand operator (16 scenarios); V3 was the default until
 > 2026-11-26. The
 > [V4 appendix](#appendix-twin-v4-three-corrected-inputs-cp-twin-004-stage-1)
-> corrects three inputs (CP TWIN 004 Stage 1); V4 is what `runDigitalTwin`
-> runs by default now. The limits found by the 2026-11-25 project analysis
+> corrects three inputs (CP TWIN 004 Stage 1). The
+> [V5 appendix](#appendix-twin-v5-a-channel-beyond-free-space-cp-twin-004-stage-2a2c)
+> adds two-ray ground reflection and Rician fading (Stage 2a–2c); V5 is
+> what `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
 > are listed under [Limitations](#limitations), each marked with what V4
 > corrected.
 
@@ -380,7 +382,7 @@ e^{−Δt/Tc}, and in the twin: P_rx(V5) = P_rx(V4) − channel loss exactly,
 pointing unchanged, L0 consistency < 1e−9 dB with the channel included.
 
 **Pack** [evidence/week14-twin-v5-20261126](../../evidence/week14-twin-v5-20261126):
-source `0d1b40b`, 24 + 2 timeline columns (`telemetryChannelLoss_dB`,
+source `0d1b40b`, 23 + 2 timeline columns (`telemetryChannelLoss_dB`,
 `videoChannelLoss_dB`). Independent audit **PASS** (budgets include the
 channel loss). 16 scenarios in 31 s.
 
