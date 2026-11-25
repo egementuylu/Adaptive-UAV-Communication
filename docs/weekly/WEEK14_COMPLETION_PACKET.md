@@ -15,9 +15,9 @@ established. Human review by Student A/B NOT RECORDED.
 | W14-3 Single command and pack | `scripts/runDigitalTwin.m` (clean-source guard, new folder outside the repo, ~45 s for 8 scenarios); [pack](../../evidence/week14-twin-20261125) at `b02d035`; `scripts/week14_twin_audit.py` PASS (both link budgets, modulation, capacity, summaries, identity, manifest) with archived-pack and tamper tests. |
 | W14-4 Report, note, packet | [WEEK14_RESULT](WEEK14_RESULT.md); Turkish note `Week14_Anlatim_Notu.docx` (outside the repository); this packet. |
 
-Tests: see the closure evidence in
-[evidence/week14-closure-20261125](../../evidence/week14-closure-20261125)
-(full MATLAB suite and Python suite at the final commit).
+Tests: MATLAB R2024b Update 9, full suite in a clean clone of `e7a7ee8`:
+**263 PASS / 0 failed / 0 incomplete** (`test_digital_twin` included);
+Python 265 OK. [Logs](../../evidence/week14-closure-20261125/).
 
 ## Findings carried forward
 
