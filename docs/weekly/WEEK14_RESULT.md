@@ -674,5 +674,5 @@ is the price of a late, noisy report; noise is still the biggest lever
 queue. V7.1 is now the default of `runDigitalTwin`.
 
 **Tests**: MATLAB R2024b full suite on a clean clone of `e96ba52`,
-**311 PASS / 0 / 0**; Python 313 PASS
+**311 PASS / 0 / 0**; Python 315 PASS
 ([logs](../../evidence/week14-v7-1-closure-20261126/)).
