@@ -1,6 +1,6 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
-> **Reading guide (added 2026-11-25).** This report has five parts. The main
+> **Reading guide (added 2026-11-25).** This report has six parts. The main
 > body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
 > adds the old system and a video-degradation case (13 scenarios). The
 > [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
@@ -9,8 +9,10 @@
 > [V4 appendix](#appendix-twin-v4-three-corrected-inputs-cp-twin-004-stage-1)
 > corrects three inputs (CP TWIN 004 Stage 1). The
 > [V5 appendix](#appendix-twin-v5-a-channel-beyond-free-space-cp-twin-004-stage-2a2c)
-> adds two-ray ground reflection and Rician fading (Stage 2a–2c); V5 is
-> what `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
+> adds two-ray ground reflection and Rician fading (Stage 2a–2c). The
+> [V6 appendix](#appendix-twin-v6-a-closed-telemetry-loop-cp-twin-004-item-2d)
+> lets the telemetry margin decide which position fixes arrive (item 2d);
+> V6 is what `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
 > are listed under [Limitations](#limitations), each marked with what V4
 > corrected.
 
@@ -440,3 +442,94 @@ P-178..P-185 / SRC-045 / LIT-012, V5 pack, sweep pack)
 antenna gain taken equal toward the station and its image, polarisation
 ASSUMED identical at both ends; K from a high-altitude campaign; Tc is a
 twin-grid choice, not a Doppler-derived value. Everything SIMULATED.
+
+## Appendix: twin V6, a closed telemetry loop (CP TWIN 004 item 2d)
+
+2026-11-26. Design `W14-TWIN-V6` frozen before any V6 output
+(`config/week14_twin_design_v6.json`). V5 is kept unchanged (same 16
+scenarios, overrides and channel); V6 adds `telemetryLoop`. Up to V5 the
+telemetry loss was **imposed**: every planned position fix arrived, whatever
+the margin. In V6 the margin decides.
+
+For every fix *i* sent by the UAV, at its receive time:
+
+  m_i = P_rx,tel(t_i) − P_threshold,  p_i = 1 / (1 + e^{−m_i / w}),  delivered ⇔ u_i < p_i
+
+| Symbol | Meaning | Value (class) |
+|---|---|---|
+| P_threshold | RFD900x receiver threshold | −96 dBm at 200 kbit/s (DATASHEET, SRC-006 p. 32) |
+| w | width of the transition from lost to delivered | 1 dB (ASSUMED, P-186): p(0 dB) = 0.5, p(+3 dB) = 0.95; no measured PER curve exists |
+| u_i | one uniform draw per fix, fixed before the loop | own stream, nominal seed + 4 (SRC-046) |
+
+The tracker only sees the fixes that were delivered, and those change where
+the tracker points, which changes P_rx. The loop is solved by fixed-point
+iteration: start with all fixes delivered, re-run the pointing chain with
+the delivered set, repeat until the set stops changing. Because every
+pointing decision depends only on fixes sent at least 0.25 s earlier, the
+iteration reaches the same answer as stepping forward in time (proved in the
+test below). A person aiming by eye (V2 old system, V3 hand operator) does
+not use telemetry: there only the telemetry reception changes, the dish does
+not move differently. Fixes sent outside the 120 s output window (the
+tracks run up to 1 s past it) are not judged: P_rx is not computed there,
+and extrapolating it turned the last fading slope into an arbitrary margin
+(a first V6 run lost a few fixes at +5 dB that way; found, fixed and
+tested before this pack).
+
+New: `src/rf/telemetryDeliveryProbability.m`; step 4c of
+`experiments/week13InteractionRun.m` (the pointing chain moved into a
+helper so it can be re-run); summaries `telemetryFixesLostToMargin`,
+`telemetryLoopIterations`; timeline column `telemetryReceivedTime_s` is
+unchanged in meaning. `tests/unit/test_telemetry_loop.m` 6/6 PASS: hand
+values of p, V6 equals V5 apart from the loop block, a healthy link
+reproduces V5 exactly in one iteration, fixes past the window are not
+judged, eye-aimed configurations do not move when fixes are lost, and with
++45 dB extra loss the converged set is a fixed point of the causal rule.
+
+**Pack** [evidence/week14-twin-v6-20261126](../../evidence/week14-twin-v6-20261126):
+source `9da19d4`, 16 scenarios in 27 s, independent audit **PASS**
+(COMMIT_TREE_MATCH).
+
+**Nominal result: nothing changes.** In all 16 scenarios 0 fixes are lost
+and every timeline is byte-identical to V5. The worst nominal telemetry
+margin is 25 dB, where p − 1 < 1e−10. So the V5 numbers stand, and V5's
+imposed-loss shortcut was harmless in the nominal cases.
+
+**Channel sweep under V6** ([evidence/week14-v6-channel-sweep-20261126](../../evidence/week14-v6-channel-sweep-20261126),
+208 runs, 128 s). Totals over the 16 scenarios:
+
+| Variant | Fixes lost to margin | Mean telemetry LQE BAD share | Worst telemetry margin [dB] | Video out [s] (V5) |
+|---|---|---|---|---|
+| free space … ground H pol. | 0 | 0.00 | ≥ 14.4 | as V5 |
+| + 5 / 10 / 15 / 20 dB | 0 | 0.00 | 20.5 / 15.5 / 10.5 / 5.5 | as V5 |
+| + 25 dB | 6 | 0.00 | 0.5 | 528.2 (528.2) |
+| + 30 dB | 108 | 0.04 | −4.5 | 586.2 (586.2) |
+| + 35 dB | 1191 | 0.20 | −9.5 | 733.1 (732.9) |
+| + 40 dB | 2778 | 0.16 | −14.5 | 993.9 (993.4) |
+
+Reading:
+1. Fixes start to be lost only when the worst margin nears 0 dB (+25 dB:
+   6 fixes, all on the 3 km passes), as the logistic curve says they should.
+2. From +30 dB the losses cluster on the long geometries. At +30 dB the old
+   system and the hand operator on the 3 km pass lose 49 fixes each; at
+   +40 dB the 2 km hold loses 449 and the 3 km passes 600.
+3. The video hardly moves (+0.5 s out at +40 dB): the dish is aimed by GPS
+   coarse pointing and the Kalman/hold predictors bridge the gaps, so lost
+   telemetry costs little pointing accuracy in these geometries. That is a
+   result of the model, not a measured fact.
+4. **The LQE BAD share falls from +35 to +40 dB** (e.g. 3 km pass 0.69 →
+   0.01). This is not a better link: when almost no fix arrives, the LQE
+   has no fresh sample and reports STALE/UNKNOWN instead of BAD (Week 10
+   rule: no state is invented without data). Any controller that reads the
+   LQE (item 2e) must treat a long STALE period as at least as bad as BAD.
+
+**Tests**: MATLAB R2024b full suite on a clean clone of `9da19d4`,
+**301 PASS / 0 / 0** (295 + the 6 of `test_telemetry_loop.m`); Python
+suite 306 PASS (incl. `scripts/test_week14_v6.py`: design, registry rows
+P-186 / SRC-046, V6 pack, sweep pack)
+([logs](../../evidence/week14-v6-closure-20261126/)).
+
+**Limits**: the delivery curve is a logistic stand-in with an ASSUMED
+width, not the RFD900x PER curve; one draw per fix (no retransmission,
+no MAVLink sequence/burst model); the threshold is the datasheet value
+for 200 kbit/s; the eye-aimed operators ignore telemetry by construction.
+Everything SIMULATED / DATASHEET-BASED; RFD868x measurements are not used.
