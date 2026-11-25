@@ -76,9 +76,16 @@ function R=week13InteractionRun(track,cfg,opt)
         us=RandStream('mt19937ar','Seed',opt.seed+Lp.seedOffset);
         u=rand(us,numel(mt0),1);                            % one fixed draw per fix
         d=true(numel(mt0),1);
+        % the received power exists only on the output window [0, w]; a fix
+        % sent outside it (a real track can run past the window) is not
+        % decided by the loop and keeps its open-loop state (delivered).
+        % Extrapolating P_rx past the window would turn the last fading
+        % slope into an arbitrary margin.
+        inWindow=mt0>=tOut(1) & mt0<=tOut(end);
         for it=1:Lp.maxIterations
-            margin=interp1(tOut,S.telemetry.rxPower_dBm-Lp.receiverThreshold_dBm,mt0,'linear','extrap');
-            pOk=telemetryDeliveryProbability(margin,Lp.perWidth_dB);
+            pOk=ones(numel(mt0),1);
+            margin=interp1(tOut,S.telemetry.rxPower_dBm-Lp.receiverThreshold_dBm,mt0(inWindow),'linear');
+            pOk(inWindow)=telemetryDeliveryProbability(margin,Lp.perWidth_dB);
             dNew=u<pOk; loopIterations=it;
             if isequal(dNew,d), break; end
             assert(it<Lp.maxIterations,'week13:LoopNotConverged','Telemetry loop did not converge.');

@@ -48,6 +48,20 @@ function testHealthyLinkReproducesV5(tc)
     verifyEqual(tc,B.summary.telemetryLoopIterations,1);
 end
 
+function testFixesOutsideTheWindowAreNotDecided(tc)
+    % a real track runs past the 120 s window; P_rx is not defined there,
+    % so those fixes must not be judged from an extrapolated margin
+    d=tc.TestData; tr=d.orbit; dt=tr.t_s(2)-tr.t_s(1);
+    k=(1:50)'; n=numel(tr.t_s);
+    tr.t_s=[tr.t_s; tr.t_s(n)+k*dt];
+    for f=["E_m","N_m","U_m"], tr.(f)=[tr.(f); repmat(tr.(f)(n),50,1)]; end
+    tw=d.v6; tw.channel.telemetry.extraLoss_dB=20;          % margin still > 20 dB in the window
+    A=digitalTwinRun(d.orbit,d.cfg,tw,d.opt);
+    B=digitalTwinRun(tr,d.cfg,tw,d.opt);
+    verifyEqual(tc,A.summary.telemetryFixesLostToMargin,0);
+    verifyEqual(tc,B.summary.telemetryFixesLostToMargin,0);  % the 50 late fixes are not judged
+end
+
 function testOperatorPointingIgnoresTheLoop(tc)
     % the old system's operator aims by eye: losing telemetry fixes must
     % not move the dish (only the telemetry reception changes)
