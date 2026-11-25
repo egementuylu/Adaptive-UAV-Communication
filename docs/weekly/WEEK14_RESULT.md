@@ -1,13 +1,16 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
-> **Reading guide (added 2026-11-25).** This report has three parts. The main
+> **Reading guide (added 2026-11-25).** This report has four parts. The main
 > body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
 > adds the old system and a video-degradation case (13 scenarios). The
 > [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
-> adds a modelled hand operator (16 scenarios); V3 is what `runDigitalTwin`
-> runs by default and what the Studio shows. The limits found by the
-> 2026-11-25 project analysis are listed under
-> [Limitations](#limitations); they are documented here, not yet corrected.
+> adds a modelled hand operator (16 scenarios); V3 was the default until
+> 2026-11-26. The
+> [V4 appendix](#appendix-twin-v4-three-corrected-inputs-cp-twin-004-stage-1)
+> corrects three inputs (CP TWIN 004 Stage 1); V4 is what `runDigitalTwin`
+> runs by default now. The limits found by the 2026-11-25 project analysis
+> are listed under [Limitations](#limitations), each marked with what V4
+> corrected.
 
 2026-11-25. Design `W14-TWIN-V1` frozen before any output
 ([plan](WEEK14_PLAN.md), `config/week14_twin_design.json`). AI-authored
@@ -99,18 +102,20 @@ adaptation was not exercised.
 - Eight scenarios, one seed each: illustrations of the chain, not
   statistics (those are the Week13 Monte Carlo).
 
-Found by the 2026-11-25 project analysis (documented, **not yet corrected**;
-model changes need an accepted change proposal and a new frozen design; the
-DERIVED numbers are this analysis's arithmetic, to be re-checked):
+Found by the 2026-11-25 project analysis (model changes need an accepted
+change proposal and a new frozen design; the DERIVED numbers are this
+analysis's arithmetic, to be re-checked). **Corrected in V4** marks the
+items CP TWIN 004 Stage 1 fixed; the others wait for Stage 2:
 
-- **Two spatial streams.** The video PHY rates are taken as "10 MHz × 2 SS
+- **Two spatial streams** (corrected in V4). The video PHY rates are taken as "10 MHz × 2 SS
   (ASSUMED 2 streams)" (`config/week13_interaction_design.json`,
   `phyRateClass`), but the airborne Bullet AC has a single N-type antenna
   connector, i.e. one RF chain and one spatial stream. With 1 SS the top rate
   is 39 Mbit/s × 0.6 = **23.4 Mbit/s** (DERIVED) instead of 46.8. Still far
   above the 3 Mbit/s stream, so no conclusion above changes, but the capacity
   numbers are about 2× too high.
-- **30.0 dB rows are the floor, not a loss.** Every "Video P95 loss" of
+- **30.0 dB rows are the floor, not a loss** (Yagi floor corrected in V4;
+  LiteBeam floor still ASSUMED, see the V4 floor sensitivity). Every "Video P95 loss" of
   exactly 30.0 dB is the ASSUMED `maxAtten_dB` floor: the UAV was outside the
   main lobe, the real depth is unknown. The ground Yagi datasheet only gives a
   front/back ratio of "> 13 dB", so the same floor for both antennas is not
@@ -123,7 +128,7 @@ DERIVED numbers are this analysis's arithmetic, to be re-checked):
 - **Open loop at both ends.** The telemetry outage is imposed (ASSUMED start
   and length), not caused by the telemetry margin; the bitrate adapter reads
   an oracle probe of the modelled capacity (`probeFactor` 1).
-- **Tilt limit vs keyhole.** The tilt limit is ±80° but the keyhole pan-hold
+- **Tilt limit vs keyhole** (corrected in V4: pan-hold from 80°). The tilt limit is ±80° but the keyhole pan-hold
   starts at 85°; between 80° and 85° the pan keeps chasing the azimuth while
   the tilt is saturated (CP-L1-002 is still OPEN).
 - **Small items.** In the legacy configurations `observationLatency_s`
@@ -345,6 +350,8 @@ of CP TWIN 004 is needed for that).
   value; reading the floor from the LiteBeam datasheet polar plot
   (TO_BE_VERIFIED) is the next step before quoting it.
 
-**Tests**: `tests/unit/test_twin_v4.m` 7/7 PASS (R2024b, clean clone of
-`28c1e78`), Python suite 293 PASS (incl. `scripts/test_week14_v4.py`:
-design, overrides, registry rows P-175..P-177 / SRC-044, both packs).
+**Tests**: MATLAB R2024b full suite on a clean clone of `28c1e78`,
+**285 PASS / 0 / 0** (278 + the 7 of `tests/unit/test_twin_v4.m`); Python
+suite 293 PASS (incl. `scripts/test_week14_v4.py`: design, overrides,
+registry rows P-175..P-177 / SRC-044, both packs)
+([logs](../../evidence/week14-v4-closure-20261126/)).
