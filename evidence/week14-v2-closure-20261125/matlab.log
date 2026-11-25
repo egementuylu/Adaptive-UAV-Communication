@@ -1,0 +1,217 @@
+24.2.0.3212159 (R2024b) Update 9
+Release: 2024b
+Architecture: PCWIN64
+TESTED_SHA=969302098a6fc36459d246d620385aeea4c1fd3b
+Project root: E:\uav-matlab-runs\co-w14v2-full-9693020
+Added 9 of 9 project folders to the path.
+Running test_cp_l1_002_metric_envelope
+.......... ....
+Done test_cp_l1_002_metric_envelope
+__________
+
+Running test_cp_l1_002_overhead
+.....
+Done test_cp_l1_002_overhead
+__________
+
+Running test_geo_rf_slice
+...
+Done test_geo_rf_slice
+__________
+
+Running test_refined_convergence
+..
+Done test_refined_convergence
+__________
+
+Running test_shared_tracker_links
+.......... ....
+Done test_shared_tracker_links
+__________
+
+Running test_week05_comparison_experiment
+.
+Done test_week05_comparison_experiment
+__________
+
+Running test_week05_manifest
+.
+Done test_week05_manifest
+__________
+
+Running test_week06_experiment
+...
+Done test_week06_experiment
+__________
+
+Running test_week06_model_comparison
+......
+Done test_week06_model_comparison
+__________
+
+Running test_week06_robustness
+...
+Done test_week06_robustness
+__________
+
+Running test_week07_orientation
+..
+Done test_week07_orientation
+__________
+
+Running test_week08_tracker
+.....
+Done test_week08_tracker
+__________
+
+Running test_week09_prediction_comparison
+..
+Done test_week09_prediction_comparison
+__________
+
+Running test_week10_lqe_experiment
+.
+Done test_week10_lqe_experiment
+__________
+
+Running test_week11_capacity_experiment
+.
+Done test_week11_capacity_experiment
+__________
+
+Running test_bitrate_first
+....
+Done test_bitrate_first
+__________
+
+Running test_causal_bitrate_adapter
+..........
+Done test_causal_bitrate_adapter
+__________
+
+Running test_causal_kalman_position
+..........
+Done test_causal_kalman_position
+__________
+
+Running test_causal_position_baseline
+.....
+Done test_causal_position_baseline
+__________
+
+Running test_data_readiness
+.......
+Done test_data_readiness
+__________
+
+Running test_digital_twin
+.....
+Done test_digital_twin
+__________
+
+Running test_floating_intercept
+....
+Done test_floating_intercept
+__________
+
+Running test_fluid_video_queue
+......
+Done test_fluid_video_queue
+__________
+
+Running test_geometry
+.......... .......... ..
+Done test_geometry
+__________
+
+Running test_measurement_clock
+.....
+Done test_measurement_clock
+__________
+
+Running test_modulation_capacity
+...
+Done test_modulation_capacity
+__________
+
+Running test_propagation_candidates
+.......... .
+Done test_propagation_candidates
+__________
+
+Running test_rf_baseline
+.......
+Done test_rf_baseline
+__________
+
+Running test_scalar_play
+.....
+Done test_scalar_play
+__________
+
+Running test_shared_tracker
+.......... ......
+Done test_shared_tracker
+__________
+
+Running test_synthetic_fit
+.......
+Done test_synthetic_fit
+__________
+
+Running test_synthetic_holdout
+.........
+Done test_synthetic_holdout
+__________
+
+Running test_telemetry_continuity
+....
+Done test_telemetry_continuity
+__________
+
+Running test_transparent_link_quality
+..........
+Done test_transparent_link_quality
+__________
+
+Running test_twin_configuration
+....
+Done test_twin_configuration
+__________
+
+Running test_units
+........
+Done test_units
+__________
+
+Running test_video_capacity_budget
+....
+Done test_video_capacity_budget
+__________
+
+Running test_video_service_queue
+......
+Done test_video_service_queue
+__________
+
+Running test_week12_benchmark_design
+.......... ....
+Done test_week12_benchmark_design
+__________
+
+Running test_week12_fixed_vs_adaptive
+.......
+Done test_week12_fixed_vs_adaptive
+__________
+
+Running test_week12_kernel_preview
+......
+Done test_week12_kernel_preview
+__________
+
+Running test_week13_interaction
+.....
+Done test_week13_interaction
+__________
+
+COMPLETE: 267 PASS; Week6 ACTIVE/PENDING; measured fitting BLOCKED.

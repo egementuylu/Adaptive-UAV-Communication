@@ -144,6 +144,10 @@ Findings (SIMULATED):
    the hand calculation: 10 s gives 1.2 dB, 30 s gives 10.9 dB, and 60 s
    gives the 30 dB cap.
 
+Tests: MATLAB R2024b full suite at `9693020`, **267 PASS / 0 / 0** (incl.
+`test_twin_configuration`); Python suite OK
+([logs](../../evidence/week14-v2-closure-20261125/)).
+
 Limitations: the legacy antenna gains, the operator model and the 3 km
 geometry are partly ASSUMED (registry). Polarisation and interference are
 not modelled. One seed per scenario.
