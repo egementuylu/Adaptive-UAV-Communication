@@ -1,0 +1,74 @@
+function result=runDigitalTwin(out,trackDir,only)
+%RUNDIGITALTWIN Single command for the integrated digital twin (W14-TWIN-V1).
+%
+%   runDigitalTwin('E:\twin-out')                    synthetic scenarios only
+%   runDigitalTwin('E:\twin-out','E:\...\week13-tracks')   all scenarios
+%   runDigitalTwin(out,trackDir,["SYN_orbit_hold_out10"])  a subset
+%
+% For every scenario of config/week14_twin_design.json it runs
+% digitalTwinRun (telemetry -> prediction -> tracker -> both antennas ->
+% telemetry margin, video capacity -> fixed/adaptive video -> LQE) and writes
+% into the NEW folder `out` (outside the repository):
+%   <id>_timeline.csv   0.1 s timeline, columns listed in the config
+%   <id>.png            four-panel quick look (age, pointing, rates, LQE)
+%   scenarios.csv       one summary row per scenario, with its story
+%   experiment.json     design ID, source commit/tree, provenance labels
+% Coordinates never leave trackDir: timelines hold station-relative
+% angles, range and link quantities only (WEEK05_NORMALIZED_EXPORT rule).
+% Same guards as the Week12/13 exports: clean committed source, exclusive
+% new output folder. Everything SIMULATED; approved measurements 0.
+    if nargin<2, trackDir=""; end
+    root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
+    out=char(java.io.File(out).getCanonicalPath());
+    assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');
+    git=sprintf('git -c safe.directory="%s" ',root);
+    week06SourceGuard(root);[ec,status]=system([git 'status --porcelain']);assert(ec==0&&isempty(strtrim(status)),status);
+    week06ExclusiveDirectory(out);startupProject;addpath(fullfile(root,'experiments'));
+
+    % ---- frozen designs ------------------------------------------------------
+    cfg=jsondecode(fileread(fullfile(root,'config','week13_interaction_design.json')));
+    cfg.week12=jsondecode(fileread(fullfile(root,'config','week12_benchmark_design.json')));
+    twin=jsondecode(fileread(fullfile(root,'config','week14_twin_design.json')));
+    twin.lqe=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json')));
+    w=cfg.timing.windowDuration_s;
+    sc=twin.scenarios;
+    if nargin>=3, sc=sc(ismember(string({sc.id}),string(only))); end
+    if strlength(string(trackDir))==0       % no coordinate tables: synthetic only
+        sc=sc(startsWith(string({sc.window}),"SYN_"));
+    end
+    assert(~isempty(sc),'week14:NoScenario','No scenario selected.');
+
+    rows={}; t0=tic;
+    for i=1:numel(sc)
+        s=sc(i);
+        [track,peak,id]=twinTrack(twin,s.window,trackDir,w);
+        o=twin.nominal; o=rmfield(o,'class');
+        o.predictor=string(s.predictor); o.outageDuration_s=s.outage_s;
+        if ischar(s.outageStart) || isstring(s.outageStart)    % "peak": Week13 peakRate rule
+            assert(string(s.outageStart)=="peak",'week14:InvalidInput','Unknown outage start rule.');
+            o.outageStart_s=min(peak,w-s.outage_s);
+        else
+            o.outageStart_s=s.outageStart;                    % synthetic: fixed time [s]
+        end
+        T=digitalTwinRun(track,cfg,twin,o);
+        writetable(T.timeline,fullfile(out,s.id+"_timeline.csv"));
+        plotTwinScenario(T,s,fullfile(out,s.id+".png"));
+        m=T.summary;
+        rows(end+1,:)=[{string(s.id),string(s.window),string(s.predictor),s.outage_s,o.outageStart_s, ...
+            id.log,id.track,id.start_s,string(s.story)},struct2cell(m)']; %#ok<AGROW>
+        fprintf('TWIN %-26s video P95 loss %5.1f dB, below top %5.1f s, telemetry LQE bad %4.1f %%\n', ...
+            s.id,m.videoPointingLossP95_dB,m.timeBelowTopModulation_s,100*m.telemetryLqeBadShare);
+    end
+    names=[{'scenario','window','predictor','outage_s','outageStart_s','logSha256','trackSha256', ...
+        'windowStart_s','story'},fieldnames(m)'];
+    result=cell2table(rows,'VariableNames',names);
+    writetable(result,fullfile(out,'scenarios.csv'));
+    [ec,sha]=system([git 'rev-parse HEAD']);assert(ec==0);[ec,tree]=system([git 'rev-parse "HEAD^{tree}"']);assert(ec==0);
+    meta=struct('schemaVersion',1,'designID',twin.designID,'scope','SIMULATED_INTEGRATED_TWIN_NO_HARDWARE', ...
+        'sourceSHA',strtrim(sha),'sourceTree',strtrim(tree),'outputProvenance','SIMULATED', ...
+        'approvedMeasurements',0,'fittingAuthorized',false,'hardwareApplicability','NOT_ESTABLISHED', ...
+        'matlabRelease',version('-release'),'elapsed_s',round(toc(t0)),'scenarios',height(result));
+    fid=fopen(fullfile(out,'experiment.json'),'w');assert(fid>0);fwrite(fid,jsonencode(meta),'char');fclose(fid);
+    [ec,status]=system([git 'status --porcelain']);assert(ec==0&&isempty(strtrim(status)),status);
+    fprintf('TWIN_DONE %s (%d scenarios, %.0f s)\n',out,height(result),toc(t0));
+end
