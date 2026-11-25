@@ -12,24 +12,29 @@ function plotTwinScenario(T,s,file)
     title(tl,sprintf('%s: %s',s.id,s.story),'Interpreter','none','FontSize',10);
 
     ax=nexttile(tl); plot(ax,t,L.positionAge_s,'k'); grid(ax,'on');
-    ylabel(ax,'position age [s]');
+    ylabel(ax,'position age [s]'); ylim(ax,[0 max(1,ceil(max(L.positionAge_s)+0.5))]);
     shadeOutage(ax,T);
 
-    ax=nexttile(tl); h=plot(ax,t,L.videoAttenuation_dB,'b',t,L.telemetryAttenuation_dB,'r'); grid(ax,'on');
-    ylabel(ax,'pointing loss [dB]'); legend(ax,h,{'video 5 GHz dish','telemetry Yagi'},'Location','best');
+    ax=nexttile(tl); hold(ax,'on');
+    plot(ax,t,L.videoAttenuation_dB,'Color',[0 0.3 0.9],'DisplayName','video 5 GHz dish');
+    plot(ax,t,L.telemetryAttenuation_dB,'Color',[0.85 0.1 0.1],'DisplayName','telemetry Yagi');
+    grid(ax,'on'); ylabel(ax,'pointing loss [dB]'); ylim(ax,[0 32]); legend(ax,'Location','northwest');
     shadeOutage(ax,T);
 
     ax=nexttile(tl);
-    h1=plot(ax,t,L.capacity_bps/1e6,'Color',[.5 .5 .5]); hold(ax,'on');
-    h2=yline(ax,3,'r--','LineWidth',1.5); h3=stairs(ax,t,L.adaptiveRate_bps/1e6,'b');
-    grid(ax,'on'); ylabel(ax,'Mbit/s'); ylim(ax,[0 60]);
-    legend(ax,[h1 h3 h2],{'capacity','adaptive payload','fixed 3 Mbit/s'},'Location','east');
+    hold(ax,'on');
+    plot(ax,t,L.capacity_bps/1e6,'Color',[.5 .5 .5],'DisplayName','capacity');
+    plot(ax,t,3+0*t,'--','Color',[0.85 0.1 0.1],'LineWidth',1.5,'DisplayName','fixed 3 Mbit/s');
+    stairs(ax,t,L.adaptiveRate_bps/1e6,'Color',[0 0.3 0.9],'DisplayName','adaptive payload');
+    grid(ax,'on'); ylabel(ax,'Mbit/s'); ylim(ax,[0 60]); legend(ax,'Location','east');
 
     ax=nexttile(tl);
-    h=plot(ax,t,L.telemetryLqeScore,'r',t,L.videoLqeScore,'b'); hold(ax,'on');
-    yline(ax,0.75,'k:','GOOD'); yline(ax,0.35,'k:','BAD'); ylim(ax,[0 1.05]); grid(ax,'on');
-    ylabel(ax,'LQE score'); xlabel(ax,'time in window [s]');
-    legend(ax,h,{'telemetry','video'},'Location','southwest');
+    hold(ax,'on');
+    plot(ax,t,L.telemetryLqeScore,'Color',[0.85 0.1 0.1],'DisplayName','telemetry');
+    plot(ax,t,L.videoLqeScore,'Color',[0 0.3 0.9],'DisplayName','video');
+    yline(ax,0.75,'k:','GOOD','HandleVisibility','off'); yline(ax,0.35,'k:','BAD','HandleVisibility','off');
+    ylim(ax,[0 1.05]); grid(ax,'on'); ylabel(ax,'LQE score'); xlabel(ax,'time in window [s]');
+    legend(ax,'Location','southwest');
     exportgraphics(f,file,'Resolution',110);
 end
 
