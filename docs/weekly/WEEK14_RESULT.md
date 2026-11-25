@@ -151,3 +151,103 @@ Tests: MATLAB R2024b full suite at `9693020`, **267 PASS / 0 / 0** (incl.
 Limitations: the legacy antenna gains, the operator model and the 3 km
 geometry are partly ASSUMED (registry). Polarisation and interference are
 not modelled. One seed per scenario.
+
+## Appendix: twin V3, a realistic hand operator for the old system (CP W14 003)
+
+2026-11-25. Requested by the owner the same day. Design `W14-TWIN-V3` was
+frozen before any V3 output: [CP](../architecture/CHANGE_PROPOSAL_W14_003.md),
+`config/week14_twin_design_v3.json`, P-168..P-174, SRC-043. The hand
+calculation in CP §5 was written before the run. The default of
+`runDigitalTwin` is now V3.
+
+**Packs and checks**
+- Twin pack [evidence/week14-twin-v3-20261125](../../evidence/week14-twin-v3-20261125):
+  source `5ebaa64`, 16 scenarios, 52 s. Audit **PASS**; it also recomputes
+  `operatorMode` independently from the range and the design.
+- The 13 V2 timelines are **byte-identical** to the V2 pack once the new
+  last column is removed, so V2 is reproduced exactly.
+- Sensitivity pack [evidence/week14-manual-sensitivity-20261125](../../evidence/week14-manual-sensitivity-20261125):
+  540 runs (3 windows × visual range 500/650/800 m × wobble 2/4/6° × 20
+  seeds), 822 s. Audit **PASS**; every statistic is recomputed from `runs.csv`.
+
+**The owner's account (USER_RECORDED, 2026-11-25)**
+- With the hand-turned LiteBeam, the UAV could not be held as steadily as
+  with a tracker.
+- The UAV was lost from sight when it was far away, at about 500–800 m.
+- Out of sight, the dish was turned on directions from the ground station.
+
+**How V3 models this**
+- **In sight:** the operator follows each GPS fix by eye, with the V2
+  reaction time of 1.0 s.
+- **Out of sight:** spoken GCS directions, one every 3 s, rounded to 15° in
+  azimuth and 5° in elevation, acted on 3 s late.
+- **Hand wobble:** a Gauss–Markov error with σ = 4° and τ = 1 s, on both
+  pan and tilt.
+- All values except the visual range are ASSUMED.
+- The model reduces **exactly** to the V2 ideal operator when the UAV is
+  always visible and there is no wobble (`test_twin_v3`).
+
+Nominal values (one seed):
+
+| Scenario | Operator | Out of sight [s] | Video loss mean / P95 [dB] | Below top [s] | Video out [s] | Min capacity [Mbit/s] |
+| --- | --- | --- | --- | --- | --- | --- |
+| LEGACY_B1_landing | ideal | 0 | 1.4 / 3.5 | 0.0 | 0.0 | 46.8 |
+| MANUAL_B1_landing | real | 62.1 | 5.7 / 20.3 | 12.0 | 0.0 | 15.6 |
+| LEGACY_B0_fast | ideal | 0 | 6.4 / 15.4 | 0.0 | 0.0 | 46.8 |
+| MANUAL_B0_fast | real | 0 | 9.2 / 24.1 | 1.7 | 0.0 | 35.1 |
+| LEGACY_SYN_far3km | ideal | 0 | 0.0 / 0.0 | 120.0 | 0.0 | 39.0 |
+| MANUAL_SYN_far3km | real | 120.0 | 4.3 / 13.8 | 120.0 | 0.0 | 11.7 |
+
+Sensitivity (median over 20 seeds; P95 loss also as the 95th percentile over seeds):
+
+| Window | Visual range [m] | Wobble σ [°] | Out of sight [s] | P95 loss median / p95 [dB] | Below top median [s] | Video out median / max [s] |
+| --- | --- | --- | --- | --- | --- | --- |
+| B1 landing | 500 | 2 / 4 / 6 | 82.4 | 19.1/21.4 · 25.4/29.1 · 30/30 | 9.5 · 14.2 · 22.2 | 0 / 0 |
+| B1 landing | 650 | 2 / 4 / 6 | 62.1 | 18.9/21.4 · 24.4/29.1 · 30/30 | 8.0 · 11.4 · 19.1 | 0 / 0 |
+| B1 landing | 800 | 2 / 4 / 6 | 16.5 | 14.6/18.4 · 17.3/24.1 · 24.2/30 | 2.8 · 3.5 · 11.1 | 0 / 0 |
+| B0 fast | any | 2 / 4 / 6 | 0 | 16.8/19.8 · 22.2/27.3 · 30/30 | 0 · 2.3 · 11.0 | 0 / 0 |
+| 3 km line | any | 2 / 4 / 6 | 120 | 7.5/9.0 · 13.4/15.9 · 21.1/27.2 | 120 (one step below top even on target) | 0 · 0 · 2.9 / max 0.8 (σ 4), 7.1 (σ 6) |
+
+Findings (SIMULATED):
+
+1. **The V2 ideal operator flattered the old system.** With a realistic
+   hand operator on the real competition landing:
+   - the UAV is out of sight for 62 of 120 s (nominal 650 m);
+   - the dish loss reaches 20.3 dB P95 instead of 3.5 dB;
+   - the video spends 12 s below the top modulation step instead of 0 s.
+
+   This matches the owner's experience that the dish could not be held
+   steadily. The CP §5 prediction (10–20 dB, many seconds below top, no
+   video loss) held.
+2. **In free space, at ≤ 0.9 km, it still never cuts the video.**
+   - In all 360 runs on the logged flights, the video is never cut and no
+     bit is dropped.
+   - The capacity stays at or above 15.6 Mbit/s in the nominal run, above
+     the 3.6 Mbit/s the stream needs.
+
+   As in V2, the competition video problems need effects outside the model
+   (interference, multipath, polarisation) or longer ranges.
+3. **What matters:**
+   - **The wobble size matters most.** It decides how often the dish
+     reaches the 30 dB cap (σ = 6° gives the cap at P95 on every window).
+   - **The visual range decides how long** the dish runs on spoken
+     directions: 82 s at 500 m, 16.5 s at 800 m on B1.
+   - Video is lost only on the 3 km line. With σ = 6° it is cut for 2.9 s
+     (median), up to 7.1 s. With σ = 4° it is cut for at most 0.8 s.
+     The fixed stream drops at most 0.27 Mbit there; the adaptive stream
+     drops nothing.
+4. **The tracker's benefit is now measured against a realistic baseline.**
+   On the same landing, the proposed system with a 10 s telemetry outage
+   and Kalman prediction gives 3.0 dB P95, against 20.3 dB for the hand
+   operator with no outage at all.
+
+Tests: MATLAB R2024b full suite at `f69c9cd`, **278 PASS / 0 / 0** (incl.
+`test_manual_operator`, `test_twin_v3`); Python suite OK
+([logs](../../evidence/week14-v3-closure-20261125/)).
+
+**Limitations**
+- The verbal delay, callout interval, rounding steps and wobble are
+  ASSUMED. The visual range is a recollection.
+- Re-acquisition is instant, and callouts are evenly spaced.
+- One seed per twin scenario; 20 seeds per cell in the sensitivity sweep.
+- No interference, multipath or polarisation.

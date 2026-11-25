@@ -29,7 +29,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from week12_benchmark_audit import verify_identity, verify_manifest, write_manifest  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin_design_v2.json"}
+DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin_design_v2.json",
+           "W14-TWIN-V3": "week14_twin_design_v3.json"}
 TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
 W13 = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
 W12 = json.loads((ROOT / "config" / "week12_benchmark_design.json").read_text(encoding="utf-8"))
@@ -82,6 +83,37 @@ def read(path):
         return list(csv.DictReader(f))
 
 
+def configuration(name):
+    """One configuration with its "base" chain applied (V3: legacy_manual is
+    legacy plus an operator). Each section of the derived configuration
+    overrides the same section of its base, key by key."""
+    confs = TWIN.get("configurations", {})
+    conf = confs.get(name, {})
+    if "base" not in conf:
+        return conf
+    require(conf["base"] != name, f"configuration {name}: base is itself")
+    out = {k: (dict(v) if isinstance(v, dict) else v) for k, v in configuration(conf["base"]).items()}
+    for k, v in conf.items():
+        if k == "base":
+            continue
+        out[k] = {**out.get(k, {}), **v} if isinstance(v, dict) else v
+    return out
+
+
+def operator_mode(rows, scenario):
+    """V3 operatorMode, recomputed independently: TRACKER (no operator),
+    EYE (ideal operator, or range <= visual range), CALLOUT (out of sight)."""
+    conf = configuration(scenario.get("configuration", "proposed"))
+    op = conf.get("operator")
+    want = []
+    for r in rows:
+        if op is not None:
+            want.append("EYE" if num(r["range_m"]) <= op["visualRange_m"] else "CALLOUT")
+        else:
+            want.append(conf.get("options", {}).get("pointingSource", "TRACKER"))
+    return want
+
+
 def configured(scenario):
     """Telemetry link, ground telemetry gain and air video gain of the
     scenario's system configuration (V2 'legacy' replaces input values only;
@@ -89,7 +121,7 @@ def configured(scenario):
     L = dict(TWIN["telemetryLink"])
     ground = W13["telemetry"]["groundPattern"]["peakGain_dBi"]
     air_video = W13["video"]["rf"]["txGain_dBi"]
-    conf = TWIN.get("configurations", {}).get(scenario.get("configuration", "proposed"), {})
+    conf = configuration(scenario.get("configuration", "proposed"))
     for k, v in conf.get("telemetryLink", {}).items():
         if not k.endswith("Class"):
             L[k] = v
@@ -135,6 +167,8 @@ def check_timeline(rows, scenario):
         require(num(r["adaptiveRate_bps"]) in ladder, f"{sid} row {k}: rate not on the ladder")
         for q in ("fixedQueue_bits", "adaptiveQueue_bits"):
             require(-1e-6 <= num(r[q]) <= buffer_bits + 1e-6, f"{sid} row {k}: {q}")
+    if "operatorMode" in TWIN["timeline"]:
+        require([r["operatorMode"] for r in rows] == operator_mode(rows, scenario), f"{sid}: operatorMode")
     return t
 
 
@@ -165,6 +199,8 @@ def summary_of(rows, t):
         "telemetryLqeUnknownShare": share("telemetryLqeState", "UNKNOWN"),
         "videoLqeGoodShare": share("videoLqeState", "GOOD"),
         "videoLqeBadShare": share("videoLqeState", "BAD"),
+        **({"timeOperatorOutOfSight_s": sum(d for d, r in zip(dt, rows) if r["operatorMode"] == "CALLOUT")}
+           if "operatorMode" in rows[0] else {}),
     }
 
 
@@ -183,7 +219,7 @@ def audit(folder):
         s = next(x for x in TWIN["scenarios"] if x["id"] == row["scenario"])
         require(row["window"] == s["window"] and row["predictor"] == s["predictor"], f"{s['id']}: design")
         require(row.get("configuration", "proposed") == s.get("configuration", "proposed"), f"{s['id']}: configuration")
-        conf = TWIN.get("configurations", {}).get(s.get("configuration", "proposed"), {})
+        conf = configuration(s.get("configuration", "proposed"))
         opts = conf.get("options", {})
         require(float(row["outage_s"]) == s["outage_s"] and row["story"] == s["story"], f"{s['id']}: outage/story")
         if "outageDuration_s" in opts:      # legacy: the operator is unaffected by outages

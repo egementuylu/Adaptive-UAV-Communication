@@ -6,10 +6,13 @@ function result=runDigitalTwin(out,trackDir,only,design)
 %   runDigitalTwin(out,trackDir,["SYN_orbit_hold_out10"])  a subset
 %   runDigitalTwin(out,trackDir,[],'week14_twin_design.json')  the frozen V1
 %
-% The default design is config/week14_twin_design_v2.json (W14-TWIN-V2,
-% CP W14 002): the eight V1 scenarios unchanged plus the old competition
-% system ("legacy") and a 3 km stress pass. Each scenario names its system
-% configuration; twinConfiguration applies it before the run.
+% The default design is config/week14_twin_design_v3.json (W14-TWIN-V3,
+% CP W14 003): the 13 V2 scenarios unchanged (V2: the eight V1 scenarios,
+% the old competition system "legacy" and a 3 km stress pass, CP W14 002)
+% plus the old system with a realistic hand operator ("legacy_manual").
+% Each scenario names its system configuration; twinConfiguration applies
+% it before the run. runDigitalTwin(out,trackDir,[],'week14_twin_design_v2.json')
+% reproduces the frozen V2 pack.
 %
 % For every scenario of the design file it runs
 % digitalTwinRun (telemetry -> prediction -> tracker -> both antennas ->
@@ -25,7 +28,7 @@ function result=runDigitalTwin(out,trackDir,only,design)
 % new output folder. Everything SIMULATED; approved measurements 0.
     if nargin<2, trackDir=""; end
     if nargin<3, only=[]; end
-    if nargin<4 || isempty(design), design='week14_twin_design_v2.json'; end
+    if nargin<4 || isempty(design), design='week14_twin_design_v3.json'; end
     root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');

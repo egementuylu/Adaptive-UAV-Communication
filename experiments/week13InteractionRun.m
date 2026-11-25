@@ -16,6 +16,9 @@ function R=week13InteractionRun(track,cfg,opt)
 %          outageDuration_s, beamwidth_deg, mountOffsetAz_deg,
 %          mountOffsetEl_deg, noiseSigma_m, observationLatency_s,
 %          commandLatency_s, macEfficiency, sensitivityTolerance_dB, seed
+%          optional opt.operator (CP W14 003, old system only): the dish is
+%          aimed by hand; see manualOperatorObservations / gaussMarkovWobble.
+%          Without it the function is unchanged (Week13/14 V1-V2 results).
 %
 % Output R: struct with time series (t_s, positionAge_s, video/telemetry
 %   attenuation, rxPower, capacity, adaptive rate) and summary metrics.
@@ -37,6 +40,16 @@ function R=week13InteractionRun(track,cfg,opt)
     keep=~(track.t_s>=opt.outageStart_s & track.t_s<opt.outageStart_s+opt.outageDuration_s);
     mt=track.t_s(keep); z=P(keep,:)+opt.noiseSigma_m*randn(rs,numel(mt),3);
     at=mt+opt.observationLatency_s;
+    telReceived_s=mt; telArrival_s=at;              % telemetry packets at the GCS
+    hasOperator=isfield(opt,'operator') && ~isempty(opt.operator);
+    if hasOperator
+        % CP W14 003: a person aims the dish (by eye while the UAV is
+        % visible, on spoken GCS directions when it is not); the pointing
+        % source replaces the telemetry fixes, the telemetry link does not
+        op=opt.operator; op.reactionLatency_s=opt.observationLatency_s;
+        Mop=manualOperatorObservations(track,op);
+        mt=Mop.measurementTime_s; at=Mop.arrivalTime_s; z=Mop.positionEnu_m;
+    end
 
     % ---- 3. Causal position estimate at every decision time (Week09) ------
     switch opt.predictor
@@ -49,6 +62,13 @@ function R=week13InteractionRun(track,cfg,opt)
         otherwise, error('week13:InvalidInput','Unknown predictor.');
     end
     ok=o.available; [cAz,cEl]=losOf(est(ok,:));
+    if hasOperator && op.wobbleSigma_deg>0
+        % hand wobble on the aimed direction (own stream: other draws unchanged)
+        ws=RandStream('mt19937ar','Seed',opt.seed+op.wobbleSeedOffset);
+        td=tDec(ok);
+        cAz=mod(cAz+gaussMarkovWobble(td,op.wobbleSigma_deg,op.wobbleTau_s,ws),360);
+        cEl=cEl+gaussMarkovWobble(td,op.wobbleSigma_deg,op.wobbleTau_s,ws);
+    end
     age=interp1(tDec,o.positionAge_s,tOut,'previous','extrap');
 
     % ---- 4. Common tracker carrying both antennas (Week08 SLEW) -----------
@@ -109,10 +129,14 @@ function R=week13InteractionRun(track,cfg,opt)
     % ---- 8. Intermediate chain state for the Week14 twin (additive only;
     %         no value above depends on it) --------------------------------
     R.chain=struct('trueAz_deg',az,'trueEl_deg',el,'range_m',rng,'tracker',S, ...
-        'loggedTime_s',track.t_s,'receivedTime_s',mt,'arrivalTime_s',at, ...
+        'loggedTime_s',track.t_s,'receivedTime_s',telReceived_s,'arrivalTime_s',telArrival_s, ...
         'fixedQueue',fixed,'adaptiveQueue',adapt,'adaptiveEdges_s',edges, ...
         'adaptiveRate_bps',rate,'videoPattern',vidSpec.pattern, ...
         'lowestThreshold_dBm',m.sensitivity_dBm(1)+m.sensitivityOffset_dB+opt.sensitivityTolerance_dB);
+    if hasOperator   % who aims the dish at each output instant (CP W14 003)
+        R.chain.operatorVisible=rng<=op.visualRange_m;
+        R.chain.operatorObservations=Mop;
+    end
 end
 
 function v=p95(x)
