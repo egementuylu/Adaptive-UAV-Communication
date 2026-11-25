@@ -116,6 +116,6 @@ see the [result](WEEK14_RESULT.md) and [completion packet](WEEK14_COMPLETION_PAC
 script, closed-loop outage (owner did not select them for Week14).
 The twin was later extended to V2 (13 scenarios, CP W14 002) and V3
 (16 scenarios, CP W14 003) and, after the 14-week plan, to V4 (three
-corrected inputs, CP TWIN 004 Stage 1), V5 (two-ray + fading, Stage 2a–2c) and V6 (closed telemetry loop, item 2d), all 2026-11-26; V6 is the default.
+corrected inputs, CP TWIN 004 Stage 1), V5 (two-ray + fading, Stage 2a–2c), V6 (closed telemetry loop, item 2d) and V7 (LQE-driven bitrate controller, item 2e), all 2026-11-26; V7 is the default.
 Known model limits found on 2026-11-25 are listed in the WEEK14_RESULT
 "Limitations" section.
