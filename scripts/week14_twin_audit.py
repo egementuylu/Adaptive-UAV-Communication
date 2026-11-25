@@ -31,7 +31,8 @@ from week12_benchmark_audit import verify_identity, verify_manifest, write_manif
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin_design_v2.json",
            "W14-TWIN-V3": "week14_twin_design_v3.json", "W14-TWIN-V4": "week14_twin_design_v4.json",
-           "W14-TWIN-V5": "week14_twin_design_v5.json", "W14-TWIN-V6": "week14_twin_design_v6.json"}
+           "W14-TWIN-V5": "week14_twin_design_v5.json", "W14-TWIN-V6": "week14_twin_design_v6.json",
+           "W14-TWIN-V7": "week14_twin_design_v7.json"}
 TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
 W13_BASE = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
 W13 = W13_BASE
@@ -202,6 +203,19 @@ def check_timeline(rows, scenario):
             require(-1e-6 <= num(r[q]) <= buffer_bits + 1e-6, f"{sid} row {k}: {q}")
     if "operatorMode" in TWIN["timeline"]:
         require([r["operatorMode"] for r in rows] == operator_mode(rows, scenario), f"{sid}: operatorMode")
+    if "videoController" in TWIN:
+        # V7: the adaptive rate may change only when a decision takes effect,
+        # i.e. at report metric time k*P + probe delay + encoder lag
+        c = TWIN["videoController"]
+        delay = W12["inherited"]["probeDelay_s"]
+        rate = [num(r["adaptiveRate_bps"]) for r in rows]
+        for i in range(len(rows) - 1):
+            if rate[i + 1] != rate[i]:
+                lo, hi = t[i], t[i + 1]
+                k = math.floor((hi - delay - c["encoderLag_s"]) / c["reportPeriod_s"] + 1e-9)
+                eff = k * c["reportPeriod_s"] + delay + c["encoderLag_s"]
+                require(k >= 1 and lo - 1e-9 < eff <= hi + 1e-9,
+                        f"{sid} row {i + 1}: rate change outside a decision time")
     return t
 
 

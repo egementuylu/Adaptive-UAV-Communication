@@ -6,9 +6,12 @@ function result=runDigitalTwin(out,trackDir,only,design)
 %   runDigitalTwin(out,trackDir,["SYN_orbit_hold_out10"])  a subset
 %   runDigitalTwin(out,trackDir,[],'week14_twin_design.json')  the frozen V1
 %
-% The default design is config/week14_twin_design_v6.json (W14-TWIN-V6,
-% CP TWIN 004 item 2d): V5 with a closed telemetry loop (a fix arrives only
-% if the telemetry margin at its send time allows it). V5 is
+% The default design is config/week14_twin_design_v7.json (W14-TWIN-V7,
+% CP TWIN 004 item 2e): V6 with the adaptive video rate decided from the
+% radio's capacity report and the video LQE (videoController). V6 is
+% config/week14_twin_design_v6.json (CP TWIN 004 item 2d): V5 with a closed
+% telemetry loop (a fix arrives only if the telemetry margin at its send
+% time allows it). V5 is
 % config/week14_twin_design_v5.json (W14-TWIN-V5,
 % CP TWIN 004 Stage 2a/2b): V4 plus a channel beyond free space on both
 % links (flat-ground two-ray reflection and Rician fading, twin.channel,
@@ -38,7 +41,7 @@ function result=runDigitalTwin(out,trackDir,only,design)
 % new output folder. Everything SIMULATED; approved measurements 0.
     if nargin<2, trackDir=""; end
     if nargin<3, only=[]; end
-    if nargin<4 || isempty(design), design='week14_twin_design_v6.json'; end
+    if nargin<4 || isempty(design), design='week14_twin_design_v7.json'; end
     root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');
