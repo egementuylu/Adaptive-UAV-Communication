@@ -29,6 +29,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from week12_benchmark_audit import verify_identity, verify_manifest, write_manifest  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin_design_v2.json"}
 TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
 W13 = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
 W12 = json.loads((ROOT / "config" / "week12_benchmark_design.json").read_text(encoding="utf-8"))
@@ -81,6 +82,22 @@ def read(path):
         return list(csv.DictReader(f))
 
 
+def configured(scenario):
+    """Telemetry link, ground telemetry gain and air video gain of the
+    scenario's system configuration (V2 'legacy' replaces input values only;
+    V1 and 'proposed' use the frozen V1/Week13 values)."""
+    L = dict(TWIN["telemetryLink"])
+    ground = W13["telemetry"]["groundPattern"]["peakGain_dBi"]
+    air_video = W13["video"]["rf"]["txGain_dBi"]
+    conf = TWIN.get("configurations", {}).get(scenario.get("configuration", "proposed"), {})
+    for k, v in conf.get("telemetryLink", {}).items():
+        if not k.endswith("Class"):
+            L[k] = v
+    ground = conf.get("telemetryGroundPattern", {}).get("peakGain_dBi", ground)
+    air_video = conf.get("videoRf", {}).get("txGain_dBi", air_video)
+    return L, ground, air_video
+
+
 def check_timeline(rows, scenario):
     sid = scenario["id"]
     require(list(rows[0].keys()) == TWIN["timeline"], f"{sid}: columns")
@@ -90,10 +107,11 @@ def check_timeline(rows, scenario):
     require(len(rows) == n, f"{sid}: {len(rows)} rows != {n}")
     t = [float(r["t_s"]) for r in rows]
     require(all(abs(t[k] - k * step) < 1e-9 for k in range(n)), f"{sid}: grid")
-    L, v = TWIN["telemetryLink"], W13["video"]
+    L, ground, air_video = configured(scenario)
+    v = W13["video"]
     tel_eirp = L["txPower_dBm"] - L["txFeedLoss_dB"] + L["txGain_dBi"] \
-        + W13["telemetry"]["groundPattern"]["peakGain_dBi"] - L["rxFeedLoss_dB"] - L["otherLoss_dB"]
-    vid_eirp = v["rf"]["txPower_dBm"] - v["rf"]["txFeedLoss_dB"] + v["rf"]["txGain_dBi"] \
+        + ground - L["rxFeedLoss_dB"] - L["otherLoss_dB"]
+    vid_eirp = v["rf"]["txPower_dBm"] - v["rf"]["txFeedLoss_dB"] + air_video \
         + v["groundPattern"]["peakGain_dBi"] - v["rf"]["rxFeedLoss_dB"] - v["rf"]["otherLoss_dB"]
     ladder = set(W12["ladder_bps"])
     buffer_bits = W12["inherited"]["buffer_bits"]
@@ -151,7 +169,11 @@ def summary_of(rows, t):
 
 
 def audit(folder):
+    global TWIN
     folder = pathlib.Path(folder)
+    meta = json.loads((folder / "experiment.json").read_text(encoding="utf-8"))
+    require(meta.get("designID") in DESIGNS, "unknown design")
+    TWIN = json.loads((ROOT / "config" / DESIGNS[meta["designID"]]).read_text(encoding="utf-8"))
     summary = read(folder / "scenarios.csv")
     ids = [s["id"] for s in TWIN["scenarios"]]
     got = [s["scenario"] for s in summary]
@@ -160,8 +182,14 @@ def audit(folder):
     for row in summary:
         s = next(x for x in TWIN["scenarios"] if x["id"] == row["scenario"])
         require(row["window"] == s["window"] and row["predictor"] == s["predictor"], f"{s['id']}: design")
+        require(row.get("configuration", "proposed") == s.get("configuration", "proposed"), f"{s['id']}: configuration")
+        conf = TWIN.get("configurations", {}).get(s.get("configuration", "proposed"), {})
+        opts = conf.get("options", {})
         require(float(row["outage_s"]) == s["outage_s"] and row["story"] == s["story"], f"{s['id']}: outage/story")
-        if s["outageStart"] == "peak":
+        if "outageDuration_s" in opts:      # legacy: the operator is unaffected by outages
+            require(float(row["outage_s"]) == s["outage_s"], f"{s['id']}: outage")
+            want = opts["outageStart_s"]
+        elif s["outageStart"] == "peak":
             want = min(TWIN["windows"][s["window"]]["peakAzRate_s"], w - s["outage_s"])
             require(abs(float(row["windowStart_s"]) - TWIN["windows"][s["window"]]["start_s"]) < 1e-9, f"{s['id']}: window start")
         else:
@@ -174,7 +202,6 @@ def audit(folder):
             require(close(float(row[name]), val, 1e-7), f"{s['id']} {name}: {row[name]} != {val}")
         require(float(row["l0MaxError_dB"]) < 1e-9, f"{s['id']}: L0 consistency")
         require((folder / f"{s['id']}.png").is_file(), f"{s['id']}: figure missing")
-    meta = json.loads((folder / "experiment.json").read_text(encoding="utf-8"))
     require(meta.get("designID") == TWIN["designID"] and meta.get("approvedMeasurements") == 0
             and meta.get("outputProvenance") == "SIMULATED" and meta.get("scenarios") == len(summary), "meta")
     return {"status": "PASS", "scenarios": len(summary)}

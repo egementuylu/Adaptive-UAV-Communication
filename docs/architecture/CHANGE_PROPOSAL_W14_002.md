@@ -1,6 +1,8 @@
 # CP W14 002: twin V2, the old system and a video-degradation case
 
-2026-11-25. **PROPOSED**, awaiting owner acceptance. Written by Claude (AI) after the
+2026-11-25. **ACCEPTED BY OWNER, 2026-11-25** ("Kabul, uygula"; LiteBeam was
+**turned by hand** in the old system; polarisation loss **not** modelled,
+recorded as a limitation). See the amendment at the end. Written by Claude (AI) after the
 owner asked to add a scenario where the video link degrades
 ("C) ekle", 2026-11-25), and supplied the old-system antennas in the same
 message.
@@ -72,8 +74,8 @@ five scenarios. No existing model equation changes.
 | `LEGACY_B1_landing` | legacy | B1 window | n/a | The old system on the real competition flight |
 | `LEGACY_B0_fast` | legacy | B0 fast window | n/a | The old system on a fast pass |
 | `LEGACY_SYN_far3km` | legacy | synthetic line, 3 km offset | n/a | A fixed dish loses the UAV at range: video out |
-| `SYN_far3km_hold_out10` | proposed | same line | 10 s, hold | The tracker loses the UAV during an outage: video degrades, and the adapter steps down |
-| `SYN_far3km_kalman_out10` | proposed | same line | 10 s, Kalman | Prediction keeps the dish on target |
+| `SYN_far3km_hold_out60` | proposed | same line | 60 s, hold (amended, was 10 s) | The tracker loses the UAV during an outage: video degrades, and the adapter steps down |
+| `SYN_far3km_kalman_out60` | proposed | same line | 60 s, Kalman (amended) | Prediction keeps the dish on target |
 
 The 3 km line is a stress geometry beyond the logged flights. It is labelled
 as such and makes no claim about the competition area. The same audit,
@@ -109,3 +111,22 @@ Week08–13 model.
   apply to the legacy scenarios, and to the proposed system too if it keeps
   the Lollipop. The default proposed here is no; it stays a flagged
   limitation.
+
+## Owner answers and amendment before any output (2026-11-25)
+
+- Q1 accepted. Q2: the LiteBeam was **turned by hand**. The legacy video
+  pose is therefore modelled as a human operator, not as a fixed dish:
+  the operator sees the UAV (true position, no GPS noise, unaffected by a
+  telemetry outage), reacts after 1.0 s, and turns at up to 30°/s pan and
+  10°/s tilt with no backlash. All of these values are ASSUMED. Legacy
+  telemetry uses the omni stock antennas (no pointing loss). Q3:
+  polarisation is not modelled; it is recorded as a limitation.
+- **Outage length for the 3 km pass: 10 s → 60 s.** A hand calculation done
+  before any twin output showed that a 10 s hold at 3 km sweeps only about
+  3.8° (1.2 dB), and a 30 s hold about 11° (10.9 dB, still a capacity of at
+  least 23 Mbit/s). Neither would starve the video. A 60 s hold starting at
+  30 s gives up to the 30 dB cap and about 13 s with the video out. This is
+  the purpose of the scenario, so 60 s is used. Finding: in free space the
+  dependency loop limits itself. Where the angular error is large (close in),
+  the margin is large; where the margin is small (far out), the angular
+  error grows slowly. Only a long outage at long range starves the video.
