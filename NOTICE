@@ -1,0 +1,36 @@
+NOTICE: documents in this repository that are NOT owned by the authors
+
+The repository is private. The files below are kept for reference by the
+project team only. They remain the property of their respective owners, are
+NOT covered by LICENSE and must not be redistributed. Each one is listed in
+SOURCE_REGISTRY.csv with its source and SHA-256 (owner decision 2026-11-25:
+keep them, history unchanged).
+
+Manufacturer datasheets and manuals
+  literature/antennas/ANT-900-YAGI-3EL-6dBi_Datasheet.pdf
+  literature/antennas/Molex_2069940100_2p4_5GHz_Flexible_Antenna.pdf          (Molex)
+  literature/antennas/Multicomp_R-632G7210200CE_N_to_UFL_Pigtail.pdf          (Multicomp / Farnell)
+  literature/antennas/RFDesign_Flex2_900MHz_Flexible_PCB_Antenna.pdf          (RFDesign Pty Ltd)
+  literature/rf/RFD900x-Peer-to-peer-V3.X-User-Manual-V1.4.pdf               (RFDesign Pty Ltd)
+  literature/rf/RFDesign_X-Series_Datasheet_v2.0.pdf                          (RFDesign Pty Ltd)
+  literature/ubiquiti/Ubiquiti_Bullet_AC_Datasheet.pdf                        (Ubiquiti Inc.)
+  literature/ubiquiti/Ubiquiti_LiteBeam_5AC_Gen2_Datasheet.pdf                (Ubiquiti Inc.)
+
+Standards and guidance
+  literature/geodesy/SRC-022_NGA_STND0036_WGS84_v1.0.0_2014.pdf              (US National Geospatial-Intelligence Agency)
+  literature/geodesy/SRC-023_IOGP_373-07-02_Coordinate_Conversions_2019.pdf  (IOGP)
+
+Published papers (copyright of the authors / publishers)
+  literature/papers/LIT-001_Alaez2024_DigitalTwin_UAV_Radio.pdf
+  literature/papers/LIT-007_Osmanoglu2025_GPS_UAV_Tracking_Antenna_LabVIEW.pdf
+  literature/papers/LIT-008_Koubaa2019_MAVLink_in_a_Nutshell.pdf
+  literature/papers/LIT-010_Ramasamy2024_UAV_Comm_Optic_Sensor.pdf
+
+Competition documents
+  docs/competition/TEKNOFEST_2026_Savasan_IHA_Haberlesme_Dokumani.pdf         (TEKNOFEST)
+  docs/competition/TEKNOFEST_2026_Savasan_IHA_Sartname_v1.4.pdf               (TEKNOFEST)
+
+Documents by the project team (covered by LICENSE):
+docs/project/*.pdf, docs/team/Gokcen_KTR_2026.pdf (team ICU GOKCENFPV),
+docs/weekly/pdf/*.pdf and the students' handwritten notes in
+docs/weekly/weekly_notes/.

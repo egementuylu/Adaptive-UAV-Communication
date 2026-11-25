@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+type: software
+title: "Adaptive UAV Communication and Antenna Tracking System"
+abstract: >-
+  MATLAB models, tests and an integrated digital twin of a UAV telemetry
+  (868/900 MHz) and video (5 GHz) link received through a common pan/tilt
+  antenna tracker: geometry, link budgets, antenna pointing, tracker
+  dynamics, position prediction, link-quality estimation, video capacity
+  and adaptive bitrate. Undergraduate graduation project. All outputs are
+  SIMULATED; no RF measurement has been admitted.
+authors:
+  - given-names: Egemen
+    family-names: Tuylu
+  - given-names: Fehmi Berke
+    family-names: Kocabas
+date-released: 2026-11-25
+license-url: "LICENSE"
+keywords:
+  - UAV
+  - antenna tracking
+  - link budget
+  - digital twin
+  - adaptive bitrate
+  - MATLAB
