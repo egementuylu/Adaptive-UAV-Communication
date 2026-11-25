@@ -1,7 +1,7 @@
 # Change proposal CP-L1-001: correct antenna frame, latency and zenith
 
 Date: 2026-11-06
-Status: IMPLEMENTED IN UNMERGED REVIEW BRANCH; human model approval PENDING.
+Status: ACCEPTED BY OWNER, 2026-11-26 ([decision](../reviews/OWNER_DECISION_20261126_TWIN_004.md)); implemented on main and used by every later week. (Earlier status: implemented in an unmerged review branch, approval pending.)
 Origin: Claude independent review of PRs #23–#25, provided by owner.
 Scope: critical F-01, F-02, F-03; partial F-04/F-05/F-06/F-07/F-12.
 

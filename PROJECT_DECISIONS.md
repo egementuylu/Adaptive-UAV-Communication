@@ -214,3 +214,17 @@ Owner preferences recorded for a later tracker-axis model: plain Simulink,
 ASSUMED parameter ranges. Open: Simulink axis model, paper figures,
 closed-loop outage and the 30 dB cap, the W10 LQE normalisation range for the
 5 GHz link (Week14 finding 2), K2 (868 vs 900 MHz).
+
+## Post-plan work: CP TWIN 004 and proposal statuses (2026-11-26)
+
+([decision](docs/reviews/OWNER_DECISION_20261126_TWIN_004.md)). The repository
+is the owner's personal development copy; a jury version may follow later.
+[CP TWIN 004](docs/architecture/CHANGE_PROPOSAL_TWIN_004.md) ACCEPTED in all
+three stages: Stage 1 (1 spatial stream, datasheet Yagi floor with sweep,
+keyhole pan-hold from 80° = tilt limit) as design W14-TWIN-V4; Stage 2
+(two-ray, Rician fading, stress sweep, closed telemetry loop, LQE-driven
+adapter, realising CP LQE 001) in later designs; Stage 3 a relative-only RSSI
+slope/scatter fit per RFD868x flight, labelled FITTED (RFD868x), never
+transferred to RFD900x (every other fitting stays blocked, RSSI→dBm stays
+NOT_ESTABLISHED). CP-L1-001 and CP W14 003 ACCEPTED. CP-L1-002 CLOSED by the
+80° pan-hold from V4. K2 stays open.

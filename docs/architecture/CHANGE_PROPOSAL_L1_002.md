@@ -1,7 +1,7 @@
 
 # CP-L1-002 — Overhead passage/keyhole policy (open design decision)
 
-**Status: PROPOSED / NOT IMPLEMENTED / NOT ACCEPTED** — 2026-11-06.
+**Status: CLOSED BY OWNER DECISION, 2026-11-26**: fixed pan-hold from 80° (= the tilt limit), implemented from design W14-TWIN-V4 ([decision](../reviews/OWNER_DECISION_20261126_TWIN_004.md)). Designs up to V3 keep the interim 85°. (Earlier status: PROPOSED / NOT IMPLEMENTED / NOT ACCEPTED — 2026-11-06.)
 Review driver: independent Claude re-review of PR #26, findings R-02/R-03.
 Scope: mechanical pointing under overhead crossing only.
 

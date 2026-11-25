@@ -1,6 +1,6 @@
 # CP W14 003: twin V3, a realistic hand operator for the old system
 
-2026-11-25. **REQUESTED BY OWNER, 2026-11-25 17:00** ("bunu da düşünerek
+2026-11-25. **ACCEPTED BY OWNER, 2026-11-26** (merged in PR #120; [decision](../reviews/OWNER_DECISION_20261126_TWIN_004.md)). **REQUESTED BY OWNER, 2026-11-25 17:00** ("bunu da düşünerek
 ekleyerek devam"). The owner also answered the three questions in §3 the
 same day. Written by Claude (AI). The values marked ASSUMED are open for
 owner review; changing them requires a new frozen design version.

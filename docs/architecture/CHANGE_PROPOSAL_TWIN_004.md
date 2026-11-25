@@ -1,6 +1,6 @@
 # CP TWIN 004: a more realistic twin (V4) in three stages
 
-2026-11-25. **PROPOSED / NOT ACCEPTED / NOT IMPLEMENTED.** Written by Claude
+2026-11-25. **ACCEPTED BY OWNER, 2026-11-26** (all three stages; Stage 1 keyhole option a; Stage 3 narrow scope; see the [owner decision](../reviews/OWNER_DECISION_20261126_TWIN_004.md)). Not yet implemented. Written by Claude
 (AI) from the 2026-11-25 project analysis
 (`Proje toparlama derin analizi`, delivered to the owner). Nothing in this
 file changes a model, a config or a result. Each stage below needs its own
