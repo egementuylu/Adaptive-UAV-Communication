@@ -92,3 +92,48 @@ class Registry(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+PACK_V3 = ROOT / "evidence" / "week14-twin-v3-20261125"
+PACK_V4 = ROOT / "evidence" / "week14-twin-v4-20261126"
+FLOOR = ROOT / "evidence" / "week14-v4-floor-sensitivity-20261126"
+
+
+class ArchivedPacks(unittest.TestCase):
+    def test_v4_pack_audit_and_manifest(self):
+        r = a.audit(PACK_V4)
+        self.assertEqual((r["status"], r["scenarios"]), ("PASS", 16))
+        self.assertEqual(len(a.verify_manifest(PACK_V4)), 35)
+        a.verify_identity(PACK_V4)
+
+    def test_v4_capacity_is_half_of_v3_at_equal_modulation(self):
+        for name in ("B0_fast_kalman_out5", "SYN_orbit_hold_out10", "MANUAL_B1_landing"):
+            v3 = a.read(PACK_V3 / f"{name}_timeline.csv")
+            v4 = a.read(PACK_V4 / f"{name}_timeline.csv")
+            n = 0
+            for r3, r4 in zip(v3, v4):
+                if r3["modulationIndex"] == r4["modulationIndex"] and float(r3["modulationIndex"]) > 0:
+                    self.assertAlmostEqual(float(r4["capacity_bps"]), float(r3["capacity_bps"]) / 2, delta=1e-3)
+                    n += 1
+            self.assertGreater(n, 0, name)
+
+    def test_floor_pack(self):
+        self.assertEqual(len(a.verify_manifest(FLOOR)), 3)   # csv, experiment.json, .gitattributes
+        a.verify_identity(FLOOR)
+        rows = a.read(FLOOR / "floor-sensitivity.csv")
+        self.assertEqual(len(rows), 16 * 5)
+        # the legacy systems keep their omni telemetry antenna (floor 0)
+        for r in rows:
+            want = 0 if r["configuration"].startswith("legacy") else float(r["yagiFloor_dB"])
+            self.assertEqual(float(r["telemetryFloorUsed_dB"]), want)
+        # nominal V4 floors (13/30) reproduce the V4 pack exactly
+        v4 = {r["scenario"]: r for r in a.read(PACK_V4 / "scenarios.csv")}
+        for r in rows:
+            if (r["yagiFloor_dB"], r["liteBeamFloor_dB"]) == ("13", "30"):
+                for c in ("videoPointingLossP95_dB", "timeVideoOut_s", "droppedFixed_bits", "telemetryMarginMin_dB"):
+                    self.assertTrue(a.close(float(r[c]), float(v4[r["scenario"]][c]), 1e-9), (r["scenario"], c))
+        # the only video loss of the twin needs the ASSUMED 30 dB LiteBeam floor
+        far = {(r["yagiFloor_dB"], r["liteBeamFloor_dB"]): float(r["timeVideoOut_s"])
+               for r in rows if r["scenario"] == "SYN_far3km_hold_out60"}
+        self.assertEqual(far[("13", "30")], 19.0)
+        self.assertEqual((far[("13", "15")], far[("13", "20")]), (0.0, 0.0))

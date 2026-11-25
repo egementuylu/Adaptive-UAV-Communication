@@ -292,3 +292,59 @@ Tests: MATLAB R2024b full suite at `f69c9cd`, **278 PASS / 0 / 0** (incl.
 - Re-acquisition is instant, and callouts are evenly spaced.
 - One seed per twin scenario; 20 seeds per cell in the sensitivity sweep.
 - No interference, multipath or polarisation.
+
+## Appendix: twin V4, three corrected inputs (CP TWIN 004 Stage 1)
+
+2026-11-26. Design `W14-TWIN-V4` frozen before any V4 output
+(`config/week14_twin_design_v4.json`, [CP TWIN 004](../architecture/CHANGE_PROPOSAL_TWIN_004.md),
+[owner decision](../reviews/OWNER_DECISION_20261126_TWIN_004.md)). V3 is
+kept unchanged (16 scenarios, same configurations); V4 corrects three
+inherited Week13 inputs for every configuration through `overrides`
+(`experiments/twinDesignOverrides.m`). No equation changes. Everything
+SIMULATED; approved RF measurements 0.
+
+| Item | V3 | V4 | Class |
+|---|---|---|---|
+| 1a video PHY rates (MCS0–8) | 10 MHz × **2** SS: 6.5 … 78 Mbit/s | 10 MHz × **1** SS: 3.25 … 39 Mbit/s (Bullet AC: one N-type connector) | LITERATURE + DATASHEET (P-175) |
+| 1b ground Yagi pattern floor | 30 dB | **13 dB** (F/B > 13 dB, SRC-015), swept 13/20/30 | DATASHEET (P-176) |
+| 1c keyhole pan-hold | ≥ 85° (tilt limit 80°) | ≥ **80°** = tilt limit; closes CP-L1-002 | ASSUMED policy (P-177) |
+
+Hand check: top capacity 0.6 × 39 Mbit/s = **23.4 Mbit/s** (was 46.8).
+
+**Pack** [evidence/week14-twin-v4-20261126](../../evidence/week14-twin-v4-20261126):
+source `28c1e78`, 16 timelines and figures, `scenarios.csv`, manifest.
+Independent Python audit **PASS**: the audit applies the overrides itself,
+re-derives capacity from the 1 SS table and checks each antenna against
+its own floor. One run of all 16 scenarios: 45 s.
+
+**What changed**
+
+| Scenario | Capacity mean V3 → V4 [Mbit/s] | Other changes |
+|---|---|---|
+| all | about halved (e.g. B0_fast_kalman 46.8 → 23.4, far 3 km Kalman 39.0 → 19.5) | none in video P95 loss, below-top time or video-out time, except below |
+| SYN_far3km_hold_out60 | 29.4 → 14.7 | video out 19.0 s unchanged; fixed stream drops 62.5 Mbit (was 61.2), adaptive 0 |
+| B1_landing_hold_out10 | 46.8 → 23.4 | telemetry margin min 38.1 → 43.0 dB (Yagi floor 13 dB: the hold error now costs at most 13 dB) |
+| SYN_overhead_kalman | 46.5 → 23.2 | keyhole at 80°: below top 4.7 → 5.3 s, telemetry P95 loss 4.8 → 6.8 dB, margin min 37.3 → 40.7 dB |
+
+So the corrections change the numbers but not the conclusions: even with
+1 SS the capacity stays far above the 3 Mbit/s stream wherever the dish
+points at the UAV, and the adaptive policy is still not exercised (Stage 2
+of CP TWIN 004 is needed for that).
+
+**Pattern-floor sensitivity** ([evidence/week14-v4-floor-sensitivity-20261126](../../evidence/week14-v4-floor-sensitivity-20261126),
+`scripts/runTwinFloorSensitivity.m`, 16 scenarios × 5 floor pairs, 47 s):
+
+- The Yagi floor (13 / 20 / 30 dB) changes only the telemetry margin
+  minimum during a hold (B1 hold 43.0 / 43.0 / 38.1 dB, overhead 40.7 /
+  40.6 / 32.3 dB); the telemetry link keeps more than 30 dB of margin in
+  every case.
+- The LiteBeam floor decides the "P95 = floor" rows (30 → 15 or 20 dB),
+  and it decides the twin's **only video loss**: in `SYN_far3km_hold_out60`
+  the video is cut for 19 s with the ASSUMED 30 dB floor and **not at all**
+  with 15 or 20 dB. That result therefore rests on an unverified floor
+  value; reading the floor from the LiteBeam datasheet polar plot
+  (TO_BE_VERIFIED) is the next step before quoting it.
+
+**Tests**: `tests/unit/test_twin_v4.m` 7/7 PASS (R2024b, clean clone of
+`28c1e78`), Python suite 293 PASS (incl. `scripts/test_week14_v4.py`:
+design, overrides, registry rows P-175..P-177 / SRC-044, both packs).
