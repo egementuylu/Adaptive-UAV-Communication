@@ -31,7 +31,7 @@ from week12_benchmark_audit import verify_identity, verify_manifest, write_manif
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin_design_v2.json",
            "W14-TWIN-V3": "week14_twin_design_v3.json", "W14-TWIN-V4": "week14_twin_design_v4.json",
-           "W14-TWIN-V5": "week14_twin_design_v5.json"}
+           "W14-TWIN-V5": "week14_twin_design_v5.json", "W14-TWIN-V6": "week14_twin_design_v6.json"}
 TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
 W13_BASE = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
 W13 = W13_BASE

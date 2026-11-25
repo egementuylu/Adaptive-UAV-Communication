@@ -43,6 +43,10 @@ function T=digitalTwinRun(track,cfg,twin,opt)
         'txFeedLoss_dB',L.txFeedLoss_dB,'txGain_dBi',L.txGain_dBi, ...
         'rxFeedLoss_dB',L.rxFeedLoss_dB,'otherLoss_dB',L.otherLoss_dB);
     if isfield(twin,'channel'), cfg.channel=twin.channel; end   % V5+: two-ray, fading, stress
+    if isfield(twin,'telemetryLoop')                            % V6+: closed telemetry loop
+        cfg.telemetryLoop=twin.telemetryLoop;
+        cfg.telemetryLoop.receiverThreshold_dBm=L.receiverThreshold_dBm;
+    end
     R=week13InteractionRun(track,cfg,opt);
     C=R.chain; S=C.tracker; t=R.series.t_s; n=numel(t);
 
@@ -150,6 +154,7 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     T.summary.l0MaxError_dB=max(abs(l0(:)),[],'omitnan');
     if hasMode, T.summary.timeOperatorOutOfSight_s=sum(dt(mode=="CALLOUT")); end
     T.telemetryReports=telReports; T.videoReports=vidReports;
+    T.telemetryReceivedTime_s=C.receivedTime_s;   % log times of the fixes that reached the GCS
     T.outage=[opt.outageStart_s opt.outageDuration_s];
 end
 
