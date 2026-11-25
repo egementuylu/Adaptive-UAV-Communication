@@ -5,6 +5,12 @@
 Review driver: independent Claude re-review of PR #26, findings R-02/R-03.
 Scope: mechanical pointing under overhead crossing only.
 
+> **Interim use (noted 2026-11-25).** The Week13 and Week14 designs use a
+> fixed pan-hold at |elevation| ≥ 85° (`keyholeElevation_deg`, ASSUMED) with a
+> tilt limit of ±80° (`config/week13_interaction_design.json`). That interim
+> choice is an experiment parameter, **not** an acceptance of this proposal;
+> the policy decision is still open.
+
 ## Failure mechanism
 A fixed keyhole pan-hold threshold (e.g. 85deg) avoids chasing noisy
 azimuth at zenith but can delay a required 180-degree pan reversal as
