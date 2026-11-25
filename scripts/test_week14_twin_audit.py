@@ -16,6 +16,7 @@ import week14_twin_audit as a  # noqa: E402
 
 PACK = a.ROOT / "evidence" / "week14-twin-20261125"
 PACK_V2 = a.ROOT / "evidence" / "week14-twin-v2-20261125"
+PACK_V3 = a.ROOT / "evidence" / "week14-twin-v3-20261125"
 
 
 class Helpers(unittest.TestCase):
@@ -50,6 +51,29 @@ class ArchivedPack(unittest.TestCase):
         for name in ("B0_fast_hold_out5", "SYN_orbit_hold_out10", "SYN_far_hold_out10"):
             self.assertEqual((PACK / f"{name}_timeline.csv").read_bytes(),
                              (PACK_V2 / f"{name}_timeline.csv").read_bytes(), name)
+
+    def test_v3_pack(self):
+        # V3 (CP W14 003): 13 V2 scenarios + 3 with a real hand operator;
+        # operatorMode is recomputed independently from range and design
+        r = a.audit(PACK_V3)
+        self.assertEqual(r["scenarios"], 16)
+        self.assertEqual(len(a.verify_manifest(PACK_V3)), 35)
+
+    def test_v3_keeps_v2_timelines(self):
+        # every V2 timeline is the V3 timeline without its last column
+        for name in [r["scenario"] for r in a.read(PACK_V2 / "scenarios.csv")]:
+            v2 = (PACK_V2 / f"{name}_timeline.csv").read_text(encoding="utf-8").splitlines()
+            v3 = (PACK_V3 / f"{name}_timeline.csv").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(v2, [line.rsplit(",", 1)[0] for line in v3], name)
+
+    def test_v3_operator_modes(self):
+        modes = {}
+        for name in ("B0_fast_hold_out5", "LEGACY_B1_landing", "MANUAL_B1_landing", "MANUAL_SYN_far3km"):
+            modes[name] = {r["operatorMode"] for r in a.read(PACK_V3 / f"{name}_timeline.csv")}
+        self.assertEqual(modes["B0_fast_hold_out5"], {"TRACKER"})
+        self.assertEqual(modes["LEGACY_B1_landing"], {"EYE"})
+        self.assertEqual(modes["MANUAL_B1_landing"], {"EYE", "CALLOUT"})
+        self.assertEqual(modes["MANUAL_SYN_far3km"], {"CALLOUT"})
 
     def test_identity(self):
         sha = json.loads((PACK / "experiment.json").read_text(encoding="utf-8"))["sourceSHA"]
