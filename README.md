@@ -52,6 +52,8 @@ the new antennas and the tracker have not been built or measured. Open
 questions are tracked in the issues (#108, #109, #33) and in
 [PROJECT_DECISIONS](PROJECT_DECISIONS.md) (K2: 868 vs 900 MHz).
 
+For a plain-language page per week see [docs/weekly/WEEKLY_SUMMARY.md](docs/weekly/WEEKLY_SUMMARY.md); the response to the 2026-11-16 review is in [docs/reviews/REVIEW_20261116_RESPONSE.md](docs/reviews/REVIEW_20261116_RESPONSE.md).
+
 ## How to run the checks
 
 MATLAB (R2024b or later), from a clean checkout:
