@@ -50,9 +50,15 @@ function testDelaySummaries(tc)
     verifyLessThanOrEqual(tc,s.videoDelayFixedP95_s,s.videoDelayFixedMax_s);
     % a full 7.2 Mbit buffer served at >= the lowest capacity bounds the wait
     verifyLessThan(tc,s.videoDelayAdaptiveMax_s,120);
-    % +20 dB on the video link: the adapter acts and the queue holds video
-    tw=d.v72; tw.channel.video.extraLoss_dB=20;
-    U=digitalTwinRun(d.orbit,c,tw,d.opt);
-    verifyGreaterThan(tc,U.summary.videoDelayFixedMax_s,U.summary.videoDelayFixedP95_s-1e-12);
-    verifyGreaterThan(tc,U.summary.videoDelayAdaptiveMax_s,0);
+    % +30 dB on the video link: queues build. The bit at the tail of a
+    % queue Q waits at least Q / (largest service rate), less one 0.1 s
+    % segment of resolution
+    tw=d.v72; tw.channel.video.extraLoss_dB=30;
+    U=digitalTwinRun(d.orbit,c,tw,d.opt); L=U.timeline; muMax=max(L.capacity_bps);
+    for q=["fixed","adaptive"]
+        Q=max(L.(q+"Queue_bits"));
+        verifyGreaterThan(tc,Q,0,q);
+        m=U.summary.("videoDelay"+upper(extractBefore(q,2))+extractAfter(q,1)+"Max_s");
+        verifyGreaterThanOrEqual(tc,m,Q/muMax-0.1,q);
+    end
 end
