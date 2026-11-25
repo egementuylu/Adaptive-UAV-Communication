@@ -22,8 +22,11 @@ function result=runDigitalTwin(out,trackDir,only)
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');
     git=sprintf('git -c safe.directory="%s" ',root);
+    % put this checkout's folders on the path first, so the guard can prove
+    % every study function resolves here (works in a fresh MATLAB session)
+    startupProject;addpath(fullfile(root,'experiments'));
     week06SourceGuard(root);[ec,status]=system([git 'status --porcelain']);assert(ec==0&&isempty(strtrim(status)),status);
-    week06ExclusiveDirectory(out);startupProject;addpath(fullfile(root,'experiments'));
+    week06ExclusiveDirectory(out);
 
     % ---- frozen designs ------------------------------------------------------
     cfg=jsondecode(fileread(fullfile(root,'config','week13_interaction_design.json')));
