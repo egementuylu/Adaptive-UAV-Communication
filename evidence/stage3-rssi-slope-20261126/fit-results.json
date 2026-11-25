@@ -1,0 +1,660 @@
+{
+  "designID": "S3-RSSI-SLOPE-V1",
+  "sourceSHA": "3c72527c137af2254bae32d8af825fc139c0aefd",
+  "sourceTree": "fc43615f4d19e1f65b085680bcbdf2b01b798c6b",
+  "outputProvenance": "FITTED (RFD868x)",
+  "rssiToDbm": "NOT_ESTABLISHED",
+  "transferToRfd900x": "NOT_ALLOWED",
+  "flights": {
+    "B0": {
+      "file": "00000030.BIN",
+      "sha256": "8b51525e6bfa1658176f1a3faa3b1d89476d9f2494ba6604ac32a8167db38dab",
+      "radInArmedInterval": 717,
+      "variants": {
+        "nominal": {
+          "selected": 322,
+          "inclusion": {
+            "armedInterval": "the longest armed interval only",
+            "gpsStatusMin": 3,
+            "gpsMaxAge_s": 0.5,
+            "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+            "minRange_m": 50,
+            "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+            "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+            "maxAbsRoll_deg": 15,
+            "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+            "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+          },
+          "rssi": {
+            "N": 322,
+            "slope_raw_per_dB": -2.154001735604193,
+            "slopeCI95": [
+              -2.88542959189487,
+              -0.7386063466620052
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 142.1275344738994,
+            "sigma_raw": 7.920899889426119,
+            "r2": 0.1897519902511089,
+            "xSpan_dB": [
+              -2.9285774315004005,
+              5.154433727379876
+            ],
+            "rangeSpan_m": [
+              50.94977340415918,
+              327.6750487683804
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 1.133685124002207,
+              "nCI95": [
+                0.38874018245368697,
+                1.5186471536288788
+              ],
+              "sigma_dB": 4.168894678645326,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          },
+          "remrssi": {
+            "N": 322,
+            "slope_raw_per_dB": -2.2051836191073706,
+            "slopeCI95": [
+              -2.8895024295691414,
+              -0.9626954414310201
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 150.54079454578311,
+            "sigma_raw": 8.542702785626386,
+            "r2": 0.17425001165760923,
+            "xSpan_dB": [
+              -2.9285774315004005,
+              5.154433727379876
+            ],
+            "rangeSpan_m": [
+              50.94977340415918,
+              327.6750487683804
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 1.160622957424932,
+              "nCI95": [
+                0.5066818112794843,
+                1.5207907524048114
+              ],
+              "sigma_dB": 4.496159360855993,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          }
+        },
+        "noRollFilter": {
+          "selected": 654,
+          "inclusion": {
+            "armedInterval": "the longest armed interval only",
+            "gpsStatusMin": 3,
+            "gpsMaxAge_s": 0.5,
+            "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+            "minRange_m": 50,
+            "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+            "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+            "maxAbsRoll_deg": null,
+            "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+            "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+          },
+          "rssi": {
+            "N": 654,
+            "slope_raw_per_dB": -1.538290438392516,
+            "slopeCI95": [
+              -2.1666492190548654,
+              -0.6366185090224329
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 141.51553584066002,
+            "sigma_raw": 7.318206246693948,
+            "r2": 0.14829468925858602,
+            "xSpan_dB": [
+              -2.9285774315004005,
+              6.346471736840826
+            ],
+            "rangeSpan_m": [
+              50.94977340415918,
+              431.16864765175984
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.8096265465223769,
+              "nCI95": [
+                0.33506237316970156,
+                1.140341694239403
+              ],
+              "sigma_dB": 3.851687498259973,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          },
+          "remrssi": {
+            "N": 654,
+            "slope_raw_per_dB": -1.572063388048469,
+            "slopeCI95": [
+              -2.135284266705041,
+              -0.7099040650589195
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 150.17980131139666,
+            "sigma_raw": 8.389034708536393,
+            "r2": 0.12156157068591456,
+            "xSpan_dB": [
+              -2.9285774315004005,
+              6.346471736840826
+            ],
+            "rangeSpan_m": [
+              50.94977340415918,
+              431.16864765175984
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.8274017831834047,
+              "nCI95": [
+                0.3736337184520629,
+                1.1238338245816006
+              ],
+              "sigma_dB": 4.41528142554547,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          }
+        },
+        "roll30": {
+          "selected": 482,
+          "inclusion": {
+            "armedInterval": "the longest armed interval only",
+            "gpsStatusMin": 3,
+            "gpsMaxAge_s": 0.5,
+            "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+            "minRange_m": 50,
+            "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+            "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+            "maxAbsRoll_deg": 30,
+            "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+            "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+          },
+          "rssi": {
+            "N": 482,
+            "slope_raw_per_dB": -2.001566079513828,
+            "slopeCI95": [
+              -2.757172522106622,
+              -0.8080623178458457
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 141.8687754341469,
+            "sigma_raw": 7.72810255767468,
+            "r2": 0.17369736892102794,
+            "xSpan_dB": [
+              -2.9285774315004005,
+              5.848620301838454
+            ],
+            "rangeSpan_m": [
+              50.94977340415918,
+              384.46962154827804
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 1.0534558313230673,
+              "nCI95": [
+                0.4252959567609714,
+                1.451143432687696
+              ],
+              "sigma_dB": 4.067422398776148,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          },
+          "remrssi": {
+            "N": 482,
+            "slope_raw_per_dB": -1.8927251760914858,
+            "slopeCI95": [
+              -2.584043937606154,
+              -0.8125046189466392
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 150.2751520533091,
+            "sigma_raw": 8.304924622397998,
+            "r2": 0.13998174160578292,
+            "xSpan_dB": [
+              -2.9285774315004005,
+              5.848620301838454
+            ],
+            "rangeSpan_m": [
+              50.94977340415918,
+              384.46962154827804
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.9961711453113083,
+              "nCI95": [
+                0.42763400997191536,
+                1.3600231250558705
+              ],
+              "sigma_dB": 4.371012959156841,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          }
+        },
+        "minRange150": {
+          "selected": 155,
+          "inclusion": {
+            "armedInterval": "the longest armed interval only",
+            "gpsStatusMin": 3,
+            "gpsMaxAge_s": 0.5,
+            "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+            "minRange_m": 150,
+            "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+            "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+            "maxAbsRoll_deg": 15,
+            "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+            "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+          },
+          "rssi": {
+            "N": 155,
+            "slope_raw_per_dB": -1.560673141140587,
+            "slopeCI95": [
+              -3.2703518274600896,
+              0.3026225541064562
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 141.0107293050214,
+            "sigma_raw": 6.332954126174639,
+            "r2": 0.033046001862729546,
+            "xSpan_dB": [
+              1.8080565419973462,
+              5.154433727379876
+            ],
+            "rangeSpan_m": [
+              151.63716427197437,
+              327.6750487683804
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.8214069163897827,
+              "nCI95": [
+                -0.15927502847708222,
+                1.721237803926363
+              ],
+              "sigma_dB": 3.3331337506182313,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          },
+          "remrssi": {
+            "N": 155,
+            "slope_raw_per_dB": -2.428753488029699,
+            "slopeCI95": [
+              -4.136710935424791,
+              -0.5084128319632187
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 151.82132001039167,
+            "sigma_raw": 7.463902215758575,
+            "r2": 0.05623427184322061,
+            "xSpan_dB": [
+              1.8080565419973462,
+              5.154433727379876
+            ],
+            "rangeSpan_m": [
+              151.63716427197437,
+              327.6750487683804
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 1.2782913094893151,
+              "nCI95": [
+                0.267585701033273,
+                2.177216281802522
+              ],
+              "sigma_dB": 3.928369587241355,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          }
+        },
+        "binnedMedian": {
+          "rssi": {
+            "bins": 8,
+            "slope_raw_per_dB": -2.6488095238095237,
+            "sigmaOfMedians_raw": 4.277629609885024,
+            "r2": 0.7285607590791856
+          },
+          "remrssi": {
+            "bins": 8,
+            "slope_raw_per_dB": -2.4642857142857144,
+            "sigmaOfMedians_raw": 2.808363360020341,
+            "r2": 0.8435008563160696
+          }
+        }
+      },
+      "noiseCheck": {
+        "minRssiMinusNoise_raw": 27,
+        "minRemRssiMinusRemNoise_raw": 81
+      }
+    },
+    "B1": {
+      "file": "00000143.BIN",
+      "sha256": "367b968691de9653e12844c85fce536f0fbe3002dd6f1697ee3458d97f3e76ee",
+      "radInArmedInterval": 1547,
+      "variants": {
+        "nominal": {
+          "selected": 875,
+          "inclusion": {
+            "armedInterval": "the longest armed interval only",
+            "gpsStatusMin": 3,
+            "gpsMaxAge_s": 0.5,
+            "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+            "minRange_m": 50,
+            "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+            "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+            "maxAbsRoll_deg": 15,
+            "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+            "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+          },
+          "rssi": {
+            "N": 875,
+            "slope_raw_per_dB": -1.3497819503021804,
+            "slopeCI95": [
+              -1.9021045677186252,
+              0.6567950334347183
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 192.57131137396422,
+            "sigma_raw": 7.200949357058076,
+            "r2": 0.0816605939865439,
+            "xSpan_dB": [
+              -2.6396208095764107,
+              9.217246410508622
+            ],
+            "rangeSpan_m": [
+              54.45501964364772,
+              835.0733825786731
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.7104115527906213,
+              "nCI95": [
+                -0.34568159654458863,
+                1.0011076672203292
+              ],
+              "sigma_dB": 3.7899733458200404,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          },
+          "remrssi": {
+            "N": 875,
+            "slope_raw_per_dB": -0.8321201468129217,
+            "slopeCI95": [
+              -1.466797473428315,
+              1.524233302706758
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 192.18790922967017,
+            "sigma_raw": 8.228827690527913,
+            "r2": 0.025226751778906764,
+            "xSpan_dB": [
+              -2.6396208095764107,
+              9.217246410508622
+            ],
+            "rangeSpan_m": [
+              54.45501964364772,
+              835.0733825786731
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.4379579720068009,
+              "nCI95": [
+                -0.8022280540561885,
+                0.7719986702254289
+              ],
+              "sigma_dB": 4.330961942383112,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          }
+        },
+        "noRollFilter": {
+          "selected": 1525,
+          "inclusion": {
+            "armedInterval": "the longest armed interval only",
+            "gpsStatusMin": 3,
+            "gpsMaxAge_s": 0.5,
+            "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+            "minRange_m": 50,
+            "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+            "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+            "maxAbsRoll_deg": null,
+            "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+            "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+          },
+          "rssi": {
+            "N": 1525,
+            "slope_raw_per_dB": -2.0779037119895145,
+            "slopeCI95": [
+              -2.6179054321896045,
+              -1.2544102480373875
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 196.4556555757135,
+            "sigma_raw": 7.744869666984326,
+            "r2": 0.16204677935007405,
+            "xSpan_dB": [
+              -2.6396208095764107,
+              9.642744437579674
+            ],
+            "rangeSpan_m": [
+              54.45501964364772,
+              921.0314153714683
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 1.0936335326260602,
+              "nCI95": [
+                0.6602159200196777,
+                1.377844964310318
+              ],
+              "sigma_dB": 4.076247193149645,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          },
+          "remrssi": {
+            "N": 1525,
+            "slope_raw_per_dB": -1.7890291839201387,
+            "slopeCI95": [
+              -2.3714733459967103,
+              -0.9065716646637157
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 197.93527338809866,
+            "sigma_raw": 8.533905402888665,
+            "r2": 0.10560110756016983,
+            "xSpan_dB": [
+              -2.6396208095764107,
+              9.642744437579674
+            ],
+            "rangeSpan_m": [
+              54.45501964364772,
+              921.0314153714683
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.9415943073263888,
+              "nCI95": [
+                0.47714298140195566,
+                1.248143866314058
+              ],
+              "sigma_dB": 4.491529159415087,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          }
+        },
+        "roll30": {
+          "selected": 1162,
+          "inclusion": {
+            "armedInterval": "the longest armed interval only",
+            "gpsStatusMin": 3,
+            "gpsMaxAge_s": 0.5,
+            "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+            "minRange_m": 50,
+            "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+            "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+            "maxAbsRoll_deg": 30,
+            "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+            "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+          },
+          "rssi": {
+            "N": 1162,
+            "slope_raw_per_dB": -1.3869543352710303,
+            "slopeCI95": [
+              -1.8807088128546043,
+              0.018604576125683243
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 192.7805777407465,
+            "sigma_raw": 7.409563597675549,
+            "r2": 0.08600831138186815,
+            "xSpan_dB": [
+              -2.6396208095764107,
+              9.593459425407584
+            ],
+            "rangeSpan_m": [
+              54.45501964364772,
+              910.6383638452959
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.7299759659321212,
+              "nCI95": [
+                -0.009791882171412233,
+                0.9898467436076865
+              ],
+              "sigma_dB": 3.8997703145660787,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          },
+          "remrssi": {
+            "N": 1162,
+            "slope_raw_per_dB": -1.0014622560927224,
+            "slopeCI95": [
+              -1.5132483408608801,
+              0.5387405579603797
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 193.3895051379258,
+            "sigma_raw": 8.358044178213728,
+            "r2": 0.03712684423982837,
+            "xSpan_dB": [
+              -2.6396208095764107,
+              9.593459425407584
+            ],
+            "rangeSpan_m": [
+              54.45501964364772,
+              910.6383638452959
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.5270853979435381,
+              "nCI95": [
+                -0.28354766208441035,
+                0.7964464951899369
+              ],
+              "sigma_dB": 4.398970620112489,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          }
+        },
+        "minRange150": {
+          "selected": 858,
+          "inclusion": {
+            "armedInterval": "the longest armed interval only",
+            "gpsStatusMin": 3,
+            "gpsMaxAge_s": 0.5,
+            "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+            "minRange_m": 150,
+            "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+            "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+            "maxAbsRoll_deg": 15,
+            "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+            "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+          },
+          "rssi": {
+            "N": 858,
+            "slope_raw_per_dB": -0.26567220240038697,
+            "slopeCI95": [
+              -1.0293340686073627,
+              1.1940108017347872
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 184.55017570867952,
+            "sigma_raw": 6.987663842928411,
+            "r2": 0.002065841366138299,
+            "xSpan_dB": [
+              2.1126620383564827,
+              9.217246410508622
+            ],
+            "rangeSpan_m": [
+              162.6545452647559,
+              835.0733825786731
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": 0.13982747494757208,
+              "nCI95": [
+                -0.6284267377551512,
+                0.5417547729512435
+              ],
+              "sigma_dB": 3.677717812067585,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          },
+          "remrssi": {
+            "N": 858,
+            "slope_raw_per_dB": 0.4496734320816939,
+            "slopeCI95": [
+              -0.4891952296518225,
+              2.084229161534477
+            ],
+            "bootstrapReps": 2000,
+            "intercept_raw_at_d0": 182.7051199638176,
+            "sigma_raw": 7.974672044992688,
+            "r2": 0.004532758950139493,
+            "xSpan_dB": [
+              2.1126620383564827,
+              9.217246410508622
+            ],
+            "rangeSpan_m": [
+              162.6545452647559,
+              835.0733825786731
+            ],
+            "conditional_if_1p9_raw_per_dB": {
+              "n": -0.23667022741141786,
+              "nCI95": [
+                -1.0969627165970932,
+                0.2574711735009592
+              ],
+              "sigma_dB": 4.197195813154046,
+              "label": "CONDITIONAL on an unverified scale; not a result"
+            },
+            "provenance": "FITTED (RFD868x)"
+          }
+        },
+        "binnedMedian": {
+          "rssi": {
+            "bins": 8,
+            "slope_raw_per_dB": -1.9107142857142858,
+            "sigmaOfMedians_raw": 3.7998668523039156,
+            "r2": 0.6389782895838378
+          },
+          "remrssi": {
+            "bins": 8,
+            "slope_raw_per_dB": -1.3392857142857142,
+            "sigmaOfMedians_raw": 4.390025219582626,
+            "r2": 0.39448769198400824
+          }
+        }
+      },
+      "noiseCheck": {
+        "minRssiMinusNoise_raw": -1,
+        "minRemRssiMinusRemNoise_raw": 22
+      }
+    }
+  }
+}

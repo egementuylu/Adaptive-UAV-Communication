@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "designID": "S3-RSSI-SLOPE-V1",
+  "status": "FROZEN 2026-11-26 before any RSSI-versus-distance value was computed; CP TWIN 004 Stage 3 allowed by the owner 2026-11-26 with the narrow scope",
+  "scope": "Inside each measured RFD868x flight separately, regress the RAW relative RSSI against 10*log10(d/d0) with a floating intercept; report slope and residual scatter. Relative only: no RSSI->dBm mapping, no comparison of levels between flights, nothing transferred to the RFD900x.",
+  "outputProvenance": "FITTED (RFD868x)",
+  "ownerDecision": "docs/reviews/OWNER_DECISION_20261126_TWIN_004.md (Stage 3: allowed with the narrow scope; RSSI->dBm stays NOT_ESTABLISHED; every other fitting stays blocked)",
+  "hardwareApplicability": "RFD868x flights B0 and B1 only; NOT the RFD900x",
+  "flights": [
+    {
+      "tag": "B0",
+      "file": "00000030.BIN",
+      "sourceID": "SRC-001",
+      "sha256": "8b51525e6bfa1658176f1a3faa3b1d89476d9f2494ba6604ac32a8167db38dab",
+      "role": "clean / controlled RF baseline"
+    },
+    {
+      "tag": "B1",
+      "file": "00000143.BIN",
+      "sourceID": "SRC-002",
+      "sha256": "367b968691de9653e12844c85fce536f0fbe3002dd6f1697ee3458d97f3e76ee",
+      "role": "competition, dense RF environment"
+    }
+  ],
+  "fields": {
+    "rssi": "RAD.RSSI: the air radio's own (local) RSSI, i.e. the ground->air direction",
+    "remrssi": "RAD.RemRSSI: the RSSI the ground radio reports back, i.e. the air->ground direction",
+    "class": "MEASURED raw uint8, unit '-' (FMTU); meaning and scale depend on the modem firmware (WEEK05_RADIO_DECODING_EVIDENCE)"
+  },
+  "station": "first GPS 3D fix (Status >= 3) of the longest armed interval, the W13 trajectory rule (scripts/week13_extract_trajectory.py); ASSUMED, the real ground station position was not logged",
+  "distance": "3D slant range from the station to the latest GPS fix with TimeUS <= the RAD TimeUS (the Week05 pairing rule), WGS84 -> ENU exact",
+  "inclusion": {
+    "armedInterval": "the longest armed interval only",
+    "gpsStatusMin": 3,
+    "gpsMaxAge_s": 0.5,
+    "gpsMaxAgeClass": "ASSUMED: at 5 Hz GPS a fix is at most 0.2 s old; 0.5 s rejects gaps",
+    "minRange_m": 50,
+    "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
+    "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
+    "maxAbsRoll_deg": 15,
+    "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+    "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
+  },
+  "model": {
+    "equation": "y = a + s * x,  x = 10*log10(d / d0),  ordinary least squares",
+    "d0_m": 100,
+    "outputs": "slope s [raw RSSI units per dB of log-distance], residual standard deviation sigma [raw units], N, R^2, range span, 95 % confidence interval of s",
+    "ci": "moving-block bootstrap over the time-ordered samples, blocks of 10 consecutive RAD records, 2000 resamples, seed 20261126, percentile interval",
+    "ciClass": "ASSUMED block length (RAD is logged at about 1 Hz; fading and pattern effects are correlated over seconds)",
+    "physicalSign": "RSSI should fall with distance: s < 0"
+  },
+  "sensitivity": [
+    {
+      "name": "noRollFilter",
+      "maxAbsRoll_deg": null
+    },
+    {
+      "name": "roll30",
+      "maxAbsRoll_deg": 30
+    },
+    {
+      "name": "minRange150",
+      "minRange_m": 150
+    },
+    {
+      "name": "binnedMedian",
+      "rule": "median y in 1 dB bins of x with >= 5 samples, OLS on the bin medians (robust to outliers and uneven sampling)"
+    }
+  ],
+  "conditionalScale": {
+    "rawPerDb": 1.9,
+    "class": "LITERATURE for Si1000-based SiK radios (ArduPilot SiK page, WEEK05_RADIO_DECODING_EVIDENCE S-c); NOT ESTABLISHED for the RFD868x and its firmware",
+    "use": "reported only as a clearly marked conditional: n_if = -s / 1.9 and sigma_if = sigma / 1.9 dB, to put the result next to the literature (log-distance exponent about 2, Matolak & Sun L-band scatter about 2-4 dB); the offset (-127) is never used, no dBm value is produced"
+  },
+  "privacy": "no coordinates leave the run: the evidence holds per-flight fit numbers, a binned table (x, median y, count) and a figure",
+  "notIncluded": "no antenna-pattern or elevation correction (the old system's omni antennas, both ends); no cross-flight pooling; no RFD900x parameter is changed",
+  "amendments": [
+    "2026-11-26, before any RSSI-versus-distance value: attCorruption rule added after the first run stopped at the ATT order check"
+  ]
+}
