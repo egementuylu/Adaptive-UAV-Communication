@@ -1,5 +1,17 @@
 # Week9 frozen prediction / shared tracker / dual-link comparison
 
+> **Later correction (2026-11-25, see [review response](../reviews/REVIEW_20261116_RESPONSE.md)).**
+> This study used ASSUMED synthetic antenna patterns: telemetry 10 dBi / 30°,
+> video 12 dBi / 20° (`config/week09_prediction_design.json`). The selected
+> hardware is a 6 dBi, 60° × 50° Yagi and a 23 dBi LiteBeam 5AC Gen2
+> (~12°, DATASHEET), and the trajectories were synthetic. The tiny
+> method-to-method differences reported below (≤ 0.0073 dB) are a property of
+> those wide synthetic beams and fixtures, not of the real system. Week13
+> repeated the comparison with the datasheet patterns and the real B0/B1
+> trajectories ([WEEK13_RESULT](WEEK13_RESULT.md)): there the predictor
+> matters (hold reaches the 30 dB cap at a 5 s outage; Kalman 5.6 dB). The
+> numbers below are kept unchanged as the historical record.
+
 Current disposition2026-11-09: Week9 CLOSED/PASS only for bounded synthetic
 scope by [separate owner decision](../reviews/OWNER_DECISION_20261109_WEEK09_CLOSURE.md).
 Report below is the historical pre-approval execution checkpoint; its
