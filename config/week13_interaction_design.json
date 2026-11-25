@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "designID": "W13-INTERACTION-V1",
+  "changeProposal": "docs/architecture/CHANGE_PROPOSAL_W13_001.md (accepted 2026-11-24, option A, real trajectories)",
+  "status": "FROZEN_BEFORE_SCORING",
+  "inputProvenance": "MIXED: see per-field classes",
+  "outputProvenance": "SIMULATED",
+  "approvedMeasurements": 0,
+  "fittingAuthorized": false,
+  "hardwareApplicability": "NOT_ESTABLISHED",
+  "timing": {
+    "outputPeriod_s": 0.1,
+    "decisionPeriod_s": 0.2,
+    "windowDuration_s": 120,
+    "class": "ASSUMED (Week09 values reused)"
+  },
+  "trajectories": {
+    "source": "scripts/week13_extract_trajectory.py; coordinate tables kept outside the repository",
+    "stationAssumption": "first 3D fix of the longest armed interval (ASSUMED)",
+    "items": [
+      {"id": "B0_maxRate", "log": "00000030.BIN", "window": "maxRate"},
+      {"id": "B0_closestPass", "log": "00000030.BIN", "window": "closestPass"},
+      {"id": "B1_maxRate", "log": "00000143.BIN", "window": "maxRate"},
+      {"id": "B1_closestPass", "log": "00000143.BIN", "window": "closestPass"}
+    ]
+  },
+  "position": {
+    "observationLatency_s": {"nominal": 0.1, "mcRange": [0.05, 0.3], "class": "ASSUMED"},
+    "noiseSigma_m": {"nominal": 1.5, "mcRange": [0.5, 3.0], "class": "ASSUMED"},
+    "observationTimes": "every logged GPS sample (about 5 Hz); configured MAV1_POSITION 10 Hz (P-028) is not the fresh-fix rate",
+    "kalman": {"q_m2_s3": 1, "R_m2": [[4, 0, 0], [0, 4, 0], [0, 0, 4]], "initialPositionVariance_m2": 4,
+      "initialVelocityVariance_m2_s2": 25, "initialVelocity_m_s": [0, 0, 0],
+      "covarianceSymmetryRelativeTolerance": 1e-12, "covariancePsdRelativeTolerance": 1e-12,
+      "covarianceUpdate": "Joseph; symmetrize; reject significant negative eigenvalues; no jitter or clipping",
+      "class": "ASSUMED (frozen Week09 values)"}
+  },
+  "telemetryOutage": {
+    "durations_s": [0, 1, 2, 5, 10],
+    "startRules": ["peakRate", "uniform"],
+    "meaning": "no position observation is measured inside [start, start+D); the tracker keeps working on the last estimate",
+    "class": "ASSUMED"
+  },
+  "predictors": ["hold", "cv", "kalman"],
+  "tracker": {
+    "mode": "SLEW", "panRate_deg_s": 20, "tiltRate_deg_s": 15, "tiltMin_deg": -80, "tiltMax_deg": 80,
+    "commandLatency_s": {"nominal": 0.25, "mcRange": [0.1, 0.4]},
+    "keyholeElevation_deg": 85,
+    "backlash": {"panHalfWidth_deg": 2, "tiltHalfWidth_deg": 1},
+    "initialPose": "true line of sight at the window start (tracking already established)",
+    "class": "ASSUMED (Week08/09 model)"
+  },
+  "video": {
+    "groundPattern": {
+      "peakGain_dBi": 23, "peakGainClass": "DATASHEET SRC-013",
+      "beamwidth_deg": {"nominal": 12, "mcRange": [9, 15], "class": "DERIVED (Kraus approximation, efficiency 0.5-0.8 ASSUMED) + ASSUMED range"},
+      "maxAtten_dB": 30, "maxAttenClass": "ASSUMED",
+      "mountOffset_deg": {"nominal": 0, "mcRange": [-2, 2], "class": "ASSUMED boresight alignment error, az and el independent"}
+    },
+    "rf": {
+      "frequency_Hz": 5735000000, "frequencyClass": "USER_RECORDED P-011",
+      "txPower_dBm": 21, "txGain_dBi": 3, "txFeedLoss_dB": 2, "airClass": "USER_RECORDED P-117..P-119 (Bullet UI values)",
+      "rxFeedLoss_dB": 0, "otherLoss_dB": 0, "lossClass": "ASSUMED (integrated feed, free space only)"
+    },
+    "modulation": {
+      "names": ["BPSK 1/2", "QPSK 1/2", "QPSK 3/4", "16QAM 1/2", "16QAM 3/4", "64QAM 2/3", "64QAM 3/4", "64QAM 5/6", "256QAM 3/4"],
+      "sensitivity_dBm": [-96, -95, -92, -90, -86, -83, -77, -74, -69],
+      "sensitivityClass": "DATASHEET SRC-013 (LBE-5AC-Gen2, +-2 dB, channel width not stated); 256QAM 5/6 omitted: no 802.11ac 20 MHz rate for 1 or 2 streams",
+      "sensitivityTolerance_dB": {"mcRange": [-2, 2], "class": "DATASHEET tolerance, applied to all thresholds together"},
+      "sensitivityOffset_dB": -3,
+      "sensitivityOffsetClass": "ASSUMED: thresholds taken as 20 MHz values, 10 MHz has 3 dB less noise",
+      "phyRate_bps": [6500000, 13000000, 19500000, 26000000, 39000000, 52000000, 58500000, 65000000, 78000000],
+      "phyRateClass": "LITERATURE IEEE 802.11ac VHT MCS0-8, 20 MHz, 1 SS, 800 ns GI = 10 MHz x 2 SS (ASSUMED 2 streams)",
+      "macEfficiency": 0.6,
+      "macEfficiencyRange": [0.5, 0.7],
+      "macEfficiencyClass": "ASSUMED"
+    },
+    "policy": {
+      "fromDesign": "config/week12_benchmark_design.json (ladder, N, budget, buffer, probe delay, ages)",
+      "probeFactor": 1,
+      "probeFactorClass": "ASSUMED saturated probe of the modelled capacity"
+    }
+  },
+  "telemetry": {
+    "groundPattern": {"peakGain_dBi": 6, "beamwidthAz_deg": 60, "beamwidthEl_deg": 50, "maxAtten_dB": 30,
+      "class": "DATASHEET P-015..P-017; maxAtten ASSUMED"},
+    "rf": {"frequency_Hz": 915000000, "txPower_dBm": 20, "txFeedLoss_dB": 0, "txGain_dBi": 0, "rxFeedLoss_dB": 0, "otherLoss_dB": 0,
+      "class": "ASSUMED; only the pointing attenuation is reported, no telemetry margin claim"}
+  },
+  "monteCarlo": {
+    "runsPerCell": 200,
+    "runsPerCellDeviation": "Reduced from 1000 before any cell result was inspected: one run takes about 1.1 s in MATLAB R2024b, so 120 cells x 1000 runs would take about 37 h. Convergence is judged from the batch-mean standard error.",
+    "seedBase": 20261124,
+    "cells": "trajectory x outage duration x predictor x start rule",
+    "convergence": "report batch-mean standard error of every summary mean (10 batches)",
+    "class": "ASSUMED"
+  },
+  "metrics": ["videoPointingLossMean_dB", "videoPointingLossP95_dB", "timeBelowTopModulation_s", "timeVideoOut_s",
+    "capacityMean_bps", "deliveredFixed_bits", "droppedFixed_bits", "deliveredAdaptive_bits", "droppedAdaptive_bits",
+    "telemetryPointingLossP95_dB", "maxPositionAge_s"]
+}

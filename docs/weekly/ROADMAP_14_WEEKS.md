@@ -98,3 +98,10 @@ reference, fixed-vs-adaptive comparison, QoE NOT RUN) on owner merge; see the
 above are historical. Week13 starts next with a change proposal for the
 2026-11-16 review recommendations K3 and K4.
 
+## Current Week13 closure (2026-11-25)
+
+Week13 CLOSED / PASS for the bounded simulated interaction study of CP W13 001
+on owner merge: 120 cells × 200 runs on the B0/B1 trajectories, audit PASS;
+see the [result](WEEK13_RESULT.md) and [completion packet](WEEK13_COMPLETION_PACKET.md).
+The adaptive policy was not exercised (no capacity shortfall under the
+ASSUMED 30 dB cap). Week14 (integrated digital twin) starts next.

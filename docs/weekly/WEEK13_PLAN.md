@@ -1,6 +1,7 @@
 # Week13: telemetry → tracker → video interaction, Monte Carlo and sensitivity
 
-2026-11-24. ACTIVE. Scope from the accepted
+2026-11-24. ACTIVE; 2026-11-25 CLOSED / PASS for the bounded simulated scope on
+owner merge ([result](WEEK13_RESULT.md), [packet](WEEK13_COMPLETION_PACKET.md)). Scope from the accepted
 [CP W13 001](../architecture/CHANGE_PROPOSAL_W13_001.md) (owner: accepted,
 capacity option A, real trajectories yes). AI-authored (Claude); human review
 NOT RECORDED. Inputs ASSUMED / DATASHEET / USER_RECORDED as labelled; approved
@@ -50,7 +51,8 @@ quantities (range, azimuth, elevation, losses, rates) and summaries.
   azimuth rate (worst case) and at a uniformly random time (Monte Carlo).
 - **Predictors:** hold, constant velocity, Kalman (Week09 functions, frozen
   parameters).
-- **Monte Carlo:** ≥ 1000 seeded runs per (trajectory, D, predictor) over
+- **Monte Carlo:** 200 seeded runs per cell (reduced from the planned
+  ≥ 1000 before any result was seen: ~1.1 s per run, 120 cells; see config) over
   HPBW, mount boresight offset, position noise, command latency, MAC
   efficiency, sensitivity tolerance and outage start; mean and 5/50/95 %
   quantiles with batch-mean convergence check.

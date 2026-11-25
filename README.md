@@ -37,14 +37,14 @@ RFD900x and the selected new antennas have not yet been physically tested. Their
 - MPEG-TS over UDP multicast
 - competition operational requirement learned in the field: stream delivered to the competition server must be playable with VLC / FFplay.
 
-## Current status (2026-11-24)
+## Current status (2026-11-25)
 
 | Week | Topic | Status |
 |---|---|---|
 | 1–4 | Foundation, geometry, data inventory, L0 baseline | Closed |
 | 5–11 | Measured-data audit, synthetic channel fit, orientation, tracker, prediction, LQE, capacity/queue | Closed for the bounded **synthetic** scope (measured fitting BLOCKED, approved measurements 0) |
 | 12 | Causal adaptive bitrate vs fixed 3 Mbit/s, exact fluid queue | Closed for the bounded synthetic scope; QoE NOT RUN ([packet](docs/weekly/WEEK12_COMPLETION_PACKET.md)) |
-| 13 | Telemetry → tracker → video interaction study, Monte Carlo | Active ([plan](docs/weekly/WEEK13_PLAN.md), [CP W13 001](docs/architecture/CHANGE_PROPOSAL_W13_001.md)) |
+| 13 | Telemetry → tracker → video interaction study, Monte Carlo (24 000 runs) | Closed for the bounded simulated scope on owner merge ([result](docs/weekly/WEEK13_RESULT.md), [packet](docs/weekly/WEEK13_COMPLETION_PACKET.md)) |
 | 14 | Integrated digital twin | Not started |
 
 Every result is SIMULATED or SYNTHETIC unless a file says otherwise. RFD900x,

@@ -195,3 +195,12 @@ K3 (datasheet antenna parameters) and K4 (end-to-end telemetry → tracker →
 video interaction study with Monte Carlo). ACCEPTED by the owner on
 2026-11-24 with capacity option A (modulation table) and real B0/B1
 trajectories; Week13 implements it.
+
+## Week13 closure (2026-11-25)
+
+Week13 CLOSED / PASS for the bounded simulated scope on owner merge
+([decision](docs/reviews/OWNER_DECISION_20261125_WEEK13_CLOSURE.md)). Recorded
+deviations: 200 runs per cell; window start on the last stored sample at or
+before the rule's start (B1's two windows coincide); audit SE tolerance scaled
+by the metric. Not decided: the 30 dB cap, closed-loop outage, adaptive
+benefit (not exercised).
