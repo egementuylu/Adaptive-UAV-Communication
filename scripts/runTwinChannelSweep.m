@@ -4,7 +4,7 @@ function result=runTwinChannelSweep(out,trackDir)
 %   runTwinChannelSweep('E:\channel-sweep','E:\...\week13-tracks')
 %
 % Runs every scenario of W14-TWIN-V5 (config/week14_twin_design_v5.json)
-% under 14 channel variants, everything else frozen:
+% under 13 channel variants, everything else frozen:
 %   "freeSpace"        channel block removed: identical to W14-TWIN-V4
 %   ground_<type>_<pol> two-ray + fading, ground dry (4, 0.001 S/m),
 %                      medium (15, 0.005; the V5 nominal) or wet (25, 0.02),

@@ -355,3 +355,80 @@ of CP TWIN 004 is needed for that).
 suite 293 PASS (incl. `scripts/test_week14_v4.py`: design, overrides,
 registry rows P-175..P-177 / SRC-044, both packs)
 ([logs](../../evidence/week14-v4-closure-20261126/)).
+
+## Appendix: twin V5, a channel beyond free space (CP TWIN 004 Stage 2a–2c)
+
+2026-11-26. Design `W14-TWIN-V5` frozen before any V5 output
+(`config/week14_twin_design_v5.json`). V4 is kept (same 16 scenarios,
+configurations and overrides); V5 adds `channel`, applied in
+`week13InteractionRun` after the tracker on **both** links:
+
+  P_rx = (free-space budget) − pointing loss − **two-ray excess** − **fade** − extra loss
+
+| Part | Model | Values (class) |
+|---|---|---|
+| 2a two-ray | flat ground; direct + reflected ray as phasors, F = 1 + ρ Γ (R1/R2) e^{−jk(R2−R1)}, Fresnel Γ for V/H polarisation with ε_c = ε_r − j60λσ; ρ = ground-antenna gain toward the reflected ray / toward the UAV (the same `assumedDirectionalGain` model) | station antenna 2 m (ASSUMED, P-178); ground ε_r 15, σ 0.005 S/m (ASSUMED, P-179/180); V pol. (ASSUMED) |
+| 2b fading | Rician envelope, diffuse part first-order Gauss–Markov (exact discretisation), own random streams | K 12 dB at 915 MHz, 27 dB at 5.7 GHz (LITERATURE, Matolak & Sun, LIT-012; flown far higher than the project), Tc 0.2 s (ASSUMED) |
+| 2c stress | `extraLoss_dB` per link (0 in V5) | swept 5…40 dB on both links (ASSUMED knob) |
+
+New functions `src/rf/twoRayExcessLoss.m`, `src/rf/ricianFadeLoss.m`;
+`tests/unit/test_two_ray_channel.m` 10/10 PASS: free-space limit (ρ = 0),
+the d⁻⁴ far-field law (Γ = −1), a > 20 dB null at a one-wavelength path
+difference and +6 dB at half a wavelength, the Fresnel limits at normal and
+grazing incidence, Rician mean power 1, K recovered within 5 %, correlation
+e^{−Δt/Tc}, and in the twin: P_rx(V5) = P_rx(V4) − channel loss exactly,
+pointing unchanged, L0 consistency < 1e−9 dB with the channel included.
+
+**Pack** [evidence/week14-twin-v5-20261126](../../evidence/week14-twin-v5-20261126):
+source `0d1b40b`, 24 + 2 timeline columns (`telemetryChannelLoss_dB`,
+`videoChannelLoss_dB`). Independent audit **PASS** (budgets include the
+channel loss). 16 scenarios in 31 s.
+
+**What the channel changes (V4 → V5)**
+- The pointing is identical; only the received powers move.
+- Telemetry margin minima drop by 3–10 dB (e.g. B1 landing 43.0 → 33.3 dB,
+  overhead 40.7 → 32.6 dB): the omni/wide Yagi sees the ground ray fully.
+  Still ≥ 25 dB in every scenario.
+- Video: time below the top modulation grows where the geometry is long and
+  low (2 km pass 3.1 → 25.5 s); the 3 km hold now cuts the video for
+  25.2 s (was 19.0) and the fixed stream drops 84.8 Mbit (adaptive 0).
+- **For the first time the adaptive policy acts in nominal scenarios**: on
+  the 3 km hold and on the hand-operator 3 km pass. On the latter the video
+  is out for 5 s; the fixed stream loses nothing (its buffer covers 5 s),
+  the adaptive one delivers 295 instead of 360 Mbit — an honest cost of
+  backing off.
+
+**Channel sweep** ([evidence/week14-v5-channel-sweep-20261126](../../evidence/week14-v5-channel-sweep-20261126),
+`scripts/runTwinChannelSweep.m`, 16 scenarios × 13 variants = 208 runs, 132 s).
+Totals over the 16 scenarios:
+
+| Variant | Scenarios where the adapter acts | Video out [s] | Fixed dropped [Mbit] | Adaptive dropped [Mbit] | Adaptive delivered [Mbit] | Worst telemetry margin [dB] |
+|---|---|---|---|---|---|---|
+| free space (= V4) | 1 | 19.0 | 62.5 | 0 | 5675.5 | 28.6 |
+| ground dry / medium / wet, V | 2 / 2 / 2 | 31.1 / 30.2 / 29.1 | 88.4 / 84.8 / 82.1 | 0 | ≈ 5600 | 26.0 / 25.5 / 25.2 |
+| ground medium, H pol. | 3 | 36.6 | 105.4 | 0 | 5554.8 | 14.4 |
+| + 10 dB extra | 2 | 59.1 | 167.8 | 0 | 5453.8 | 15.5 |
+| + 20 dB extra | 8 | 333.4 | 1262.5 | 0 | 4434.1 | 5.5 |
+| + 30 dB extra | 14 | 586.2 | 1957.0 | 0 | 3656.3 | **−4.5** |
+| + 40 dB extra | 16 | 993.4 | 3400.4 | 0 | 2101.9 | −14.5 |
+
+Reading:
+1. Ground constants matter little; **polarisation matters**: horizontal
+   polarisation (Γ ≈ −1 at grazing) costs the telemetry about 11 dB more
+   margin than vertical.
+2. The adaptive policy never drops a bit; the fixed 3 Mbit/s stream drops
+   more and more. The price is fewer delivered bits — adaptation trades
+   rate for continuity, it does not create capacity.
+3. From about +30 dB extra loss the **telemetry margin goes negative**, but
+   the twin still delivers every position fix: the telemetry loss is still
+   imposed, not caused by the margin. Item 2d (closed loop) is needed
+   before results beyond +25 dB can be trusted.
+4. The video LQE never reached BAD in any variant: its delivery input comes
+   from the adaptive queue (which never drops) and its signal range was
+   frozen in Week10. Item 2e (LQE drives the adapter, rescaled range) is
+   the next step.
+
+**Limits**: flat smooth ground, no Earth curvature, one reflection, the air
+antenna gain taken equal toward the station and its image, polarisation
+ASSUMED identical at both ends; K from a high-altitude campaign; Tc is a
+twin-grid choice, not a Doppler-derived value. Everything SIMULATED.

@@ -69,3 +69,48 @@ class Registry(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import sys  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import week14_twin_audit as a  # noqa: E402
+
+PACK_V4 = ROOT / "evidence" / "week14-twin-v4-20261126"
+PACK_V5 = ROOT / "evidence" / "week14-twin-v5-20261126"
+SWEEP = ROOT / "evidence" / "week14-v5-channel-sweep-20261126"
+
+
+class ArchivedPacks(unittest.TestCase):
+    def test_v5_pack_audit_and_manifest(self):
+        r = a.audit(PACK_V5)
+        self.assertEqual((r["status"], r["scenarios"]), ("PASS", 16))
+        self.assertEqual(len(a.verify_manifest(PACK_V5)), 35)
+        a.verify_identity(PACK_V5)
+
+    def test_v5_rx_is_v4_rx_minus_channel_loss(self):
+        # pointing is unchanged by the channel, so the received powers differ
+        # by exactly the channel-loss columns
+        for name in [r["scenario"] for r in a.read(PACK_V5 / "scenarios.csv")]:
+            v4 = a.read(PACK_V4 / f"{name}_timeline.csv")
+            v5 = a.read(PACK_V5 / f"{name}_timeline.csv")
+            for r4, r5 in zip(v4, v5):
+                self.assertEqual(r4["trackerPan_deg"], r5["trackerPan_deg"], name)
+                for rx, ch in (("videoRxPower_dBm", "videoChannelLoss_dB"),
+                               ("telemetryRxPower_dBm", "telemetryChannelLoss_dB")):
+                    x4, x5, c = a.num(r4[rx]), a.num(r5[rx]), a.num(r5[ch])
+                    if x4 == x4:
+                        self.assertAlmostEqual(x5, x4 - c, delta=1e-6, msg=name)
+
+    def test_sweep_pack(self):
+        self.assertEqual(len(a.verify_manifest(SWEEP)), 3)
+        a.verify_identity(SWEEP)
+        rows = a.read(SWEEP / "channel-sweep.csv")
+        self.assertEqual(len(rows), 16 * 13)
+        v4 = {r["scenario"]: r for r in a.read(PACK_V4 / "scenarios.csv")}
+        v5 = {r["scenario"]: r for r in a.read(PACK_V5 / "scenarios.csv")}
+        for r in rows:
+            ref = {"freeSpace": v4, "ground_medium_V": v5}.get(r["variant"])
+            if ref is None:
+                continue
+            for c in ("timeVideoOut_s", "droppedFixed_bits", "droppedAdaptive_bits", "telemetryMarginMin_dB"):
+                self.assertTrue(a.close(float(r[c]), float(ref[r["scenario"]][c]), 1e-9), (r["scenario"], r["variant"], c))
