@@ -204,3 +204,13 @@ deviations: 200 runs per cell; window start on the last stored sample at or
 before the rule's start (B1's two windows coincide); audit SE tolerance scaled
 by the metric. Not decided: the 30 dB cap, closed-loop outage, adaptive
 benefit (not exercised).
+
+## Week14 scope and closure (2026-11-25)
+
+Owner chose option A only: one command for the integrated twin. Design
+W14-TWIN-V1 frozen before output; CLOSED / PASS for the bounded simulated
+scope on owner merge ([decision](docs/reviews/OWNER_DECISION_20261125_WEEK14_CLOSURE.md)).
+Owner preferences recorded for a later tracker-axis model: plain Simulink,
+ASSUMED parameter ranges. Open: Simulink axis model, paper figures,
+closed-loop outage and the 30 dB cap, the W10 LQE normalisation range for the
+5 GHz link (Week14 finding 2), K2 (868 vs 900 MHz).

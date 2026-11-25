@@ -105,3 +105,12 @@ on owner merge: 120 cells × 200 runs on the B0/B1 trajectories, audit PASS;
 see the [result](WEEK13_RESULT.md) and [completion packet](WEEK13_COMPLETION_PACKET.md).
 The adaptive policy was not exercised (no capacity shortfall under the
 ASSUMED 30 dB cap). Week14 (integrated digital twin) starts next.
+
+## Current Week14 closure (2026-11-25)
+
+Week14 CLOSED / PASS for the bounded simulated scope (owner option A: the
+integrated twin in one command, 8 frozen scenarios, audit PASS) on owner merge;
+see the [result](WEEK14_RESULT.md) and [completion packet](WEEK14_COMPLETION_PACKET.md).
+"Calibrated" in the Week14 row above is NOT established: approved measurements
+0, measured fitting BLOCKED. Not done: Simulink tracker axis, paper-figure
+script, closed-loop outage (owner did not select them for Week14).

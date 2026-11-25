@@ -45,7 +45,7 @@ RFD900x and the selected new antennas have not yet been physically tested. Their
 | 5–11 | Measured-data audit, synthetic channel fit, orientation, tracker, prediction, LQE, capacity/queue | Closed for the bounded **synthetic** scope (measured fitting BLOCKED, approved measurements 0) |
 | 12 | Causal adaptive bitrate vs fixed 3 Mbit/s, exact fluid queue | Closed for the bounded synthetic scope; QoE NOT RUN ([packet](docs/weekly/WEEK12_COMPLETION_PACKET.md)) |
 | 13 | Telemetry → tracker → video interaction study, Monte Carlo (24 000 runs) | Closed for the bounded simulated scope on owner merge ([result](docs/weekly/WEEK13_RESULT.md), [packet](docs/weekly/WEEK13_COMPLETION_PACKET.md)) |
-| 14 | Integrated digital twin | Not started |
+| 14 | Integrated digital twin: the whole chain in one command, 8 scenarios | Closed for the bounded simulated scope on owner merge ([result](docs/weekly/WEEK14_RESULT.md), [packet](docs/weekly/WEEK14_COMPLETION_PACKET.md)) |
 
 Every result is SIMULATED or SYNTHETIC unless a file says otherwise. RFD900x,
 the new antennas and the tracker have not been built or measured. Open
@@ -66,6 +66,15 @@ This runs every MATLAB test (`tests/`) and writes `matlab.log` and
 
 ```bash
 python -m unittest discover -s scripts -p "test_*.py"
+```
+
+The integrated digital twin (Week14) runs the whole chain, from the UAV
+track to the adaptive video and the link-quality estimate, for every frozen
+scenario and writes one timeline and figure per scenario (about 45 s):
+
+```matlab
+addpath('scripts'); runDigitalTwin('C:\path\outside\the\checkout\twin-out')            % synthetic scenarios
+addpath('scripts'); runDigitalTwin('C:\path\twin-out','C:\path\week13-tracks')       % + real B0/B1 windows
 ```
 
 Raw flight logs and coordinate tables are never committed; scripts that need

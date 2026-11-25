@@ -1,0 +1,200 @@
+"""Independent audit of a Week14 digital-twin pack (Python only, no MATLAB code).
+
+From config/week14_twin_design.json (+ the Week13/Week12 designs it inherits)
+and the written timelines it checks, scenario by scenario:
+  1. scenario list, order, outage settings and the peak-start rule;
+  2. timeline columns, 0.1 s grid, 120 s window;
+  3. both link budgets: rx power + pointing attenuation equals the closed-form
+     free-space budget at the timeline's range (telemetry 915 MHz, video
+     5735 MHz), the telemetry margin, the 30 dB attenuation cap;
+  4. modulation index and capacity re-derived from the video rx power
+     (independent copy of the option-A table, nominal efficiency/tolerance);
+  5. adaptive rate on the Week12 ladder, queue contents within the buffer;
+  6. every summary metric that is a function of the timeline;
+  7. experiment.json labels, manifest and the source commit-tree identity.
+Queue bit counts (delivered/dropped) are internal to the exact queue and are
+checked by the MATLAB tests, not here.
+
+Usage:
+  python scripts/week14_twin_audit.py FOLDER             archived pack
+  python scripts/week14_twin_audit.py FOLDER --manifest  audit + write manifest
+"""
+import csv
+import json
+import math
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from week12_benchmark_audit import verify_identity, verify_manifest, write_manifest  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
+W13 = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
+W12 = json.loads((ROOT / "config" / "week12_benchmark_design.json").read_text(encoding="utf-8"))
+C = 299792458.0
+
+
+def require(ok, what):
+    if not ok:
+        raise ValueError(what)
+
+
+def num(x):
+    return math.nan if x in ("", "NaN", "nan") else float(x)
+
+
+def fspl_db(d_m, f_hz):
+    return 20 * math.log10(4 * math.pi * d_m * f_hz / C)
+
+
+def modulation(rx_dbm):
+    """Index (1..9, 0 = none) and capacity of the option-A table at nominal values."""
+    m = W13["video"]["modulation"]
+    eff = TWIN["nominal"]["macEfficiency"]
+    off = m["sensitivityOffset_dB"] + TWIN["nominal"]["sensitivityTolerance_dB"]
+    if math.isnan(rx_dbm):
+        return math.nan, math.nan
+    ok = [i for i, s in enumerate(m["sensitivity_dBm"]) if rx_dbm >= s + off]
+    return (ok[-1] + 1, eff * m["phyRate_bps"][ok[-1]]) if ok else (0, 0.0)
+
+
+def near_threshold(rx_dbm):
+    m = W13["video"]["modulation"]
+    off = m["sensitivityOffset_dB"] + TWIN["nominal"]["sensitivityTolerance_dB"]
+    return any(abs(rx_dbm - (s + off)) < 1e-9 for s in m["sensitivity_dBm"])
+
+
+def p95(x):
+    x = sorted(v for v in x if not math.isnan(v))
+    return x[max(1, math.ceil(0.95 * len(x))) - 1] if x else math.nan
+
+
+def close(a, b, tol=1e-9):
+    if math.isnan(a) or math.isnan(b):
+        return math.isnan(a) and math.isnan(b)
+    return abs(a - b) <= tol * max(1.0, abs(a), abs(b))
+
+
+def read(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def check_timeline(rows, scenario):
+    sid = scenario["id"]
+    require(list(rows[0].keys()) == TWIN["timeline"], f"{sid}: columns")
+    w = W13["timing"]["windowDuration_s"]
+    step = W13["timing"]["outputPeriod_s"]
+    n = round(w / step) + 1
+    require(len(rows) == n, f"{sid}: {len(rows)} rows != {n}")
+    t = [float(r["t_s"]) for r in rows]
+    require(all(abs(t[k] - k * step) < 1e-9 for k in range(n)), f"{sid}: grid")
+    L, v = TWIN["telemetryLink"], W13["video"]
+    tel_eirp = L["txPower_dBm"] - L["txFeedLoss_dB"] + L["txGain_dBi"] \
+        + W13["telemetry"]["groundPattern"]["peakGain_dBi"] - L["rxFeedLoss_dB"] - L["otherLoss_dB"]
+    vid_eirp = v["rf"]["txPower_dBm"] - v["rf"]["txFeedLoss_dB"] + v["rf"]["txGain_dBi"] \
+        + v["groundPattern"]["peakGain_dBi"] - v["rf"]["rxFeedLoss_dB"] - v["rf"]["otherLoss_dB"]
+    ladder = set(W12["ladder_bps"])
+    buffer_bits = W12["inherited"]["buffer_bits"]
+    for k, r in enumerate(rows):
+        d = num(r["range_m"])
+        if math.isnan(d):
+            continue
+        tel = num(r["telemetryRxPower_dBm"]) + num(r["telemetryAttenuation_dB"])
+        require(abs(tel - (tel_eirp - fspl_db(d, L["frequency_Hz"]))) < 1e-6, f"{sid} row {k}: telemetry budget")
+        require(abs(num(r["telemetryMargin_dB"]) - (num(r["telemetryRxPower_dBm"]) - L["receiverThreshold_dBm"])) < 1e-9,
+                f"{sid} row {k}: telemetry margin")
+        vid = num(r["videoRxPower_dBm"]) + num(r["videoAttenuation_dB"])
+        require(abs(vid - (vid_eirp - fspl_db(d, v["rf"]["frequency_Hz"]))) < 1e-6, f"{sid} row {k}: video budget")
+        for a in ("videoAttenuation_dB", "telemetryAttenuation_dB"):
+            require(-1e-12 <= num(r[a]) <= 30 + 1e-12, f"{sid} row {k}: {a} outside [0, cap]")
+        rx = num(r["videoRxPower_dBm"])
+        idx, cap = modulation(rx)
+        if not near_threshold(rx):
+            require(int(float(r["modulationIndex"])) == idx, f"{sid} row {k}: modulation index")
+            require(close(num(r["capacity_bps"]), cap), f"{sid} row {k}: capacity")
+        require(num(r["adaptiveRate_bps"]) in ladder, f"{sid} row {k}: rate not on the ladder")
+        for q in ("fixedQueue_bits", "adaptiveQueue_bits"):
+            require(-1e-6 <= num(r[q]) <= buffer_bits + 1e-6, f"{sid} row {k}: {q}")
+    return t
+
+
+def summary_of(rows, t):
+    """Every summary metric that is a function of the timeline."""
+    dt = [b - a for a, b in zip(t, t[1:])] + [0.0]
+    inner = rows[:-1]
+    top = len(W13["video"]["modulation"]["sensitivity_dBm"])
+    att = [num(r["videoAttenuation_dB"]) for r in rows]
+    cap = [num(r["capacity_bps"]) for r in inner]
+    w = t[-1]
+
+    def share(col, state):
+        return sum(d for d, r in zip(dt, rows) if r[col] == state) / w
+
+    return {
+        "videoPointingLossMean_dB": sum(a for a in att if not math.isnan(a)) / sum(1 for a in att if not math.isnan(a)),
+        "videoPointingLossP95_dB": p95(att),
+        "timeBelowTopModulation_s": sum(d for d, r in zip(dt, inner) if num(r["modulationIndex"]) < top),
+        "timeVideoOut_s": sum(d for d, c in zip(dt, cap) if c == 0 or math.isnan(c)),
+        "capacityMean_bps": sum((0.0 if math.isnan(c) else c) * d for d, c in zip(dt, cap)) / sum(dt[:-1]),
+        "telemetryPointingLossP95_dB": p95([num(r["telemetryAttenuation_dB"]) for r in rows]),
+        # MATLAB max/min ignore NaN (no fix yet at the window start)
+        "maxPositionAge_s": max(v for v in (num(r["positionAge_s"]) for r in rows) if not math.isnan(v)),
+        "telemetryMarginMin_dB": min(v for v in (num(r["telemetryMargin_dB"]) for r in rows) if not math.isnan(v)),
+        "telemetryLqeGoodShare": share("telemetryLqeState", "GOOD"),
+        "telemetryLqeBadShare": share("telemetryLqeState", "BAD"),
+        "telemetryLqeUnknownShare": share("telemetryLqeState", "UNKNOWN"),
+        "videoLqeGoodShare": share("videoLqeState", "GOOD"),
+        "videoLqeBadShare": share("videoLqeState", "BAD"),
+    }
+
+
+def audit(folder):
+    folder = pathlib.Path(folder)
+    summary = read(folder / "scenarios.csv")
+    ids = [s["id"] for s in TWIN["scenarios"]]
+    got = [s["scenario"] for s in summary]
+    require(got == [i for i in ids if i in got] and got, "scenario order/subset")
+    w = W13["timing"]["windowDuration_s"]
+    for row in summary:
+        s = next(x for x in TWIN["scenarios"] if x["id"] == row["scenario"])
+        require(row["window"] == s["window"] and row["predictor"] == s["predictor"], f"{s['id']}: design")
+        require(float(row["outage_s"]) == s["outage_s"] and row["story"] == s["story"], f"{s['id']}: outage/story")
+        if s["outageStart"] == "peak":
+            want = min(TWIN["windows"][s["window"]]["peakAzRate_s"], w - s["outage_s"])
+            require(abs(float(row["windowStart_s"]) - TWIN["windows"][s["window"]]["start_s"]) < 1e-9, f"{s['id']}: window start")
+        else:
+            want = float(s["outageStart"])
+            require(row["logSha256"] == "" and row["trackSha256"] == "", f"{s['id']}: synthetic has no log")
+        require(abs(float(row["outageStart_s"]) - want) < 1e-9, f"{s['id']}: outage start rule")
+        rows = read(folder / f"{s['id']}_timeline.csv")
+        t = check_timeline(rows, s)
+        for name, val in summary_of(rows, t).items():
+            require(close(float(row[name]), val, 1e-7), f"{s['id']} {name}: {row[name]} != {val}")
+        require(float(row["l0MaxError_dB"]) < 1e-9, f"{s['id']}: L0 consistency")
+        require((folder / f"{s['id']}.png").is_file(), f"{s['id']}: figure missing")
+    meta = json.loads((folder / "experiment.json").read_text(encoding="utf-8"))
+    require(meta.get("designID") == TWIN["designID"] and meta.get("approvedMeasurements") == 0
+            and meta.get("outputProvenance") == "SIMULATED" and meta.get("scenarios") == len(summary), "meta")
+    return {"status": "PASS", "scenarios": len(summary)}
+
+
+def main(args):
+    if not args or len(args) > 2 or (len(args) == 2 and args[1] != "--manifest"):
+        print(__doc__)
+        return 2
+    result = audit(args[0])
+    verify_identity(args[0])
+    result["identity"] = "COMMIT_TREE_MATCH"
+    if len(args) == 2:
+        result["manifest"] = write_manifest(args[0])
+    else:
+        verify_manifest(args[0])
+        result["manifest"] = "VERIFIED"
+    print(json.dumps(result))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
