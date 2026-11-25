@@ -8,8 +8,12 @@ function [cfg,twin,opt]=twinConfiguration(cfg,twin,name,opt)
 %     "legacy"    the old competition system (CP W14 002, owner 2026-11-25):
 %                 RFD868x stock antennas at both ends (omni, no pointing
 %                 loss), LiteBeam turned by hand, Foxeer Lollipop 2.6 dBi
+%     "legacy_manual" (V3, CP W14 003): "legacy" plus a realistic hand
+%                 operator: loses sight of the UAV beyond a visual range,
+%                 then aims on spoken GCS directions; hand wobble
 %   A configuration only REPLACES input values listed in the design file;
 %   no equation changes. Fields not listed keep the frozen Week13/14 values.
+%   "base": a configuration may name another one that is applied first.
 %
 % Inputs / outputs
 %   cfg   Week13 interaction design (+ cfg.week12)   -> overridden copy
@@ -29,6 +33,10 @@ function [cfg,twin,opt]=twinConfiguration(cfg,twin,name,opt)
     assert(isfield(twin.configurations,name),'week14:InvalidInput', ...
         'Unknown twin configuration "%s".',name);
     c=twin.configurations.(name);
+    if isfield(c,'base')                 % V3: start from another configuration
+        assert(string(c.base)~=name,'week14:InvalidInput','A configuration cannot be its own base.');
+        [cfg,twin,opt]=twinConfiguration(cfg,twin,c.base,opt);
+    end
     if isfield(c,'telemetryLink')        % RF values of the telemetry link
         twin.telemetryLink=overlay(twin.telemetryLink,c.telemetryLink);
     end
@@ -48,6 +56,9 @@ function [cfg,twin,opt]=twinConfiguration(cfg,twin,name,opt)
     if isfield(c,'options')              % how the pointing source behaves
         opt=overlay(opt,c.options);
         opt.predictor=string(opt.predictor);
+    end
+    if isfield(c,'operator')             % V3: the dish is aimed by a person
+        opt.operator=overlay(struct(),c.operator);
     end
 end
 

@@ -111,12 +111,22 @@ function T=digitalTwinRun(track,cfg,twin,opt)
 
     % ---- 7. Timeline table (one row per 0.1 s) -----------------------------
     T=struct();
+    hasMode=any(strcmp(twin.timeline,'operatorMode'));     % V3 column (CP W14 003)
+    names=twin.timeline(~strcmp(twin.timeline,'operatorMode'));
     T.timeline=table(t,C.trueAz_deg,C.trueEl_deg,C.range_m,R.series.positionAge_s, ...
         S.pan_deg,S.tilt_deg,err,R.series.videoAttenuation_dB,R.series.telemetryAttenuation_dB, ...
         telRx,telMargin,telQ.filteredScore,telQ.hysteresisState,R.series.videoRxPower_dBm, ...
         R.series.modulationIndex,R.series.capacity_bps,adaptiveRate,fixedQ,adaptQ, ...
-        vidQ.filteredScore,vidQ.hysteresisState,'VariableNames',twin.timeline);
+        vidQ.filteredScore,vidQ.hysteresisState,'VariableNames',names);
     dt=[diff(t);0];
+    if hasMode
+        % who aims the dish: TRACKER (proposed), EYE (operator sees the UAV),
+        % CALLOUT (out of sight: spoken directions from the ground station)
+        mode=repmat("TRACKER",n,1);
+        if isfield(opt,'pointingSource'), mode(:)=string(opt.pointingSource); end
+        if isfield(C,'operatorVisible'), mode(:)="EYE"; mode(~C.operatorVisible)="CALLOUT"; end
+        T.timeline.operatorMode=mode;
+    end
     share=@(st,s) sum(dt(st==s))/w;
     T.summary=R.summary;
     T.summary.telemetryMarginMin_dB=min(telMargin);
@@ -126,6 +136,7 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     T.summary.videoLqeGoodShare=share(vidQ.hysteresisState,"GOOD");
     T.summary.videoLqeBadShare=share(vidQ.hysteresisState,"BAD");
     T.summary.l0MaxError_dB=max(abs(l0(:)),[],'omitnan');
+    if hasMode, T.summary.timeOperatorOutOfSight_s=sum(dt(mode=="CALLOUT")); end
     T.telemetryReports=telReports; T.videoReports=vidReports;
     T.outage=[opt.outageStart_s opt.outageDuration_s];
 end
