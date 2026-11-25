@@ -45,7 +45,7 @@ RFD900x and the selected new antennas have not yet been physically tested. Their
 | 5–11 | Measured-data audit, synthetic channel fit, orientation, tracker, prediction, LQE, capacity/queue | Closed for the bounded **synthetic** scope (measured fitting BLOCKED, approved measurements 0) |
 | 12 | Causal adaptive bitrate vs fixed 3 Mbit/s, exact fluid queue | Closed for the bounded synthetic scope; QoE NOT RUN ([packet](docs/weekly/WEEK12_COMPLETION_PACKET.md)) |
 | 13 | Telemetry → tracker → video interaction study, Monte Carlo (24 000 runs) | Closed for the bounded simulated scope on owner merge ([result](docs/weekly/WEEK13_RESULT.md), [packet](docs/weekly/WEEK13_COMPLETION_PACKET.md)) |
-| 14 | Integrated digital twin: the whole chain in one command; default design V3 with 16 scenarios (V1: 8, V2: 13) | Closed for the bounded simulated scope on owner merge ([result](docs/weekly/WEEK14_RESULT.md), [packet](docs/weekly/WEEK14_COMPLETION_PACKET.md)) |
+| 14 | Integrated digital twin: the whole chain in one command; default design V4 = V3 (16 scenarios) with three corrected inputs, CP TWIN 004 Stage 1 (V1: 8, V2: 13) | Closed for the bounded simulated scope on owner merge ([result](docs/weekly/WEEK14_RESULT.md), [packet](docs/weekly/WEEK14_COMPLETION_PACKET.md)) |
 
 Every result is SIMULATED or SYNTHETIC unless a file says otherwise. RFD900x,
 the new antennas and the tracker have not been built or measured. Open

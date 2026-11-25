@@ -30,9 +30,10 @@ from week12_benchmark_audit import verify_identity, verify_manifest, write_manif
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin_design_v2.json",
-           "W14-TWIN-V3": "week14_twin_design_v3.json"}
+           "W14-TWIN-V3": "week14_twin_design_v3.json", "W14-TWIN-V4": "week14_twin_design_v4.json"}
 TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
-W13 = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
+W13_BASE = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
+W13 = W13_BASE
 W12 = json.loads((ROOT / "config" / "week12_benchmark_design.json").read_text(encoding="utf-8"))
 C = 299792458.0
 
@@ -81,6 +82,26 @@ def close(a, b, tol=1e-9):
 def read(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def overridden(base, ov, where="cfg"):
+    """V4+ design "overrides" applied to the Week13 design, re-implemented
+    independently of twinDesignOverrides.m: same tree, descriptive keys
+    skipped, only existing keys, numeric lists keep their length."""
+    out = dict(base)
+    for k, v in ov.items():
+        if k.endswith("Class") or k in ("class", "description"):
+            continue
+        require(k in base, f"override {where}.{k} does not exist")
+        if isinstance(v, dict):
+            require(isinstance(base[k], dict), f"override {where}.{k} replaces a section")
+            out[k] = overridden(base[k], v, f"{where}.{k}")
+        else:
+            require(not isinstance(base[k], dict), f"override {where}.{k} replaces a section by a value")
+            if isinstance(base[k], list):
+                require(isinstance(v, list) and len(v) == len(base[k]), f"override {where}.{k} length")
+            out[k] = v
+    return out
 
 
 def configuration(name):
@@ -141,6 +162,10 @@ def check_timeline(rows, scenario):
     require(all(abs(t[k] - k * step) < 1e-9 for k in range(n)), f"{sid}: grid")
     L, ground, air_video = configured(scenario)
     v = W13["video"]
+    conf = configuration(scenario.get("configuration", "proposed"))
+    floors = {"videoAttenuation_dB": v["groundPattern"]["maxAtten_dB"],
+              "telemetryAttenuation_dB": conf.get("telemetryGroundPattern", {}).get(
+                  "maxAtten_dB", W13["telemetry"]["groundPattern"]["maxAtten_dB"])}
     tel_eirp = L["txPower_dBm"] - L["txFeedLoss_dB"] + L["txGain_dBi"] \
         + ground - L["rxFeedLoss_dB"] - L["otherLoss_dB"]
     vid_eirp = v["rf"]["txPower_dBm"] - v["rf"]["txFeedLoss_dB"] + air_video \
@@ -157,8 +182,8 @@ def check_timeline(rows, scenario):
                 f"{sid} row {k}: telemetry margin")
         vid = num(r["videoRxPower_dBm"]) + num(r["videoAttenuation_dB"])
         require(abs(vid - (vid_eirp - fspl_db(d, v["rf"]["frequency_Hz"]))) < 1e-6, f"{sid} row {k}: video budget")
-        for a in ("videoAttenuation_dB", "telemetryAttenuation_dB"):
-            require(-1e-12 <= num(r[a]) <= 30 + 1e-12, f"{sid} row {k}: {a} outside [0, cap]")
+        for a, cap_db in floors.items():     # each antenna's own pattern floor
+            require(-1e-12 <= num(r[a]) <= cap_db + 1e-12, f"{sid} row {k}: {a} outside [0, floor {cap_db}]")
         rx = num(r["videoRxPower_dBm"])
         idx, cap = modulation(rx)
         if not near_threshold(rx):
@@ -205,11 +230,12 @@ def summary_of(rows, t):
 
 
 def audit(folder):
-    global TWIN
+    global TWIN, W13
     folder = pathlib.Path(folder)
     meta = json.loads((folder / "experiment.json").read_text(encoding="utf-8"))
     require(meta.get("designID") in DESIGNS, "unknown design")
     TWIN = json.loads((ROOT / "config" / DESIGNS[meta["designID"]]).read_text(encoding="utf-8"))
+    W13 = overridden(W13_BASE, TWIN.get("overrides", {}))
     summary = read(folder / "scenarios.csv")
     ids = [s["id"] for s in TWIN["scenarios"]]
     got = [s["scenario"] for s in summary]

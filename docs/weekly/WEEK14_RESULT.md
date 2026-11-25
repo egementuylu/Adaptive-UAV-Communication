@@ -1,13 +1,16 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
-> **Reading guide (added 2026-11-25).** This report has three parts. The main
+> **Reading guide (added 2026-11-25).** This report has four parts. The main
 > body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
 > adds the old system and a video-degradation case (13 scenarios). The
 > [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
-> adds a modelled hand operator (16 scenarios); V3 is what `runDigitalTwin`
-> runs by default and what the Studio shows. The limits found by the
-> 2026-11-25 project analysis are listed under
-> [Limitations](#limitations); they are documented here, not yet corrected.
+> adds a modelled hand operator (16 scenarios); V3 was the default until
+> 2026-11-26. The
+> [V4 appendix](#appendix-twin-v4-three-corrected-inputs-cp-twin-004-stage-1)
+> corrects three inputs (CP TWIN 004 Stage 1); V4 is what `runDigitalTwin`
+> runs by default now. The limits found by the 2026-11-25 project analysis
+> are listed under [Limitations](#limitations), each marked with what V4
+> corrected.
 
 2026-11-25. Design `W14-TWIN-V1` frozen before any output
 ([plan](WEEK14_PLAN.md), `config/week14_twin_design.json`). AI-authored
@@ -99,18 +102,20 @@ adaptation was not exercised.
 - Eight scenarios, one seed each: illustrations of the chain, not
   statistics (those are the Week13 Monte Carlo).
 
-Found by the 2026-11-25 project analysis (documented, **not yet corrected**;
-model changes need an accepted change proposal and a new frozen design; the
-DERIVED numbers are this analysis's arithmetic, to be re-checked):
+Found by the 2026-11-25 project analysis (model changes need an accepted
+change proposal and a new frozen design; the DERIVED numbers are this
+analysis's arithmetic, to be re-checked). **Corrected in V4** marks the
+items CP TWIN 004 Stage 1 fixed; the others wait for Stage 2:
 
-- **Two spatial streams.** The video PHY rates are taken as "10 MHz × 2 SS
+- **Two spatial streams** (corrected in V4). The video PHY rates are taken as "10 MHz × 2 SS
   (ASSUMED 2 streams)" (`config/week13_interaction_design.json`,
   `phyRateClass`), but the airborne Bullet AC has a single N-type antenna
   connector, i.e. one RF chain and one spatial stream. With 1 SS the top rate
   is 39 Mbit/s × 0.6 = **23.4 Mbit/s** (DERIVED) instead of 46.8. Still far
   above the 3 Mbit/s stream, so no conclusion above changes, but the capacity
   numbers are about 2× too high.
-- **30.0 dB rows are the floor, not a loss.** Every "Video P95 loss" of
+- **30.0 dB rows are the floor, not a loss** (Yagi floor corrected in V4;
+  LiteBeam floor still ASSUMED, see the V4 floor sensitivity). Every "Video P95 loss" of
   exactly 30.0 dB is the ASSUMED `maxAtten_dB` floor: the UAV was outside the
   main lobe, the real depth is unknown. The ground Yagi datasheet only gives a
   front/back ratio of "> 13 dB", so the same floor for both antennas is not
@@ -123,7 +128,7 @@ DERIVED numbers are this analysis's arithmetic, to be re-checked):
 - **Open loop at both ends.** The telemetry outage is imposed (ASSUMED start
   and length), not caused by the telemetry margin; the bitrate adapter reads
   an oracle probe of the modelled capacity (`probeFactor` 1).
-- **Tilt limit vs keyhole.** The tilt limit is ±80° but the keyhole pan-hold
+- **Tilt limit vs keyhole** (corrected in V4: pan-hold from 80°). The tilt limit is ±80° but the keyhole pan-hold
   starts at 85°; between 80° and 85° the pan keeps chasing the azimuth while
   the tilt is saturated (CP-L1-002 is still OPEN).
 - **Small items.** In the legacy configurations `observationLatency_s`
@@ -292,3 +297,61 @@ Tests: MATLAB R2024b full suite at `f69c9cd`, **278 PASS / 0 / 0** (incl.
 - Re-acquisition is instant, and callouts are evenly spaced.
 - One seed per twin scenario; 20 seeds per cell in the sensitivity sweep.
 - No interference, multipath or polarisation.
+
+## Appendix: twin V4, three corrected inputs (CP TWIN 004 Stage 1)
+
+2026-11-26. Design `W14-TWIN-V4` frozen before any V4 output
+(`config/week14_twin_design_v4.json`, [CP TWIN 004](../architecture/CHANGE_PROPOSAL_TWIN_004.md),
+[owner decision](../reviews/OWNER_DECISION_20261126_TWIN_004.md)). V3 is
+kept unchanged (16 scenarios, same configurations); V4 corrects three
+inherited Week13 inputs for every configuration through `overrides`
+(`experiments/twinDesignOverrides.m`). No equation changes. Everything
+SIMULATED; approved RF measurements 0.
+
+| Item | V3 | V4 | Class |
+|---|---|---|---|
+| 1a video PHY rates (MCS0–8) | 10 MHz × **2** SS: 6.5 … 78 Mbit/s | 10 MHz × **1** SS: 3.25 … 39 Mbit/s (Bullet AC: one N-type connector) | LITERATURE + DATASHEET (P-175) |
+| 1b ground Yagi pattern floor | 30 dB | **13 dB** (F/B > 13 dB, SRC-015), swept 13/20/30 | DATASHEET (P-176) |
+| 1c keyhole pan-hold | ≥ 85° (tilt limit 80°) | ≥ **80°** = tilt limit; closes CP-L1-002 | ASSUMED policy (P-177) |
+
+Hand check: top capacity 0.6 × 39 Mbit/s = **23.4 Mbit/s** (was 46.8).
+
+**Pack** [evidence/week14-twin-v4-20261126](../../evidence/week14-twin-v4-20261126):
+source `28c1e78`, 16 timelines and figures, `scenarios.csv`, manifest.
+Independent Python audit **PASS**: the audit applies the overrides itself,
+re-derives capacity from the 1 SS table and checks each antenna against
+its own floor. One run of all 16 scenarios: 45 s.
+
+**What changed**
+
+| Scenario | Capacity mean V3 → V4 [Mbit/s] | Other changes |
+|---|---|---|
+| all | about halved (e.g. B0_fast_kalman 46.8 → 23.4, far 3 km Kalman 39.0 → 19.5) | none in video P95 loss, below-top time or video-out time, except below |
+| SYN_far3km_hold_out60 | 29.4 → 14.7 | video out 19.0 s unchanged; fixed stream drops 62.5 Mbit (was 61.2), adaptive 0 |
+| B1_landing_hold_out10 | 46.8 → 23.4 | telemetry margin min 38.1 → 43.0 dB (Yagi floor 13 dB: the hold error now costs at most 13 dB) |
+| SYN_overhead_kalman | 46.5 → 23.2 | keyhole at 80°: below top 4.7 → 5.3 s, telemetry P95 loss 4.8 → 6.8 dB, margin min 37.3 → 40.7 dB |
+
+So the corrections change the numbers but not the conclusions: even with
+1 SS the capacity stays far above the 3 Mbit/s stream wherever the dish
+points at the UAV, and the adaptive policy is still not exercised (Stage 2
+of CP TWIN 004 is needed for that).
+
+**Pattern-floor sensitivity** ([evidence/week14-v4-floor-sensitivity-20261126](../../evidence/week14-v4-floor-sensitivity-20261126),
+`scripts/runTwinFloorSensitivity.m`, 16 scenarios × 5 floor pairs, 47 s):
+
+- The Yagi floor (13 / 20 / 30 dB) changes only the telemetry margin
+  minimum during a hold (B1 hold 43.0 / 43.0 / 38.1 dB, overhead 40.7 /
+  40.6 / 32.3 dB); the telemetry link keeps more than 30 dB of margin in
+  every case.
+- The LiteBeam floor decides the "P95 = floor" rows (30 → 15 or 20 dB),
+  and it decides the twin's **only video loss**: in `SYN_far3km_hold_out60`
+  the video is cut for 19 s with the ASSUMED 30 dB floor and **not at all**
+  with 15 or 20 dB. That result therefore rests on an unverified floor
+  value; reading the floor from the LiteBeam datasheet polar plot
+  (TO_BE_VERIFIED) is the next step before quoting it.
+
+**Tests**: MATLAB R2024b full suite on a clean clone of `28c1e78`,
+**285 PASS / 0 / 0** (278 + the 7 of `tests/unit/test_twin_v4.m`); Python
+suite 293 PASS (incl. `scripts/test_week14_v4.py`: design, overrides,
+registry rows P-175..P-177 / SRC-044, both packs)
+([logs](../../evidence/week14-v4-closure-20261126/)).

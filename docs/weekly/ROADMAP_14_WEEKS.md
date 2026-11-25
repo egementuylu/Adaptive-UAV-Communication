@@ -115,5 +115,7 @@ see the [result](WEEK14_RESULT.md) and [completion packet](WEEK14_COMPLETION_PAC
 0, measured fitting BLOCKED. Not done: Simulink tracker axis, paper-figure
 script, closed-loop outage (owner did not select them for Week14).
 The twin was later extended to V2 (13 scenarios, CP W14 002) and V3
-(16 scenarios, CP W14 003); V3 is the default. Known model limits found on
-2026-11-25 are listed in the WEEK14_RESULT "Limitations" section.
+(16 scenarios, CP W14 003) and, after the 14-week plan, to V4 (three
+corrected inputs, CP TWIN 004 Stage 1, 2026-11-26); V4 is the default.
+Known model limits found on 2026-11-25 are listed in the WEEK14_RESULT
+"Limitations" section.

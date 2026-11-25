@@ -6,13 +6,17 @@ function result=runDigitalTwin(out,trackDir,only,design)
 %   runDigitalTwin(out,trackDir,["SYN_orbit_hold_out10"])  a subset
 %   runDigitalTwin(out,trackDir,[],'week14_twin_design.json')  the frozen V1
 %
-% The default design is config/week14_twin_design_v3.json (W14-TWIN-V3,
-% CP W14 003): the 13 V2 scenarios unchanged (V2: the eight V1 scenarios,
-% the old competition system "legacy" and a 3 km stress pass, CP W14 002)
-% plus the old system with a realistic hand operator ("legacy_manual").
-% Each scenario names its system configuration; twinConfiguration applies
-% it before the run. runDigitalTwin(out,trackDir,[],'week14_twin_design_v2.json')
-% reproduces the frozen V2 pack.
+% The default design is config/week14_twin_design_v4.json (W14-TWIN-V4,
+% CP TWIN 004 Stage 1): the 16 V3 scenarios with three corrected inputs for
+% every configuration (1 spatial stream for the Bullet AC, the Yagi pattern
+% floor from its datasheet F/B ratio, keyhole pan-hold at the 80 deg tilt
+% limit), applied by twinDesignOverrides. V3 (CP W14 003) = the 13 V2
+% scenarios plus the old system with a modelled hand operator
+% ("legacy_manual"); V2 (CP W14 002) = the eight V1 scenarios, the old
+% competition system "legacy" and a 3 km stress pass. Each scenario names
+% its system configuration; twinConfiguration applies it before the run.
+% runDigitalTwin(out,trackDir,[],'week14_twin_design_v3.json') reproduces
+% the frozen V3 pack (likewise _v2 and the V1 file).
 %
 % For every scenario of the design file it runs
 % digitalTwinRun (telemetry -> prediction -> tracker -> both antennas ->
@@ -28,7 +32,7 @@ function result=runDigitalTwin(out,trackDir,only,design)
 % new output folder. Everything SIMULATED; approved measurements 0.
     if nargin<2, trackDir=""; end
     if nargin<3, only=[]; end
-    if nargin<4 || isempty(design), design='week14_twin_design_v3.json'; end
+    if nargin<4 || isempty(design), design='week14_twin_design_v4.json'; end
     root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');
@@ -44,6 +48,7 @@ function result=runDigitalTwin(out,trackDir,only,design)
     cfg.week12=jsondecode(fileread(fullfile(root,'config','week12_benchmark_design.json')));
     twin=jsondecode(fileread(fullfile(root,'config',design)));
     twin.lqe=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json')));
+    cfg=twinDesignOverrides(cfg,twin);       % V4+: corrected inputs for every configuration
     w=cfg.timing.windowDuration_s;
     sc=twin.scenarios;
     % jsondecode returns a cell array when scenario objects differ in field

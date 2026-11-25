@@ -27,6 +27,7 @@ class Helpers(unittest.TestCase):
         self.assertAlmostEqual(a.fspl_db(2013.6, 915e6), 97.75, delta=0.01)
 
     def test_modulation_steps(self):
+        a.W13 = a.W13_BASE          # an earlier V4 audit may have left its overrides
         self.assertEqual(a.modulation(-100.0), (0, 0.0))
         self.assertEqual(a.modulation(-99.0)[0], 1)
         idx, cap = a.modulation(-50.0)
