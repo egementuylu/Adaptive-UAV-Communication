@@ -30,7 +30,8 @@ from week12_benchmark_audit import verify_identity, verify_manifest, write_manif
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin_design_v2.json",
-           "W14-TWIN-V3": "week14_twin_design_v3.json", "W14-TWIN-V4": "week14_twin_design_v4.json"}
+           "W14-TWIN-V3": "week14_twin_design_v3.json", "W14-TWIN-V4": "week14_twin_design_v4.json",
+           "W14-TWIN-V5": "week14_twin_design_v5.json"}
 TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
 W13_BASE = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
 W13 = W13_BASE
@@ -176,11 +177,18 @@ def check_timeline(rows, scenario):
         d = num(r["range_m"])
         if math.isnan(d):
             continue
-        tel = num(r["telemetryRxPower_dBm"]) + num(r["telemetryAttenuation_dB"])
+        # V5+: the channel loss (two-ray + fading + extra) is part of the budget
+        ch_tel = num(r["telemetryChannelLoss_dB"]) if "telemetryChannelLoss_dB" in r else 0.0
+        ch_vid = num(r["videoChannelLoss_dB"]) if "videoChannelLoss_dB" in r else 0.0
+        if "videoChannelLoss_dB" in r:
+            require(math.isfinite(ch_tel) and math.isfinite(ch_vid), f"{sid} row {k}: channel loss missing")
+            require(ch_tel > -20 * math.log10(2) - 15 and ch_vid > -20 * math.log10(2) - 15,
+                    f"{sid} row {k}: implausible channel gain")
+        tel = num(r["telemetryRxPower_dBm"]) + num(r["telemetryAttenuation_dB"]) + ch_tel
         require(abs(tel - (tel_eirp - fspl_db(d, L["frequency_Hz"]))) < 1e-6, f"{sid} row {k}: telemetry budget")
         require(abs(num(r["telemetryMargin_dB"]) - (num(r["telemetryRxPower_dBm"]) - L["receiverThreshold_dBm"])) < 1e-9,
                 f"{sid} row {k}: telemetry margin")
-        vid = num(r["videoRxPower_dBm"]) + num(r["videoAttenuation_dB"])
+        vid = num(r["videoRxPower_dBm"]) + num(r["videoAttenuation_dB"]) + ch_vid
         require(abs(vid - (vid_eirp - fspl_db(d, v["rf"]["frequency_Hz"]))) < 1e-6, f"{sid} row {k}: video budget")
         for a, cap_db in floors.items():     # each antenna's own pattern floor
             require(-1e-12 <= num(r[a]) <= cap_db + 1e-12, f"{sid} row {k}: {a} outside [0, floor {cap_db}]")
@@ -226,6 +234,9 @@ def summary_of(rows, t):
         "videoLqeBadShare": share("videoLqeState", "BAD"),
         **({"timeOperatorOutOfSight_s": sum(d for d, r in zip(dt, rows) if r["operatorMode"] == "CALLOUT")}
            if "operatorMode" in rows[0] else {}),
+        **({"telemetryChannelLossP95_dB": p95([num(r["telemetryChannelLoss_dB"]) for r in rows]),
+            "videoChannelLossP95_dB": p95([num(r["videoChannelLoss_dB"]) for r in rows])}
+           if "videoChannelLoss_dB" in rows[0] else {}),
     }
 
 

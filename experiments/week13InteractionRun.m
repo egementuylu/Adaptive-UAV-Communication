@@ -93,6 +93,18 @@ function R=week13InteractionRun(track,cfg,opt)
             'azOffset_deg',0,'elOffset_deg',0),'rf',rfSpec(t.rf));
     S=simulateCommonTrackerLinks(tOut,az,el,rng,trk,telSpec,vidSpec);
 
+    % ---- 4b. Channel beyond free space (CP TWIN 004 Stage 2, twin V5+) ----
+    % Optional cfg.channel (set by digitalTwinRun from the twin design):
+    % flat-ground two-ray excess loss and Rician fading on BOTH links. The
+    % received powers are lowered by the channel loss before the capacity;
+    % without cfg.channel nothing changes (V1-V4 and every Week13 result).
+    hasChannel=isfield(cfg,'channel') && ~isempty(cfg.channel);
+    if hasChannel
+        [telCh,vidCh]=channelLoss(cfg.channel,tOut,truth,az,S,telSpec,vidSpec,opt.seed);
+        S.telemetry.rxPower_dBm=S.telemetry.rxPower_dBm-telCh.total_dB;
+        S.video.rxPower_dBm=S.video.rxPower_dBm-vidCh.total_dB;
+    end
+
     % ---- 5. Received power -> modulation -> capacity (option A) -----------
     m=v.modulation;
     cap=modulationCapacity(S.video.rxPower_dBm,struct('sensitivity_dBm',m.sensitivity_dBm(:), ...
@@ -133,6 +145,13 @@ function R=week13InteractionRun(track,cfg,opt)
         'fixedQueue',fixed,'adaptiveQueue',adapt,'adaptiveEdges_s',edges, ...
         'adaptiveRate_bps',rate,'videoPattern',vidSpec.pattern, ...
         'lowestThreshold_dBm',m.sensitivity_dBm(1)+m.sensitivityOffset_dB+opt.sensitivityTolerance_dB);
+    if hasChannel    % channel loss per link, total and parts (CP TWIN 004)
+        R.series.telemetryChannelLoss_dB=telCh.total_dB;
+        R.series.videoChannelLoss_dB=vidCh.total_dB;
+        R.chain.channel=struct('telemetry',telCh,'video',vidCh);
+        R.summary.telemetryChannelLossP95_dB=p95(telCh.total_dB);
+        R.summary.videoChannelLossP95_dB=p95(vidCh.total_dB);
+    end
     if hasOperator   % who aims the dish at each output instant (CP W14 003)
         R.chain.operatorVisible=rng<=op.visualRange_m;
         R.chain.operatorObservations=Mop;
@@ -148,6 +167,36 @@ end
 function [az,el,rng]=losOf(P)
     n=size(P,1); az=zeros(n,1); el=az; rng=az;
     for k=1:n, [az(k),el(k),~,rng(k)]=enuToAzEl(P(k,1),P(k,2),P(k,3)); end
+end
+
+function [tel,vid]=channelLoss(ch,t,truth,az,S,telSpec,vidSpec,seed)
+    % Two-ray excess (with the ground antenna's gain toward the reflected
+    % ray) plus Rician fading, per link. NaN where the geometry is invalid.
+    n=numel(t); d=hypot(truth(:,1),truth(:,2)); hu=truth(:,3);
+    tel=onePath(telSpec,S.telemetry.attenuation_dB,ch.telemetry,0);
+    vid=onePath(vidSpec,S.video.attenuation_dB,ch.video,1);
+    function o=onePath(spec,attDirect,c,streamOffset)
+        g=zeros(n,1); f=zeros(n,1); rhoAll=nan(n,1);
+        if ch.groundReflection.enabled
+            G=ch.groundReflection;
+            psi=atan2(max(hu,1e-3)+G.stationAntennaHeight_m,d);   % reflected ray arrives at -psi
+            for k=find(S.geometryValid)'
+                a=az(k); if isnan(a), a=S.pan_deg(k); end          % zenith: azimuth undefined
+                [~,attR]=assumedDirectionalGain(S.pan_deg(k),S.tilt_deg(k),a,-rad2deg(psi(k)),spec.pattern);
+                rhoAll(k)=10^(-(attR-attDirect(k))/20);
+            end
+            ok=~isnan(rhoAll);
+            r=twoRayExcessLoss(d(ok),hu(ok),G.stationAntennaHeight_m,spec.rf.frequency_Hz, ...
+                struct('epsR',G.epsR,'sigma_S_m',G.sigma_S_m,'polarization',c.polarization),rhoAll(ok));
+            g(ok)=r.excess_dB; g(~ok)=NaN;
+        end
+        if ch.fading.enabled
+            rs=RandStream('mt19937ar','Seed',seed+ch.fading.seedOffset+streamOffset);
+            f=ricianFadeLoss(t,c.ricianK_dB,ch.fading.coherenceTime_s,rs).fade_dB;
+        end
+        o=struct('groundExcess_dB',g,'fade_dB',f,'reflectedRho',rhoAll, ...
+            'total_dB',g+f+c.extraLoss_dB);
+    end
 end
 
 function s=rfSpec(r)

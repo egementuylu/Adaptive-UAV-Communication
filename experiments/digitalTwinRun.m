@@ -42,6 +42,7 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     cfg.telemetry.rf=struct('frequency_Hz',L.frequency_Hz,'txPower_dBm',L.txPower_dBm, ...
         'txFeedLoss_dB',L.txFeedLoss_dB,'txGain_dBi',L.txGain_dBi, ...
         'rxFeedLoss_dB',L.rxFeedLoss_dB,'otherLoss_dB',L.otherLoss_dB);
+    if isfield(twin,'channel'), cfg.channel=twin.channel; end   % V5+: two-ray, fading, stress
     R=week13InteractionRun(track,cfg,opt);
     C=R.chain; S=C.tracker; t=R.series.t_s; n=numel(t);
 
@@ -94,8 +95,13 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     telQ=transparentLinkQuality(telReports,t,spec);
     vidQ=transparentLinkQuality(vidReports,t,spec);
 
-    % ---- 6. L0 cross-check: rx power + attenuation = closed-form budget ----
+    % ---- 6. L0 cross-check: rx power + attenuation (+ channel loss, V5+)
+    %         = closed-form free-space budget -------------------------------
     v=cfg.video; l0=nan(n,2);
+    chTel=zeros(n,1); chVid=zeros(n,1);
+    if isfield(R.series,'videoChannelLoss_dB')
+        chTel=R.series.telemetryChannelLoss_dB; chVid=R.series.videoChannelLoss_dB;
+    end
     for k=find(S.geometryValid)'
         bt=freeSpaceLinkBudget(struct('distance_m',C.range_m(k),'frequency_Hz',L.frequency_Hz, ...
             'txPower_dBm',L.txPower_dBm,'txFeedLoss_dB',L.txFeedLoss_dB,'txGain_dBi',L.txGain_dBi, ...
@@ -105,14 +111,15 @@ function T=digitalTwinRun(track,cfg,twin,opt)
             'txPower_dBm',v.rf.txPower_dBm,'txFeedLoss_dB',v.rf.txFeedLoss_dB,'txGain_dBi',v.rf.txGain_dBi, ...
             'rxGain_dBi',v.groundPattern.peakGain_dBi,'rxFeedLoss_dB',v.rf.rxFeedLoss_dB, ...
             'otherLoss_dB',v.rf.otherLoss_dB));
-        l0(k,:)=[telRx(k)+S.telemetry.attenuation_dB(k)-bt.rxPower_dBm, ...
-                 R.series.videoRxPower_dBm(k)+R.series.videoAttenuation_dB(k)-bv.rxPower_dBm];
+        l0(k,:)=[telRx(k)+S.telemetry.attenuation_dB(k)+chTel(k)-bt.rxPower_dBm, ...
+                 R.series.videoRxPower_dBm(k)+R.series.videoAttenuation_dB(k)+chVid(k)-bv.rxPower_dBm];
     end
 
     % ---- 7. Timeline table (one row per 0.1 s) -----------------------------
     T=struct();
     hasMode=any(strcmp(twin.timeline,'operatorMode'));     % V3 column (CP W14 003)
-    names=twin.timeline(~strcmp(twin.timeline,'operatorMode'));
+    optional={'operatorMode','telemetryChannelLoss_dB','videoChannelLoss_dB'};
+    names=twin.timeline(~ismember(twin.timeline,optional));
     T.timeline=table(t,C.trueAz_deg,C.trueEl_deg,C.range_m,R.series.positionAge_s, ...
         S.pan_deg,S.tilt_deg,err,R.series.videoAttenuation_dB,R.series.telemetryAttenuation_dB, ...
         telRx,telMargin,telQ.filteredScore,telQ.hysteresisState,R.series.videoRxPower_dBm, ...
@@ -127,6 +134,11 @@ function T=digitalTwinRun(track,cfg,twin,opt)
         if isfield(C,'operatorVisible'), mode(:)="EYE"; mode(~C.operatorVisible)="CALLOUT"; end
         T.timeline.operatorMode=mode;
     end
+    if any(strcmp(twin.timeline,'videoChannelLoss_dB'))     % V5 columns (CP TWIN 004)
+        T.timeline.telemetryChannelLoss_dB=chTel;
+        T.timeline.videoChannelLoss_dB=chVid;
+    end
+    T.timeline=T.timeline(:,twin.timeline);                 % column order of the design
     share=@(st,s) sum(dt(st==s))/w;
     T.summary=R.summary;
     T.summary.telemetryMarginMin_dB=min(telMargin);
