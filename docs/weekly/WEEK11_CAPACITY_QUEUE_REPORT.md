@@ -1,5 +1,13 @@
 # Week11 fixed video service-capacity and queue report
 
+> **Later correction (2026-11-25, see [review response](../reviews/REVIEW_20261116_RESPONSE.md)).**
+> The 1 s interval-discrete, arrival-first queue below overstates drops
+> (6.4 / 14.4 Mbit). Week12 replaced it for all scoring by the exact fluid
+> tail-drop queue (`src/network/fluidVideoQueue.m`) and measured the
+> artefact: the 1 s step overstated drops 2.1× / 1.3× / 8.8× in its three
+> cases ([WEEK12_W4_RESULT](WEEK12_W4_RESULT.md)). Use the Week12 numbers;
+> the figures below are kept unchanged as the historical record.
+
 Current2026-11-10 disposition:CLOSED/PASS for bounded synthetic scope under
 [owner decision](../reviews/OWNER_DECISION_20261110_WEEK11_CLOSURE.md).
 Synthetic implementation and experiment executed;physical calibration remains

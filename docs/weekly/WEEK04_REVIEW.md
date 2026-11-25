@@ -1,5 +1,12 @@
 # Week4 closure review — owner-directed reassignment
 
+> **Later correction (2026-11-25, see [review response](../reviews/REVIEW_20261116_RESPONSE.md)).**
+> The synthetic tracker case of this week (`config/week04_tracker_synthetic_case.json`)
+> uses an ASSUMED 12 dBi video pattern. The selected LiteBeam 5AC Gen2 is
+> 23 dBi with a ~12° beam (DATASHEET SRC-013; used from Week13 on). The
+> link-budget equations of this week are unaffected; only that illustrative
+> case is.
+
 2026-11-07 owner instruction: Student B is unavailable; owner + Codex take over
 Week4 completion/review preparation. Student B receives fresh work in Week5.
 This explicitly replaces the requirement to wait for Student B's Week4 signoff;
