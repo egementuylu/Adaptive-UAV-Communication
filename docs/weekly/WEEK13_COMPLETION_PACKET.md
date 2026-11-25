@@ -16,11 +16,9 @@ approved RF measurements 0. Human review by Student A/B NOT RECORDED
 | W13-4 Monte Carlo, export, independent replay | 120 cells × 200 runs (deviation from ≥ 1000 recorded before scoring), 6751 s at `f673ef8`; [pack](../../evidence/week13-interaction-20261124) with manifest and commit-tree identity; Python audit PASS (all 24 000 draws regenerated, all cell statistics recomputed); archived-pack and tamper tests. |
 | W13-5 Report, note, packet | [WEEK13_RESULT](WEEK13_RESULT.md) (pipeline, hand values, definitions frozen before scoring; results appended from the pack by `scripts/week13_result_tables.py`); Turkish note `Week13_Anlatim_Notu.docx` (outside the repository); this packet. |
 
-Tests: Python 254 OK (all weeks, CI suite). MATLAB R2024b Update 9:
-`test_week13_interaction` and `test_modulation_capacity` PASS in a clean clone
-of `f673ef8`; the full MATLAB suite at the final commit of this PR is
-recorded in [evidence/week13-closure-20261125](../../evidence/week13-closure-20261125)
-when run (see the PR).
+Tests: MATLAB R2024b Update 9, full suite in a clean clone of `47a1b15`:
+**258 PASS / 0 failed / 0 incomplete** (Week13 tests included); Python 254 OK
+(all weeks, CI suite). [Logs](../../evidence/week13-closure-20261125/).
 
 ## Findings carried forward
 
