@@ -33,7 +33,8 @@ DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin
            "W14-TWIN-V3": "week14_twin_design_v3.json", "W14-TWIN-V4": "week14_twin_design_v4.json",
            "W14-TWIN-V5": "week14_twin_design_v5.json", "W14-TWIN-V6": "week14_twin_design_v6.json",
            "W14-TWIN-V7": "week14_twin_design_v7.json",
-           "W14-TWIN-V7.1": "week14_twin_design_v7_1.json"}
+           "W14-TWIN-V7.1": "week14_twin_design_v7_1.json",
+           "W14-TWIN-V7.2": "week14_twin_design_v7_2.json"}
 TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
 W13_BASE = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
 W13 = W13_BASE

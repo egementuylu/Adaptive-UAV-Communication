@@ -164,6 +164,13 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     T.summary.videoLqeGoodShare=share(vidQ.hysteresisState,"GOOD");
     T.summary.videoLqeBadShare=share(vidQ.hysteresisState,"BAD");
     T.summary.l0MaxError_dB=max(abs(l0(:)),[],'omitnan');
+    % queueing delay of the video bits at the radio buffer (V7.2, additive:
+    % no other value depends on it)
+    F=C.fixedQueue; A=C.adaptiveQueue;
+    dF=fluidQueueDelay(t,F.arrived_bits-F.dropped_bits,F.served_bits);
+    dA=fluidQueueDelay(C.adaptiveEdges_s,A.arrived_bits-A.dropped_bits,A.served_bits);
+    T.summary.videoDelayFixedMax_s=dF.max_s; T.summary.videoDelayFixedP95_s=dF.p95_s;
+    T.summary.videoDelayAdaptiveMax_s=dA.max_s; T.summary.videoDelayAdaptiveP95_s=dA.p95_s;
     if hasMode, T.summary.timeOperatorOutOfSight_s=sum(dt(mode=="CALLOUT")); end
     T.telemetryReports=telReports; T.videoReports=vidReports;
     T.telemetryReceivedTime_s=C.receivedTime_s;   % log times of the fixes that reached the GCS
