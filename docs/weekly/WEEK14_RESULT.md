@@ -1,5 +1,14 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
+> **Reading guide (added 2026-11-25).** This report has three parts. The main
+> body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
+> adds the old system and a video-degradation case (13 scenarios). The
+> [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
+> adds a modelled hand operator (16 scenarios); V3 is what `runDigitalTwin`
+> runs by default and what the Studio shows. The limits found by the
+> 2026-11-25 project analysis are listed under
+> [Limitations](#limitations); they are documented here, not yet corrected.
+
 2026-11-25. Design `W14-TWIN-V1` frozen before any output
 ([plan](WEEK14_PLAN.md), `config/week14_twin_design.json`). AI-authored
 (Claude); human review NOT RECORDED. Every value SIMULATED; approved RF
@@ -89,6 +98,38 @@ adaptation was not exercised.
   frozen design, a candidate for a change proposal).
 - Eight scenarios, one seed each: illustrations of the chain, not
   statistics (those are the Week13 Monte Carlo).
+
+Found by the 2026-11-25 project analysis (documented, **not yet corrected**;
+model changes need an accepted change proposal and a new frozen design; the
+DERIVED numbers are this analysis's arithmetic, to be re-checked):
+
+- **Two spatial streams.** The video PHY rates are taken as "10 MHz × 2 SS
+  (ASSUMED 2 streams)" (`config/week13_interaction_design.json`,
+  `phyRateClass`), but the airborne Bullet AC has a single N-type antenna
+  connector, i.e. one RF chain and one spatial stream. With 1 SS the top rate
+  is 39 Mbit/s × 0.6 = **23.4 Mbit/s** (DERIVED) instead of 46.8. Still far
+  above the 3 Mbit/s stream, so no conclusion above changes, but the capacity
+  numbers are about 2× too high.
+- **30.0 dB rows are the floor, not a loss.** Every "Video P95 loss" of
+  exactly 30.0 dB is the ASSUMED `maxAtten_dB` floor: the UAV was outside the
+  main lobe, the real depth is unknown. The ground Yagi datasheet only gives a
+  front/back ratio of "> 13 dB", so the same floor for both antennas is not
+  supported by a source.
+- **Adaptation and LQE are not exercised.** Free space leaves 35–50 dB of
+  margin. The W10 signal range is −10…30 dB, so the LQE signal term is always
+  saturated and the LQE only sees outages (finding 2); the adaptive policy
+  never left 3 Mbit/s. These scenarios therefore do not test the adaptive
+  part of the chain.
+- **Open loop at both ends.** The telemetry outage is imposed (ASSUMED start
+  and length), not caused by the telemetry margin; the bitrate adapter reads
+  an oracle probe of the modelled capacity (`probeFactor` 1).
+- **Tilt limit vs keyhole.** The tilt limit is ±80° but the keyhole pan-hold
+  starts at 85°; between 80° and 85° the pan keeps chasing the azimuth while
+  the tilt is saturated (CP-L1-002 is still OPEN).
+- **Small items.** In the legacy configurations `observationLatency_s`
+  (1 s, the operator's reaction time) is also used as the telemetry LQE
+  report delay; the Kalman filter assumes R = 4 m² while the injected GPS
+  noise is σ = 1.5 m, i.i.d. (real GNSS error is correlated in time).
 
 ## Appendix: twin V2, the old system and a video-degradation case (CP W14 002)
 
