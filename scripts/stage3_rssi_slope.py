@@ -159,6 +159,8 @@ def read(path):
                 arm.append((m.TimeUS, m.ArmState))
             else:
                 att.append((m.TimeUS, m.Roll))
+    if gps:   # design inclusion.attCorruption: drop ATT records outside the GPS time span
+        att = [a for a in att if gps[0][0] <= a[0] <= gps[-1][0]]
     for name, seq in (("RAD", rad), ("GPS", gps), ("ATT", att)):
         if any(b[0] <= a[0] for a, b in zip(seq, seq[1:])):
             raise ValueError(f"{name} TimeUS must strictly increase")

@@ -7,8 +7,20 @@
   "ownerDecision": "docs/reviews/OWNER_DECISION_20261126_TWIN_004.md (Stage 3: allowed with the narrow scope; RSSI->dBm stays NOT_ESTABLISHED; every other fitting stays blocked)",
   "hardwareApplicability": "RFD868x flights B0 and B1 only; NOT the RFD900x",
   "flights": [
-    {"tag": "B0", "file": "00000030.BIN", "sourceID": "SRC-001", "sha256": "8b51525e6bfa1658176f1a3faa3b1d89476d9f2494ba6604ac32a8167db38dab", "role": "clean / controlled RF baseline"},
-    {"tag": "B1", "file": "00000143.BIN", "sourceID": "SRC-002", "sha256": "367b968691de9653e12844c85fce536f0fbe3002dd6f1697ee3458d97f3e76ee", "role": "competition, dense RF environment"}
+    {
+      "tag": "B0",
+      "file": "00000030.BIN",
+      "sourceID": "SRC-001",
+      "sha256": "8b51525e6bfa1658176f1a3faa3b1d89476d9f2494ba6604ac32a8167db38dab",
+      "role": "clean / controlled RF baseline"
+    },
+    {
+      "tag": "B1",
+      "file": "00000143.BIN",
+      "sourceID": "SRC-002",
+      "sha256": "367b968691de9653e12844c85fce536f0fbe3002dd6f1697ee3458d97f3e76ee",
+      "role": "competition, dense RF environment"
+    }
   ],
   "fields": {
     "rssi": "RAD.RSSI: the air radio's own (local) RSSI, i.e. the ground->air direction",
@@ -26,7 +38,8 @@
     "minRangeClass": "ASSUMED: excludes the take-off/landing zone (ground clutter, near the station antenna, very low elevation)",
     "rssiPositive": "RSSI and RemRSSI > 0 (0 = SUSPECT_RADIO_STATUS in the Week05 export)",
     "maxAbsRoll_deg": 15,
-    "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS"
+    "maxAbsRollClass": "ASSUMED: banking turns the air antenna and the airframe into the path (CP TWIN 004 3a: exclude banking periods); roll from the latest ATT record with TimeUS <= the RAD TimeUS",
+    "attCorruption": "ATT records whose TimeUS lies outside the GPS time span of the log are discarded as corrupt before the order check (B0 has two, TimeUS ~1e17 and ~2e18, in its known damaged region; found by the fail-closed order check before any fit); the remaining ATT must strictly increase"
   },
   "model": {
     "equation": "y = a + s * x,  x = 10*log10(d / d0),  ordinary least squares",
@@ -37,10 +50,22 @@
     "physicalSign": "RSSI should fall with distance: s < 0"
   },
   "sensitivity": [
-    {"name": "noRollFilter", "maxAbsRoll_deg": null},
-    {"name": "roll30", "maxAbsRoll_deg": 30},
-    {"name": "minRange150", "minRange_m": 150},
-    {"name": "binnedMedian", "rule": "median y in 1 dB bins of x with >= 5 samples, OLS on the bin medians (robust to outliers and uneven sampling)"}
+    {
+      "name": "noRollFilter",
+      "maxAbsRoll_deg": null
+    },
+    {
+      "name": "roll30",
+      "maxAbsRoll_deg": 30
+    },
+    {
+      "name": "minRange150",
+      "minRange_m": 150
+    },
+    {
+      "name": "binnedMedian",
+      "rule": "median y in 1 dB bins of x with >= 5 samples, OLS on the bin medians (robust to outliers and uneven sampling)"
+    }
   ],
   "conditionalScale": {
     "rawPerDb": 1.9,
@@ -48,5 +73,8 @@
     "use": "reported only as a clearly marked conditional: n_if = -s / 1.9 and sigma_if = sigma / 1.9 dB, to put the result next to the literature (log-distance exponent about 2, Matolak & Sun L-band scatter about 2-4 dB); the offset (-127) is never used, no dBm value is produced"
   },
   "privacy": "no coordinates leave the run: the evidence holds per-flight fit numbers, a binned table (x, median y, count) and a figure",
-  "notIncluded": "no antenna-pattern or elevation correction (the old system's omni antennas, both ends); no cross-flight pooling; no RFD900x parameter is changed"
+  "notIncluded": "no antenna-pattern or elevation correction (the old system's omni antennas, both ends); no cross-flight pooling; no RFD900x parameter is changed",
+  "amendments": [
+    "2026-11-26, before any RSSI-versus-distance value: attCorruption rule added after the first run stopped at the ATT order check"
+  ]
 }
