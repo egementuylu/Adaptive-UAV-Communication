@@ -51,6 +51,7 @@ function R=week13InteractionRun(track,cfg,opt)
         % visible, on spoken GCS directions when it is not); the pointing
         % source replaces the telemetry fixes, the telemetry link does not
         op=opt.operator; op.reactionLatency_s=opt.observationLatency_s;
+        if isfield(op,'confusionSeedOffset'), op.confusionSeed=opt.seed+op.confusionSeedOffset; end
         Mop=manualOperatorObservations(track,op);
         mt=Mop.measurementTime_s; at=Mop.arrivalTime_s; z=Mop.positionEnu_m;
     end
@@ -164,6 +165,11 @@ function R=week13InteractionRun(track,cfg,opt)
     end
     if hasOperator   % who aims the dish at each output instant (CP W14 003)
         R.chain.operatorVisible=rng<=op.visualRange_m;
+        % V7.3: is the dish being turned toward the wrong aircraft? (the
+        % latest observation the operator has acted on is a confused one)
+        j=arrayfun(@(x)find(Mop.arrivalTime_s<=x+1e-9,1,'last'),tOut,'UniformOutput',false);
+        R.chain.operatorConfused=cellfun(@(k)~isempty(k) && Mop.source(k)==3,j);
+        R.summary.operatorWrongTargetEvents=size(Mop.confusion,1);
         R.chain.operatorObservations=Mop;
     end
 end

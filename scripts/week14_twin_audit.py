@@ -34,7 +34,8 @@ DESIGNS = {"W14-TWIN-V1": "week14_twin_design.json", "W14-TWIN-V2": "week14_twin
            "W14-TWIN-V5": "week14_twin_design_v5.json", "W14-TWIN-V6": "week14_twin_design_v6.json",
            "W14-TWIN-V7": "week14_twin_design_v7.json",
            "W14-TWIN-V7.1": "week14_twin_design_v7_1.json",
-           "W14-TWIN-V7.2": "week14_twin_design_v7_2.json"}
+           "W14-TWIN-V7.2": "week14_twin_design_v7_2.json",
+           "W14-TWIN-V7.3": "week14_twin_design_v7_3.json"}
 TWIN = json.loads((ROOT / "config" / "week14_twin_design.json").read_text(encoding="utf-8"))
 W13_BASE = json.loads((ROOT / "config" / "week13_interaction_design.json").read_text(encoding="utf-8"))
 W13 = W13_BASE
@@ -204,7 +205,12 @@ def check_timeline(rows, scenario):
         for q in ("fixedQueue_bits", "adaptiveQueue_bits"):
             require(-1e-6 <= num(r[q]) <= buffer_bits + 1e-6, f"{sid} row {k}: {q}")
     if "operatorMode" in TWIN["timeline"]:
-        require([r["operatorMode"] for r in rows] == operator_mode(rows, scenario), f"{sid}: operatorMode")
+        got = [r["operatorMode"] for r in rows]
+        want = operator_mode(rows, scenario)
+        # V7.3: a wrong-aircraft spell (random, see manualOperatorObservations)
+        # can only happen where the operator sees the UAV
+        got = ["EYE" if g == "WRONG_TARGET" and w == "EYE" else g for g, w in zip(got, want)]
+        require(got == want, f"{sid}: operatorMode")
     if "videoController" in TWIN:
         # V7: the adaptive rate may change only when a decision takes effect,
         # i.e. at report metric time k*P + probe delay + encoder lag

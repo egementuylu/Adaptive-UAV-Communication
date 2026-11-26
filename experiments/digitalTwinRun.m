@@ -148,6 +148,7 @@ function T=digitalTwinRun(track,cfg,twin,opt)
         mode=repmat("TRACKER",n,1);
         if isfield(opt,'pointingSource'), mode(:)=string(opt.pointingSource); end
         if isfield(C,'operatorVisible'), mode(:)="EYE"; mode(~C.operatorVisible)="CALLOUT"; end
+        if isfield(C,'operatorConfused'), mode(C.operatorConfused & C.operatorVisible)="WRONG_TARGET"; end
         T.timeline.operatorMode=mode;
     end
     if any(strcmp(twin.timeline,'videoChannelLoss_dB'))     % V5 columns (CP TWIN 004)
