@@ -20,6 +20,13 @@ All devices sit in one bridged drone network; the two radios carry it like
 one LAN. The Jetson also sends a second, optional stream: the QR reader's
 annotated picture.
 
+**Owner clarification, 2026-11-26:** the video stream is sent by the
+Raspberry Pi, not by the Jetson. In the competition the Pi streamed straight
+to the Bullet AC and the Jetson was not in the video path. In the November
+2026 set-up of the guide, the Pi's packets only pass through the Jetson's
+network bridge on their way to the Bullet (layer 2; the Jetson neither
+encodes nor re-sends the main stream).
+
 ## Recorded parameters
 
 | ID | Item | Value | Note |
@@ -43,7 +50,7 @@ annotated picture.
 | I-frame period | 15 | 30 |
 | Capture | `libcamerasrc` (GStreamer) | rpicam with sensor mode 1920:1200:10:P (service `gokcen-yayin`) |
 | TS alignment | not set | 7 |
-| Path on the UAV | Pi → Bullet | Pi → Jetson bridge → Bullet |
+| Path on the UAV | Pi → Bullet (no Jetson in the video path, owner 2026-11-26) | Pi → Jetson network bridge → Bullet (the Pi still sends the stream) |
 | Second stream | none | QR debug, 2.5 Mbit/s (optional) |
 
 Both are USER_RECORDED and both are kept; neither replaces the other. The
