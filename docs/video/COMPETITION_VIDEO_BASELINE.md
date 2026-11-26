@@ -26,3 +26,7 @@ gst-launch-1.0 udpsrc port=10029 multicast-group=235.10.10.10 auto-multicast=tru
 
 ## Competition operational requirement
 The video delivered to the competition server had to be in a form playable/decodable with VLC or FFplay. This was learned during competition operations and is treated as USER_RECORDED field knowledge unless an official written source is later located.
+
+## Later set-up
+
+The November 2026 set-up of the same hardware (1080p, 4 Mbit/s, intra 30, Pi → Jetson bridge → Bullet, plus an optional QR stream) is recorded separately in [OLD_SYSTEM_PIPELINE_20261119.md](OLD_SYSTEM_PIPELINE_20261119.md). It does not replace this baseline.
