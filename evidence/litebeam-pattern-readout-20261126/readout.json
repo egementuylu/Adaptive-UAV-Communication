@@ -1,0 +1,73 @@
+{
+  "source": "SRC-013 Ubiquiti LiteBeam 5AC Gen2 datasheet, page 5 (LBE-5AC-Gen2 plots)",
+  "sha256": "52cceb0c3320303974455ed77e65eb6ca0adcbde0dc338dd281028b1c3ec3c25",
+  "method": "pixel digitising, see scripts/litebeam_pattern_readout.py",
+  "resolution_dB": 1.0,
+  "clippedBelow_dB": -30,
+  "cuts": {
+    "verticalAzimuth": {
+      "centre_px": [
+        482,
+        486
+      ],
+      "outerRing_px": 283,
+      "peak_dB": 0.0,
+      "mainLobe_deg": [
+        -11,
+        12
+      ],
+      "highestOutsideMain_dB": -17.0,
+      "angleOfHighest_deg": -15,
+      "backLobeMax_dB": -28.0,
+      "halfPowerWidth_deg": 11
+    },
+    "verticalElevation": {
+      "centre_px": [
+        1224,
+        486
+      ],
+      "outerRing_px": 284,
+      "peak_dB": -0.1,
+      "mainLobe_deg": [
+        -16,
+        14
+      ],
+      "highestOutsideMain_dB": -19.4,
+      "angleOfHighest_deg": 18,
+      "backLobeMax_dB": -28.0,
+      "halfPowerWidth_deg": 13
+    },
+    "horizontalAzimuth": {
+      "centre_px": [
+        482,
+        1234
+      ],
+      "outerRing_px": 283,
+      "peak_dB": 0.0,
+      "mainLobe_deg": [
+        -15,
+        15
+      ],
+      "highestOutsideMain_dB": -17.6,
+      "angleOfHighest_deg": -22,
+      "backLobeMax_dB": -29.1,
+      "halfPowerWidth_deg": 12
+    },
+    "horizontalElevation": {
+      "centre_px": [
+        1223,
+        1234
+      ],
+      "outerRing_px": 284,
+      "peak_dB": -0.1,
+      "mainLobe_deg": [
+        -11,
+        12
+      ],
+      "highestOutsideMain_dB": -9.7,
+      "angleOfHighest_deg": -18,
+      "backLobeMax_dB": -28.5,
+      "halfPowerWidth_deg": 12
+    }
+  }
+}

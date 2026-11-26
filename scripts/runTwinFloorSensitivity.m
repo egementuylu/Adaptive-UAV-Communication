@@ -1,7 +1,9 @@
-function result=runTwinFloorSensitivity(out,trackDir)
+function result=runTwinFloorSensitivity(out,trackDir,design,pairs)
 %RUNTWINFLOORSENSITIVITY How much do the antenna pattern floors matter? (CP TWIN 004, 1b)
 %
 %   runTwinFloorSensitivity('E:\floor-sens','E:\...\week13-tracks')
+%   runTwinFloorSensitivity(out,trackDir,'week14_twin_design_v7_2.json',[13 17;13 20;13 25;13 30])
+%       V7.2: LiteBeam floor 17 (datasheet) / 20 / 25 / 30 dB, Yagi 13 dB
 %
 % The pattern floor (maxAtten_dB) is the deepest loss the main-lobe model
 % assumedDirectionalGain can give: outside the main lobe the antenna is
@@ -18,6 +20,8 @@ function result=runTwinFloorSensitivity(out,trackDir)
 % The old-system configurations keep their omni telemetry antenna (floor 0)
 % because twinConfiguration is applied after the floors. Everything SIMULATED.
     if nargin<2, trackDir=""; end
+    if nargin<3 || isempty(design), design='week14_twin_design_v4.json'; end
+    if nargin<4 || isempty(pairs), pairs=[13 30; 20 30; 30 30; 13 15; 13 20]; end   % [Yagi LiteBeam] [dB]
     root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');
@@ -28,14 +32,16 @@ function result=runTwinFloorSensitivity(out,trackDir)
 
     cfg=jsondecode(fileread(fullfile(root,'config','week13_interaction_design.json')));
     cfg.week12=jsondecode(fileread(fullfile(root,'config','week12_benchmark_design.json')));
-    twin=jsondecode(fileread(fullfile(root,'config','week14_twin_design_v4.json')));
+    twin=jsondecode(fileread(fullfile(root,'config',design)));
     twin.lqe=jsondecode(fileread(fullfile(root,'config','week10_lqe_design.json')));
     cfg=twinDesignOverrides(cfg,twin);
     w=cfg.timing.windowDuration_s;
-    pairs=[13 30; 20 30; 30 30; 13 15; 13 20];            % [Yagi LiteBeam] floors [dB]
     metrics={'videoPointingLossP95_dB','timeBelowTopModulation_s','timeVideoOut_s', ...
         'capacityMean_bps','droppedFixed_bits','droppedAdaptive_bits', ...
         'telemetryPointingLossP95_dB','telemetryMarginMin_dB'};
+    if isfield(twin,'videoController')                      % V7+: what the adapter did, and the delay
+        metrics=[metrics {'deliveredAdaptive_bits','videoDelayFixedMax_s','videoDelayAdaptiveMax_s','videoDelayAdaptiveP95_s'}];
+    end
 
     sc=twin.scenarios; if iscell(sc), sc=cellfun(@orderfields,sc); end
     if strlength(string(trackDir))==0, sc=sc(startsWith(string({sc.window}),"SYN_")); end

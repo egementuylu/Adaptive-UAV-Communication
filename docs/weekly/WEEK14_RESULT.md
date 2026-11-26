@@ -1,6 +1,6 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
-> **Reading guide (added 2026-11-25).** This report has eight parts. The main
+> **Reading guide (added 2026-11-25).** This report has nine parts. The main
 > body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
 > adds the old system and a video-degradation case (13 scenarios). The
 > [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
@@ -16,8 +16,10 @@
 > decides the video bitrate from the radio's report and the LQE instead of
 > an oracle (item 2e). The
 > [V7.1 appendix](#appendix-twin-v71-the-lqe-gate-on-bad-only-owner-decision-after-the-v7-study)
-> relaxes its LQE gate to BAD only; V7.1 is what `runDigitalTwin` runs by
-> default now. The limits found by the 2026-11-25 project analysis
+> relaxes its LQE gate to BAD only. The
+> [V7.2 appendix](#appendix-twin-v72-the-litebeam-floor-from-its-datasheet-and-the-video-delay)
+> reads the LiteBeam floor from its datasheet (17 dB) and adds the video
+> delay; V7.2 is what `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
 > are listed under [Limitations](#limitations), each marked with what V4
 > corrected.
 
@@ -101,7 +103,10 @@ adaptation was not exercised.
 
 - Same model limits as Week13: ASSUMED attenuation shape and 30 dB cap, free
   space only, imposed (not caused) telemetry outage, ground station at the
-  arming point, no hardware measurement.
+  arming point, no hardware measurement. *(Later designs: free space ended
+  with V5, the imposed outage is decided by the margin from V6, the
+  LiteBeam cap is 17 dB from its datasheet plots in V7.2; the station
+  position and the missing measurements remain.)*
 - Telemetry RF: 30 dBm and 2 dBi are ASSUMED (P-155, P-156); −96 dBm is the
   datasheet sensitivity at the recorded 200 kbit/s air rate (P-157). The
   margins are therefore model values, not field values.
@@ -676,3 +681,91 @@ queue. V7.1 is now the default of `runDigitalTwin`.
 **Tests**: MATLAB R2024b full suite on a clean clone of `e96ba52`,
 **311 PASS / 0 / 0**; Python 315 PASS
 ([logs](../../evidence/week14-v7-1-closure-20261126/)).
+
+## Appendix: twin V7.2, the LiteBeam floor from its datasheet and the video delay
+
+2026-11-26. Design `W14-TWIN-V7.2` frozen before any V7.2 output
+(`config/week14_twin_design_v7_2.json`). V7.1 is kept in full except one
+input, plus two output-only metrics.
+
+**1. The LiteBeam pattern floor, read from the datasheet.** Up to V7.1 the
+LiteBeam 5AC's pattern floor (`maxAtten`, the deepest loss the main-lobe
+model gives off the beam) was 30 dB, ASSUMED; V4 showed that the only
+nominal video outage depended on it. The LBE-5AC-Gen2 datasheet (SRC-013,
+page 5) has four polar plots. `scripts/litebeam_pattern_readout.py`
+digitises them from the PDF (rings 5 dB apart, centre −30 dB, ±1 dB):
+
+| Cut | Highest level outside the main lobe | Back lobe (150–210°) | −3 dB width |
+|---|---|---|---|
+| vertical pol., azimuth | **−17.0 dB** (at −15°) | −28.0 dB | 11° |
+| vertical pol., elevation | **−19.4 dB** | −28.0 dB | 13° |
+| horizontal pol., azimuth | −17.6 dB | −29.1 dB | 12° |
+| horizontal pol., elevation | −9.7 dB | −28.5 dB | 12° |
+
+([evidence/litebeam-pattern-readout-20261126](../../evidence/litebeam-pattern-readout-20261126)).
+The twin's link is vertically polarised (P-185), so V7.2 sets the floor to
+**17 dB** (DATASHEET digitised, P-199): the highest vertical-polarisation
+sidelobe. A flat cap is a sidelobe envelope: right at the sidelobe peaks,
+optimistic in the nulls between them (which the plot clips at −30 dB). The
+read −3 dB widths (11–13°) agree with the DERIVED 12° beamwidth the twin
+already used.
+
+**2. Video delay.** `src/network/fluidQueueDelay.m` turns the fluid
+queue's bit accounting into the first-in first-out waiting time of each
+bit at the radio buffer (accepted at A⁻¹(a), served at S⁻¹(a); 0.1 s
+resolution; bits never served are counted as censored).
+`digitalTwinRun` adds the maximum and the bit-weighted 95th percentile for
+the fixed and the adaptive stream. No other value depends on them. Tests:
+`test_fluid_queue_delay.m` 5/5 (hand cases) and `test_twin_v7_2.m` 3/3
+(only the floor changes; the video attenuation reaches but never exceeds
+17 dB; the tail of a queue Q waits at least Q / largest capacity).
+
+**Pack** [evidence/week14-twin-v7-2-20261126](../../evidence/week14-twin-v7-2-20261126):
+source `4ad4f25`, audit **PASS**. What the 17 dB floor changes (V7.1 → V7.2):
+
+- Video P95 pointing loss is capped at 17 dB instead of 25–30 dB in the
+  seven scenarios that reached the old cap; time below the top modulation
+  falls to 0 in most of them.
+- The **3 km hold** (60 s outage, position held) still loses the video,
+  but for **11.5 s instead of 25.2 s**; the fixed stream drops 41.0 instead
+  of 84.8 Mbit; the adaptive stream drops nothing and delivers 251.5 Mbit
+  (was 234.0).
+- Hand operator on the 3 km pass: 4.1 s out (was 5.0), adaptive 224.0 Mbit
+  (was 207.5).
+
+**Floor sensitivity** ([evidence/week14-v7-2-floor-sensitivity-20261126](../../evidence/week14-v7-2-floor-sensitivity-20261126),
+16 scenarios × LiteBeam floor 17 / 20 / 25 / 30 dB, Yagi 13 dB):
+
+| LiteBeam floor | Video out, all scenarios [s] | Fixed dropped [Mbit] | Adaptive delivered [Mbit] | Worst delay fixed / adaptive [s] |
+|---|---|---|---|---|
+| **17 dB** (datasheet, V-pol azimuth) | 15.6 | 41.0 | 5515.5 | 13.4 / 10.8 |
+| 20 dB (≈ V-pol elevation, 19.4) | 31.1 | 87.6 | 5480.5 | 26.3 / 26.2 |
+| 25 dB | 30.2 | 84.8 | 5481.5 | 25.6 / 25.3 |
+| 30 dB (old ASSUMED) | 30.2 | 84.8 | 5481.5 | 25.6 / 25.3 |
+
+Reading:
+1. **The 3 km-hold outage sits on a threshold inside the datasheet's own
+   range.** With 17 dB the dish's leftover gain keeps the lowest modulation
+   for part of the hold; from about 19–20 dB it does not. The two
+   vertical-polarisation cuts give 17.0 and 19.4 dB, so the honest result is
+   "11.5 to 26 s" rather than one number. Above 20 dB the floor no longer
+   matters.
+2. **"Drops nothing" does not mean "on time".** The adaptive stream never
+   drops a bit, but in the 3 km hold the worst bit waits **10.8 s** in the
+   radio buffer (26 s with a 20 dB floor): bits queued when the link fails
+   wait out the outage. For live video at the competition server such bits
+   arrive too late to be useful. The 7.2 Mbit buffer (Week11, ASSUMED) is
+   what makes this possible; a smaller buffer would turn the delay into
+   drops. In every scenario without an outage the delay is 0 at 0.1 s
+   resolution.
+3. The fixed stream waits longer than the adaptive one (13.4 vs 10.8 s):
+   after the outage its full buffer drains at capacity minus 3.6 Mbit/s.
+
+**Tests**: MATLAB R2024b full suite on a clean clone of `4ad4f25`,
+**319 PASS / 0 / 0** (311 + 5 + 3); Python 328 PASS
+([logs](../../evidence/week14-v7-2-closure-20261126/)).
+
+**Limits**: the floor is a flat envelope (no sidelobe structure, no nulls);
+the plots are for one frequency and the reading is ±1 dB; the delay is
+queueing at the radio buffer only (no encoder, network or decoder delay)
+and assumes first-in first-out with tail drop.
