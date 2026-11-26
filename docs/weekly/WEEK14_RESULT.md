@@ -1,6 +1,6 @@
 # W14: integrated digital twin, one command (SIMULATED)
 
-> **Reading guide (added 2026-11-25).** This report has nine parts. The main
+> **Reading guide (added 2026-11-25).** This report has ten parts. The main
 > body below is design V1 (8 scenarios). The [V2 appendix](#appendix-twin-v2-the-old-system-and-a-video-degradation-case-cp-w14-002)
 > adds the old system and a video-degradation case (13 scenarios). The
 > [V3 appendix](#appendix-twin-v3-a-realistic-hand-operator-for-the-old-system-cp-w14-003)
@@ -19,7 +19,10 @@
 > relaxes its LQE gate to BAD only. The
 > [V7.2 appendix](#appendix-twin-v72-the-litebeam-floor-from-its-datasheet-and-the-video-delay)
 > reads the LiteBeam floor from its datasheet (17 dB) and adds the video
-> delay; V7.2 is what `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
+> delay. The
+> [V7.3/V7.4 appendix](#appendix-twin-v73-and-v74-a-calmer-hand-and-wrong-aircraft-spells-cp-twin-005)
+> calms the hand operator and adds wrong-aircraft spells; V7.4 is what
+> `runDigitalTwin` runs by default now. The limits found by the 2026-11-25 project analysis
 > are listed under [Limitations](#limitations), each marked with what V4
 > corrected.
 
@@ -769,3 +772,69 @@ Reading:
 the plots are for one frequency and the reading is ±1 dB; the delay is
 queueing at the radio buffer only (no encoder, network or decoder delay)
 and assumes first-in first-out with tail drop.
+
+## Appendix: twin V7.3 and V7.4, a calmer hand and wrong-aircraft spells (CP TWIN 005)
+
+2026-11-26. Owner request ([CP TWIN 005](../architecture/CHANGE_PROPOSAL_TWIN_005.md),
+[decision](../reviews/OWNER_DECISION_20261126_TWIN_005.md)): the modelled
+hand shook far more than a real one, and in competitions the operator
+sometimes followed another aircraft. Only the hand-operator configuration
+(`legacy_manual`) changes.
+
+**V7.3** (`config/week14_twin_design_v7_3.json`, frozen before any output):
+
+- hand wobble σ 2°, τ 4 s (was 4°, 1 s), ASSUMED (P-200);
+- wrong-aircraft spells while the UAV is in sight: Poisson, one per 60 s on
+  average, 5 s each, the other aircraft 15–40° away in azimuth and up to
+  ±5° in elevation, own random stream (P-201..P-204, ASSUMED; that it
+  happened USER_RECORDED). The timeline marks them `WRONG_TARGET`.
+
+Pack [evidence/week14-twin-v7-3-20261126](../../evidence/week14-twin-v7-3-20261126):
+source `9adeb7b`, audit **PASS**. The 13 scenarios without a hand operator
+are byte-identical to V7.2. The three hand-operator scenarios (V7.2 → V7.3):
+
+| Scenario | Video P95 pointing loss [dB] | Below top modulation [s] | Video out [s] | Adaptive delivered [Mbit] | Fixed dropped [Mbit] |
+|---|---|---|---|---|---|
+| MANUAL_B1_landing | 17.0 → 16.2 | 11.7 → 4.8 | 0 → 0 | 360 → 360 | 0 → 0 |
+| MANUAL_SYN_far3km | 13.8 → 7.3 | 120 → 120 | 4.1 → 3.1 | 224 → 285 | 0 → 4.2 |
+| MANUAL_B0_fast | 17.0 → 17.0 | 0 → 0 | 0 → 0 | 360 → 360 | 0 → 0 |
+
+Reading:
+1. The calmer hand helps most where the UAV is near and slow (landing:
+   the pointing error, in sight, changes at a median 2.3 °/s instead of
+   6.8 °/s; 7 s less below the top modulation).
+2. On the 3 km pass the video is out for less time but in **one longer
+   burst** (88.9–93.0 s instead of 14 short ones): a slow drift keeps the
+   dish off for longer once it has drifted. The fixed stream's 7.2 Mbit
+   buffer fills and 4.2 Mbit are dropped; its worst delay rises from 1.4
+   to 3.2 s. The adaptive stream drops nothing. A calmer hand is not
+   uniformly better.
+3. **No wrong-aircraft spell occurred** in the nominal scenarios: with the
+   frozen random stream the spells fell where the UAV was out of sight or
+   outside the window. The seed was not changed to make one appear. Unit
+   tests (`test_twin_v7_3.m`) check that spells occur, turn the dish and
+   end.
+
+**V7.4** (`config/week14_twin_design_v7_4.json`, the default of
+`runDigitalTwin` now): V7.3 plus one **demonstration** scenario,
+`MANUAL_B0_fast_wrongtarget`, with one explicit spell (40 s, 5 s, 30° in
+azimuth, 2° in elevation). Pack
+[evidence/week14-twin-v7-4-20261126](../../evidence/week14-twin-v7-4-20261126):
+source `fb00a82`, audit **PASS**, 17 scenarios; the 16 V7.3 timelines are
+byte-identical. In the spell (range 240–270 m) the dish is 33–40° off our
+UAV, the video attenuation sits at the 17 dB floor and the dish needs about
+1 s after the spell to come back. The link still keeps the top modulation:
+at this range the free-space margin is larger than the floor, and the old
+system's omni telemetry antenna does not depend on the dish. The same spell
+at 2–3 km would cost the video; the twin has no nominal case of that, so
+the effect at long range is an open question, not a result.
+
+**Tests**: MATLAB R2024b full suite on a clean clone of `fb00a82`,
+**327 PASS / 0 / 0**; Python 334 PASS
+([logs](../../evidence/week14-v7-4-closure-20261126/); V7.3 alone:
+325 / 331, [logs](../../evidence/week14-v7-3-closure-20261126/)).
+
+**Limits**: every hand and spell parameter is ASSUMED; one random
+realisation per scenario (no Monte Carlo over seeds); the other aircraft is
+a fixed angular offset, not a second trajectory; the operator recognises
+the mistake after a fixed time.
