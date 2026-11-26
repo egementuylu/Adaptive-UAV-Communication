@@ -104,3 +104,32 @@ function testCalmerHand(tc)
     rough=@(p)sqrt(mean(diff(unwrap(deg2rad(p)),2).^2));
     verifyLessThan(tc,rough(B.timeline.trackerPan_deg),rough(A.timeline.trackerPan_deg));
 end
+
+function testExplicitSpellV74(tc)
+    % V7.4 demonstration: one explicit spell [start 10 s, 5 s, dAz 30, dEl 2]
+    t=(0:0.2:30)'; tr=radialTrack(t,100*ones(size(t)));
+    op=baseOperator(); op.confusionFixed=[10 5 30 2];
+    M=manualOperatorObservations(tr,op);
+    verifyEqual(tc,M.confusion,[10 15 30 2]);
+    in=M.measurementTime_s>=10-1e-9 & M.measurementTime_s<15-1e-9;
+    verifyTrue(tc,all(M.source(in)==3) && all(M.source(~in)==1));
+    P=M.positionEnu_m(in,:); az=atan2d(P(:,1),P(:,2));
+    verifyEqual(tc,az,67*ones(size(az)),'AbsTol',1e-9);              % 37 + 30
+end
+
+function testDemoScenarioV74(tc)
+    % the demo configuration keeps every V7.3 operator value and adds the spell
+    d=tc.TestData; root=fileparts(fileparts(fileparts(mfilename('fullpath'))));
+    v=jsondecode(fileread(fullfile(root,'config','week14_twin_design_v7_4.json')));
+    v.lqe=d.v73.lqe;
+    [~,~,o]=twinConfiguration(d.cfg,v,"legacy_manual_demo",d.opt);
+    verifyEqual(tc,o.operator.visualRange_m,650);
+    verifyEqual(tc,o.operator.wobbleTau_s,4);
+    verifyEqual(tc,o.operator.confusionRate_per_s,0);
+    [c,tw,o]=twinConfiguration(d.cfg,v,"legacy_manual_demo",d.opt);
+    T=digitalTwinRun(d.orbit,c,tw,o);
+    w=T.timeline.t_s(T.timeline.operatorMode=="WRONG_TARGET");
+    verifyNotEmpty(tc,w);
+    verifyGreaterThanOrEqual(tc,min(w),40); verifyLessThanOrEqual(tc,max(w),47);  % 40-45 s + 1 s reaction
+    verifyEqual(tc,T.summary.operatorWrongTargetEvents,1);
+end

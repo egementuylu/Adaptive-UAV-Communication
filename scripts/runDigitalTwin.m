@@ -45,7 +45,7 @@ function result=runDigitalTwin(out,trackDir,only,design)
 % new output folder. Everything SIMULATED; approved measurements 0.
     if nargin<2, trackDir=""; end
     if nargin<3, only=[]; end
-    if nargin<4 || isempty(design), design='week14_twin_design_v7_3.json'; end
+    if nargin<4 || isempty(design), design='week14_twin_design_v7_4.json'; end
     root=fileparts(fileparts(mfilename('fullpath')));old=pwd;cl=onCleanup(@()cd(old));cd(root); %#ok<NASGU>
     out=char(java.io.File(out).getCanonicalPath());
     assert(~strcmpi(out,root)&&~startsWith(lower(out),[lower(root) filesep]),'Output must be outside the repository.');

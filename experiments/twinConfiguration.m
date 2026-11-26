@@ -58,7 +58,8 @@ function [cfg,twin,opt]=twinConfiguration(cfg,twin,name,opt)
         opt.predictor=string(opt.predictor);
     end
     if isfield(c,'operator')             % V3: the dish is aimed by a person
-        opt.operator=overlay(struct(),c.operator);
+        base=struct(); if isfield(opt,'operator'), base=opt.operator; end   % V7.4: a derived
+        opt.operator=overlay(base,c.operator);                              % configuration adds to its base operator
     end
 end
 

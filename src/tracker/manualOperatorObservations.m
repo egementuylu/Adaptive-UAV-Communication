@@ -38,7 +38,9 @@ function M=manualOperatorObservations(track,op)
 %          verbalLatency_s [s], calloutInterval_s [s], azQuant_deg [deg],
 %          elQuant_deg [deg]; optional confusionRate_per_s [1/s] (0 or
 %          absent: none), confusionDuration_s [s], confusionAzMin_deg,
-%          confusionAzMax_deg, confusionElMax_deg [deg], confusionSeed
+%          confusionAzMax_deg, confusionElMax_deg [deg], confusionSeed;
+%          optional confusionFixed [k x 4] = [start_s duration_s dAz_deg
+%          dEl_deg] spells given explicitly (V7.4 demonstration scenario)
 %
 % Output M: struct
 %   measurementTime_s, arrivalTime_s  [s] columns, both strictly increasing
@@ -71,7 +73,11 @@ function M=manualOperatorObservations(track,op)
 
     % ---- 1b. Wrong-aircraft events (V7.3): EYE observations turned away ----
     ev=zeros(0,4); eyeSrc=ones(numel(eyeT),1);
-    if isfield(op,'confusionRate_per_s') && op.confusionRate_per_s>0
+    if isfield(op,'confusionFixed') && ~isempty(op.confusionFixed)
+        F=reshape(op.confusionFixed,[],4);
+        assert(all(F(:,2)>0),'operator:InvalidInput','Spell durations must be positive.');
+        ev=[F(:,1) F(:,1)+F(:,2) F(:,3) F(:,4)];
+    elseif isfield(op,'confusionRate_per_s') && op.confusionRate_per_s>0
         rs=RandStream('mt19937ar','Seed',op.confusionSeed); tc=t(1);
         while true
             tc=tc-log(rand(rs))/op.confusionRate_per_s;
@@ -81,6 +87,8 @@ function M=manualOperatorObservations(track,op)
             dEl=(2*rand(rs)-1)*op.confusionElMax_deg;
             ev(end+1,:)=[tc tc+op.confusionDuration_s dAz dEl]; %#ok<AGROW>
         end
+    end
+    if ~isempty(ev)
         used=false(size(ev,1),1); eyeZ0=eyeZ;     % overlapping spells: the later one wins
         for e=1:size(ev,1)
             in=eyeT>=ev(e,1) & eyeT<ev(e,2); used(e)=any(in);
