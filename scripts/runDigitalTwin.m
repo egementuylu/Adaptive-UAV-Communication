@@ -6,7 +6,11 @@ function result=runDigitalTwin(out,trackDir,only,design)
 %   runDigitalTwin(out,trackDir,["SYN_orbit_hold_out10"])  a subset
 %   runDigitalTwin(out,trackDir,[],'week14_twin_design.json')  the frozen V1
 %
-% The default design is config/week14_twin_design_v7_2.json (W14-TWIN-V7.2):
+% The default design is config/week14_twin_design_v7_4.json (W14-TWIN-V7.4):
+% V7.3 plus one demonstration scenario with an explicit wrong-aircraft spell
+% (MANUAL_B0_fast_wrongtarget). V7.3 (config/week14_twin_design_v7_3.json,
+% CP TWIN 005) is V7.2 with a slower hand wobble and random wrong-aircraft
+% spells for the hand operator. V7.2 is config/week14_twin_design_v7_2.json:
 % V7.1 with the LiteBeam pattern floor read from its datasheet plots (17 dB)
 % and queueing-delay summaries. V7.1 is config/week14_twin_design_v7_1.json:
 % V7 with the LQE gate on BAD/stale only (videoController.upGate NOT_BAD).
