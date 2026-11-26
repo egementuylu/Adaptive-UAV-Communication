@@ -50,7 +50,8 @@ RFD900x and the selected new antennas have not yet been physically tested. Their
 
 Every result is SIMULATED or SYNTHETIC unless a file says otherwise. RFD900x,
 the new antennas and the tracker have not been built or measured. Open
-questions are tracked in the issues (#108, #109, #33) and in
+physical-video questions are tracked in issue #109 (#108 and #33 were closed
+on 2026-11-26: Week12 and CP-L1-002 are decided in simulation) and in
 [PROJECT_DECISIONS](PROJECT_DECISIONS.md) (K2: 868 vs 900 MHz).
 
 For a plain-language page per week see [docs/weekly/WEEKLY_SUMMARY.md](docs/weekly/WEEKLY_SUMMARY.md); the response to the 2026-11-16 review is in [docs/reviews/REVIEW_20261116_RESPONSE.md](docs/reviews/REVIEW_20261116_RESPONSE.md).
