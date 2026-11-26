@@ -148,6 +148,7 @@ function T=digitalTwinRun(track,cfg,twin,opt)
         mode=repmat("TRACKER",n,1);
         if isfield(opt,'pointingSource'), mode(:)=string(opt.pointingSource); end
         if isfield(C,'operatorVisible'), mode(:)="EYE"; mode(~C.operatorVisible)="CALLOUT"; end
+        if isfield(C,'operatorConfused'), mode(C.operatorConfused & C.operatorVisible)="WRONG_TARGET"; end
         T.timeline.operatorMode=mode;
     end
     if any(strcmp(twin.timeline,'videoChannelLoss_dB'))     % V5 columns (CP TWIN 004)
@@ -171,7 +172,17 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     dA=fluidQueueDelay(C.adaptiveEdges_s,A.arrived_bits-A.dropped_bits,A.served_bits);
     T.summary.videoDelayFixedMax_s=dF.max_s; T.summary.videoDelayFixedP95_s=dF.p95_s;
     T.summary.videoDelayAdaptiveMax_s=dA.max_s; T.summary.videoDelayAdaptiveP95_s=dA.p95_s;
-    if hasMode, T.summary.timeOperatorOutOfSight_s=sum(dt(mode=="CALLOUT")); end
+    if hasMode
+        T.summary.timeOperatorOutOfSight_s=sum(dt(mode=="CALLOUT"));
+        % V7.3: wrong-aircraft spells (same columns for every scenario of a
+        % design that has them; older designs keep their exact columns)
+        if isfield(twin,'configurations') && isfield(twin.configurations,'legacy_manual') && ...
+                isfield(twin.configurations.legacy_manual.operator,'confusionRate_per_s')
+            T.summary.operatorWrongTargetEvents=0;
+            if isfield(C,'operatorWrongTargetEvents'), T.summary.operatorWrongTargetEvents=C.operatorWrongTargetEvents; end
+            T.summary.timeOperatorWrongTarget_s=sum(dt(mode=="WRONG_TARGET"));
+        end
+    end
     T.telemetryReports=telReports; T.videoReports=vidReports;
     T.telemetryReceivedTime_s=C.receivedTime_s;   % log times of the fixes that reached the GCS
     T.outage=[opt.outageStart_s opt.outageDuration_s];

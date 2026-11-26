@@ -18,6 +18,14 @@ function M=manualOperatorObservations(track,op)
 %      a direction is called; it is the GCS position at that time
 %      (telemetry fix), QUANTISED to azQuant_deg / elQuant_deg (a spoken
 %      direction is coarse), acted on verbalLatency_s later.
+%   4. WRONG AIRCRAFT (twin V7.3, owner 2026-11-26: "sometimes we mistook
+%      another aircraft for ours and aimed the antenna at it"): optional
+%      confusion events, a Poisson process of rate confusionRate_per_s over
+%      the window; each lasts confusionDuration_s. While an event is active
+%      every EYE observation is replaced by the direction of a nearby other
+%      aircraft: the true direction turned by (dAz, dEl), dAz = +-U(azMin,
+%      azMax), dEl = U(-elMax, elMax), constant for the event. CALLOUT
+%      observations (from the GCS map) are never confused.
 %   3. A newer observation that arrives first makes older, still-pending
 %      ones stale (the operator does not go back to an old callout): any
 %      observation arriving at or after a later-measured one is dropped.
@@ -28,13 +36,18 @@ function M=manualOperatorObservations(track,op)
 %          station-relative truth at the GPS fix times
 %   op     struct: visualRange_m [m], reactionLatency_s [s],
 %          verbalLatency_s [s], calloutInterval_s [s], azQuant_deg [deg],
-%          elQuant_deg [deg]
+%          elQuant_deg [deg]; optional confusionRate_per_s [1/s] (0 or
+%          absent: none), confusionDuration_s [s], confusionAzMin_deg,
+%          confusionAzMax_deg, confusionElMax_deg [deg], confusionSeed;
+%          optional confusionFixed [k x 4] = [start_s duration_s dAz_deg
+%          dEl_deg] spells given explicitly (V7.4 demonstration scenario)
 %
 % Output M: struct
 %   measurementTime_s, arrivalTime_s  [s] columns, both strictly increasing
 %   positionEnu_m   [n x 3] the direction acted on, as a point at the true
 %                   range of that fix (only the direction matters for aiming)
-%   source          [n x 1] 1 = EYE, 2 = CALLOUT
+%   source          [n x 1] 1 = EYE, 2 = CALLOUT, 3 = EYE on the wrong aircraft
+%   confusion       [k x 4] events: start [s], end [s], dAz [deg], dEl [deg]
 %   visible         [numel(track.t_s) x 1] logical, range <= visualRange_m
 %
 % Assumptions / limitations: re-acquisition is immediate once the UAV is
@@ -58,6 +71,34 @@ function M=manualOperatorObservations(track,op)
     % ---- 1. EYE observations: every visible fix ------------------------------
     eyeT=t(visible); eyeZ=P(visible,:);
 
+    % ---- 1b. Wrong-aircraft events (V7.3): EYE observations turned away ----
+    ev=zeros(0,4); eyeSrc=ones(numel(eyeT),1);
+    if isfield(op,'confusionFixed') && ~isempty(op.confusionFixed)
+        F=reshape(op.confusionFixed,[],4);
+        assert(all(F(:,2)>0),'operator:InvalidInput','Spell durations must be positive.');
+        ev=[F(:,1) F(:,1)+F(:,2) F(:,3) F(:,4)];
+    elseif isfield(op,'confusionRate_per_s') && op.confusionRate_per_s>0
+        rs=RandStream('mt19937ar','Seed',op.confusionSeed); tc=t(1);
+        while true
+            tc=tc-log(rand(rs))/op.confusionRate_per_s;
+            if tc>t(end), break; end
+            sgn=1; if rand(rs)<0.5, sgn=-1; end
+            dAz=sgn*(op.confusionAzMin_deg+(op.confusionAzMax_deg-op.confusionAzMin_deg)*rand(rs));
+            dEl=(2*rand(rs)-1)*op.confusionElMax_deg;
+            ev(end+1,:)=[tc tc+op.confusionDuration_s dAz dEl]; %#ok<AGROW>
+        end
+    end
+    if ~isempty(ev)
+        used=false(size(ev,1),1); eyeZ0=eyeZ;     % overlapping spells: the later one wins
+        for e=1:size(ev,1)
+            in=eyeT>=ev(e,1) & eyeT<ev(e,2); used(e)=any(in);
+            for i=find(in)'
+                eyeZ(i,:)=turnedPoint(eyeZ0(i,:),ev(e,3),ev(e,4)); eyeSrc(i)=3;
+            end
+        end
+        ev=ev(used,:);                 % only events that met a visible UAV
+    end
+
     % ---- 2. CALLOUT observations: in each run of invisible fixes ------------
     calT=zeros(0,1); calZ=zeros(0,3);
     k=1;
@@ -76,15 +117,24 @@ function M=manualOperatorObservations(track,op)
 
     % ---- 3. Merge by measurement time; drop stale observations ---------------
     mt=[eyeT;calT]; z=[eyeZ;calZ];
-    src=[ones(numel(eyeT),1);2*ones(numel(calT),1)];
-    at=mt+op.reactionLatency_s*(src==1)+op.verbalLatency_s*(src==2);
+    src=[eyeSrc;2*ones(numel(calT),1)];
+    at=mt+op.reactionLatency_s*(src~=2)+op.verbalLatency_s*(src==2);
     [mt,o]=sort(mt); z=z(o,:); src=src(o); at=at(o);
     keep=false(size(mt)); earliest=Inf;
     for i=numel(mt):-1:1                                 % newer arrives first -> older stale
         if at(i)<earliest, keep(i)=true; earliest=at(i); end
     end
     M=struct('measurementTime_s',mt(keep),'arrivalTime_s',at(keep), ...
-        'positionEnu_m',z(keep,:),'source',src(keep),'visible',visible);
+        'positionEnu_m',z(keep,:),'source',src(keep),'visible',visible,'confusion',ev);
+end
+
+function q=turnedPoint(p,dAz,dEl)
+% the direction of another aircraft: p turned by dAz (clockwise) and dEl,
+% at the same range; elevation kept in [0, 89] deg (above the horizon)
+    r=norm(p);
+    if r==0, q=p; return; end
+    az=atan2d(p(1),p(2))+dAz; el=min(89,max(0,asind(p(3)/r)+dEl));
+    q=r*[cosd(el)*sind(az) cosd(el)*cosd(az) sind(el)];
 end
 
 function q=quantisedPoint(p,qAz,qEl)
