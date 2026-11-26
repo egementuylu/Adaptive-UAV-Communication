@@ -123,3 +123,12 @@ never transferred to the RFD900x) is reported in
 distance explains 3–19 % of the variance, no stable exponent.
 Known model limits found on 2026-11-25 are listed in the WEEK14_RESULT
 "Limitations" section.
+
+## Issue status (2026-11-26)
+
+Issue #108 (Week12 adapter) is CLOSED: delivered by PR #110/#112/#113, Week12
+CLOSED / PASS for the bounded synthetic scope. Issue #33 (CP-L1-002) is
+CLOSED: the 80° pan-hold from twin V4 ([decision](../reviews/OWNER_DECISION_20261126_TWIN_004.md));
+the tracker's mechanical envelope stays ASSUMED and no physical controller was
+tested. Issue #109 (physical video capacity, codec, QoE) stays OPEN with
+approved measurements 0. The "CP-L1-002 OPEN" lines above are historical.
