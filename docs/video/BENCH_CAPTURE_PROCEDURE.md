@@ -33,7 +33,14 @@ flew.
 ## Steps
 
 1. **Set-up.**
-   - Use the onboard computer and camera that flew. Record which one it was: Raspberry Pi with `v4l2h264enc` or Jetson. This decides #109's encoder question.
+   - Use the onboard computer and camera that flew. The owner's guide of 19.11.2026 ([OLD_SYSTEM_PIPELINE_20261119.md](OLD_SYSTEM_PIPELINE_20261119.md)) says the **Raspberry Pi 4 hardware encoder** makes the main stream and the Jetson only bridges and reads QR codes, so run the sender on the Pi.
+   - Pick the profile:
+     - `SOURCE=libcamerasrc` (default) is the competition baseline: 720p, I-frame 15.
+     - `SOURCE=rpicam` is the November 2026 set-up: 1080p, intra 30, TS alignment 7.
+     - Run one session per profile if both matter.
+   - Stop the field stream first, because the camera opens only once: `sudo systemctl stop gokcen-yayin`. Start it again afterwards.
+   - The sender copies `~/yayin.sh` into the session so the field command is on record.
+   - On the first trial, check that `ffprobe sender/ref_*.ts` shows frame timestamps. The `rpicam` profile timestamps raw H.264 at the frame rate in GStreamer.
    - Link: Bullet AC → LiteBeam 5AC with the competition settings (5735 MHz, 10 MHz channel).
    - Ground PC with Python 3 and FFmpeg (`ffmpeg`, `ffprobe`, `ffplay` on PATH).
    - Write down the antenna distance and any attenuator. A bench is not a flight; the result is a property of this set-up.
@@ -47,10 +54,10 @@ flew.
 3. **Sender** (onboard computer, same session name):
 
    ```
-   ./scripts/video_bench/sender.sh ~/bench/S1 60 500000 1000000 2000000 3000000
+   SOURCE=rpicam ./scripts/video_bench/sender.sh ~/bench/S1 60 500000 1000000 2000000 3000000 4000000
    ```
 
-   - It runs the competition pipeline at each bitrate for 60 s, with a 3 s pause between runs, then the switch run.
+   - It runs the chosen pipeline at each bitrate for 60 s, with a 3 s pause between runs, then the switch run.
    - A `tee` after `mpegtsmux` saves the exact sent stream; the network branch is unchanged.
    - While it runs, open `ffplay udp://235.10.10.10:10029` on a second ground machine and note whether it plays through the switch. This is the live VLC/FFplay check.
 4. **Stop the receiver** with Ctrl+C after the sender prints "Sender finished".
