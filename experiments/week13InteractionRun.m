@@ -169,7 +169,7 @@ function R=week13InteractionRun(track,cfg,opt)
         % latest observation the operator has acted on is a confused one)
         j=arrayfun(@(x)find(Mop.arrivalTime_s<=x+1e-9,1,'last'),tOut,'UniformOutput',false);
         R.chain.operatorConfused=cellfun(@(k)~isempty(k) && Mop.source(k)==3,j);
-        R.summary.operatorWrongTargetEvents=size(Mop.confusion,1);
+        R.chain.operatorWrongTargetEvents=size(Mop.confusion,1);
         R.chain.operatorObservations=Mop;
     end
 end
