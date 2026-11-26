@@ -48,3 +48,7 @@ and receiver packet counters with synchronized clocks; save source and
 received streams; compute PSNR/SSIM in MATLAB; check VLC/FFplay playback
 after a mid-stream bitrate change. Keep one session for fitting and one held
 out for validation.
+
+Update 2026-11-26: the tools and step-by-step procedure for this plan are in
+[BENCH_CAPTURE_PROCEDURE.md](../video/BENCH_CAPTURE_PROCEDURE.md) (tested on
+synthetic streams, not yet run on the hardware).
