@@ -174,10 +174,14 @@ function T=digitalTwinRun(track,cfg,twin,opt)
     T.summary.videoDelayAdaptiveMax_s=dA.max_s; T.summary.videoDelayAdaptiveP95_s=dA.p95_s;
     if hasMode
         T.summary.timeOperatorOutOfSight_s=sum(dt(mode=="CALLOUT"));
-        % V7.3: wrong-aircraft spells (same column for every scenario of the design)
-        T.summary.operatorWrongTargetEvents=0;
-        if isfield(C,'operatorWrongTargetEvents'), T.summary.operatorWrongTargetEvents=C.operatorWrongTargetEvents; end
-        T.summary.timeOperatorWrongTarget_s=sum(dt(mode=="WRONG_TARGET"));
+        % V7.3: wrong-aircraft spells (same columns for every scenario of a
+        % design that has them; older designs keep their exact columns)
+        if isfield(twin,'configurations') && isfield(twin.configurations,'legacy_manual') && ...
+                isfield(twin.configurations.legacy_manual.operator,'confusionRate_per_s')
+            T.summary.operatorWrongTargetEvents=0;
+            if isfield(C,'operatorWrongTargetEvents'), T.summary.operatorWrongTargetEvents=C.operatorWrongTargetEvents; end
+            T.summary.timeOperatorWrongTarget_s=sum(dt(mode=="WRONG_TARGET"));
+        end
     end
     T.telemetryReports=telReports; T.videoReports=vidReports;
     T.telemetryReceivedTime_s=C.receivedTime_s;   % log times of the fixes that reached the GCS
